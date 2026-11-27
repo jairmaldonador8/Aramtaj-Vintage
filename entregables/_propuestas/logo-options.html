@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Cinzel:wght@400&family=Gilda+Display&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2EDE2;font-family:Jost;color:#1C1814;width:1600px}
+.row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #D6CBB9}
+.cell{height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.dark{background:#100D0B;color:#DAC293}
+.n{position:absolute;left:28px;top:22px;font-size:13px;letter-spacing:.3em;color:#7A5C24;text-transform:uppercase}
+.dark .n{color:#DAC293}
+.w{font-size:78px;line-height:1;letter-spacing:.14em}
+.s{font-size:15px;letter-spacing:.62em;margin-top:18px;text-transform:uppercase;font-family:Jost;font-weight:400}
+.reds{display:flex;gap:0}.reds div{flex:1;height:210px;color:#EFE6D6;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;font-size:14px;letter-spacing:.2em}
+h1{font-family:'Cormorant Garamond';font-weight:300;font-size:44px;margin:0;padding:30px 28px 10px}
+</style></head><body>
+<h1>Logo — options (A–E) &amp; red (1–5)</h1>
+<div class="row"><div class="cell"><span class="n">Actual</span><img src="../../brand/logo/svg/aramtaj-logo-ink.svg" style="width:520px"></div><div class="cell dark"><span class="n">Actual</span><img src="../../brand/logo/svg/aramtaj-logo-arena.svg" style="width:520px"></div></div>
+<script>
+const o=[['A · Italiana','Italiana',''],['B · Bodoni Moda','Bodoni Moda',''],['C · Cormorant Light','Cormorant Garamond','font-weight:300'],['D · Cinzel','Cinzel',''],['E · Gilda Display','Gilda Display','']];
+for(const [n,f,x] of o){document.write(`<div class="row"><div class="cell"><span class="n">${n}</span><div class="w" style="font-family:'${f}';${x}">ARAM TAJ</div><div class="s">Vintage Bijoux</div></div><div class="cell dark"><span class="n">${n}</span><div class="w" style="font-family:'${f}';${x}">ARAM TAJ</div><div class="s">Vintage Bijoux</div></div></div>`)}
+const r=[['Actual','#6B1F2A'],['1 · Oxblood','#7A0E1F'],['2 · Rouge','#8C0F24'],['3 · Carmín','#9E1229'],['4 · Cardinal','#A8172E'],['5 · Lacquer','#B3122F']];
+document.write('<div class="reds">'+r.map(([n,c])=>`<div style="background:${c}">${n.toUpperCase()}<br>${c}</div>`).join('')+'</div>');
+</script></body></html>

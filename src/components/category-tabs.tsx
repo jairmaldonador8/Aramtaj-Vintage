@@ -9,7 +9,7 @@ export async function CategoryTabs({ categories, current }: { categories: Catego
   const { lang, t } = await getI18n();
   const ordered = CATEGORY_ORDER.filter((c) => categories.includes(c));
   const tab = (active: boolean) =>
-    `inline-flex min-h-10 items-end border-b-2 pb-2 text-[11.5px] font-medium tracking-[0.14em] uppercase transition-colors sm:text-xs ${
+    `tab-fx inline-flex min-h-10 items-end border-b-2 pb-2 text-[0.8125rem] font-medium tracking-[0.14em] uppercase transition-colors sm:text-xs ${
       active ? "border-ink" : "border-transparent text-muted hover:text-ink"
     }`;
   return (

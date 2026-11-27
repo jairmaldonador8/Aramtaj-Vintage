@@ -14,7 +14,7 @@ export default async function ShopPage(props: PageProps<"/[lang]/shop">) {
   const { t } = await getI18n();
   const { categories } = await getFacets();
   return (
-    <div className="container-site pt-12 md:pt-16">
+    <div className="ss-wide pt-12 md:pt-16">
       <p className="eyebrow">{t.shop.eyebrow}</p>
       <h1 className="display-lg mt-3">{t.shop.all}</h1>
       <CategoryTabs categories={categories} />

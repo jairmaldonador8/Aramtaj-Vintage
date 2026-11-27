@@ -26,13 +26,12 @@ export default async function HelpPage() {
       <p className="eyebrow">{h.eyebrow}</p>
       <h1 className="display-lg mt-3">{h.title}</h1>
       <div className="mt-10 max-w-3xl border-t border-line md:mt-14">
-        {sections.map((s, i) => (
+        {sections.map((s) => (
           <section
             key={s.id}
             id={s.id}
-            className="grid scroll-mt-24 grid-cols-[2.75rem_minmax(0,1fr)] border-b border-line py-8 md:py-10"
+            className="scroll-mt-24 border-b border-line py-8 md:py-10"
           >
-            <span className="ordinal pt-2">{String(i + 1).padStart(2, "0")}</span>
             <div>
               <h2 className="display-sm">{s.title}</h2>
               <p className="mt-3 max-w-2xl leading-relaxed text-ink/80">{s.body}</p>

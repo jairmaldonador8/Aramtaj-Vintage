@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Aram Taj × VANTA Creative Lab — document system
+   Shared base for every client-facing deliverable (policies, creative
+   direction album, Winter Season strategy, letterhead).
+   Inline this file into each self-contained HTML (<style>), together with
+   _shared/brand-symbols.svg.html right after <body>.
+   Fonts: <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+   Logos:  <svg class="logo"><use href="#at-logo"/></svg>   (viewBox 1948×565)
+           <svg class="wordmark"><use href="#at-wordmark"/></svg> (1948×267)
+           <svg class="iso"><use href="#at-iso"/></svg>     (2976×2772)
+           They use currentColor: set `color:` on the element.
+   ========================================================================== */
+
+:root {
+  --ink: #1C1814;
+  --onyx: #100D0B;
+  --cream: #F2EDE2;
+  --marfil: #EFE6D6;
+  --sand: #E9E1D2;
+  --line: #D6CBB9;
+  --muted: #6B6156;
+  --bronze: #7A5C24;
+  --arena: #DAC293;
+  --velvet: #8C0F24;  /* Rouge (nov 2026) */
+  --cognac: #9A5B2E;
+
+  --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --sans: "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  margin: 0;
+  background: #D9D2C5;            /* desk behind the pages on screen */
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 10.5pt;
+  line-height: 1.6;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Brand marks ---------- */
+.logo     { display: block; aspect-ratio: 1175 / 264; height: auto; }
+.wordmark { display: block; aspect-ratio: 1175 / 163; height: auto; }
+.iso      { display: block; aspect-ratio: 2976 / 2772; height: auto; }
+
+/* ---------- Pages ---------- */
+.page {
+  position: relative;
+  width: 8.5in;
+  min-height: 11in;
+  margin: 0.4in auto;
+  padding: 0.85in 0.9in 1in;
+  background: var(--cream);
+  box-shadow: 0 1px 2px rgba(16, 13, 11, .08), 0 12px 40px rgba(16, 13, 11, .12);
+  overflow: hidden;
+}
+.page.landscape { width: 11in; min-height: 8.5in; padding: 0.7in 0.85in 0.8in; }
+.page.dark  { background: var(--onyx);   color: var(--marfil); }
+.page.velvet{ background: var(--velvet); color: var(--marfil); }
+.page.sand  { background: var(--sand); }
+
+/* running header / footer inside a page */
+.run-head {
+  position: absolute; top: 0.38in; left: 0.9in; right: 0.9in;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 7pt; letter-spacing: .28em; text-transform: uppercase; color: var(--muted);
+}
+.run-head .iso { width: 18px; color: var(--bronze); }
+.run-foot {
+  position: absolute; bottom: 0.4in; left: 0.9in; right: 0.9in;
+  display: flex; justify-content: space-between;
+  border-top: 1px solid var(--line); padding-top: 8px;
+  font-size: 7pt; letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
+}
+.page.landscape .run-head, .page.landscape .run-foot { left: .85in; right: .85in; }
+.page.dark .run-foot, .page.velvet .run-foot { border-color: rgba(239,230,214,.18); color: rgba(239,230,214,.6); }
+.page.dark .run-head, .page.velvet .run-head { color: rgba(239,230,214,.6); }
+.page.dark .run-head .iso, .page.velvet .run-head .iso { color: var(--arena); }
+
+/* ---------- Type scale ---------- */
+.eyebrow {
+  font-family: var(--sans); font-weight: 500;
+  font-size: 7.5pt; letter-spacing: .32em; text-transform: uppercase;
+  color: var(--bronze); margin: 0 0 14px;
+}
+.page.dark .eyebrow, .page.velvet .eyebrow { color: var(--arena); }
+
+h1, h2, h3, .display {
+  font-family: var(--serif); font-weight: 300; line-height: 1.05;
+  letter-spacing: -.005em; margin: 0; color: inherit;
+}
+h1 { font-size: 46pt; }
+h2 { font-size: 30pt; margin-bottom: 18px; }
+h3 { font-size: 17pt; font-weight: 400; margin: 26px 0 8px; }
+h1 em, h2 em, h3 em, .accent { font-style: italic; font-weight: 300; color: var(--bronze); }
+.page.dark h1 em, .page.dark h2 em, .page.velvet h1 em, .page.velvet h2 em { color: var(--arena); }
+
+p { margin: 0 0 11px; }
+.lede { font-family: var(--serif); font-size: 15pt; line-height: 1.45; font-weight: 300; }
+.small { font-size: 8.5pt; color: var(--muted); }
+a { color: var(--bronze); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+strong { font-weight: 500; }
+
+hr.rule { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
+
+/* numbered rows: 01 / 02 … in bronze, thin dividers, no cards */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rows > li {
+  display: grid; grid-template-columns: 44px 1fr; gap: 14px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.rows > li > .n { font-family: var(--serif); font-size: 15pt; color: var(--bronze); line-height: 1.2; }
+.rows > li h4 { margin: 0 0 4px; font-family: var(--sans); font-size: 9pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.page.dark .rows, .page.dark .rows > li { border-color: rgba(239,230,214,.18); }
+.page.dark .rows > li > .n { color: var(--arena); }
+
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+
+/* quote / pull */
+.pull {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 20pt; line-height: 1.3; margin: 24px 0; padding-left: 20px;
+  border-left: 1px solid var(--bronze);
+}
+
+/* figures */
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figcaption { font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.tag-ai { display:inline-block; font-size: 6.5pt; letter-spacing:.2em; text-transform: uppercase; padding: 2px 6px; border:1px solid currentColor; color: var(--muted); }
+
+/* tables */
+table.t { width: 100%; border-collapse: collapse; font-size: 9pt; }
+table.t th { text-align: left; font-weight: 500; font-size: 7.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--bronze); padding: 8px 10px 8px 0; border-bottom: 1px solid var(--ink); }
+table.t td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+/* swatches */
+.swatch { display: flex; flex-direction: column; gap: 6px; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; }
+.swatch i { display: block; height: 70px; border: 1px solid rgba(0,0,0,.06); }
+
+/* ---------- Cover ---------- */
+.cover { display: flex; flex-direction: column; justify-content: space-between; }
+.cover .logo { width: 62%; margin: 0 auto; }
+.cover .meta { display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .28em; text-transform: uppercase; }
+
+/* VANTA signature */
+.vanta-sign {
+  font-family: var(--sans); font-size: 7pt; letter-spacing: .34em; text-transform: uppercase;
+}
+.vanta-sign b { font-weight: 500; }
+
+/* ---------- Print ---------- */
+@page { size: letter portrait; margin: 0; }
+@page landscape { size: letter landscape; margin: 0; }
+.page.landscape { page: landscape; }
+
+@media print {
+  body { background: none; }
+  .page { margin: 0; box-shadow: none; break-after: page; width: auto; min-height: 0; height: 11in; }
+  .page.landscape { height: 8.5in; }
+  .no-print { display: none !important; }
+}

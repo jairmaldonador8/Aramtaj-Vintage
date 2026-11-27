@@ -33,28 +33,33 @@ export function MobileNav({ showArchive }: { showArchive: boolean }) {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-        className="-ml-2 flex size-11 flex-col items-start justify-center gap-[7px] pl-2"
+        className="nav-link -ml-2 flex h-11 items-center gap-3 pl-2"
       >
-        <span
-          className={`h-px w-6 bg-current transition-transform duration-500 ease-[var(--ease-lux)] ${open ? "translate-y-[4px] rotate-45" : ""}`}
-        />
-        <span
-          className={`h-px bg-current transition-all duration-500 ease-[var(--ease-lux)] ${open ? "w-6 -translate-y-[4px] -rotate-45" : "w-4"}`}
-        />
+        <span aria-hidden className="relative block h-[7px] w-5">
+          <span
+            className={`absolute inset-x-0 top-0 h-px bg-current transition-transform duration-500 ease-[var(--ease-lux)] ${open ? "translate-y-[3px] rotate-45" : ""}`}
+          />
+          <span
+            className={`absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-500 ease-[var(--ease-lux)] ${open ? "-translate-y-[3px] -rotate-45" : ""}`}
+          />
+        </span>
+        <span aria-hidden className="hidden sm:inline">
+          {open ? t.nav.close : t.nav.menu}
+        </span>
       </button>
       <nav
         id="mobile-menu"
         aria-label="Main"
         aria-hidden={!open}
         inert={!open}
-        className={`absolute inset-x-0 top-full z-50 flex h-[calc(100dvh-var(--header-h))] flex-col overflow-y-auto border-t border-line bg-cream px-5 pt-4 pb-10 text-ink transition-[opacity,transform] duration-500 ease-[var(--ease-lux)] ${
+        className={`absolute inset-x-0 top-full z-50 flex h-[calc(100dvh-var(--header-h))] flex-col overflow-y-auto border-t border-line bg-paper px-5 pt-4 pb-10 text-ink transition-[opacity,transform] duration-500 ease-[var(--ease-lux)] md:right-auto md:w-[28rem] md:border-r md:px-10 md:pt-8 ${
           open ? "opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         }`}
       >
@@ -69,9 +74,8 @@ export function MobileNav({ showArchive }: { showArchive: boolean }) {
                 transform: open ? "none" : "translateY(12px)",
               }}
             >
-              <Link href={localePath(lang, item.path)} className="flex items-baseline gap-4 py-5">
-                <span className="ordinal">{String(i + 1).padStart(2, "0")}</span>
-                <span className="display text-[34px] font-light">{t.nav[item.key]}</span>
+              <Link href={localePath(lang, item.path)} className="flex items-baseline gap-4 py-5 transition-opacity hover:opacity-60">
+                <span className="text-[0.8125rem] font-medium tracking-[0.2em] uppercase">{t.nav[item.key]}</span>
               </Link>
             </li>
           ))}

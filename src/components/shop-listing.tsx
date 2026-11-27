@@ -1,5 +1,7 @@
 import { SignatureLoader } from "@/components/signature-mark";
 import { PieceGrid } from "@/components/piece-card";
+import { PieceGridEditorial } from "@/components/piece-card-editorial";
+import { ShopSections } from "@/components/shop-sections";
 import { ShopFilters } from "@/components/shop-filters";
 import { getFacets, listPieces } from "@/lib/catalog";
 import type { Category, EarringType } from "@/lib/catalog/types";
@@ -31,7 +33,9 @@ export async function ShopListing({
     getFacets(category),
   ]);
 
-  return (
+  const filtered = Boolean(active.designer || active.decade || active.type);
+  const sectioned = !category && !filtered;
+  const head = (
     <>
       <ShopFilters
         base={localePath(lang, category ? `/shop/${category}` : "/shop")}
@@ -43,14 +47,33 @@ export async function ShopListing({
       <p className="my-6 text-xs tracking-[0.12em] text-muted uppercase">
         {t.shop.count(pieces.length)}
       </p>
+    </>
+  );
+
+  if (sectioned) {
+    return (
+      <div>
+        {head}
+        <ShopSections />
+      </div>
+    );
+  }
+
+  return (
+    <div id={category ? "pieces" : undefined}>
+      {head}
       {pieces.length > 0 ? (
-        <PieceGrid pieces={pieces} priorityCount={4} headingLevel={2} />
+        category ? (
+          <PieceGridEditorial pieces={pieces} priorityCount={2} />
+        ) : (
+          <PieceGrid pieces={pieces} priorityCount={4} headingLevel={2} />
+        )
       ) : (
-        <p className="py-20 text-center accent text-2xl text-muted">
+        <p className="display-sm py-20 text-center text-muted">
           {t.shop.empty}
         </p>
       )}
-    </>
+    </div>
   );
 }
 

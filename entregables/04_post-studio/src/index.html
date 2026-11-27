@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aram Taj — Post Studio</title>
+<meta name="description" content="Branded post studio for Aram Taj Vintage. Designed by VANTA Creative Lab.">
+<style>
+{{FONTS}}
+{{CSS}}
+</style>
+</head>
+<body>
+{{SPRITE}}
+<div id="svgicons" hidden></div>
+
+<header class="top">
+  <button class="tb only-narrow" id="btnLeft" aria-label="Open templates and tools panel"><svg class="i"><use href="#ic-menu"/></svg></button>
+  <div class="brand">
+    <svg class="logo" role="img" aria-label="Aram Taj"><use href="#at-wordmark"/></svg>
+    <span class="appname">Post Studio</span>
+  </div>
+  <div class="tools">
+    <label class="sr" for="fmtSel">Canvas format</label>
+    <select id="fmtSel" aria-label="Canvas format"></select>
+    <button class="tb" id="btnUndo" aria-label="Undo (Ctrl+Z)" title="Undo (Ctrl+Z)"><svg class="i"><use href="#ic-undo"/></svg></button>
+    <button class="tb" id="btnRedo" aria-label="Redo (Ctrl+Y)" title="Redo (Ctrl+Y)"><svg class="i"><use href="#ic-redo"/></svg></button>
+  </div>
+  <nav class="actions" aria-label="Studio">
+    <button class="tb hide-sm" id="btnDesigns"><svg class="i"><use href="#ic-image"/></svg><span class="lbl">My designs</span></button>
+    <button class="tb hide-sm" id="btnKit"><svg class="i"><use href="#ic-palette"/></svg><span class="lbl">Brand kit</span></button>
+    <button class="tb" id="btnHelp"><svg class="i"><use href="#ic-help"/></svg><span class="lbl">Help</span></button>
+    <button class="tb primary" id="btnExport"><svg class="i"><use href="#ic-download"/></svg><span>Export</span></button>
+    <button class="tb only-narrow" id="btnRight" aria-label="Open edit panel"><svg class="i"><use href="#ic-sliders"/></svg></button>
+  </nav>
+</header>
+<div class="notice" id="notice"><span>Best on a tablet or computer. On a phone you can still edit and export, but the screen is small.</span><button id="noticeX">Got it</button></div>
+
+<div class="app">
+  <aside class="left" id="left" aria-label="Templates and tools">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="templates" aria-selected="true">Templates</button>
+      <button role="tab" data-tab="add" aria-selected="false">Add</button>
+      <button role="tab" data-tab="photos" aria-selected="false">Photos</button>
+      <button role="tab" data-tab="layers" aria-selected="false">Layers</button>
+    </div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage">
+      <div class="cwrap" id="cwrap">
+        <canvas id="cv" role="img" aria-label="Design canvas"></canvas>
+        <div id="overlay"></div>
+      </div>
+    </div>
+    <div class="statusbar">
+      <span id="saveState" role="status">Autosave on</span>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button id="zOut" aria-label="Zoom out"><svg class="i"><use href="#ic-minus"/></svg></button>
+        <span id="zVal">Fit</span>
+        <button id="zIn" aria-label="Zoom in"><svg class="i"><use href="#ic-plus"/></svg></button>
+        <button id="zFit" aria-label="Fit to screen" title="Fit to screen" style="width:auto;padding:0 8px;font-size:11px;letter-spacing:.14em">FIT</button>
+      </div>
+      <span class="credit">Designed for Aram Taj by <b>VANTA Creative Lab</b></span>
+    </div>
+  </main>
+  <aside class="right" id="right" aria-label="Edit panel"></aside>
+</div>
+
+<input type="file" id="fileIn" accept="image/*" hidden>
+<input type="file" id="projIn" accept=".json,application/json" hidden>
+
+<div class="modal" id="mHelp" hidden role="dialog" aria-modal="true" aria-labelledby="helpT"><div class="sheet"><div id="helpBody"></div></div></div>
+<div class="modal" id="mDesigns" hidden role="dialog" aria-modal="true" aria-labelledby="desT"><div class="sheet"><div id="designsBody"></div></div></div>
+<div class="modal" id="mKit" hidden role="dialog" aria-modal="true" aria-labelledby="kitT"><div class="sheet wide kit"><div id="kitBody"></div></div></div>
+<div class="modal" id="mExport" hidden role="dialog" aria-modal="true" aria-labelledby="expT"><div class="sheet narrow"><div id="exportBody"></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DEMO = {{DEMO}};
+</script>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

@@ -47,3 +47,5 @@ next-env.d.ts
 
 # local launch-list sign-ups (dev only)
 .launch-list.local.jsonl
+.vercel.old
+.ultrapowers/

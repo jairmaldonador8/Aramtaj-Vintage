@@ -1,0 +1,18 @@
+ARAM TAJ · BRAND PALETTE (Edition 01, November 2026) · VANTA Creative Lab
+CMYK values are approximate conversions: request a printed proof.
+
+Name    Role       HEX       RGB             CMYK              Use
+Cream   Primary    #F2EDE2   242 237 226     0 2 7 5           Page grounds, website background, paper
+Onyx    Primary    #100D0B   16 13 11        0 19 31 94        Dark grounds, the logo’s home, footer
+Arena   Primary    #DAC293   218 194 147     0 11 33 15        The signature gold: logo and accents on dark
+Rouge   Accent     #8C0F24   140 15 36       0 89 74 45        Campaigns, SOLD / RESERVED, Christmas
+Ink     Primary    #1C1814   28 24 20        0 14 29 89        Text on light grounds, buttons
+Marfil  Secondary  #EFE6D6   239 230 214     0 4 10 6          Text and logo on dark or rouge
+Bronze  Secondary  #7A5C24   122 92 36       0 25 70 52        Eyebrows, numbers, italic accents on light
+Cognac  Accent     #9A5B2E   154 91 46       0 41 70 40        Warm grounds, leather, autumn
+Sand    Neutral    #E9E1D2   233 225 210     0 3 10 9          Secondary bands, image placeholders
+Line    Neutral    #D6CBB9   214 203 185     0 5 14 16         Hairlines and dividers only
+Muted   Neutral    #6B6156   107 97 86       0 9 20 58         Captions and secondary text
+
+Usage ratio: 60 Cream/Marfil/Sand · 25 Onyx/Ink · 10 Arena/Bronze · 5 Rouge
+Body text: Ink on Cream, or Marfil on Onyx. Arena is for dark grounds only.

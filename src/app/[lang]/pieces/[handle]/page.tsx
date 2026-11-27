@@ -90,14 +90,9 @@ function Details({ piece, lang, t }: { piece: Piece; lang: Lang; t: Dict }) {
       {rows
         // Hide unfilled metafields
         .filter(([, v]) => v && v.trim().toUpperCase() !== "TODO")
-        .map(([label, value], i) => (
-          <div key={label} className="grid grid-cols-[9.75rem_1fr] items-baseline border-t border-line py-4">
-            <dt className="flex items-baseline">
-              <span aria-hidden className="ordinal w-9 shrink-0">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="text-[11px] tracking-[0.16em] text-muted uppercase">{label}</span>
-            </dt>
+        .map(([label, value]) => (
+          <div key={label} className="grid grid-cols-[8.5rem_1fr] items-baseline border-t border-line py-4">
+            <dt className="text-[0.6875rem] tracking-[0.16em] text-muted uppercase">{label}</dt>
             <dd className="text-[15px]">{value}</dd>
           </div>
         ))}
@@ -133,7 +128,7 @@ async function PieceContent(props: PageProps<"/[lang]/pieces/[handle]">) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(piece, lang)).replace(/</g, "\\u003c") }}
       />
-      <nav aria-label="Breadcrumb" className="label mb-3 text-[10.5px] text-muted md:mb-8">
+      <nav aria-label={t.piece.breadcrumb} className="label mb-3 text-[0.75rem] text-muted md:mb-8">
         <Link href={localePath(lang, "/shop")} className={crumb}>
           {t.piece.shop}
         </Link>
@@ -143,13 +138,13 @@ async function PieceContent(props: PageProps<"/[lang]/pieces/[handle]">) {
         </Link>
       </nav>
 
-      <div className="grid gap-10 md:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div className="grid gap-10 md:grid-cols-12 md:gap-6">
         {/* Phones: swipeable gallery with a peek of the next photo. Desktop: stacked. */}
-        <div className="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:grid md:gap-3 md:overflow-visible md:px-0">
+        <div className="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:col-span-7 md:mx-0 md:grid md:gap-3 md:overflow-visible md:px-0">
           {piece.images.length > 0 ? (
             piece.images.map((image, i) => (
               <div key={image.url} className={`shrink-0 snap-center md:w-auto ${piece.images.length > 1 ? "w-[86%]" : "w-full"}`}>
-                <PieceImage image={image} priority={i === 0} sizes="(min-width: 768px) 55vw, 86vw" />
+                <PieceImage image={image} priority={i === 0} sizes="(min-width: 768px) 55vw, 86vw" natural />
               </div>
             ))
           ) : (
@@ -157,17 +152,17 @@ async function PieceContent(props: PageProps<"/[lang]/pieces/[handle]">) {
           )}
         </div>
 
-        <div className="md:sticky md:top-24 md:self-start">
+        <div className="md:sticky md:top-28 md:col-span-4 md:col-start-9 md:self-start">
           <p className="eyebrow">
             {[t.categories[piece.category], decadeLabel(piece.decade, lang)].filter(Boolean).join(" · ")}
           </p>
-          <h1 className="display-md mt-4">{piece.title}</h1>
+          <h1 className="display-sm mt-5 !text-[clamp(1.75rem,1.4rem+1.1vw,2.5rem)]">{piece.title}</h1>
           <div className="mt-6 flex items-center justify-between gap-4 border-y border-line py-3">
-            <p className="text-[19px] tracking-[0.02em]">
+            <p className="text-[1.125rem] tracking-[0.02em]">
               {piece.saleStatus === "sold" ? t.status.sold : <Price price={piece.price} />}
             </p>
             <div className="flex items-center gap-4">
-              <span className="label hidden text-[10px] text-bronze sm:inline">
+              <span className="label hidden text-[0.6875rem] text-muted sm:inline">
                 {t.piece.oneOfOne} · {t.status[piece.saleStatus]}
               </span>
               {piece.saleStatus !== "sold" && (
@@ -175,10 +170,18 @@ async function PieceContent(props: PageProps<"/[lang]/pieces/[handle]">) {
               )}
             </div>
           </div>
-          <PriceNote className="mt-2 text-[12px] leading-snug text-muted" />
+          <PriceNote className="mt-2 text-[0.8125rem] leading-snug text-muted" />
 
           <div className="mt-7">
-            <PurchaseAction id="primary-cta" handle={piece.handle} title={piece.title} status={piece.saleStatus} />
+            <PurchaseAction
+              id="primary-cta"
+              handle={piece.handle}
+              title={piece.title}
+              status={piece.saleStatus}
+              sku={piece.id.toUpperCase()}
+              price={piece.price}
+              image={piece.images[0] && { url: piece.images[0].url, alt: piece.images[0].alt }}
+            />
           </div>
 
           {piece.saleStatus === "available" && (
@@ -186,12 +189,14 @@ async function PieceContent(props: PageProps<"/[lang]/pieces/[handle]">) {
               targetId="primary-cta"
               handle={piece.handle}
               title={piece.title}
+              sku={piece.id.toUpperCase()}
+              image={piece.images[0] && { url: piece.images[0].url, alt: piece.images[0].alt }}
               label={piece.designer || t.categories[piece.category]}
               price={piece.price}
             />
           )}
 
-          <ul className="label mt-5 grid grid-cols-3 border-y border-line text-center text-[10px] leading-snug text-muted">
+          <ul className="label mt-5 grid grid-cols-3 border-y border-line text-center text-[0.75rem] leading-snug text-muted">
             {t.piece.trust.map((label, i) => (
               <li key={label} className={`flex items-center justify-center px-2 py-3 ${i ? "border-l border-line" : ""}`}>
                 {label}
@@ -200,7 +205,7 @@ async function PieceContent(props: PageProps<"/[lang]/pieces/[handle]">) {
           </ul>
 
           <div
-            className="mt-8 space-y-4 text-[16px] leading-relaxed text-ink/85"
+            className="mt-8 space-y-4 text-[0.9375rem] leading-relaxed text-ink/80"
             dangerouslySetInnerHTML={{ __html: piece.descriptionHtml }}
           />
 
@@ -220,7 +225,7 @@ async function PieceContent(props: PageProps<"/[lang]/pieces/[handle]">) {
       </div>
 
       {related.length > 0 && (
-        <section className="mt-24">
+        <section className="mt-28 border-t border-line pt-16">
           <p data-reveal className="eyebrow mb-4">
             {t.piece.sameSignature}
           </p>

@@ -38,7 +38,7 @@ function Select({
         <select
           value={value ?? ""}
           onChange={(e) => onChange(e.target.value || undefined)}
-          className={`w-full cursor-pointer appearance-none rounded-none border-b bg-transparent py-2 pr-7 text-[14px] tracking-[0.03em] outline-none transition-colors focus-visible:border-ink ${
+          className={`w-full cursor-pointer appearance-none rounded-none border-b bg-transparent py-2 pr-7 text-[0.9375rem] tracking-[0.03em] outline-none transition-colors focus-visible:border-ink ${
             value ? "border-ink text-ink" : "border-line text-muted hover:border-ink"
           }`}
         >
@@ -49,7 +49,7 @@ function Select({
             </option>
           ))}
         </select>
-        <span aria-hidden className="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2 text-[10px] text-muted">
+        <span aria-hidden className="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2 text-[0.75rem] text-muted">
           ▾
         </span>
       </span>
@@ -109,7 +109,7 @@ export function ShopFilters({
         <button
           type="button"
           onClick={() => startTransition(() => router.push(base, { scroll: false }))}
-          className="link-underline justify-self-start pb-2 text-[11px] tracking-[0.16em] uppercase sm:ml-auto"
+          className="link-underline justify-self-start pb-2 text-[0.75rem] tracking-[0.16em] uppercase sm:ml-auto"
         >
           {t.shop.clear}
         </button>

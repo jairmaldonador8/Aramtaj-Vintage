@@ -11,8 +11,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.meta.designers.title, description: t.meta.designers.description, alternates: alternatesFor(lang, "/designers") };
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 export default async function DesignersPage() {
   const { lang, t } = await getI18n();
   const [{ designers }, pieces] = await Promise.all([getFacets(), listPieces({}, lang)]);
@@ -29,18 +27,17 @@ export default async function DesignersPage() {
 
       {/* Index: numbered A–Z list in columns, hairline-separated, with piece counts */}
       <nav aria-label="Designers" className="mt-10 border-t border-line sm:columns-2 sm:gap-x-12 lg:columns-3">
-        {designers.map((d, i) => {
+        {designers.map((d) => {
           const own = byDesigner.get(d) ?? [];
           const href = own.length > 1 ? `#${slugify(d)}` : localePath(lang, `/pieces/${own[0]?.handle}`);
           return (
             <Link
               key={d}
               href={href}
-              className="group grid break-inside-avoid grid-cols-[2.25rem_1fr_auto] items-baseline border-b border-line py-3.5"
+              className="row-fx group grid break-inside-avoid grid-cols-[1fr_auto] items-baseline border-b border-line py-3.5"
             >
-              <span className="ordinal">{pad(i + 1)}</span>
-              <span className="piece-name text-[21px] transition-colors duration-500 group-hover:text-bronze">{d}</span>
-              <span className="text-[11px] tracking-[0.12em] text-muted tabular-nums">{own.length}</span>
+              <span className="fx-shift font-serif text-[1.3rem] text-ink">{d}</span>
+              <span className="text-[0.75rem] tracking-[0.12em] text-muted tabular-nums">{own.length}</span>
             </Link>
           );
         })}

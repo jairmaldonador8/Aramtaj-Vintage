@@ -2,8 +2,10 @@ import Image from "next/image";
 import type { PieceImage as PieceImageType } from "@/lib/catalog/types";
 
 /**
- * Product photo (with optional second "worn" photo that crossfades in on
- * hover-capable devices), or a neutral placeholder until photos arrive.
+ * Product photo in the house frame: every piece sits in the same square, on the
+ * same grid, so rows line up edge to edge. The photo is Aram's original (no
+ * retouching); a second view crossfades in on hover-capable devices.
+ * `natural` (piece page) shows the whole photo at its own proportions instead.
  */
 export function PieceImage({
   image,
@@ -11,22 +13,42 @@ export function PieceImage({
   sizes,
   priority,
   label,
+  natural,
 }: {
   image?: PieceImageType;
   hoverImage?: PieceImageType;
   sizes: string;
   priority?: boolean;
   label?: string;
+  natural?: boolean;
+  /** @deprecated the loupe was retired with the custom cursor. */
+  zoom?: boolean;
 }) {
   if (!image) {
     return (
-      <div className="flex aspect-[4/5] w-full items-center justify-center bg-sand">
-        <span className="accent px-4 text-center text-lg text-muted">{label ?? "Photo coming soon"}</span>
+      <div className="flex aspect-square w-full items-center justify-center bg-sand">
+        <span className="eyebrow px-4 text-center">{label ?? "Photo coming soon"}</span>
+      </div>
+    );
+  }
+  if (natural) {
+    return (
+      <div className="piece-media relative w-full overflow-hidden bg-sand">
+        <Image
+          src={image.url}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          sizes={sizes}
+          priority={priority}
+          fetchPriority={priority ? "high" : undefined}
+          className="block h-auto w-full"
+        />
       </div>
     );
   }
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand">
+    <div className="piece-media relative aspect-square w-full overflow-hidden bg-sand">
       <Image
         src={image.url}
         alt={image.alt}
@@ -34,7 +56,7 @@ export function PieceImage({
         sizes={sizes}
         priority={priority}
         fetchPriority={priority ? "high" : undefined}
-        className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-lux)] group-hover:scale-[1.04]"
+        className="object-cover"
       />
       {hoverImage && (
         <Image
@@ -43,7 +65,7 @@ export function PieceImage({
           aria-hidden
           fill
           sizes={sizes}
-          className="hidden object-cover opacity-0 transition-opacity duration-700 ease-[var(--ease-lux)] group-hover:opacity-100 [@media(hover:hover)]:block"
+          className="hidden object-cover opacity-0 group-hover:opacity-100 [@media(hover:hover)]:block"
         />
       )}
     </div>

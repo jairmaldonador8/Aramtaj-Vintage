@@ -84,8 +84,8 @@ export default async function AboutPage() {
         <h1 className="display-lg mt-3">
           {t.about.title[0]} <span className="accent">{t.about.title[1]}</span>
         </h1>
-        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
-          <div className="relative aspect-[4/5] overflow-hidden bg-sand md:sticky md:top-24 md:self-start">
+        <div className="mt-12 grid gap-10 md:grid-cols-12 md:gap-6">
+          <div className="relative aspect-[4/5] overflow-hidden bg-sand md:sticky md:top-28 md:col-span-5 md:self-start">
             <Image
               src={editorial.aram.src}
               alt={editorial.aram.alt[lang]}
@@ -96,13 +96,12 @@ export default async function AboutPage() {
               className="object-cover"
             />
           </div>
-          <div>
+          <div className="md:col-span-6 md:col-start-7">
             {copy.sections.map((s, i) => (
               <section
                 key={s.title}
-                className={`grid grid-cols-[2.75rem_minmax(0,1fr)] border-t border-line py-8 ${i === 0 ? "border-t-0 pt-0" : ""}`}
+                className={`border-t border-line py-8 ${i === 0 ? "border-t-0 pt-0" : ""}`}
               >
-                <span className="ordinal pt-2">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h2 className="display-sm">{s.title}</h2>
                   {s.paragraphs.map((p) => (
@@ -114,8 +113,8 @@ export default async function AboutPage() {
               </section>
             ))}
             <figure className="border-t border-line pt-10">
-              <blockquote className="accent text-[26px] leading-snug md:text-[30px]">“{copy.quote}”</blockquote>
-              <figcaption className="label mt-5 text-[10px] text-bronze">{t.about.quoteBy}</figcaption>
+              <blockquote className="font-serif text-[1.5rem] leading-snug italic md:text-[1.75rem]">“{copy.quote}”</blockquote>
+              <figcaption className="eyebrow mt-5">{t.about.quoteBy}</figcaption>
             </figure>
           </div>
         </div>

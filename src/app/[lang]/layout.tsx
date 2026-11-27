@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Bodoni_Moda, Inter_Tight } from "next/font/google";
 import { Analytics } from "@/components/analytics";
-import { PageTransition } from "@/components/page-transition";
+import { CirclePopup } from "@/components/circle-popup";
+import { CircleTab } from "@/components/circle-tab";
+import { CookieConsent } from "@/components/cookie-consent";
 import { Providers } from "@/components/providers";
 import { RevealObserver } from "@/components/reveal-observer";
 import { AnnouncementBar } from "@/components/announcement-bar";
@@ -17,20 +19,22 @@ import { site } from "@/lib/site";
 import "../globals.css";
 
 /*
- * Typography (ronda 2): Cormorant Garamond for display, Jost for UI and text.
- * To swap (e.g. Canela + Neue Montreal): change these two loaders only.
+ * Typography (Maison rebrand, nov 2026): Bodoni Moda — the face of logo v2 —
+ * for display (optical sizes on), Inter Tight for interface and text (27 nov
+ * 2026: the free grotesk closest to the fashion houses' proprietary sans).
+ * To swap (e.g. a licensed Didone + grotesk): change these two loaders only.
  */
-const sans = Jost({
+const sans = Inter_Tight({
   variable: "--font-sans-family",
   subsets: ["latin"],
   weight: ["300", "400", "500"],
   display: "swap",
 });
 
-const serif = Cormorant_Garamond({
+const serif = Bodoni_Moda({
   variable: "--font-serif-family",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  axes: ["opsz"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -54,14 +58,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#F2EDE2",
+  themeColor: "#FBF9F5",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const lang = await getLang();
   const [rate, archive] = await Promise.all([getUsdMxnRate(), listArchive()]);
   return (
-    <html lang={lang} className={`${sans.variable} ${serif.variable} antialiased`}>
+    <html lang={lang} className={`${sans.variable} ${serif.variable} antialiased`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <Providers lang={lang} rate={rate}>
           <AnnouncementBar />
@@ -71,7 +75,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <SiteFooter showArchive={archive.length > 0} />
           <WhatsAppFloat />
           <RevealObserver />
-          <PageTransition />
+          <CirclePopup />
+          <CircleTab />
+          <CookieConsent />
           <Analytics />
         </Providers>
       </body>

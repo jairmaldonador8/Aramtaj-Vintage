@@ -6,17 +6,21 @@ export function SectionHeading({
   title,
   href,
   linkLabel = "View all",
+  note,
 }: {
   eyebrow?: string;
   title: React.ReactNode;
   href?: string;
   linkLabel?: string;
+  /** Italic pull-line under the title. */
+  note?: string;
 }) {
   return (
     <div data-reveal className="mb-10 flex items-end justify-between gap-6 md:mb-16">
       <div>
         {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
         <h2 className="display-md">{title}</h2>
+        {note && <p className="accent mt-5 max-w-[34ch] text-[22px] leading-snug text-muted md:text-[26px]">{note}</p>}
       </div>
       {href && (
         <Link href={href} className="link-line mb-1 shrink-0">
@@ -43,7 +47,8 @@ export function NumberedList({ items }: { items: { title: string; body: string }
           key={item.title}
           data-reveal
           style={{ ["--i" as string]: i }}
-          className="grid grid-cols-[2.75rem_minmax(0,1fr)] border-t border-line py-7"
+          data-pointer
+          className="row-fx grid grid-cols-[2.75rem_minmax(0,1fr)] border-t border-line py-7"
         >
           <span className="ordinal pt-1">{pad(i + 1)}</span>
           <div>

@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { Price } from "@/components/price";
 import { useI18n } from "@/components/providers";
 import { WhatsAppIcon } from "@/components/whatsapp-float";
+import { InquirySheet, type InquiryPiece, useClaimMessage } from "@/components/inquiry-sheet";
 import { track } from "@/lib/analytics";
 import type { Money, SaleStatus } from "@/lib/catalog/types";
-import { localePath } from "@/lib/i18n";
-import { site, whatsappLink } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
 
 /**
  * The ONLY place that decides how a piece is bought.
@@ -19,16 +19,27 @@ export function PurchaseAction({
   title,
   status,
   id,
+  sku,
+  price = null,
+  image,
   location = "piece",
 }: {
   handle: string;
   title: string;
   status: SaleStatus;
   id?: string;
+  /** Reference shown/sent in the inquiry ("VB-E001"). */
+  sku: string;
+  price?: Money | null;
+  /** Thumbnail for the inquiry sheet. */
+  image?: { url: string; alt: string };
   /** Where the button sits, for the whatsapp_click event ("piece", "piece_sticky"). */
   location?: string;
 }) {
-  const { lang, t } = useI18n();
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const piece: InquiryPiece = { handle, title, sku, price, image };
+  const claim = useClaimMessage(piece);
 
   if (status === "sold") {
     return (
@@ -56,19 +67,33 @@ export function PurchaseAction({
     );
   }
 
-  const url = `${site.url}${localePath(lang, `/pieces/${handle}`)}`;
+  // Without JS this is a plain link to the "buy" message; once hydrated it opens the sheet.
   return (
-    <a
-      id={id}
-      href={whatsappLink(t.whatsapp.piece(title, url))}
-      target="_blank"
-      rel="noreferrer"
-      onClick={() => track("whatsapp_click", { location, piece: handle })}
-      className="btn-primary w-full"
-    >
-      <WhatsAppIcon className="size-4" />
-      {t.piece.ask}
-    </a>
+    <>
+      <a
+        id={id}
+        href={whatsappLink(claim())}
+        target="_blank"
+        rel="noreferrer"
+        aria-haspopup="dialog"
+        onAuxClick={(e) => {
+          if (e.button === 1) track("whatsapp_click", { location, piece: handle, intent: "buy" });
+        }}
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) {
+            track("whatsapp_click", { location, piece: handle, intent: "buy" });
+            return;
+          }
+          e.preventDefault();
+          setOpen(true);
+        }}
+        className="btn-primary w-full"
+      >
+        <WhatsAppIcon className="size-4" />
+        {t.piece.ask}
+      </a>
+      {open && <InquirySheet piece={piece} location={location} onClose={() => setOpen(false)} />}
+    </>
   );
 }
 
@@ -80,12 +105,16 @@ export function StickyInquiry({
   targetId,
   handle,
   title,
+  sku,
+  image,
   label,
   price,
 }: {
   targetId: string;
   handle: string;
   title: string;
+  sku: string;
+  image?: { url: string; alt: string };
   label: string;
   price: Money | null;
 }) {
@@ -110,9 +139,17 @@ export function StickyInquiry({
     >
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <span className="piece-name truncate text-[20px]">{label}</span>
-        <Price price={price} className="shrink-0 text-[14px]" />
+        <Price price={price} className="shrink-0 text-[0.9375rem]" />
       </div>
-      <PurchaseAction handle={handle} title={title} status="available" location="piece_sticky" />
+      <PurchaseAction
+        handle={handle}
+        title={title}
+        status="available"
+        sku={sku}
+        price={price}
+        image={image}
+        location="piece_sticky"
+      />
     </div>
   );
 }

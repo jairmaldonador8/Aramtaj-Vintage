@@ -29,7 +29,7 @@ export default async function ArchivePage() {
           {pieces.length > 0 ? (
             <PieceGrid pieces={pieces} priorityCount={4} headingLevel={2} />
           ) : (
-            <p className="py-20 text-center accent text-2xl text-muted">{t.archive.empty}</p>
+            <p className="display-sm py-20 text-center text-muted">{t.archive.empty}</p>
           )}
         </div>
       </div>

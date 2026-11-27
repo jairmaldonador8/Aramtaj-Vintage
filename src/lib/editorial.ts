@@ -3,7 +3,10 @@ import type { Lang } from "@/lib/i18n";
 /**
  * Editorial imagery used outside the catalog (hero, Edit band, About).
  * All of it is Aram's own photography from her Drive (nov 2026), exported at
- * web size without EXIF/GPS. No AI-generated images ship (CLAUDE.md §10).
+ * web size without EXIF/GPS. One exception, asked for by Jair (27 nov 2026):
+ * the Winter Season curtain uses a Higgsfield-generated velvet set with NO
+ * jewelry in it; the earrings on it are the real vb-e006 photo, cut out with an
+ * alpha mask only (pixels untouched). Recipe: media/winter-campaign/compose.py.
  */
 interface EditorialImage {
   src: string;
@@ -40,6 +43,25 @@ export const editorial = {
     alt: {
       en: "Vintage gold-tone necklaces, bracelets and clip earrings laid out in a jewelry box",
       es: "Collares, pulseras y aretes de clip vintage en tono dorado dentro de un joyero",
+    },
+  },
+  // Winter Season curtain (home): generated set + real piece (see note above).
+  winterWide: {
+    src: "/editorial/winter-wide.jpg",
+    width: 2560,
+    height: 1440,
+    alt: {
+      en: "Kenneth Jay Lane cream enamel and green crystal clip earrings on red velvet, with fir and gold baubles",
+      es: "Aretes de clip Kenneth Jay Lane de esmalte crema y cristal verde sobre terciopelo rojo, con pino y esferas doradas",
+    },
+  },
+  winterTall: {
+    src: "/editorial/winter-tall.jpg",
+    width: 1440,
+    height: 2560,
+    alt: {
+      en: "Kenneth Jay Lane cream enamel and green crystal clip earrings on red velvet, with fir and gold baubles",
+      es: "Aretes de clip Kenneth Jay Lane de esmalte crema y cristal verde sobre terciopelo rojo, con pino y esferas doradas",
     },
   },
   // About page + home "Meet Aram": IMG_7056, her Media folder (chosen by Arturo, nov 2026).

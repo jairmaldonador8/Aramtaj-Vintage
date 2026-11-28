@@ -494,6 +494,35 @@ input::placeholder,textarea::placeholder{color:#81786c}
 .rc-cats span{white-space:nowrap}
 #panel[data-title="Sales"]::before{text-align:center}
 #panel[data-title="Sales"]>.hint{margin-left:auto;margin-right:auto;text-align:center}
+/* Subscribers como lista de invitados */
+.gl-tools{display:flex;gap:10px;align-items:center;max-width:520px;margin:0 auto 18px}
+.gl-tools .search{flex:1;margin:0}
+.gl-wrap{display:grid;justify-items:center;padding:4px 0 24px;filter:drop-shadow(0 1px 1px rgba(28,24,20,.06)) drop-shadow(0 22px 26px rgba(28,24,20,.12))}
+.gl{width:min(100%,520px);background:#fffdf8;padding:40px 34px 34px;border:1px solid rgba(168,138,90,.5);outline:1px solid rgba(168,138,90,.3);outline-offset:-9px;position:relative}
+.gl-top{text-align:center;padding-bottom:22px}
+.gl-top img{height:30px;display:block;margin:0 auto 12px}
+.gl-top .gl-word{height:16px;margin-bottom:22px;opacity:.9}
+.gl-top h3{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;letter-spacing:-.01em}
+.gl-top h3 em{color:var(--gold-text)}
+.gl-count{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8a8175;font-weight:600}
+.gl-count b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:0;color:var(--ink);margin-right:6px;vertical-align:-2px;font-variant-numeric:lining-nums}
+.gl-count i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.gl-list{list-style:none;border-top:1px solid rgba(168,138,90,.35)}
+.gl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"mail del" "meta del";column-gap:12px;padding:14px 2px;border-bottom:1px solid #ece5da}
+.gl-mail{grid-area:mail;font-family:var(--serif);font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+.gl-meta{grid-area:meta;display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:#857c70}
+.gl-src{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold-text);padding:2px 8px;border:1px solid rgba(168,138,90,.4);border-radius:99px}
+.gl-del{grid-area:del;align-self:center;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#a2988b;opacity:.6;transition:opacity .2s,color .2s,background .2s}
+.gl-row:hover .gl-del{opacity:1}
+.gl-del:hover{color:var(--err);background:#fbefeb}
+.gl-del svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.gl-none{padding:34px 0;text-align:center;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4;color:var(--mute);border-top:1px solid rgba(168,138,90,.35);border-bottom:1px solid #ece5da}
+.gl-foot{text-align:center;margin-top:22px}
+.gl-foot p{font-family:var(--serif);font-style:italic;font-size:20px}
+.gl-foot span{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#8d8477}
+#panel[data-title="Subscribers"]::before{text-align:center}
+#panel[data-title="Subscribers"]>.hint{margin-left:auto;margin-right:auto;text-align:center}
+@media (max-width:700px){.gl{padding:34px 22px 28px;outline-offset:-7px}.gl-top h3{font-size:36px}.gl-mail{font-size:18px}.gl-del{opacity:1}}
 </style>
 </head>
 <body>
@@ -1261,20 +1290,30 @@ async function renderSubs(p) {
     const list = subs.entries.filter(e => !q || e.email.includes(q));
     const month = new Date().toISOString().slice(0, 7);
     const thisMonth = subs.entries.filter(e => (e.date || '').startsWith(month)).length;
+    const fmt = d => { try { return new Date(String(d).slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'short' }); } catch (e) { return d || ''; } };
+    const n = subs.entries.length;
     p.innerHTML = `
       ${subsErr ? `<p class="hint err-hint">${esc(subsErr)}</p>` : `<p class="hint">Private: everyone who left their email on the site (10% card, newsletter, QR), newest first. Only you see this list.</p>`}
-      <div class="acct-cards">
-        <div class="acct-card"><small>Subscribers</small><b>${subs.entries.length}</b></div>
-        <div class="acct-card"><small>This month</small><b>${thisMonth}</b></div>
-      </div>
-      <div class="acct-head" style="margin-top:18px;gap:10px">
-        <div class="search pill-search" style="flex:1;margin:0"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="subq" placeholder="Search email" value="${esc(subsQ)}" autocomplete="off"></div>
+      <div class="gl-tools">
+        <div class="search pill-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="subq" placeholder="Search email" value="${esc(subsQ)}" autocomplete="off" aria-label="Search email"></div>
         <button class="ghost" id="subcsv">Export CSV</button>
       </div>
-      ${list.length ? `<div class="sub-list">${list.map(e => `
-        <div class="sub-row"><div><b>${esc(e.email)}</b><span>${esc(e.date || '')} · ${esc(SRC[e.source] || e.source || '—')}${e.lang ? ' · ' + esc(e.lang.toUpperCase()) : ''}</span></div>
-          <button class="icon del" data-email="${esc(e.email)}" aria-label="Remove"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}</div>`
-        : `<p class="hint empty">${subs.entries.length ? 'No emails match your search.' : 'No emails yet. They appear here as soon as someone signs up on the site.'}</p>`}`;
+      <div class="gl-wrap"><article class="gl" aria-label="Guest list">
+        <header class="gl-top">
+          <img src="/img/aramtaj-isotipo.svg" alt="">
+          <img class="gl-word" src="/img/aramtaj-wordmark.svg" alt="Aram Taj">
+          <h3>The <em>guest list</em></h3>
+          <p class="gl-count"><span><b>${n}</b> ${n === 1 ? 'guest' : 'guests'}</span><i></i><span><b>${thisMonth}</b> this month</span></p>
+        </header>
+        ${list.length ? `<ul class="gl-list">${list.map(e => `
+          <li class="gl-row">
+            <span class="gl-mail">${esc(e.email)}</span>
+            <span class="gl-meta"><span class="gl-src">${esc(SRC[e.source] || e.source || '—')}</span>${esc(fmt(e.date))}${e.lang ? ' · ' + esc(e.lang.toUpperCase()) : ''}</span>
+            <button class="gl-del" data-email="${esc(e.email)}" aria-label="Remove ${esc(e.email)}"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+          </li>`).join('')}</ul>`
+          : `<p class="gl-none">${n ? 'No guest matches your search.' : 'No guests yet.<br>The first names arrive with the launch.'}</p>`}
+        <footer class="gl-foot"><p>First to know, always.</p><span>10% card · Newsletter · QR</span></footer>
+      </article></div>`;
     const qi = p.querySelector('#subq');
     qi.oninput = () => { subsQ = qi.value; const pos = qi.selectionStart; draw(); const n = p.querySelector('#subq'); n.focus(); n.setSelectionRange(pos, pos); };
     p.querySelectorAll('[data-email]').forEach(b => b.onclick = () => {

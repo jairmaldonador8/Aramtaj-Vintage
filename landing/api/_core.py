@@ -574,6 +574,10 @@ def _gh_cfg():
 
 def _gh(method, path, body=None):
     c = _gh_cfg()
+    c['token'] = c['token'].strip()
+    # una llave de GitHub es una sola palabra (ghp_…, github_pat_…); si se pegó otra cosa, se avisa sin mostrarla
+    if c['token'] and not re.fullmatch(r'[A-Za-z0-9_]+', c['token']):
+        raise ValueError('GITHUB_TOKEN in Vercel is not a valid GitHub token (it has spaces or line breaks). Paste the token again, then Redeploy.')
     req = urllib.request.Request('https://api.github.com' + path, method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
                                  headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'aramtaj-admin',
@@ -585,6 +589,8 @@ def _gh(method, path, body=None):
             return json.load(r)
     except urllib.error.HTTPError as e:
         msg = e.read().decode('utf-8', 'replace')[:300]
+        if e.code == 401:
+            raise ValueError('GITHUB_TOKEN in Vercel was rejected by GitHub (expired or wrong). Create a new token, paste it in Vercel and Redeploy.')
         raise ValueError(f'GitHub {e.code}: {msg}')
 
 

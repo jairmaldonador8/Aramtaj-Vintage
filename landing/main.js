@@ -339,9 +339,9 @@ function parallaxFrame() {
 
 let ticking = false;
 function tick() {
+  ticking = false;   // antes de dibujar: así la inercia de la portada puede pedir el siguiente cuadro (si no, se quedaba a medias al dejar de mover el dedo)
   heroFrame();
   if (!reduce) { aboutFrame(); parallaxFrame(); }
-  ticking = false;
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
 addEventListener('resize', () => { layoutMedia(); tick(); });

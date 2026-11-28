@@ -1098,7 +1098,6 @@ html.wa-locked a[href*="wa.me/"]:not([data-wa-free]){opacity:.42;cursor:not-allo
 }
 
 /* ---------- Limpieza en celular y antes del lanzamiento ---------- */
-html.wa-locked .hero__wa{display:none}                         /* portada: solo "Discover" hasta el 1 de diciembre */
 html.wa-locked .foot a[href*="wa.me/"]{opacity:1;cursor:default;font-size:0}
 html.wa-locked .foot a[href*="wa.me/"]::after{content:"WhatsApp · opens Dec 1";font-size:13px;color:var(--mute)}
 html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · abre el 1 dic"}

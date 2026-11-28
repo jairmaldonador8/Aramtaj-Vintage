@@ -38,6 +38,36 @@ export function SiteHeader({ showArchive, navData }: { showArchive: boolean; nav
   const pathname = usePathname();
   const isHome = stripLocale(pathname) === "/";
 
+  // Scrolling down clears the bar to the logo alone; scrolling up brings the sides
+  // back (Jair, 28 nov 2026). On the home it starts once the logo has reached the bar.
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>(".site-header");
+    if (!header) return;
+    let lastY = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const dy = y - lastY;
+      if (Math.abs(dy) < 6) return;
+      lastY = y;
+      const root = document.documentElement;
+      const busy = root.hasAttribute("data-mega-open") || root.hasAttribute("data-menu-open");
+      const from = isHome ? window.innerHeight * 0.45 : 120;
+      if (dy > 0 && y > from && !busy) header.setAttribute("data-quiet", "");
+      else if (dy < 0 || y <= from) header.removeAttribute("data-quiet");
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      header.removeAttribute("data-quiet");
+    };
+  }, [isHome]);
+
   useEffect(() => {
     const root = document.documentElement;
     if (!isHome) {
@@ -99,7 +129,7 @@ export function SiteHeader({ showArchive, navData }: { showArchive: boolean; nav
             the left (each unfolds a text-only panel), ABOUT ARAM · HELP · JOIN · search ·
             wishlist · bag on the right, small tight uppercase. Phones: ☰ search | logo |
             wishlist bag; language, currency and contact live in the ☰ panel. */}
-        <div className="-ml-2 flex items-center gap-1 xl:ml-0 xl:gap-6">
+        <div className="header-side -ml-2 flex items-center gap-1 xl:ml-0 xl:gap-6">
           {/* ☰ Menu below 1280 px (it carries language and currency); from xl the bar itself is the menu (ysl.com). Breakpoints chosen so nothing ever touches the centred logo. */}
           <span className="xl:hidden">
             <MobileNav showArchive={showArchive} data={navData} />
@@ -108,22 +138,23 @@ export function SiteHeader({ showArchive, navData }: { showArchive: boolean; nav
             <SearchButton />
           </span>
           <MegaNav data={navData} />
-        </div>
-        <div className="-mr-2 flex items-center gap-1 xl:gap-6">
-          <span className="header-switch hidden items-center gap-4 xl:flex">
+          {/* Language · currency sit on the quiet left side, so the right keeps air around the logo */}
+          <span className="header-switch hidden items-center gap-4 xl:ml-6 xl:flex">
             <LocaleSwitcher />
             <CurrencySwitcher />
           </span>
-          <Link href={localePath(lang, "/about")} className="nav-link hidden min-[1800px]:inline-flex">
+        </div>
+        <div className="header-side -mr-2 flex items-center gap-1 xl:gap-3">
+          <Link href={localePath(lang, "/about")} className="nav-link hidden xl:mr-3 min-[1800px]:inline-flex">
             {t.nav.about}
           </Link>
-          <Link href={localePath(lang, "/help")} className="nav-link hidden min-[1800px]:inline-flex">
+          <Link href={localePath(lang, "/help")} className="nav-link hidden xl:mr-3 min-[1800px]:inline-flex">
             {t.nav.help}
           </Link>
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("circle:open"))}
-            className="nav-link hidden xl:inline-flex"
+            className="nav-link hidden xl:mr-3 xl:inline-flex"
           >
             {t.nav.join}
           </button>

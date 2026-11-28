@@ -2725,3 +2725,21 @@ html[data-ptr] {
 .ptr[data-ready]:not([data-state="refreshing"]) .sig-fill {
   opacity: 1;
 }
+
+/* Bar clears to the logo while scrolling down, the sides return on the way up (28 nov 2026) */
+.site-header .header-side {
+  transition:
+    opacity 0.45s var(--ease-lux),
+    transform 0.45s var(--ease-lux),
+    visibility 0s linear 0s;
+}
+.site-header[data-quiet]:not(:focus-within) .header-side {
+  opacity: 0;
+  transform: translateY(-6px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.35s var(--ease-lux),
+    transform 0.35s var(--ease-lux),
+    visibility 0s linear 0.35s;
+}

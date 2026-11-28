@@ -400,6 +400,50 @@ input::placeholder,textarea::placeholder{color:#81786c}
 .hint.empty{max-width:none;margin:14px 0 0;padding:26px 20px;text-align:center;border:1px dashed #d6ccbd;border-radius:18px;font-family:var(--serif);font-size:19px;line-height:1.35;color:var(--mute)}
 .hint.empty b{font-weight:400;font-style:italic;color:var(--ink)}
 .search input{border-radius:99px}
+/* Pieces by category: filas claras */
+.cat-list{gap:12px}
+.item.pc{display:grid;grid-template-columns:92px minmax(0,1fr) auto;grid-template-areas:"ph main side" "ph ctrl side";gap:6px 16px;align-items:start;padding:12px 14px 12px 12px}
+.pc-ph{grid-area:ph;position:relative;width:92px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#ebe5dd;padding:0;align-self:start}
+.pc-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease),filter .4s}
+.pc-ph:hover img{transform:scale(1.045)}
+.pc-tag{position:absolute;left:6px;top:6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;background:var(--ink);color:var(--bg);border-radius:99px;padding:3px 8px}
+.item.pc.is-sold .pc-ph img{filter:grayscale(.75);opacity:.75}
+.pc-main{grid-area:main;min-width:0;padding-top:2px}
+.pc-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;font-family:var(--serif);font-size:21px;line-height:1.18;letter-spacing:-.005em;color:var(--ink);padding:0;transition:color .2s}
+.pc-name:hover{color:var(--gold-text)}
+.item.pc.is-sold .pc-name{color:#8a8176}
+.pc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin-top:5px;font-size:12.5px;color:var(--mute)}
+.pc-meta i{font-style:normal;margin:0 7px;color:#c9bfb0}
+.pc-meta .need{color:var(--gold-text);border-bottom:1px dotted currentColor}
+.pc-side{grid-area:side;display:grid;gap:8px;justify-items:end}
+.pc-move{display:flex;gap:6px}
+.pc-ctrl{grid-area:ctrl;display:flex;gap:8px;align-items:center;margin-top:6px}
+.pc-ctrl .price{width:136px;flex:none}
+.pc-ctrl .price input{min-height:40px}
+.pc-status{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 14px;border-radius:99px;border:1px solid var(--line-soft);background:var(--card);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.pc-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#5b8a61;transition:background .3s}
+.pc-status:hover{border-color:#d2c7b6}
+.pc-status[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pc-status[aria-pressed="true"]::before{background:#d8c39a}
+.btn.ghost.danger{color:var(--err);border-color:#ecc7bc;margin-right:auto}
+.btn.ghost.danger:hover{background:var(--err);color:#fff;border-color:var(--err)}
+@media (max-width:700px){
+  .item.pc{grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"ph main side" "ctrl ctrl ctrl";gap:10px 12px;padding:12px}
+  .pc-ph{width:76px}
+  .pc-name{font-size:19px}
+  .pc-meta{font-size:12px}
+  .pc-side .edit{display:none}
+  .pc-move{flex-direction:column;gap:6px}
+  .pc-ctrl{margin-top:0}
+  .pc-ctrl .price{flex:1;width:auto}
+  .pc-status{flex:1;justify-content:center}
+  .ed-foot .btn.ghost.danger{padding:9px 14px}
+}
+.pc-ctrl .price input{padding-right:10px;padding-left:46px}
+.pc-ctrl .price{width:168px}
+.pc-meta{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-meta .need{color:#9a9083;border:0;font-style:italic}
+@media (max-width:700px){.pc-ctrl .price{width:auto}}
 </style>
 </head>
 <body>
@@ -675,32 +719,25 @@ function renderCatalog(p) {
     <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="q" placeholder="Search by name or designer…" value="${esc(query)}" autocomplete="off" aria-label="Search pieces"></div>
     ${q ? `<p class="found">${list.length} ${list.length === 1 ? 'piece' : 'pieces'} found in all categories</p>` : `<div class="chips">${data.cats.filter(c => count(c) || c === curCat).map(c => `<button aria-pressed="${c === curCat}" data-c="${c}">${CAT_ES[c]}<sup>${count(c)}</sup></button>`).join('')}</div>`}
     <datalist id="dl-designers-list">${uniq('designer').map(v => `<option value="${esc(v)}">`).join('')}</datalist>
-    <div class="na cat-list">${list.map(({ it, idx }, k) => `
-      <div class="item" data-idx="${idx}">
-        <div class="thumb"><img src="${esc(srcOf(it.img))}" alt="" loading="lazy"${frStyle(it.frames && it.frames[it.img])}><button class="adj" data-act="adj" aria-label="Move or zoom the photo">Adjust</button><button data-act="photo">Change photo</button></div>
-        <div class="body">
-          <div class="row">${q ? `<span class="tagcat">${CAT_ES[it.cat]}</span><span class="num" style="margin-left:6px"></span>` : `<span class="num">${String(k + 1).padStart(2, '0')}</span>`}
-            <button class="icon edit" data-act="edit" aria-label="Edit all details">Details</button>
-            ${q ? '' : `<button class="icon" data-act="up" ${k === 0 ? 'disabled' : ''} aria-label="Move up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
-            <button class="icon" data-act="down" ${k === list.length - 1 ? 'disabled' : ''} aria-label="Move down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`}
-            <button class="icon del" data-act="del" aria-label="Remove piece"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-          </div>
-          <p class="nm" data-act="edit2">${esc(it.en)}<small>${esc([it.designer, it.decade].filter(Boolean).join(' · ') || CAT_ES[it.cat])}</small></p>
-          <div class="pair">
-            <div class="lang"><input type="text" data-f="en" value="${esc(it.en)}" placeholder="Name"><span>EN</span></div>
-            <div class="lang"><input type="text" data-f="es" value="${esc(it.es)}" placeholder="Name"><span>ES</span></div>
-          </div>
-          <div class="designer"><b>Designer</b><input type="text" data-f="designer" list="dl-designers-list" value="${esc(it.designer || '')}" placeholder="Givenchy, Monet, Unsigned…" aria-label="Designer"></div>
-          <div class="cat-row">
-            <div class="price"><b>US$</b><input type="text" inputmode="decimal" data-f="price" value="${it.price ?? ''}" placeholder="On request"></div>
-            <select data-f="cat" aria-label="Category">${data.cats.map(c => `<option value="${c}" ${c === it.cat ? 'selected' : ''}>${CAT_ES[c]}</option>`).join('')}</select>
-            <select data-f="saleStatus" aria-label="Status" class="status-sel${it.saleStatus === 'sold' ? ' is-sold' : ''}">
-              <option value="available" ${it.saleStatus !== 'sold' ? 'selected' : ''}>Available</option>
-              <option value="sold" ${it.saleStatus === 'sold' ? 'selected' : ''}>Sold</option>
-            </select>
-          </div>
+    <div class="na cat-list">${list.map(({ it, idx }, k) => {
+      const sold = it.saleStatus === 'sold', pics = (it.images && it.images.length) || (it.img ? 1 : 0);
+      const meta = [it.designer ? esc(it.designer) : '<span class="need">No designer yet</span>', it.decade ? esc(it.decade) : '', q ? CAT_ES[it.cat] : '', pics + (pics === 1 ? ' photo' : ' photos')].filter(Boolean).join('<i>·</i>');
+      return `
+      <div class="item pc${sold ? ' is-sold' : ''}" data-idx="${idx}">
+        <button class="pc-ph" data-act="edit" aria-label="Open details of ${esc(it.en)}"><img src="${esc(srcOf(it.img))}" alt="" loading="lazy"${frStyle(it.frames && it.frames[it.img])}>${sold ? '<span class="pc-tag">Sold</span>' : ''}</button>
+        <div class="pc-main">
+          <button class="pc-name" data-act="edit">${esc(it.en)}</button>
+          <p class="pc-meta">${meta}</p>
         </div>
-      </div>`).join('') || `<p class="hint empty">${q ? 'No piece matches “' + esc(query) + '”.' : 'This category has no pieces yet.'}</p>`}
+        <div class="pc-side">
+          <button class="icon edit" data-act="edit" aria-label="Edit all details of ${esc(it.en)}">Details</button>
+          ${q ? '' : `<div class="pc-move"><button class="icon" data-act="up" ${k === 0 ? 'disabled' : ''} aria-label="Move up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="icon" data-act="down" ${k === list.length - 1 ? 'disabled' : ''} aria-label="Move down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>`}
+        </div>
+        <div class="pc-ctrl">
+          <label class="price"><b>US$</b><input type="text" inputmode="decimal" data-f="price" value="${it.price ?? ''}" placeholder="On request" aria-label="Price of ${esc(it.en)}"></label>
+          <button class="pc-status" data-act="status" aria-pressed="${sold}" aria-label="${sold ? 'Sold — tap to make it available again' : 'Available — tap to mark as sold'}">${sold ? 'Sold' : 'Available'}</button>
+        </div>
+      </div>`; }).join('') || `<p class="hint empty">${q ? 'No piece matches “' + esc(query) + '”.' : 'This category has no pieces yet.'}</p>`}
     </div>`;
   p.scrollTop = scrollTop;
   const qi = $('#q');
@@ -709,31 +746,13 @@ function renderCatalog(p) {
   p.querySelectorAll('.chips button').forEach(b => b.onclick = () => { curCat = b.dataset.c; p.scrollTop = 0; renderCatalog(p); });
   p.querySelectorAll('.item').forEach(el => {
     const idx = +el.dataset.idx, it = all[idx];
-    el.querySelectorAll('[data-f]').forEach(inp => {
-      const ev = inp.tagName === 'SELECT' ? 'change' : 'input';
-      inp.addEventListener(ev, () => {
-        if (inp.dataset.f === 'designer') {   // la línea corta "Diseñador · década" sigue al diseñador
-          const auto = v => [v, it.decade].filter(Boolean).join(' · ');
-          const prev = auto(it.designer);
-          if (!it.den || it.den === prev || it.den === it.decade) it.den = auto(inp.value.trim());
-          if (!it.des || it.des === prev || it.des === it.decade) it.des = auto(inp.value.trim());
-        }
-        it[inp.dataset.f] = inp.dataset.f === 'price' ? inp.value.trim() : inp.value;
-        inp.classList.add('changed'); markDirty();
-        if (inp.dataset.f === 'cat') renderCatalog(p);
-        if (inp.dataset.f === 'saleStatus') {
-          inp.classList.toggle('is-sold', inp.value === 'sold');
-          if (inp.value === 'sold') askSale(it);
-          else unsell(it);
-        }
-      });
-    });
-    wireItem(el, it);
-    el.querySelector('[data-act="edit"]').onclick = () => editPiece(it);
-    el.querySelector('.thumb img').onclick = () => editPiece(it);
-    el.querySelector('.nm').onclick = () => editPiece(it);
-    el.querySelector('[data-act="photo"]').onclick = () => pick(async path => { it.img = path; if (Array.isArray(it.images) && it.images.length) it.images[0] = path; renderCatalog(p); markDirty(); const f = await adjustPhoto(path, null, FR_SHOP); if (f !== undefined) { setFrame(it, path, f); renderCatalog(p); } });
-    el.querySelector('[data-act="adj"]').onclick = async () => { const f = await adjustPhoto(it.img, it.frames && it.frames[it.img], FR_SHOP); if (f !== undefined) { setFrame(it, it.img, f); renderCatalog(p); markDirty(); } };
+    const pr = el.querySelector('[data-f="price"]');
+    pr.addEventListener('input', () => { it.price = pr.value.trim(); pr.classList.add('changed'); markDirty(); });
+    el.querySelectorAll('[data-act="edit"]').forEach(b => b.onclick = () => editPiece(it));
+    el.querySelector('[data-act="status"]').onclick = () => {
+      if (it.saleStatus === 'sold') { it.saleStatus = 'available'; renderCatalog(p); unsell(it); }
+      else { it.saleStatus = 'sold'; renderCatalog(p); askSale(it); }
+    };
     const swap = dir => {
       const k = list.findIndex(x => x.idx === idx), other = list[k + dir];
       if (!other) return;
@@ -742,10 +761,6 @@ function renderCatalog(p) {
     };
     el.querySelector('[data-act="up"]')?.addEventListener('click', () => swap(-1));
     el.querySelector('[data-act="down"]')?.addEventListener('click', () => swap(1));
-    el.querySelector('[data-act="del"]').onclick = async () => {
-      if (!confirm(`Remove "${it.en}" from the shop? This saves right away.`)) return;
-      all.splice(idx, 1); renderCatalog(p); await saveSite('“' + it.en + '” removed ✓');
-    };
   });
   try { $('#pv').contentWindow.location.href !== location.origin + '/shop.html?c=' + curCat && ($('#pv').src = '/shop.html?c=' + curCat); } catch (e) {}
 }
@@ -797,7 +812,7 @@ function editPiece(orig) {
       ${ED_PAIRS.slice(1).map(pair).join('')}
     </div>
     <div class="ed-foot"><span class="note" id="ednote">${isNew ? 'Start with a photo, then the name.' : 'Changes publish when you tap Save.'}</span>
-      <button class="btn ghost" data-x>Cancel</button><button class="btn" id="edsave">${isNew ? 'Add to shop' : 'Save'} <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5"/></svg></i></button></div>`;
+      ${isNew ? '' : '<button class="btn ghost danger" id="eddel" type="button">Delete</button>'}<button class="btn ghost" data-x>Cancel</button><button class="btn" id="edsave">${isNew ? 'Add to shop' : 'Save'} <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5"/></svg></i></button></div>`;
   document.body.appendChild(d);
   const note = (m, err) => { const n = d.querySelector('#ednote'); n.textContent = m; n.className = 'note' + (err ? ' err' : ''); };
   const drawPhotos = () => {
@@ -838,6 +853,15 @@ function editPiece(orig) {
   });
   d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close());
   d.addEventListener('close', () => d.remove());
+  const del = d.querySelector('#eddel');
+  if (del) del.onclick = async () => {
+    if (!confirm(`Delete "${orig.en}" from the shop? This saves right away.`)) return;
+    const i = data.catalog.indexOf(orig);
+    if (i >= 0) data.catalog.splice(i, 1);
+    d.close();
+    if (tab === 'Pieces by category') renderCatalog($('#panel'));
+    await saveSite('“' + orig.en + '” deleted ✓');
+  };
   d.querySelector('#edsave').onclick = async () => {
     if (!it.images.length) return note('Add at least one photo', true);
     if (!(it.en || '').trim()) { d.querySelector('[data-e="en"]').focus(); return note('Give the piece a name', true); }
@@ -1024,7 +1048,7 @@ function askSale(it, already = false) {   // already = la pieza ya se guardó co
     d.remove();
     if (already && v !== 'ok') return status('“' + (it.en || 'Piece') + '” marked as sold ✓', 'ok');
     if (v !== 'ok' && v !== 'skip') {   // cerró sin decidir (Esc / fuera): la pieza sigue disponible
-      it.saleStatus = 'available'; markDirty(); if (tab === 'Pieces by category') renderCatalog($('#panel'));
+      it.saleStatus = 'available'; if (tab === 'Pieces by category') renderCatalog($('#panel'));
       return status('Not marked as sold', '');
     }
     if (v === 'ok') {

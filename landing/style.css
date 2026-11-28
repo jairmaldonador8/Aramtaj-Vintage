@@ -1301,3 +1301,10 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 .pill--dark i{background:var(--bg);color:var(--ink)}
 .pill--dark:hover{background:transparent;color:var(--ink)}
 .pill--dark:hover i{background:var(--ink);color:var(--bg)}
+
+/* Frase del banner: de vuelta el efecto palabra por palabra (de borrosa a nítida al hacer scroll).
+   Las palabras siguen "inline" para que Safari centre igual que Chrome; el desplazamiento vertical no aplica a inline,
+   así que el efecto es desenfoque + fundido. */
+.about__text .w{filter:blur(10px);opacity:.15;transition:filter 1s,opacity 1s}
+.about__text .w.on{filter:blur(0);opacity:1}
+@media (prefers-reduced-motion:reduce){.about__text .w{filter:none;opacity:1;transition:none}}

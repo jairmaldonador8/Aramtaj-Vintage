@@ -117,6 +117,59 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#fff;box-sh
   #discard{flex:1;justify-content:center}
   #save{flex:2;justify-content:space-between}
 }
+
+/* Cuentas */
+.acct-seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin:6px 0 18px}
+.acct-seg button{padding:7px 14px;border-radius:99px;font-size:12px;color:var(--mute)}
+.acct-seg button[aria-pressed=true]{background:#1c1814;color:#f6f3ef}
+.acct-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.acct-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fffdfa;display:grid;gap:4px}
+.acct-card small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+.acct-card b{font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.05}
+.acct-card span{font-size:12px;color:var(--mute)}
+.acct-card--profit{background:#1c1814;color:#f6f3ef;border-color:#1c1814}
+.acct-card--profit small,.acct-card--profit span{color:rgba(246,243,239,.7)}
+.acct-h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mute);margin:24px 0 10px}
+.acct-head{display:flex;justify-content:space-between;align-items:center}
+.acct-inv{display:flex;flex-wrap:wrap;gap:8px}
+.acct-inv span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
+.acct-inv b{margin-left:4px}
+.acct-list{display:grid;gap:8px}
+.acct-row{display:grid;grid-template-columns:56px repeat(4,minmax(0,1fr)) 34px;gap:10px 12px;align-items:end;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fffdfa}
+.acct-row img{grid-column:1;grid-row:1 / span 2;align-self:start}
+.acct-row__main{grid-column:2 / 6;grid-row:1}
+.acct-row .del{grid-column:6;grid-row:1;align-self:start}
+.acct-row__main{grid-template-columns:1fr auto;align-items:center}
+.acct-row__main b{grid-column:1 / -1}
+.acct-row label,.acct-row__profit{grid-row:2}
+.acct-row img{width:56px;height:70px;object-fit:cover;border-radius:8px;background:#ebe5dd}
+.acct-row__main{display:grid;gap:4px;min-width:0}
+.acct-row__main b{font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-row__main input{font-size:12px;padding:5px 8px}
+.acct-row label{display:grid;gap:3px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.acct-row .price input{padding-left:26px;width:100%}
+.acct-row .price b{top:50%;transform:translateY(-50%);left:11px}
+.acct-row__profit{display:grid;gap:2px}
+.acct-row__profit small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.acct-row__profit b{font-size:14px;font-weight:600}
+.err-hint{border-color:#e3b4a8;background:#fbefeb;color:#7a2b1b}
+button.ghost{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:12px}
+button.dark{background:#1c1814;color:#f6f3ef;border-radius:99px;padding:10px 18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.sale-dlg{position:fixed;inset:0;margin:auto;height:fit-content;border:0;border-radius:18px;padding:0;width:min(420px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(0,0,0,.25);background:#fffdfa}
+.sale-dlg::backdrop{background:rgba(20,16,12,.35)}
+.sale-dlg form{display:grid;gap:12px;padding:22px}
+.sale-dlg h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.1}
+.sale-dlg label{display:grid;gap:5px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sale-dlg input{font-size:16px}
+.sale-dlg__btns{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+@media (max-width:700px){
+  .acct-row{grid-template-columns:56px repeat(2,minmax(0,1fr)) 34px}
+  .acct-row__main{grid-column:2 / 4}
+  .acct-row .del{grid-column:4}
+  .acct-row img{grid-column:1;grid-row:1 / span 3}
+  .acct-row label,.acct-row__profit{grid-row:auto}
+}
+
 </style>
 </head>
 <body>
@@ -174,8 +227,10 @@ async function load() {
   // En el orden de la página: portada → categorías → piezas → banner → New Arrivals → About me → Why
   const ORDER = ['Hero', 'Category photos', 'Pieces by category', 'Banner "Some pieces…"', 'New Arrivals', 'New Arrivals · photos', 'About me', 'Why Aram Taj'];
   const tabs = [...ORDER.filter(t => t.includes('ategor') || t === 'New Arrivals · photos' || sections.includes(t)), ...sections.filter(t => !ORDER.includes(t))];
+  tabs.push('Accounts');
   $('#tabs').innerHTML = tabs.map(t => `<button role="tab" aria-selected="false" data-t="${esc(t)}">${esc(t)}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => show(b.dataset.t));
+  await loadLedger();
   show(tab && tabs.includes(tab) ? tab : tabs[0]);
   markDirty();
 }
@@ -222,6 +277,7 @@ function show(t) {
   tab = t;
   $('#tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === t)));
   const p = $('#panel');
+  if (t === 'Accounts') return renderAccounts(p);
   if (t === 'Pieces by category') return renderCatalog(p);
   if (t === 'New Arrivals · photos') return renderNA(p);
   if (t === 'Category photos') return renderImgs(p);
@@ -342,7 +398,11 @@ function renderCatalog(p) {
         it[inp.dataset.f] = inp.dataset.f === 'price' ? inp.value.trim() : inp.value;
         inp.classList.add('changed'); markDirty();
         if (inp.dataset.f === 'cat') renderCatalog(p);
-        if (inp.dataset.f === 'saleStatus') inp.classList.toggle('is-sold', inp.value === 'sold');
+        if (inp.dataset.f === 'saleStatus') {
+          inp.classList.toggle('is-sold', inp.value === 'sold');
+          if (inp.value === 'sold') askSale(it);
+          else unsell(it);
+        }
       });
     });
     wireItem(el, it);
@@ -450,6 +510,120 @@ function focusPreview(t) {
   } catch (e) {}
 }
 addEventListener('resize', () => document.querySelectorAll('textarea').forEach(grow));
+// ---------- Cuentas (privadas): ventas, costos, delivery, ganancia e inventario ----------
+let ledger = { entries: [] }, ledgerErr = '', acctPeriod = 'month';
+const money = n => 'US$ ' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const num = v => { const n = parseFloat(String(v ?? '').replace(/[$,\s]/g, '')); return isFinite(n) ? n : 0; };
+const today = () => new Date().toISOString().slice(0, 10);
+async function loadLedger() {
+  ledgerErr = '';
+  try {
+    const r = await fetch('/api/ledger');
+    const j = await r.json();
+    if (!r.ok) { ledgerErr = j.error || 'Accounts unavailable'; ledger = { entries: [] }; return; }
+    ledger = j;
+  } catch (e) { ledgerErr = 'Accounts unavailable'; }
+}
+async function saveLedger(msg = 'Accounts saved ✓') {
+  if (ledgerErr) return status(ledgerErr, 'err');
+  try {
+    const r = await fetch('/api/ledger', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ledger) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Could not save the accounts');
+    status(msg + (dirty ? ' · remember to Save changes for the site' : ''), 'ok');
+  } catch (e) { status(e.message, 'err'); }
+}
+function askSale(it) {
+  const prev = ledger.entries.find(e => e.pieceId === it.id);
+  const d = document.createElement('dialog');
+  d.className = 'sale-dlg';
+  d.innerHTML = `<form method="dialog">
+    <h3>Sold: <em>${esc(it.en || 'piece')}</em></h3>
+    <p class="hint">Saved only in your private accounts — never shown on the site.</p>
+    <label>Sale price <span class="price"><b>US$</b><input type="text" name="price" inputmode="decimal" value="${prev ? prev.price : (it.price ?? '')}"></span></label>
+    <label>What the piece cost you <span class="price"><b>US$</b><input type="text" name="cost" inputmode="decimal" value="${prev ? prev.cost || '' : ''}" placeholder="0"></span></label>
+    <label>Delivery cost <span class="price"><b>US$</b><input type="text" name="delivery" inputmode="decimal" value="${prev ? prev.delivery || '' : ''}" placeholder="0"></span></label>
+    <label>Date <input name="date" type="date" value="${prev ? prev.date : today()}"></label>
+    <label>Note <input type="text" name="note" value="${esc(prev ? prev.note : '')}" placeholder="Buyer, city… (optional)"></label>
+    <div class="sale-dlg__btns"><button value="skip" type="submit" class="ghost">Skip</button><button value="ok" type="submit" class="dark">Save sale</button></div>
+  </form>`;
+  document.body.appendChild(d);
+  d.addEventListener('close', () => {
+    if (d.returnValue === 'ok') {
+      const f = d.querySelector('form');
+      const e = prev || { id: 's' + Date.now().toString(36), pieceId: it.id };
+      Object.assign(e, { name: it.en, img: it.img, price: num(f.price.value), cost: num(f.cost.value), delivery: num(f.delivery.value), date: f.date.value || today(), note: f.note.value.trim() });
+      if (!prev) ledger.entries.push(e);
+      saveLedger('Sale added to Accounts ✓');
+    }
+    d.remove();
+  });
+  d.showModal();
+  d.querySelector('[name=delivery]').focus();
+}
+function unsell(it) {
+  const i = ledger.entries.findIndex(e => e.pieceId === it.id);
+  if (i >= 0 && confirm(`Remove the sale of "${it.en}" from your accounts too?`)) { ledger.entries.splice(i, 1); saveLedger('Sale removed ✓'); }
+}
+function inPeriod(e) {
+  if (acctPeriod === 'all') return true;
+  const now = new Date(), d = new Date(e.date + 'T12:00:00');
+  return d.getFullYear() === now.getFullYear() && (acctPeriod === 'year' || d.getMonth() === now.getMonth());
+}
+function renderAccounts(p) {
+  const pieces = [...data.catalog, ...data.na.map(x => ({ ...x, saleStatus: 'available' }))];
+  const stock = pieces.filter(x => x.saleStatus !== 'sold');
+  const stockValue = stock.reduce((a, x) => a + num(x.price), 0);
+  const onReq = stock.filter(x => !num(x.price)).length;
+  const sales = ledger.entries.filter(inPeriod).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const rev = sales.reduce((a, e) => a + e.price, 0), cost = sales.reduce((a, e) => a + e.cost, 0), del = sales.reduce((a, e) => a + e.delivery, 0);
+  const profit = rev - cost - del, margin = rev ? Math.round(profit / rev * 100) : 0;
+  const byCat = data.cats.map(c => [c, stock.filter(x => x.cat === c).length]).filter(x => x[1]);
+  const per = { month: 'This month', year: 'This year', all: 'All time' };
+  p.innerHTML = `
+    ${ledgerErr ? `<p class="hint err-hint">${esc(ledgerErr)}</p>` : `<p class="hint">Private: only you see this. When you mark a piece as <b>Sold</b>, add the delivery cost and it shows up here.</p>`}
+    <div class="acct-seg">${Object.entries(per).map(([k, v]) => `<button data-per="${k}" aria-pressed="${k === acctPeriod}">${v}</button>`).join('')}</div>
+    <div class="acct-cards">
+      <div class="acct-card"><small>In stock</small><b>${stock.length}</b><span>${money(stockValue)}${onReq ? ` + ${onReq} on request` : ''}</span></div>
+      <div class="acct-card"><small>Sold · ${per[acctPeriod].toLowerCase()}</small><b>${sales.length}</b><span>${pieces.length - stock.length} marked sold now</span></div>
+      <div class="acct-card"><small>Revenue</small><b>${money(rev)}</b></div>
+      <div class="acct-card"><small>Costs</small><b>${money(cost + del)}</b><span>Pieces ${money(cost)} · Delivery ${money(del)}</span></div>
+      <div class="acct-card acct-card--profit"><small>Profit</small><b>${money(profit)}</b><span>${rev ? margin + '% margin' : '—'}</span></div>
+    </div>
+    <h4 class="acct-h">Inventory by category</h4>
+    <div class="acct-inv">${byCat.map(([c, n]) => `<span>${CAT_ES[c]} <b>${n}</b></span>`).join('')}</div>
+    <div class="acct-head"><h4 class="acct-h">Sales · ${per[acctPeriod]}</h4><button class="ghost" id="csv">Export CSV</button></div>
+    ${sales.length ? `<div class="acct-list">${sales.map(e => `
+      <div class="acct-row" data-id="${esc(e.id)}">
+        <img src="/${esc(e.img)}" alt="">
+        <div class="acct-row__main"><b>${esc(e.name)}</b><input type="date" data-f="date" value="${esc(e.date)}"><input type="text" data-f="note" value="${esc(e.note)}" placeholder="Note"></div>
+        <label>Price<span class="price"><b>$</b><input type="text" data-f="price" inputmode="decimal" value="${e.price}"></span></label>
+        <label>Cost<span class="price"><b>$</b><input type="text" data-f="cost" inputmode="decimal" value="${e.cost}"></span></label>
+        <label>Delivery<span class="price"><b>$</b><input type="text" data-f="delivery" inputmode="decimal" value="${e.delivery}"></span></label>
+        <div class="acct-row__profit"><small>Profit</small><b>${money(e.price - e.cost - e.delivery)}</b></div>
+        <button class="icon del" data-del aria-label="Remove sale"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>`).join('')}</div>` : `<p class="hint">No sales ${acctPeriod === 'all' ? 'yet' : 'in this period'}. Mark a piece as <b>Sold</b> in “Pieces by category”.</p>`}`;
+  p.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { acctPeriod = b.dataset.per; renderAccounts(p); });
+  let t;
+  p.querySelectorAll('.acct-row').forEach(row => {
+    const e = ledger.entries.find(x => x.id === row.dataset.id);
+    row.querySelectorAll('[data-f]').forEach(inp => inp.addEventListener('change', () => {
+      const k = inp.dataset.f; e[k] = ['price', 'cost', 'delivery'].includes(k) ? num(inp.value) : inp.value;
+      clearTimeout(t); t = setTimeout(() => { saveLedger(); renderAccounts(p); }, 200);
+    }));
+    row.querySelector('[data-del]').onclick = () => {
+      if (!confirm(`Remove the sale of "${e.name}" from your accounts?`)) return;
+      ledger.entries = ledger.entries.filter(x => x !== e); saveLedger('Sale removed ✓'); renderAccounts(p);
+    };
+  });
+  p.querySelector('#csv').onclick = () => {
+    const rows = [['Date', 'Piece', 'Price', 'Piece cost', 'Delivery', 'Profit', 'Note'], ...sales.map(e => [e.date, e.name, e.price, e.cost, e.delivery, +(e.price - e.cost - e.delivery).toFixed(2), e.note])];
+    const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })), download: `aramtaj-sales-${acctPeriod}-${today()}.csv` });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+}
+
 load();
 </script>
 </body>

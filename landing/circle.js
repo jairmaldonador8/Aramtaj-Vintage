@@ -44,7 +44,7 @@
   function render() {
     const t = T();
     const head = `<button class="circle__x" type="button" aria-label="${t.close}" data-close><i></i><i></i></button>
-      <div class="circle__brand"><span>Aram Taj</span><b></b></div>`;
+      <div class="circle__brand"><span class="circle__wm" role="img" aria-label="Aram Taj"></span><b></b></div>`;
     let body;
     if (view === 'ok') {
       body = `<h2 class="circle__title" id="circle-title">${t.okTitle}</h2>
@@ -70,7 +70,7 @@
         <button class="circle__later" type="button" data-close>${t.later}</button>`;
     }
     dlg.innerHTML = `<div class="circle__card">
-      <div class="circle__ph"><img src="img/circle.jpg" alt="" decoding="async"></div>
+      <div class="circle__ph"><picture><source media="(max-width:800px)" srcset="img/circle-m.jpg?v=2"><img src="img/circle.jpg?v=2" alt="" decoding="async"></picture></div>
       <div class="circle__body">${head}${body}</div></div>`;
   }
 
@@ -130,6 +130,7 @@
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(() => { if (dlg.open) render(); }, 0)));
 
   // Apertura automática
+  if (window.top !== window) return;   // dentro de la vista previa del admin: no se abre sola
   const params = new URLSearchParams(location.search);
   if (params.get('circle') === 'qr') {
     params.delete('circle');

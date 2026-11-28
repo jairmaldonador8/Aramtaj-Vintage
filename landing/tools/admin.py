@@ -24,6 +24,7 @@ INDEX = os.path.join(ROOT, 'index.html')
 SHOPJS = os.path.join(ROOT, 'catalog.js')
 PAGES = os.path.join(ROOT, 'api', '_admin')
 BACKUPS = os.path.join(ROOT, 'tools', 'admin', '.backup')
+LEDGER = os.path.join(ROOT, 'tools', 'admin', 'ledger.json')  # cuentas privadas: fuera de git
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5181
 _fails = {'n': 0, 'until': 0.0}
 
@@ -72,6 +73,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Length', str(len(body)))
             self.end_headers()
             return self.wfile.write(body)
+        if path == '/api/ledger':
+            if not self.authed():
+                return self.send_json(401, {'error': 'Access code required'})
+            data = json.load(open(LEDGER, encoding='utf-8')) if os.path.exists(LEDGER) else {'entries': []}
+            return self.send_json(200, core.clean_ledger(data))
         if path == '/api/content':
             if not self.authed():
                 return self.send_json(401, {'error': 'Access code required'})
@@ -121,6 +127,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 os.makedirs(os.path.join(ROOT, 'img', 'uploads'), exist_ok=True)
                 open(os.path.join(ROOT, rel), 'wb').write(raw)
                 return self.send_json(200, {'ok': True, 'path': rel})
+            if path == '/api/ledger':
+                os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+                json.dump(core.clean_ledger(body), open(LEDGER, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                return self.send_json(200, {'ok': True})
             if path == '/api/translate':
                 return self.send_json(200, {'ok': True, 'es': core.translate(str(body.get('text', '')))})
         except Exception as e:  # noqa: BLE001

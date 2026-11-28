@@ -547,3 +547,48 @@ def gh_commit(files, message):
     commit = _gh('POST', f'/repos/{repo}/git/commits', {'message': message, 'tree': new_tree['sha'], 'parents': [head]})
     _gh('PATCH', f'/repos/{repo}/git/refs/heads/{urllib.parse.quote(br)}', {'sha': commit['sha']})
     return commit['sha']
+
+
+# ---------- Cuentas de Aram (ventas, costos, delivery): PRIVADAS ----------
+# Nunca van al repo del sitio (es público). Local: tools/admin/ledger.json (fuera de git).
+# En línea: un repo PRIVADO aparte (LEDGER_REPO = "usuario/repo"), archivo ledger.json, con el mismo GITHUB_TOKEN.
+def clean_ledger(data):
+    out = []
+    for e in (data or {}).get('entries', [])[:5000]:
+        def num(v):
+            try:
+                return round(float(str(v).replace('$', '').replace(',', '').strip() or 0), 2)
+            except ValueError:
+                return 0.0
+        out.append({'id': str(e.get('id', ''))[:40], 'pieceId': str(e.get('pieceId', ''))[:60], 'name': str(e.get('name', ''))[:160],
+                    'img': str(e.get('img', ''))[:200], 'date': str(e.get('date', ''))[:10], 'price': num(e.get('price')),
+                    'cost': num(e.get('cost')), 'delivery': num(e.get('delivery')), 'note': str(e.get('note', ''))[:300]})
+    return {'entries': out}
+
+
+def ledger_repo():
+    return os.environ.get('LEDGER_REPO', '').strip()
+
+
+def gh_ledger_read():
+    repo = ledger_repo()
+    if not repo:
+        raise LookupError('Accounts are not set up online yet: add LEDGER_REPO (a private GitHub repo) in Vercel')
+    try:
+        r = _gh('GET', f'/repos/{repo}/contents/ledger.json')
+    except ValueError as e:
+        if 'GitHub 404' in str(e):
+            return {'entries': []}, None
+        raise
+    return json.loads(base64.b64decode(r['content']).decode('utf-8') or '{}'), r.get('sha')
+
+
+def gh_ledger_write(data):
+    repo = ledger_repo()
+    if not repo:
+        raise LookupError('Accounts are not set up online yet: add LEDGER_REPO (a private GitHub repo) in Vercel')
+    _, sha = gh_ledger_read()
+    body = {'message': 'Accounts: update', 'content': base64.b64encode(json.dumps(clean_ledger(data), ensure_ascii=False, indent=1).encode('utf-8')).decode()}
+    if sha:
+        body['sha'] = sha
+    _gh('PUT', f'/repos/{repo}/contents/ledger.json', body)

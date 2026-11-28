@@ -72,7 +72,7 @@ CATS = ['rings', 'necklaces', 'earrings', 'bracelets', 'brooches', 'home']
 
 # Etiquetas legibles para el panel: (sección, etiqueta)
 LABELS = {
-    'hero.eyebrow': ('Hero', 'Top label (mobile only)'),
+    'hero.eyebrow': ('Hero', 'Top label (under the menu)'),
     'hero.lede': ('Hero', 'Line under the wordmark'),
     'hero.meta': ('Hero', 'Bottom-right text'),
     'hero.caption.tag': ('Hero', 'Ring zoom · label'),

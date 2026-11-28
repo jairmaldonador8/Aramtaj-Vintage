@@ -1119,3 +1119,10 @@ html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · ab
   .hero__actions{bottom:calc(10px + env(safe-area-inset-bottom))}
 }
 .cat .ph img:not(.ring-img){max-width:none}   /* la foto de cada carta sobra 6% por lado: nunca deja franja vacía al moverse */
+/* Escritorio: ícono de Instagram junto a "Back to top" */
+@media (min-width:801px){
+  .foot__ig{display:inline-grid;place-items:center;width:38px;height:38px;margin-left:-14px;border:1px solid var(--line);border-radius:50%;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+  .foot__ig svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+  .foot__ig svg .dot{fill:currentColor;stroke:none}
+  .foot__ig:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+}

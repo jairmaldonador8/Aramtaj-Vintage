@@ -571,7 +571,9 @@ function inPeriod(e) {
   return d.getFullYear() === now.getFullYear() && (acctPeriod === 'year' || d.getMonth() === now.getMonth());
 }
 function renderAccounts(p) {
-  const pieces = [...data.catalog, ...data.na.map(x => ({ ...x, saleStatus: 'available' }))];
+  // fotos del carrusel que ya son parte de una pieza del catálogo no cuentan dos veces
+  const inCatalog = new Set(data.catalog.flatMap(x => [x.img, ...(x.images || []), ...(x.na_imgs || [])]));
+  const pieces = [...data.catalog, ...data.na.filter(x => !inCatalog.has(x.img)).map(x => ({ ...x, saleStatus: 'available' }))];
   const stock = pieces.filter(x => x.saleStatus !== 'sold');
   const stockValue = stock.reduce((a, x) => a + num(x.price), 0);
   const onReq = stock.filter(x => !num(x.price)).length;

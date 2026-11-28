@@ -1286,3 +1286,18 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 
 /* "Handpicked across Europe" un poco más grande en escritorio */
 @media (min-width:801px){.hero__meta{font-size:clamp(14px,calc(12.5*var(--u)),20px);letter-spacing:.01em}}
+
+/* Página 404 */
+.nf{min-height:calc(100svh - 54*var(--u) - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10vh var(--pad) 12vh}
+.nf-title{font-size:clamp(44px,6vw,92px)}
+.nf-text{margin-top:22px;max-width:30em;font-size:16px;line-height:1.7;color:var(--mute2)}
+.nf-cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.nf-cta .pill{font-size:11px;padding:8px 8px 8px 20px}
+.nf-cta .pill i{width:28px;height:28px;font-style:normal}
+@media (max-width:800px){.nf{padding:8vh 20px 10vh;min-height:70svh}.nf-text{font-size:15px}}
+
+/* Botón principal relleno (404, How I curate) */
+.pill--dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill--dark i{background:var(--bg);color:var(--ink)}
+.pill--dark:hover{background:transparent;color:var(--ink)}
+.pill--dark:hover i{background:var(--ink);color:var(--bg)}

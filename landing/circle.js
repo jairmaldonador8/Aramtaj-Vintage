@@ -5,7 +5,7 @@
    ofrece mandarlo por WhatsApp para no perder a la clienta.
    El código viaja solo en los mensajes de WhatsApp (bag.js / piece.js leen window.AramCircle.code()). */
 (() => {
-  const CODE = 'CIRCLE10';            // propuesta de Jair: Aram confirma código y % antes del lanzamiento
+  const CODE = 'BIJOUX10';            // confirmado por Jair (2026-11-28): 10% en la primera pieza
   const WA = 'https://wa.me/447734884545';
   const DELAY = 1800, SNOOZE_DAYS = 7;
   const K = { joined: 'at_circle_joined', dismissed: 'at_circle_dismissed_at', session: 'at_circle_shown' };

@@ -124,7 +124,7 @@ function heroFrame() {
   // 4. ficha y destello
   const cap = range(p, .55, .6) - range(p, .7, .74);
   caption.style.opacity = cap;
-  caption.style.filter = `blur(${(1 - cap) * 6}px)`;
+  caption.style.filter = tall ? '' : `blur(${(1 - cap) * 6}px)`;   // celular: solo fundido, nítida
   const s = range(p, .58, .63) - range(p, .63, .69);
   sparkle.style.opacity = s;
   sparkle.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%) scale(${(.3 + s * .9) * cam.s * 1.6}) rotate(${p * 120}deg)`;

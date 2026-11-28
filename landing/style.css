@@ -1102,3 +1102,14 @@ html.wa-locked a[href*="wa.me/"]:not([data-wa-free]){opacity:.42;cursor:not-allo
     .hero__stage{height:100dvh}
   }
 }
+
+/* ---------- Limpieza en celular y antes del lanzamiento ---------- */
+html.wa-locked .hero__wa{display:none}                         /* portada: solo "Discover" hasta el 1 de diciembre */
+html.wa-locked .foot a[href*="wa.me/"]{opacity:1;cursor:default;font-size:0}
+html.wa-locked .foot a[href*="wa.me/"]::after{content:"WhatsApp · opens Dec 1";font-size:13px;color:var(--mute)}
+html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · abre el 1 dic"}
+@media (min-width:1600px){html.wa-locked .foot a[href*="wa.me/"]::after{font-size:15px}}
+@media (max-width:800px){
+  .hero__caption{background:rgba(250,248,245,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 16px 12px 12px}
+  .tag--plain[data-edit="na.count"]{display:none}
+}

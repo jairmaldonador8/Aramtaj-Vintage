@@ -1107,3 +1107,14 @@ html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · ab
   .tag--plain[data-edit="na.count"]{display:none}
 }
 .menu__panel:focus{outline:none}
+/* Celular: título, frase y botones más abajo; los botones quedan cerca (~20px) de la barra de Safari */
+@media (max-width:800px){
+  .hero__title{bottom:calc(var(--vh)*.235 - 34px)}
+  .hero__lede{bottom:calc(var(--vh)*.152 - 34px)}
+  .hero__actions{bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+@media (max-width:800px) and (max-height:620px){
+  .hero__title{bottom:calc(var(--vh)*.215 - 20px)}
+  .hero__lede{bottom:calc(var(--vh)*.125 - 20px)}
+  .hero__actions{bottom:calc(10px + env(safe-area-inset-bottom))}
+}

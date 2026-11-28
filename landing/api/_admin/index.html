@@ -283,6 +283,123 @@ button.dark{background:#1c1814;color:#f6f3ef;border-radius:99px;padding:10px 18p
   .cat-list .item .cat-row{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
   .cat-list .item .cat-row .status-sel{grid-column:auto}
 }
+
+/* ---------- Atelier: el admin con el mismo aire que la página de Aram ---------- */
+:root{--card:#fffdf9;--line-soft:#e9e2d7;--shadow:0 1px 2px rgba(28,24,20,.04),0 12px 32px -16px rgba(28,24,20,.14);--ease:cubic-bezier(.2,.8,.2,1)}
+::selection{background:rgba(168,138,90,.24);color:var(--ink)}
+*{scrollbar-width:thin;scrollbar-color:#d8cdbd transparent}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#d8cdbd;border-radius:99px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
+textarea:focus-visible,input:focus-visible,select:focus-visible{outline:none}
+textarea,input,select{caret-color:var(--gold)}
+input::placeholder,textarea::placeholder{color:#a79e92}
+svg.ic,.btn i svg,.zb svg,.ed-ph .acts svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn i svg{width:13px;height:13px;stroke-width:2}
+/* cabecera */
+.top{padding:20px 24px 14px;border-bottom:0}
+.top h1{font-size:29px;letter-spacing:-.01em}
+.top h1 em{color:var(--gold-text)}
+#logout{border-color:var(--line-soft);background:var(--card)}
+#logout:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* menú principal: una píldora de tinta que se desliza */
+.mainnav{position:relative;background:var(--card);border-color:var(--line-soft);box-shadow:var(--shadow)}
+.mainnav::before{content:"";position:absolute;top:4px;bottom:4px;left:var(--x,4px);width:var(--w,0);border-radius:99px;background:var(--ink);box-shadow:0 6px 16px -8px rgba(28,24,20,.5)}
+.mainnav.ready::before{transition:left .5s var(--ease),width .5s var(--ease)}
+.mainnav button{position:relative;z-index:1}
+.mainnav button[aria-pressed="true"]{background:none;color:var(--bg)}
+/* pestañas: serif con subrayado dorado */
+.tabs{gap:0;padding:16px 20px 0;border-bottom-color:var(--line-soft);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.tabs button,.tabs button[aria-selected="true"]{position:relative;border:0;border-radius:0;background:none;padding:4px 2px 13px;margin-right:22px;font-size:19px}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.tabs button[aria-selected="true"]::after{transform:scaleX(1)}
+.tabs button:hover{color:var(--ink)}
+/* título de cada sección */
+#panel::before{content:attr(data-title);display:block;font-family:var(--serif);font-size:42px;line-height:1;letter-spacing:-.015em;margin:28px 0 8px;color:var(--ink)}
+.hint{background:none;border:0;padding:0;margin:0 0 14px;font-size:13px;line-height:1.55;color:var(--mute);max-width:62ch}
+.hint.tip{padding:0;font-size:12.5px}
+.hint code{background:#efe7da;color:var(--gold-text);padding:1px 6px;border-radius:6px}
+.hint.err-hint{background:#fbf0ec;border:1px solid #ecc7bc;color:#7a2b1b;padding:12px 14px;border-radius:12px;max-width:none}
+/* campos */
+.field{border-bottom-color:var(--line-soft);padding:22px 0}
+.field>label{font-size:10.5px;letter-spacing:.16em;margin-bottom:12px}
+textarea,input[type=text],select{background:var(--card);border-color:var(--line-soft);border-radius:12px;transition:border-color .25s,box-shadow .25s,background .25s}
+textarea:hover,input[type=text]:hover,select:hover{border-color:#d9cfbf}
+textarea:focus,input:focus,select:focus{border-color:rgba(168,138,90,.85);box-shadow:0 0 0 4px rgba(168,138,90,.13);background:#fff}
+textarea.changed,input.changed,select.changed{border-color:rgba(168,138,90,.85);background:#fffaf1}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386693c' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:14px;padding-right:34px;cursor:pointer}
+.status-sel.is-sold{background-color:#1c1814;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8c39a' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E")}
+.lang span{color:#b2a898;font-weight:600}
+/* tarjetas */
+.item,.imgcard,.acct-card,.acct-row,.sub-row{background:var(--card);border-color:var(--line-soft);box-shadow:var(--shadow)}
+.item{border-radius:20px;padding:14px;gap:16px}
+.thumb{border-radius:14px}
+.thumb button{background:rgba(27,25,22,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.thumb .adj,.ed-ph .adj{background:rgba(255,253,249,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 8px -2px rgba(0,0,0,.18)}
+.num{font-size:21px}
+.icon{border-color:var(--line-soft);background:var(--card);transition:border-color .2s,background .2s,color .2s}
+.icon.edit{background:var(--card)}
+.imgcard{border-radius:20px;padding:12px}
+.imgcard p{font-size:22px;margin:10px 2px 2px}
+.add{border-color:#d6ccbd;border-radius:20px;background:transparent;transition:border-color .25s,color .25s,background .25s}
+.add.primary{border-radius:99px;background:var(--ink);color:var(--bg);border-color:var(--ink);padding:15px;letter-spacing:.02em;box-shadow:0 10px 24px -14px rgba(28,24,20,.6)}
+.add.primary:hover{background:#2c2620;color:var(--bg)}
+.search input{background:var(--card)}
+.chips{gap:8px}
+.chips button{border-color:var(--line-soft);background:var(--card);transition:background .25s,color .25s,border-color .25s}
+.chips button:hover{border-color:#d9cfbf;color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed="true"] sup{color:#d8c39a}
+/* barra de guardar */
+.bar{background:rgba(246,243,239,.8);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-top-color:var(--line-soft)}
+#save:not(:disabled){background:var(--ink);color:var(--bg);box-shadow:0 10px 24px -14px rgba(28,24,20,.7)}
+#save:not(:disabled) i{background:var(--gold);color:#fff}
+#save:not(:disabled):hover{background:#2c2620}
+.btn:disabled{opacity:.32}
+.btn.ghost{border-color:var(--line-soft)}
+/* ventanas */
+.ed-dlg[open],.sale-dlg[open]{animation:dlg-in .5s var(--ease)}
+@keyframes dlg-in{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.ed-dlg::backdrop,.sale-dlg::backdrop{background:rgba(20,16,12,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.ed-dlg,.sale-dlg{background:#fffdf9}
+.ed-head{border-bottom-color:var(--line-soft)}
+.ed-head h3,.sale-dlg h3{font-size:31px;letter-spacing:-.01em}
+.ed-foot{border-top-color:var(--line-soft);background:#fffdf9}
+.ed-ph{border-color:var(--line-soft);border-radius:14px}
+.ed-ph .acts button{background:rgba(255,253,249,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center}
+.ed-ph.addph{border-color:#d6ccbd;background:var(--card);display:flex;gap:6px;align-items:center;justify-content:center}
+.zb svg{width:16px;height:16px}
+/* ventas y suscriptores */
+.acct-card{border-radius:18px;padding:16px 18px}
+.acct-card b{font-size:34px;font-variant-numeric:tabular-nums lining-nums}
+.acct-card--profit{background:#1c1814;border-color:#1c1814;box-shadow:0 16px 34px -18px rgba(28,24,20,.7)}
+.acct-seg{background:var(--card);border-color:var(--line-soft)}
+.acct-inv span{background:var(--card);border-color:var(--line-soft)}
+.sub-row{border-radius:14px}
+.preview{background:#ebe5dc}
+.ptop{border-bottom-color:var(--line-soft)}
+@media (max-width:700px){
+  .top{padding:14px 16px 10px}
+  .top h1{font-size:24px}
+  .tabs{padding:12px 14px 0}
+  .tabs button,.tabs button[aria-selected="true"]{font-size:17px;margin-right:18px;padding-bottom:11px}
+  #panel::before{font-size:34px;margin:22px 0 6px}
+  .item{border-radius:18px;padding:12px;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){.mainnav.ready::before,.tabs button::after{transition:none}.ed-dlg[open],.sale-dlg[open]{animation:none}}
+/* legibilidad: nada interactivo por debajo de 11px y textos claros con contraste suficiente */
+input::placeholder,textarea::placeholder{color:#81786c}
+.lang span{color:#7d7468;font-size:11px}
+.thumb .adj,.ed-ph .adj,.ed-ph .acts button,.ed-ph .main,.tagcat,.acct-row label,.acct-row__profit small,.fr-view figcaption{font-size:11px}
+.thumb button{font-size:11px}
+.btn{font-size:11.5px}
+@media (max-width:700px){
+  .mainnav button{font-size:11px;letter-spacing:.06em}
+  #logout{font-size:11px}
+  .thumb button{font-size:11px;letter-spacing:.04em}
+}
+.hint.empty{max-width:none;margin:14px 0 0;padding:26px 20px;text-align:center;border:1px dashed #d6ccbd;border-radius:18px;font-family:var(--serif);font-size:19px;line-height:1.35;color:var(--mute)}
+.hint.empty b{font-weight:400;font-style:italic;color:var(--ink)}
+.search input{border-radius:99px}
 </style>
 </head>
 <body>
@@ -304,7 +421,7 @@ button.dark{background:#1c1814;color:#f6f3ef;border-radius:99px;padding:10px 18p
     <div class="bar">
       <span class="status" id="status" role="status">Loading…</span>
       <button class="btn ghost" id="discard" disabled>Discard</button>
-      <button class="btn" id="save" disabled>Save changes <i>✓</i></button>
+      <button class="btn" id="save" disabled>Save changes <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5"/></svg></i></button>
     </div>
   </section>
   <section class="preview">
@@ -341,9 +458,9 @@ function adjustPhoto(src, fr, kind) {
       <div class="ed-body fr-body">
         <p class="fr-hint">Drag the photo to move it. Use − and + (or the slider) to zoom out and in. This is exactly how it will look on the site.</p>
         <div class="fr-views">${kind.views.map((v, i) => `<figure class="fr-view"><div class="fr-box" style="aspect-ratio:${v.r};${kind.hs ? `--h:${kind.hs[i]};` : ''}${kind.hm ? `--hm:${kind.hm[i]}` : ''}"><img src="${esc(srcOf(src))}" alt="" draggable="false"></div>${kind.views.length > 1 ? `<figcaption>${v.label}</figcaption>` : ''}</figure>`).join('')}</div>
-        <div class="fr-zoom"><button type="button" class="zb" data-z="-1" aria-label="Zoom out">−</button><input type="range" min="0.5" max="3" step="0.01" value="${z}" aria-label="Zoom"><button type="button" class="zb" data-z="1" aria-label="Zoom in">+</button><b></b></div>
+        <div class="fr-zoom"><button type="button" class="zb" data-z="-1" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><input type="range" min="0.5" max="3" step="0.01" value="${z}" aria-label="Zoom"><button type="button" class="zb" data-z="1" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><b></b></div>
       </div>
-      <div class="ed-foot"><button class="btn ghost" id="frc">Center</button><button class="btn ghost" id="frr">Reset</button><span class="grow"></span><button class="btn ghost fr-cancel" data-x>Cancel</button><button class="btn" id="frok">Done <i>✓</i></button></div>`;
+      <div class="ed-foot"><button class="btn ghost" id="frc">Center</button><button class="btn ghost" id="frr">Reset</button><span class="grow"></span><button class="btn ghost fr-cancel" data-x>Cancel</button><button class="btn" id="frok">Done <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5"/></svg></i></button></div>`;
     document.body.appendChild(d);
     const boxes = [...d.querySelectorAll('.fr-box')], imgs = boxes.map(b => b.querySelector('img')), range = d.querySelector('input'), out = d.querySelector('.fr-zoom b');
     const ZMIN = 0.5, r2 = v => Math.round(v * 100) / 100, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -448,6 +565,15 @@ function wireItem(el, it) {
 }
 
 let lastSiteTab = null;
+// Título grande de cada sección (en el panel) y la píldora que se desliza en el menú principal
+const TITLES = { 'Accounts': 'Sales', 'Banner "Some pieces…"': 'The banner', 'New Arrivals · photos': 'New Arrivals photos', 'Why Aram Taj': 'Why Aram Taj' };
+function placeNav() {
+  const nav = $('#mainnav'), b = nav && nav.querySelector('[aria-pressed="true"]');
+  if (!b) return;
+  nav.style.setProperty('--x', b.offsetLeft + 'px'); nav.style.setProperty('--w', b.offsetWidth + 'px');
+  requestAnimationFrame(() => nav.classList.add('ready'));
+}
+addEventListener('resize', placeNav);
 function show(t) {
   tab = t;
   const solo = t === 'Accounts' || t === 'Subscribers';
@@ -456,6 +582,8 @@ function show(t) {
   document.querySelectorAll('#mainnav button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === (solo ? t : 'site'))));
   $('#tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === t)));
   const p = $('#panel');
+  p.dataset.title = TITLES[t] || t;
+  placeNav();
   if (t === 'Accounts') return renderAccounts(p);
   if (t === 'Subscribers') return renderSubs(p);
   if (t === 'Pieces by category') return renderCatalog(p);
@@ -513,7 +641,7 @@ function renderNA(p) {
           <select data-f="cat" aria-label="Category">${data.cats.map(c => `<option value="${c}" ${c === it.cat ? 'selected' : ''}>${CAT_ES[c] || c}</option>`).join('')}</select>
         </div>
       </div>`).join('')}
-      <button class="add" id="addNA">＋ Add a piece (upload a photo)</button>
+      <button class="add" id="addNA"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add a piece (upload a photo)</button>
     </div>`;
   p.querySelectorAll('.item').forEach(el => {
     const i = +el.dataset.i, it = items[i];
@@ -543,7 +671,7 @@ function renderCatalog(p) {
     : x.it.cat === curCat);
   const scrollTop = p.scrollTop;
   p.innerHTML = `<p class="hint">Find a piece, tap <b>Details</b> to edit everything about it, or mark it <b>Sold</b> — that saves by itself. Price empty = "Price on request".</p>
-    <button class="add primary" id="newPiece">＋ Add a new piece</button>
+    <button class="add primary" id="newPiece"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add a new piece</button>
     <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="q" placeholder="Search by name or designer…" value="${esc(query)}" autocomplete="off" aria-label="Search pieces"></div>
     ${q ? `<p class="found">${list.length} ${list.length === 1 ? 'piece' : 'pieces'} found in all categories</p>` : `<div class="chips">${data.cats.filter(c => count(c) || c === curCat).map(c => `<button aria-pressed="${c === curCat}" data-c="${c}">${CAT_ES[c]}<sup>${count(c)}</sup></button>`).join('')}</div>`}
     <datalist id="dl-designers-list">${uniq('designer').map(v => `<option value="${esc(v)}">`).join('')}</datalist>
@@ -572,7 +700,7 @@ function renderCatalog(p) {
             </select>
           </div>
         </div>
-      </div>`).join('') || `<p class="hint">${q ? 'No piece matches “' + esc(query) + '”.' : 'This category has no pieces yet.'}</p>`}
+      </div>`).join('') || `<p class="hint empty">${q ? 'No piece matches “' + esc(query) + '”.' : 'This category has no pieces yet.'}</p>`}
     </div>`;
   p.scrollTop = scrollTop;
   const qi = $('#q');
@@ -652,7 +780,7 @@ function editPiece(orig) {
   d.innerHTML = `
     <div class="ed-head"><h3>${isNew ? 'New <em>piece</em>' : 'Edit <em>piece</em>'}</h3><button class="icon" data-x aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="ed-body">
-      <div class="ed-sec">Photos <small>The first one is the main photo. Use ‹ › to change the order.</small></div>
+      <div class="ed-sec">Photos <small>The first one is the main photo. Use the arrows to change the order.</small></div>
       <div class="ed-photos" id="edph"></div>
       ${pair(ED_PAIRS[0])}
       <div class="ed-sec">Shop details</div>
@@ -669,15 +797,15 @@ function editPiece(orig) {
       ${ED_PAIRS.slice(1).map(pair).join('')}
     </div>
     <div class="ed-foot"><span class="note" id="ednote">${isNew ? 'Start with a photo, then the name.' : 'Changes publish when you tap Save.'}</span>
-      <button class="btn ghost" data-x>Cancel</button><button class="btn" id="edsave">${isNew ? 'Add to shop' : 'Save'} <i>✓</i></button></div>`;
+      <button class="btn ghost" data-x>Cancel</button><button class="btn" id="edsave">${isNew ? 'Add to shop' : 'Save'} <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5"/></svg></i></button></div>`;
   document.body.appendChild(d);
   const note = (m, err) => { const n = d.querySelector('#ednote'); n.textContent = m; n.className = 'note' + (err ? ' err' : ''); };
   const drawPhotos = () => {
     d.querySelector('#edph').innerHTML = it.images.map((src, i) => `
       <div class="ed-ph"><img src="${esc(srcOf(src))}" alt=""${frStyle(it.frames && it.frames[src])}>${i === 0 ? '<span class="main">Main</span>' : ''}
         <button type="button" class="adj" data-adj="${i}" aria-label="Move or zoom this photo">Adjust</button>
-        <div class="acts">${i > 0 ? `<button type="button" data-mv="${i}" data-d="-1" aria-label="Move left (the first one is the main photo)">‹</button>` : ''}<button type="button" data-rm="${i}">Remove</button>${i < it.images.length - 1 ? `<button type="button" data-mv="${i}" data-d="1" aria-label="Move right">›</button>` : ''}</div></div>`).join('') +
-      `<div class="ed-ph addph" role="button" tabindex="0" id="edadd">＋ Add photo</div>`;
+        <div class="acts">${i > 0 ? `<button type="button" data-mv="${i}" data-d="-1" aria-label="Move left (the first one is the main photo)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>` : ''}<button type="button" data-rm="${i}">Remove</button>${i < it.images.length - 1 ? `<button type="button" data-mv="${i}" data-d="1" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>` : ''}</div></div>`).join('') +
+      `<div class="ed-ph addph" role="button" tabindex="0" id="edadd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add photo</div>`;
     d.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const [x] = it.images.splice(+b.dataset.rm, 1); setFrame(it, x, null); it.img = it.images[0] || ''; drawPhotos(); });
     d.querySelectorAll('.ed-ph img').forEach((im, i) => im.onclick = () => d.querySelector(`[data-adj="${i}"]`).click());
     d.querySelectorAll('[data-adj]').forEach(b => b.onclick = async () => { const src = it.images[+b.dataset.adj]; const f = await adjustPhoto(src, it.frames && it.frames[src], FR_SHOP); if (f !== undefined) { setFrame(it, src, f); drawPhotos(); } });
@@ -954,7 +1082,7 @@ function renderAccounts(p) {
         <label>Delivery<span class="price"><b>$</b><input type="text" data-f="delivery" inputmode="decimal" value="${e.delivery}"></span></label>
         <div class="acct-row__profit"><small>Profit</small><b>${money(e.price - e.cost - e.delivery)}</b></div>
         <button class="icon del" data-del aria-label="Remove sale"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>`).join('')}</div>` : `<p class="hint">No sales ${acctPeriod === 'all' ? 'yet' : 'in this period'}. Mark a piece as <b>Sold</b> in “Pieces by category”.</p>`}`;
+      </div>`).join('')}</div>` : `<p class="hint empty">No sales ${acctPeriod === 'all' ? 'yet' : 'in this period'}. Mark a piece as <b>Sold</b> in “Pieces by category”.</p>`}`;
   p.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { acctPeriod = b.dataset.per; renderAccounts(p); });
   let t;
   p.querySelectorAll('.acct-row').forEach(row => {
@@ -1012,7 +1140,7 @@ async function renderSubs(p) {
       ${list.length ? `<div class="sub-list">${list.map(e => `
         <div class="sub-row"><div><b>${esc(e.email)}</b><span>${esc(e.date || '')} · ${esc(SRC[e.source] || e.source || '—')}${e.lang ? ' · ' + esc(e.lang.toUpperCase()) : ''}</span></div>
           <button class="icon del" data-email="${esc(e.email)}" aria-label="Remove"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}</div>`
-        : `<p class="hint">${subs.entries.length ? 'No emails match your search.' : 'No emails yet. They appear here as soon as someone signs up on the site.'}</p>`}`;
+        : `<p class="hint empty">${subs.entries.length ? 'No emails match your search.' : 'No emails yet. They appear here as soon as someone signs up on the site.'}</p>`}`;
     const qi = p.querySelector('#subq');
     qi.oninput = () => { subsQ = qi.value; const pos = qi.selectionStart; draw(); const n = p.querySelector('#subq'); n.focus(); n.setSelectionRange(pos, pos); };
     p.querySelectorAll('[data-email]').forEach(b => b.onclick = () => {

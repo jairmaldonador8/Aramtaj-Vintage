@@ -523,6 +523,19 @@ input::placeholder,textarea::placeholder{color:#81786c}
 #panel[data-title="Subscribers"]::before{text-align:center}
 #panel[data-title="Subscribers"]>.hint{margin-left:auto;margin-right:auto;text-align:center}
 @media (max-width:700px){.gl{padding:34px 22px 28px;outline-offset:-7px}.gl-top h3{font-size:36px}.gl-mail{font-size:18px}.gl-del{opacity:1}}
+/* Ventanas de venta: se cierran con ✕, Cancel o tocando afuera */
+.sale-dlg form{position:relative}
+.dlg-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-soft);background:var(--card);color:var(--ink);transition:background .2s,color .2s}
+.dlg-x:hover{background:var(--ink);color:var(--bg)}
+.dlg-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.sale-dlg h3{padding-right:44px}
+.ghost.plain{border-color:transparent;margin-right:auto;padding-left:0;color:var(--mute)}
+.ghost.plain:hover{color:var(--ink)}
+dialog:focus,dialog:focus-visible{outline:none}
+input[type=date]{width:100%;border:1px solid var(--line-soft);background:var(--card);border-radius:12px;padding:9px 12px;min-height:44px;font-size:16px;color:var(--ink);caret-color:var(--gold);-webkit-appearance:none;appearance:none;transition:border-color .25s,box-shadow .25s}
+input[type=date]:focus{outline:none;border-color:rgba(168,138,90,.85);box-shadow:0 0 0 4px rgba(168,138,90,.13)}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.sale-dlg__btns{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1109,7 +1122,7 @@ function askSale(it, already = false) {   // already = la pieza ya se guardó co
   const prev = ledger.entries.find(e => e.pieceId === it.id);
   const d = document.createElement('dialog');
   d.className = 'sale-dlg';
-  d.innerHTML = `<form method="dialog">
+  d.innerHTML = `<form method="dialog"><button type="button" class="dlg-x" data-cancel aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h3>Sold: <em>${esc(it.en || 'piece')}</em></h3>
     <p class="hint">Saved only in your private Sales — never shown on the site.</p>
     <label>Sale price <span class="price"><b>US$</b><input type="text" name="price" inputmode="decimal" value="${prev ? prev.price : (it.price ?? '')}"></span></label>
@@ -1117,7 +1130,7 @@ function askSale(it, already = false) {   // already = la pieza ya se guardó co
     <label>Delivery cost <span class="price"><b>US$</b><input type="text" name="delivery" inputmode="decimal" value="${prev ? prev.delivery || '' : ''}" placeholder="0"></span></label>
     <label>Date <input name="date" type="date" value="${prev ? prev.date : today()}"></label>
     <label>Note <input type="text" name="note" value="${esc(prev ? prev.note : '')}" placeholder="Buyer, city… (optional)"></label>
-    <div class="sale-dlg__btns"><button value="skip" type="submit" class="ghost">Sold, skip Sales</button><button value="ok" type="submit" class="dark">Mark as sold</button></div>
+    <div class="sale-dlg__btns"><button type="button" class="ghost plain" data-cancel>Cancel</button><button value="skip" type="submit" class="ghost">Sold, skip Sales</button><button value="ok" type="submit" class="dark">Mark as sold</button></div>
   </form>`;
   document.body.appendChild(d);
   d.addEventListener('close', async () => {
@@ -1138,6 +1151,7 @@ function askSale(it, already = false) {   // already = la pieza ya se guardó co
     }
     if (!already) await saveSite('“' + (it.en || 'Piece') + '” marked as sold ✓');
   });
+  d.addEventListener('click', ev => { if (ev.target === d) d.close('cancel'); }); d.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => d.close('cancel')); d.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') { ev.preventDefault(); d.close('ok'); } });   // Enter = el botón principal   // tocar afuera cierra
   d.showModal();
   d.querySelector('[name=delivery]').focus();
 }
@@ -1180,14 +1194,14 @@ function editSale(e, p) {
   if (!e) return;
   const d = document.createElement('dialog');
   d.className = 'sale-dlg';
-  d.innerHTML = `<form method="dialog">
+  d.innerHTML = `<form method="dialog"><button type="button" class="dlg-x" data-cancel aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h3>Sale: <em>${esc(e.name || 'piece')}</em></h3>
     <label>Sale price <span class="price"><b>US$</b><input type="text" name="price" inputmode="decimal" value="${e.price || ''}"></span></label>
     <label>What the piece cost you <span class="price"><b>US$</b><input type="text" name="cost" inputmode="decimal" value="${e.cost || ''}" placeholder="0"></span></label>
     <label>Delivery cost <span class="price"><b>US$</b><input type="text" name="delivery" inputmode="decimal" value="${e.delivery || ''}" placeholder="0"></span></label>
     <label>Date <input name="date" type="date" value="${esc(e.date)}"></label>
     <label>Note <input type="text" name="note" value="${esc(e.note || '')}" placeholder="Buyer, city… (optional)"></label>
-    <div class="sale-dlg__btns"><button value="del" type="submit" class="ghost danger-link">Remove sale</button><button value="cancel" type="submit" class="ghost">Cancel</button><button value="ok" type="submit" class="dark">Save</button></div>
+    <div class="sale-dlg__btns"><button value="del" type="submit" class="ghost danger-link">Remove sale</button><button type="button" class="ghost" data-cancel>Cancel</button><button value="ok" type="submit" class="dark">Save</button></div>
   </form>`;
   document.body.appendChild(d);
   d.addEventListener('close', async () => {
@@ -1202,6 +1216,7 @@ function editSale(e, p) {
     Object.assign(e, { price: num(vals.price), cost: num(vals.cost), delivery: num(vals.delivery), date: vals.date || e.date, note: vals.note.trim() });
     renderAccounts(p); saveLedger('Sale updated ✓');
   });
+  d.addEventListener('click', ev => { if (ev.target === d) d.close('cancel'); }); d.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => d.close('cancel')); d.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') { ev.preventDefault(); d.close('ok'); } });   // Enter = el botón principal
   d.showModal();
 }
 function inPeriod(e) {

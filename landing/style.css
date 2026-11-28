@@ -1072,3 +1072,17 @@ html.wa-locked a[href*="wa.me/"]:not([data-wa-free]){opacity:.42;cursor:not-allo
   .hero__lede{bottom:calc(var(--vh)*.125);font-size:17px}
   .hero__actions{bottom:calc(var(--vh)*.035 + env(safe-area-inset-bottom))}
 }
+
+/* ---------- Celular (iPhone real): portada y categorías con más aire ---------- */
+@media (max-width:800px){
+  .hero__count-n b{font-size:24px}
+  .hero__count{gap:4px}
+  .hero__title img{width:88%}
+  .hero__title{bottom:calc(var(--vh)*.235)}
+  .hero__lede{font-size:17px;bottom:calc(var(--vh)*.152)}
+  .hero__actions{bottom:calc(var(--vh)*.062 + env(safe-area-inset-bottom))}
+  .trio__head{top:calc(var(--vh)*.07)}
+  .deck{top:calc(var(--vh)*.215);height:calc(var(--vh)*.56)}
+  .toc{bottom:calc(var(--vh)*.075)}
+  .car__bar{bottom:calc(var(--vh)*.045)}
+}

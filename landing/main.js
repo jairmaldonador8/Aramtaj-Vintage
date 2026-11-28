@@ -60,8 +60,8 @@ function camera(z) {
     const k = Math.min(1, Math.max(.9, (H / W - 1.3) / .45));   // .9 = la foto sigue cubriendo todo el ancho
     s0 = W / 1640 * k;
     c0 = { x: (98 + 1738) / 2 / IW, y: .5 };
-    fy0 = .455;                          // mano un poco más abajo, cerca del logotipo
-    s1 = cover * 1.5;
+    fy0 = .44;                           // mano centrada entre la cuenta regresiva y el título
+    s1 = cover * 1.08;                   // zoom final moderado: la foto (2000 px) no se amplía de más en pantallas retina
   } else {
     s0 = Math.min(W / IW, H / IH) * .76; // mano completa y algo más pequeña: deja el pie libre al logotipo
     c0 = { x: .5, y: .5 };
@@ -92,7 +92,7 @@ function heroFrame() {
   const k = ease(range(p, .76, .9));
   const sr = stage.getBoundingClientRect(), rr = ringsPh.getBoundingClientRect();
   // encuadre final dentro de la carta Rings: el rubí centrado, con zoom de joyería
-  const sc = Math.max(rr.width / IW, rr.height / IH) * 1.8;
+  const sc = Math.max(rr.width / IW, rr.height / IH) * (tall ? 1.35 : 1.8);   // celular: menos zoom = más nitidez
   Object.assign(ringImg.style, { width: IW * sc + 'px', height: IH * sc + 'px',
     left: rr.width / 2 - RUBY.x * IW * sc + 'px', top: rr.height / 2 - RUBY.y * IH * sc + 'px' });
   if (k > 0) {
@@ -108,7 +108,7 @@ function heroFrame() {
   ringImg.style.visibility = landed ? 'visible' : 'hidden';
   if (!landed) deckReset();
   Object.assign(heroImg.style, { width: cam.w + 'px', height: cam.h + 'px', transform: `translate(${cam.left}px, ${cam.top}px)` });
-  heroImg.style.filter = `blur(${Math.sin(Math.PI * range(p, .3, .5)) * 3.5}px)`;
+  heroImg.style.filter = tall ? '' : `blur(${Math.sin(Math.PI * range(p, .3, .5)) * 3.5}px)`;   // en celular, sin desenfoque: se veía como foto borrosa
   const rx = cam.left + RUBY.x * cam.w, ry = cam.top + RUBY.y * cam.h;
 
   // 2. el título se desenfoca y se va

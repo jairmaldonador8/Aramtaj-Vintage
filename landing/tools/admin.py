@@ -3,8 +3,8 @@
 Uso (desde la carpeta landing/):
     python3 tools/admin.py          # abre http://localhost:5181/admin
 
-En local guarda directo en los archivos (index.html, shop.js, img/uploads/) y antes copia
-index.html y shop.js en tools/admin/.backup/<fecha>/. En Vercel, el mismo panel guarda en GitHub.
+En local guarda directo en los archivos (index.html, catalog.js, img/uploads/) y antes copia
+index.html y catalog.js en tools/admin/.backup/<fecha>/. En Vercel, el mismo panel guarda en GitHub.
 Solo escucha en 127.0.0.1.
 """
 import base64
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, 'api'))
 import _core as core  # noqa: E402
 
 INDEX = os.path.join(ROOT, 'index.html')
-SHOPJS = os.path.join(ROOT, 'shop.js')
+SHOPJS = os.path.join(ROOT, 'catalog.js')
 PAGES = os.path.join(ROOT, 'api', '_admin')
 BACKUPS = os.path.join(ROOT, 'tools', 'admin', '.backup')
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5181

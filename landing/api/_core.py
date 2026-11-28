@@ -1,5 +1,5 @@
 """Lógica común del admin de Aram Taj (la usan el servidor local tools/admin.py y las funciones de Vercel en api/).
-Trabaja sobre el TEXTO de index.html y shop.js; no lee ni escribe archivos."""
+Trabaja sobre el TEXTO de index.html y catalog.js; no lee ni escribe archivos."""
 import hashlib
 import hmac
 import html
@@ -212,7 +212,7 @@ def read_na(src, js):
         items.append({'img': img, 'cat': cat, 'en': html.unescape(sp.group(2)), 'es': html.unescape(sp.group(1)), 'den': '', 'des': '',
                       'alt': html.unescape(alt.group(1)) if alt else '', 'alt_es': html.unescape(alt_es.group(1)) if alt_es else ''})
     try:
-        for line in re.findall(r'^\s*(\{"cat".*?\}),\s*$', js, re.M):
+        for line in re.findall(r'^\s*(\{"(?:id|cat)".*?\}),\s*$', js, re.M):
             p = json.loads(line)
             for it in items:
                 if it['img'] == p.get('img'):
@@ -256,12 +256,14 @@ def write_shop_na(js, items):
     b = js.index('  // Catálogo real de Aram')
     lines = '  // New Arrivals (fotos editoriales; precio a consultar: price null). Se edita desde el admin.\n'
     for it in items:
-        lines += '  ' + json.dumps({'cat': it['cat'], 'img': it['img'], 'en': it['en'].replace('*', ''), 'es': (it['es'] or it['en']).replace('*', ''),
+        base = re.sub(r'\W+', '-', it['img'].split('/')[-1].rsplit('.', 1)[0])
+        nid = base if base.startswith('na-') else 'na-' + base
+        lines += '  ' + json.dumps({'id': nid, 'cat': it['cat'], 'img': it['img'], 'en': it['en'].replace('*', ''), 'es': (it['es'] or it['en']).replace('*', ''),
                                     'den': it.get('den', ''), 'des': it.get('des', '') or it.get('den', ''), 'price': None}, ensure_ascii=False) + ',\n'
     return js[:a] + lines + js[b:]
 
 
-# ---------- Catálogo (las piezas de cada categoría, en shop.js) ----------
+# ---------- Catálogo (las piezas de cada categoría, en catalog.js) ----------
 CAT_HEAD = '  // Catálogo real de Aram'
 
 
@@ -278,8 +280,7 @@ def read_catalog(js):
     for line in js[start:end].splitlines():
         line = line.strip().rstrip(',')
         if line.startswith('{'):
-            p = json.loads(line)
-            items.append({k: p.get(k) for k in ('id', 'cat', 'img', 'en', 'es', 'den', 'des', 'price')})
+            items.append(json.loads(line))  # todos los campos: los de la ficha (firma, medidas…) se conservan
     return items
 
 
@@ -301,9 +302,15 @@ def write_catalog(js, items):
         except ValueError:
             raise ValueError(f'Invalid price for "{it.get("en")}": {it.get("price")}')
         cat = it.get('cat') if it.get('cat') in CATS else 'necklaces'
-        lines += '  ' + json.dumps({'id': pid, 'cat': cat, 'img': it['img'], 'en': it['en'].strip(), 'es': (it.get('es') or it['en']).strip(),
-                                    'den': (it.get('den') or '').strip(), 'des': (it.get('des') or it.get('den') or '').strip(), 'price': price},
-                                   ensure_ascii=False) + ',\n'
+        rec = {'id': pid, 'cat': cat, 'img': it['img'], 'en': it['en'].strip(), 'es': (it.get('es') or it['en']).strip(),
+               'den': (it.get('den') or '').strip(), 'des': (it.get('des') or it.get('den') or '').strip(), 'price': price}
+        # conserva los datos de la ficha de la pieza (firma, década, medidas, fotos extra…)
+        for k, v in it.items():
+            if k not in rec and not k.startswith('_') and v not in (None, '', []):
+                rec[k] = v
+        if isinstance(rec.get('images'), list) and rec['images']:
+            rec['images'] = [rec['img']] + [x for x in rec['images'][1:] if x != rec['img']]
+        lines += '  ' + json.dumps(rec, ensure_ascii=False) + ',\n'
     return js[:a] + head + lines + js[end:]
 
 
@@ -336,7 +343,7 @@ def read_content(src, js):
 
 
 def apply_content(src, js, data):
-    """Aplica los cambios del panel al texto de index.html y shop.js; devuelve (index, shop_js)."""
+    """Aplica los cambios del panel al texto de index.html y catalog.js; devuelve (index, shop_js)."""
     f = find(src)
     edits = []  # (start, end, replacement)
     for fld in data.get('fields', []):
@@ -465,7 +472,7 @@ def upload_name(name):
 
 
 # ---------- GitHub (admin en línea) ----------
-# El admin en Vercel lee y guarda index.html / shop.js / fotos en la rama de GitHub; Vercel publica solo tras cada commit.
+# El admin en Vercel lee y guarda index.html / catalog.js / fotos en la rama de GitHub; Vercel publica solo tras cada commit.
 # Variables de entorno: GITHUB_TOKEN (permiso de escritura), GITHUB_REPO (dueño/repo), GITHUB_BRANCH, GITHUB_DIR (carpeta del sitio).
 import base64
 

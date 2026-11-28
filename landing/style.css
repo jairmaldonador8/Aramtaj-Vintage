@@ -789,3 +789,94 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* La barra de filtros también va a sangre, para que las fotos no se asomen por los lados */
 .cp-bar{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding-left:var(--pad);padding-right:var(--pad)}
 @media (max-width:800px){.cp-bar{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}}
+
+/* ---------- Tarjetas de la tienda: toda la tarjeta lleva a la ficha; "+" agrega a la bolsa ---------- */
+.cp-item{position:relative}
+.cp-link{display:block;color:inherit}
+.cp-link:focus-visible{outline:1px solid var(--gold-text);outline-offset:-4px}
+.page-shop .cp-item .add{top:12px;right:12px;bottom:auto}
+.cp-item:hover .cp-item__cap h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ---------- Ficha de pieza (piece.html) ---------- */
+.pc{padding:0 var(--pad) 10vh}
+.pc-crumbs{display:flex;gap:10px;padding:26px 0 22px;color:var(--mute)}
+.pc-crumbs a:hover{color:var(--ink)}
+.pc-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:clamp(28px,5vw,80px);align-items:start}
+.pc-gallery{position:relative;margin-left:calc(-1 * var(--pad))}
+.pc-slides{display:grid;gap:2px}
+.pc-slide{margin:0;background:#ebe5dd}
+.pc-slide img{display:block;width:100%;height:auto;max-height:92vh;object-fit:cover}
+.pc-dots{display:none}
+.pc-info{align-self:stretch}
+.pc-sticky{position:sticky;top:calc(54*var(--u) + 36px);padding-top:8px}
+.pc-sig{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold-text)}
+.pc-name{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,52px);line-height:1.04;letter-spacing:-.01em;margin-top:12px;text-wrap:balance}
+.pc-price{margin-top:14px;font-size:17px}
+.pc-actions{display:grid;gap:10px;margin-top:28px}
+.pc-actions .pill{justify-content:space-between;padding:10px 10px 10px 22px;font-size:11px}
+.pc-actions .pill i{width:30px;height:30px}
+.pc-add.done{background:var(--ink);color:var(--bg)}
+.pc-add.done i{background:var(--bg);color:var(--ink)}
+.pc-wa{background:var(--ink);color:var(--bg)}
+.pc-wa i{background:var(--bg);color:var(--ink)}
+.pc-wa i svg{width:15px;height:15px;fill:currentColor}
+.pc-wa:hover{background:#2c2925}
+.pc-note{margin-top:14px;font-size:12.5px;line-height:1.55;color:var(--mute)}
+.pc-desc{margin-top:30px;font-size:15.5px;line-height:1.7;color:#3d3a35;max-width:34em}
+.pc-specs{margin:26px 0 0;border-top:1px solid var(--line)}
+.pc-specs div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pc-specs dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mute);padding-top:2px}
+.pc-specs dd{margin:0;font-size:14.5px;line-height:1.5}
+.pc-more{margin-top:12vh}
+.pc-more__title{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,44px);margin-bottom:28px}
+.pc-more__title em{font-style:italic;color:#5b4a35}
+.pc-grid{padding-bottom:0}
+@media (min-width:1200px){.pc-grid{grid-template-columns:repeat(4,1fr)}}
+.pc-missing{display:grid;justify-items:start;gap:18px;padding:12vh 0}
+@media (max-width:900px){
+  .pc-main{grid-template-columns:1fr;gap:26px}
+  .pc-gallery{margin:0 -20px}
+  .pc-slides{grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
+  .pc-slides::-webkit-scrollbar{display:none}
+  .pc-slide{scroll-snap-align:start}
+  .pc-slide img{aspect-ratio:4/5;max-height:none}
+  .pc-dots{display:flex;justify-content:center;gap:8px;position:absolute;left:0;right:0;bottom:14px}
+  .pc-dots button{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);border:0;padding:0}
+  .pc-dots button[aria-current]{background:#fff}
+  .pc-sticky{position:static}
+  .pc{padding:0 20px 8vh}
+  .pc-crumbs{padding:18px 0 14px}
+  .pc-specs div{grid-template-columns:110px 1fr}
+}
+.pc [hidden],.pc-missing[hidden]{display:none!important}
+
+/* ---------- Menos ruido: una sola voz tipográfica y menos efectos compitiendo ---------- */
+.hero__hint{display:none}
+.na-marquee{display:none}
+.about__text{font-family:var(--serif);letter-spacing:-.012em;line-height:1.02}
+/* La frase del banner se lee completa (sin aparecer palabra por palabra con desenfoque) */
+.about__text .w{filter:none;opacity:1;transform:none;transition:none}
+.stat{filter:none}
+
+/* ---------- Responsive: etiquetas legibles en cualquier ancho (mín. 10.5–11px), sin crecer de más en pantallas enormes ---------- */
+.tag,.pill,.car__hint{font-size:10.5px}
+.nav__r .tag,.lang{font-size:clamp(10.5px,calc(8.5*var(--u)),12px)}
+.hero__caption .tag,.trio__head .tag,.toc small,.cat__cap span{font-size:clamp(10.5px,calc(8*var(--u)),12px)}
+.add{font-size:10px}
+@media (min-width:1800px){
+  /* en monitores muy grandes el contenido no se estira sin fin */
+  .hero__caption strong{font-size:min(calc(29*var(--u)),48px)}
+  .toc button{font-size:min(calc(22*var(--u)),34px)}
+}
+.cat__cap small,.toc small{font-size:clamp(10.5px,calc(8*var(--u)),12px)}
+.cp-filters button sup{font-size:10px}
+.pc-grid{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
+@media (max-width:900px){.pc-grid{margin-left:-20px;margin-right:-20px}}
+.hero__caption small{font-size:clamp(10.5px,calc(8*var(--u)),13px)}
+.hero__meta{font-size:clamp(10.5px,calc(9.5*var(--u)),16px)}
+.hero__meta span{font-size:inherit}
+@media (min-width:1800px){
+  .nav__r .tag,.lang{font-size:calc(6.8*var(--u))}
+  .tag,.pill{font-size:12.5px}
+  .hero__lede{font-size:clamp(24px,1.25vw,34px)}
+}

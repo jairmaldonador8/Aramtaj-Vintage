@@ -36,14 +36,6 @@ const deck = document.querySelector('.deck');
 const toc = document.querySelector('.toc');
 const ringsCard = document.querySelector('.cat--rings');
 const ringImg = document.querySelector('.ring-img');
-// Foto de la mano en 4K (4000 px, mismos colores): se carga después de abrir la página y reemplaza a la de 2000 px
-// para que el zoom al anillo se vea nítido en pantallas retina, sin hacer más lenta la portada.
-addEventListener('load', () => {
-  const hi = new Image();
-  hi.decoding = 'async';
-  hi.onload = () => { (hi.decode ? hi.decode() : Promise.resolve()).catch(() => {}).then(() => { heroImg.src = hi.src; if (ringImg) ringImg.src = hi.src; }); };
-  hi.src = 'img/manos-4k.jpg';
-}, { once: true });
 let deckReset = () => {};
 const car = document.querySelector('.car');
 const bar = document.querySelector('.car__bar');

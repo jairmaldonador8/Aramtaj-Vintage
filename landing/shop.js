@@ -96,8 +96,9 @@ const filtersEl = document.querySelector('.cp-filters');
 const gridEl = document.querySelector('.cp-grid');
 const countEl = document.querySelector('.cp-count');
 const titleEl = document.getElementById('cp-title');
-const bagN = document.querySelector('.bag-n');
-const bag = new Set();
+// La bolsa vive en bag.js (compartida por todas las páginas y guardada en el navegador)
+const bag = window.AramBag;
+const keyOf = p => p.id || p.img + p.en;
 let lang = 'en';
 let current = new URLSearchParams(location.search).get('c') || 'all';
 if (!CATS.some(c => c.id === current)) current = 'all';
@@ -125,7 +126,7 @@ function renderGrid() {
     return;
   }
   gridEl.innerHTML = list.map((p, i) => {
-    const key = p.img + p.en, done = bag.has(key);
+    const key = keyOf(p), done = bag.has(key);
     return `
     <article class="cp-item" style="--d:${i * 70}ms">
       <div class="ph"><img src="${p.img}" alt="${p[lang]}" loading="lazy">
@@ -154,12 +155,18 @@ gridEl.addEventListener('click', e => {
   const b = e.target.closest('.add');
   if (!b) return;
   const k = b.dataset.k;
-  bag.has(k) ? bag.delete(k) : bag.add(k);
-  const done = bag.has(k);
+  const p = PRODUCTS.find(x => keyOf(x) === k);
+  if (!p) return;
+  const done = bag.toggle({ id: k, img: p.img, en: p.en, es: p.es, price: p.price, cat: p.cat });
   b.classList.toggle('done', done);
   b.innerHTML = `${done ? T[lang].added : T[lang].add} <i>${done ? '✓' : '+'}</i>`;
-  bagN.textContent = bag.size ? ` · ${bag.size}` : '';
+  if (done) { const btn = document.querySelector('.bag-btn'); btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump'); }
 });
+// Si se quita una pieza desde el panel de la bolsa, la tarjeta vuelve a "Add"
+bag.subscribe(() => gridEl.querySelectorAll('.add').forEach(b => {
+  const done = bag.has(b.dataset.k);
+  if (b.classList.contains('done') !== done) { b.classList.toggle('done', done); b.innerHTML = `${done ? T[lang].added : T[lang].add} <i>${done ? '✓' : '+'}</i>`; }
+}));
 
 /* idioma: mismo sistema que la portada (data-es), comparte la elección guardada */
 function applyLang(l) {

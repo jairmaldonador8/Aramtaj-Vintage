@@ -1,0 +1,127 @@
+/* Bolsa: panel lateral con las piezas elegidas, compartido por todas las páginas.
+   Se guarda en el navegador (localStorage) para que no se pierda al cambiar de página.
+   No hay checkout todavía: el botón final arma un mensaje de WhatsApp con la lista. */
+(() => {
+  const KEY = 'at_bag';
+  const WA = 'https://wa.me/'; // TODO: agregar el número de Aram (formato internacional, sin + ni espacios)
+  const listeners = new Set();
+
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  let items = read();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} listeners.forEach(fn => fn(items)); };
+
+  const Bag = {
+    items: () => items.slice(),
+    has: id => items.some(i => i.id === id),
+    add(item) { if (!Bag.has(item.id)) { items.push(item); save(); } },
+    remove(id) { items = items.filter(i => i.id !== id); save(); },
+    toggle(item) { Bag.has(item.id) ? Bag.remove(item.id) : Bag.add(item); return Bag.has(item.id); },
+    clear() { items = []; save(); },
+    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    open: () => open(),
+  };
+  window.AramBag = Bag;
+  // Otra pestaña cambió la bolsa
+  addEventListener('storage', e => { if (e.key === KEY) { items = read(); listeners.forEach(fn => fn(items)); } });
+
+  const es = () => document.documentElement.lang === 'es';
+  const T = () => es()
+    ? { title: 'Tu <em>bolsa</em>', empty: 'Tu bolsa está vacía', emptySub: 'Cada pieza es única: agrégala antes de que se vaya.', shop: 'Ver la colección', remove: 'Quitar',
+        onReq: 'Precio a consultar', subtotal: 'Subtotal', plusReq: n => ` + ${n} a consultar`, note: 'Por ahora no hay pago en línea: confirmamos disponibilidad y envío por WhatsApp.',
+        cta: 'Pedir por WhatsApp', clear: 'Vaciar bolsa', close: 'Cerrar bolsa', pieces: n => `${n} ${n === 1 ? 'pieza' : 'piezas'}`,
+        msg: list => `Hola Aram, me interesan estas piezas:\n\n${list}\n\n¿Siguen disponibles? ¿Cuánto sería el envío?` }
+    : { title: 'Your <em>bag</em>', empty: 'Your bag is empty', emptySub: 'Every piece is one of one — add it before it’s gone.', shop: 'Shop the collection', remove: 'Remove',
+        onReq: 'Price on request', subtotal: 'Subtotal', plusReq: n => ` + ${n} on request`, note: 'No online checkout yet: we confirm availability and shipping on WhatsApp.',
+        cta: 'Request on WhatsApp', clear: 'Clear bag', close: 'Close bag', pieces: n => `${n} ${n === 1 ? 'piece' : 'pieces'}`,
+        msg: list => `Hi Aram, I'd love these pieces:\n\n${list}\n\nAre they still available? How much would shipping be?` };
+  const name = i => (es() ? i.es : i.en) || i.en;
+  const money = n => 'US$ ' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+  // ---------- Panel ----------
+  const root = document.createElement('div');
+  root.className = 'bag';
+  root.id = 'bag-drawer';
+  root.hidden = true;
+  root.innerHTML = `<div class="bag__scrim" data-bag-close></div>
+    <aside class="bag__panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+      <header class="bag__top"><h2 id="bag-title" class="bag__title"></h2><span class="bag__count tag"></span>
+        <button class="menu__close bag__x" data-bag-close><i></i><i></i></button></header>
+      <div class="bag__body"></div>
+      <footer class="bag__foot"></footer>
+    </aside>`;
+  document.body.appendChild(root);
+  const panel = root.querySelector('.bag__panel'), body = root.querySelector('.bag__body'), foot = root.querySelector('.bag__foot');
+
+  function render() {
+    const t = T();
+    root.querySelector('.bag__title').innerHTML = t.title;
+    root.querySelector('.bag__count').textContent = items.length ? t.pieces(items.length) : '';
+    root.querySelector('.bag__x').setAttribute('aria-label', t.close);
+    if (!items.length) {
+      body.innerHTML = `<div class="bag__empty"><img src="img/aramtaj-isotipo.svg" alt=""><p class="bag__emptyt">${t.empty}</p><p>${t.emptySub}</p>
+        <a class="pill pill--dark" href="shop.html">${t.shop} <i>+</i></a></div>`;
+      foot.innerHTML = '';
+      return;
+    }
+    body.innerHTML = `<ul class="bag__list">${items.map(i => `
+      <li class="bag__item">
+        <img src="${i.img}" alt="" loading="lazy">
+        <div><p class="bag__name">${name(i)}</p><p class="bag__price">${i.price ? money(i.price) : t.onReq}</p></div>
+        <button class="bag__rm" data-rm="${encodeURIComponent(i.id)}" aria-label="${t.remove}: ${name(i)}"><i></i><i></i></button>
+      </li>`).join('')}</ul>`;
+    const priced = items.filter(i => i.price), req = items.length - priced.length;
+    const sum = priced.reduce((a, i) => a + Number(i.price), 0);
+    const list = items.map(i => `• ${i.en}${i.price ? ` — ${money(i.price)}` : ''}`).join('\n');
+    foot.innerHTML = `<p class="bag__sub"><span>${t.subtotal}</span><b>${priced.length ? money(sum) : '—'}${req && priced.length ? `<small>${t.plusReq(req)}</small>` : (req ? `<small>${t.onReq}</small>` : '')}</b></p>
+      <p class="bag__note">${t.note}</p>
+      <a class="pill pill--dark bag__cta" href="${WA}?text=${encodeURIComponent(t.msg(list))}" target="_blank" rel="noopener">${t.cta} <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Z"/></svg></i></a>
+      <button class="bag__clear">${t.clear}</button>`;
+  }
+
+  // Contador en el header de todas las páginas: "[ Bag · 2 ]"
+  function badge() {
+    document.querySelectorAll('.bag-n').forEach(el => { el.textContent = items.length ? ` · ${items.length}` : ''; });
+  }
+  Bag.subscribe(() => { badge(); if (!root.hidden) render(); });
+  badge();
+
+  // ---------- Abrir / cerrar ----------
+  let last = null;
+  function open() {
+    last = document.activeElement;
+    render();
+    root.hidden = false;
+    requestAnimationFrame(() => root.classList.add('is-open'));
+    document.documentElement.classList.add('menu-open');
+    document.querySelectorAll('.bag-btn').forEach(b => b.setAttribute('aria-expanded', 'true'));
+    root.querySelector('.bag__x').focus({ preventScroll: true });
+  }
+  function close() {
+    if (root.hidden) return;
+    root.classList.remove('is-open');
+    document.documentElement.classList.remove('menu-open');
+    document.querySelectorAll('.bag-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    const done = () => { root.hidden = true; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) done();
+    else panel.addEventListener('transitionend', done, { once: true });
+    if (last) last.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('.bag-btn').forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(); }));
+  root.addEventListener('click', e => {
+    if (e.target.closest('[data-bag-close]')) return close();
+    const rm = e.target.closest('[data-rm]');
+    if (rm) return Bag.remove(decodeURIComponent(rm.dataset.rm));
+    if (e.target.closest('.bag__clear')) return Bag.clear();
+  });
+  document.addEventListener('keydown', e => {
+    if (root.hidden) return;
+    if (e.key === 'Escape') return close();
+    if (e.key !== 'Tab') return;
+    const f = [...panel.querySelectorAll('a[href], button')].filter(el => el.offsetParent);
+    const first = f[0], lastEl = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+    else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+  });
+  // El idioma cambió: volver a dibujar
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(() => { if (!root.hidden) render(); }, 0)));
+})();

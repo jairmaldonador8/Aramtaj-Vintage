@@ -182,10 +182,12 @@ function parallaxFrame() {
   });
   const tr = tex.parentElement.getBoundingClientRect();
   tex.style.transform = `translateY(${-range(innerHeight - tr.top, 0, innerHeight + tr.height) * 7}%)`;
-  const wr = wsImg.getBoundingClientRect();
-  const wp = range(innerHeight - wr.top, 0, innerHeight * .9);
-  wsImg.style.setProperty('--wi', `${(1 - ease(wp)) * 10}%`);
-  wsImg.firstElementChild.style.transform = `translateY(${-wp * 12}%)`;
+  if (wsImg) {
+    const wr = wsImg.getBoundingClientRect();
+    const wp = range(innerHeight - wr.top, 0, innerHeight * .9);
+    wsImg.style.setProperty('--wi', `${(1 - ease(wp)) * 10}%`);
+    wsImg.firstElementChild.style.transform = `translateY(${-wp * 12}%)`;
+  }
 }
 
 
@@ -338,7 +340,7 @@ const io = new IntersectionObserver(entries => {
     io.unobserve(e.target);
   });
 }, { threshold: .2 });
-document.querySelectorAll('.reveal, .stat, .about, .facts, .wordmark').forEach(el => io.observe(el));
+document.querySelectorAll('.reveal, .stat, .about, .facts, .wordmark, .why__img').forEach(el => io.observe(el));
 
 /* botón Agregar */
 document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {

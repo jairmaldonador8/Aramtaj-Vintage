@@ -1,0 +1,56 @@
+/* Menú lateral: se abre con las 3 líneas junto al isotipo (mismo archivo en todas las páginas). */
+(() => {
+  const menu = document.getElementById('site-menu');
+  const burger = document.querySelector('.burger');
+  if (!menu || !burger) return;
+  const panel = menu.querySelector('.menu__panel');
+  let lastFocus = null;
+
+  function open() {
+    lastFocus = document.activeElement;
+    menu.hidden = false;
+    requestAnimationFrame(() => menu.classList.add('is-open'));
+    burger.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('menu-open');
+    const first = panel.querySelector('.menu__body a');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (menu.hidden) return;
+    menu.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('menu-open');
+    const done = () => { menu.hidden = true; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) done();
+    else panel.addEventListener('transitionend', done, { once: true });
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+
+  burger.addEventListener('click', () => (menu.hidden ? open() : close()));
+  menu.querySelectorAll('[data-menu-close]').forEach(el => el.addEventListener('click', close));
+  // Un enlace a una sección de esta misma página: cerrar y dejar que el navegador haga el scroll.
+  menu.querySelectorAll('.menu__body a').forEach(a => a.addEventListener('click', close));
+
+  document.addEventListener('keydown', e => {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    // Mantener el foco dentro del panel mientras está abierto.
+    const f = [...panel.querySelectorAll('a[href], button')].filter(el => el.offsetParent);
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+})();
+
+/* Isotipo del footer: se firma la primera vez que entra en pantalla. */
+(() => {
+  const mark = document.querySelector('.wordmark');
+  if (!mark) return;
+  if (!('IntersectionObserver' in window)) { mark.classList.add('is-signed'); return; }
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { mark.classList.add('is-signed'); io.disconnect(); }
+  }, { threshold: 0.45 });
+  io.observe(mark);
+})();

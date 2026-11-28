@@ -254,12 +254,30 @@ def write_na(src, items):
 def write_shop_na(js, items):
     a = js.index('  // New Arrivals')
     b = js.index('  // Catálogo real de Aram')
+    # Fotos del carrusel que ya son parte de una pieza del catálogo: no se duplican en la tienda
+    used = set()
+    for p in read_catalog(js):
+        used.add(p.get('img'))
+        used.update(p.get('images') or [])
+        used.update(p.get('na_imgs') or [])  # foto del carrusel que es la misma pieza (otro archivo)
+    prev = {}
+    for line in js[a:b].splitlines():
+        line = line.strip().rstrip(',')
+        if line.startswith('{'):
+            p = json.loads(line)
+            prev[p.get('id')] = p
     lines = '  // New Arrivals (fotos editoriales; precio a consultar: price null). Se edita desde el admin.\n'
     for it in items:
+        if it['img'] in used:
+            continue
         base = re.sub(r'\W+', '-', it['img'].split('/')[-1].rsplit('.', 1)[0])
         nid = base if base.startswith('na-') else 'na-' + base
-        lines += '  ' + json.dumps({'id': nid, 'cat': it['cat'], 'img': it['img'], 'en': it['en'].replace('*', ''), 'es': (it['es'] or it['en']).replace('*', ''),
-                                    'den': it.get('den', ''), 'des': it.get('des', '') or it.get('den', ''), 'price': None}, ensure_ascii=False) + ',\n'
+        rec = {'id': nid, 'cat': it['cat'], 'img': it['img'], 'en': it['en'].replace('*', ''), 'es': (it['es'] or it['en']).replace('*', ''),
+               'den': it.get('den', ''), 'des': it.get('des', '') or it.get('den', ''), 'price': None}
+        for k, v in prev.get(nid, {}).items():  # conserva fotos extra y datos de la ficha
+            if k not in rec:
+                rec[k] = v
+        lines += '  ' + json.dumps(rec, ensure_ascii=False) + ',\n'
     return js[:a] + lines + js[b:]
 
 

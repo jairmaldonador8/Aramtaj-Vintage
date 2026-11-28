@@ -590,6 +590,8 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 }
 #logout{white-space:nowrap}
 @media (max-width:700px){.hist-btn{width:38px;height:38px;padding:0;justify-content:center;font-size:0;gap:0}.hist-btn svg{width:17px;height:17px}}
+.rc-cats{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;row-gap:2px}
+.rc-cats{column-gap:16px}
 </style>
 </head>
 <body>
@@ -1415,7 +1417,7 @@ function renderAccounts(p) {
         <p class="rc-line"><span>In the collection</span><i></i><b>${stock.length} pieces</b></p>
         <p class="rc-line"><span>Value on display</span><i></i><b>${money(stockValue)}</b></p>
         ${onReq ? `<p class="rc-line"><span>Price on request</span><i></i><b>${onReq}</b></p>` : ''}
-        <p class="rc-cats">${byCat.map(([c, n]) => `<span>${CAT_ES[c]} <b>${n}</b></span>`).join('<i>·</i>')}</p>
+        <p class="rc-cats">${byCat.map(([c, n]) => `<span>${CAT_ES[c]} <b>${n}</b></span>`).join('')}</p>
       </div>
       <footer class="rc-foot"><p>Every piece, one of one.</p><span>aramtajvintage.com</span></footer>
     </article></div>

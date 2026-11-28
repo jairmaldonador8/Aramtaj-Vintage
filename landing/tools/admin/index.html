@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · Aram Taj</title>
+<link rel="icon" href="/img/aramtaj-isotipo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ef;--paper:#fbf9f6;--ink:#1b1916;--mute:#6f6a63;--line:#e2ddd5;--gold:#a88a5a;--gold-text:#86693c;--ok:#3f6b46;--err:#9b2c2c;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+::selection{background:#e8dcc6}
+.app{display:grid;grid-template-columns:minmax(460px,680px) 1fr;height:100vh}
+.side{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
+.top{display:flex;align-items:center;gap:14px;padding:18px 24px;border-bottom:1px solid var(--line)}
+.top img{height:30px}
+.top h1{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1}
+.top h1 em{color:#5b4a35}
+.top .where{margin-left:auto;margin-right:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tabs{display:flex;gap:4px;padding:12px 20px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;padding:8px 14px;border-radius:99px;border:1px solid transparent;font-family:var(--serif);font-size:18px;color:var(--mute)}
+.tabs button[aria-selected="true"]{color:var(--ink);font-style:italic;border-color:rgba(168,138,90,.55);background:var(--paper)}
+.scroll{flex:1;overflow-y:auto;padding:8px 24px 120px}
+.hint{font-size:12.5px;color:var(--mute);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0 6px}
+.hint code{font-family:var(--sans);background:#efe9e0;border-radius:4px;padding:0 4px}
+.field{padding:18px 0;border-bottom:1px solid var(--line)}
+.field>label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold-text);margin-bottom:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lang{position:relative}
+.lang.auto textarea,.lang.auto input{background:#fbf8f1}
+.lang.auto span::after{content:' · auto';color:var(--gold-text)}
+.lang span{position:absolute;top:8px;right:10px;font-size:10px;letter-spacing:.14em;font-weight:600;color:var(--mute);pointer-events:none}
+textarea,input[type=text],select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 34px 9px 12px;resize:none;min-height:40px;line-height:1.45;transition:border-color .2s;overflow:hidden}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--gold)}
+textarea.changed,input.changed,select.changed{border-color:var(--gold);background:#fffdf8}
+.na{display:grid;gap:14px;margin-top:14px}
+.item{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.thumb{position:relative;width:120px;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#ebe5dd}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;inset:auto 6px 6px 6px;padding:6px 0;border-radius:99px;background:rgba(27,25,22,.82);color:#fff;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.item .body{display:grid;gap:8px;align-content:start}
+.row{display:flex;align-items:center;gap:8px}
+.num{font-family:var(--serif);font-style:italic;color:var(--gold-text);font-size:18px;margin-right:auto}
+.icon{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:#fff;transition:border-color .2s}
+.icon:hover{border-color:var(--ink)}
+.icon:disabled{opacity:.35;cursor:default}
+.icon svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.icon.del:hover{border-color:var(--err);color:var(--err)}
+.add{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border:1px dashed #cfc6b8;border-radius:14px;color:var(--mute);font-weight:500}
+.add:hover{border-color:var(--ink);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips button{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-family:var(--serif);font-size:18px;color:var(--mute)}
+.chips button sup{font-family:var(--sans);font-size:10px;margin-left:3px;color:var(--gold-text)}
+.chips button[aria-pressed="true"]{color:var(--ink);font-style:italic;border-color:rgba(168,138,90,.55);background:var(--paper)}
+.price{position:relative}
+.price input{padding-left:44px}
+.price b{position:absolute;left:12px;top:10px;font-size:12px;font-weight:600;color:var(--mute)}
+.cat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
+.imgcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px}
+.imgcard .thumb{width:100%;aspect-ratio:3/4}
+.imgcard p{margin-top:8px;font-family:var(--serif);font-size:20px}
+.bar{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid var(--line);background:rgba(246,243,239,.94);backdrop-filter:blur(8px)}
+.status{font-size:12.5px;color:var(--mute);margin-right:auto}
+.status.ok{color:var(--ok)}.status.err{color:var(--err)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:7px 7px 7px 18px;border:1px solid var(--ink);border-radius:99px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:background .3s,color .3s}
+.btn i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:hover i{background:var(--bg);color:var(--ink)}
+.btn.ghost{border-color:var(--line);padding:9px 16px}
+.btn:disabled{opacity:.4;cursor:default;background:none;color:var(--ink)}
+.preview{display:flex;flex-direction:column;min-width:0;background:#e9e4dc}
+.ptop{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+.ptop span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-right:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.seg button{padding:6px 14px;font-size:12px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.frame{flex:1;display:grid;place-items:center;padding:18px;min-height:0}
+iframe{width:100%;height:100%;border:0;border-radius:12px;background:#fff;box-shadow:0 12px 40px rgba(27,25,22,.12);transition:width .4s}
+.frame.mobile iframe{width:390px;max-height:844px}
+@media (max-width:1000px){.app{grid-template-columns:1fr}.preview{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="side">
+    <header class="top">
+      <img src="/img/aramtaj-isotipo.svg" alt="">
+      <h1>Admin <em>Aram Taj</em></h1>
+      <span class="where">Local · landing</span>
+      <button class="btn ghost" id="logout">Sign out</button>
+    </header>
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <div class="scroll" id="panel"></div>
+    <div class="bar">
+      <span class="status" id="status" role="status">Loading…</span>
+      <button class="btn ghost" id="discard" disabled>Discard</button>
+      <button class="btn" id="save" disabled>Save changes <i>✓</i></button>
+    </div>
+  </section>
+  <section class="preview">
+    <div class="ptop">
+      <span>Preview</span>
+      <div class="seg" role="group" aria-label="Size">
+        <button aria-pressed="true" data-v="desk">Desktop</button>
+        <button aria-pressed="false" data-v="mobile">Mobile</button>
+      </div>
+      <button class="btn ghost" id="reload">Reload</button>
+    </div>
+    <div class="frame" id="frame"><iframe id="pv" src="/index.html" title="Site preview"></iframe></div>
+  </section>
+</div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,.heic" hidden>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CAT_ES = { rings: 'Rings', necklaces: 'Necklaces', earrings: 'Earrings', bracelets: 'Bracelets', brooches: 'Brooches', home: 'Home' };
+let data = null, original = '', tab = null, dirty = false;
+
+const status = (msg, kind = '') => { const s = $('#status'); s.textContent = msg; s.className = 'status ' + kind; };
+function markDirty() {
+  dirty = JSON.stringify(data) !== original;
+  $('#save').disabled = !dirty; $('#discard').disabled = !dirty;
+  status(dirty ? 'Unsaved changes' : 'All saved', dirty ? '' : 'ok');
+}
+
+async function load() {
+  const r = await fetch('/api/content');
+  if (r.status === 401) { location.replace('/admin'); return; }
+  data = await r.json();
+  if (data.error) { status(data.error, 'err'); return; }
+  original = JSON.stringify(data);
+  const sections = [...new Set(data.fields.map(f => f.section))];
+  // En el orden de la página: portada → categorías → piezas → banner → New Arrivals → About me → Why
+  const ORDER = ['Hero', 'Category photos', 'Pieces by category', 'Banner "Some pieces…"', 'New Arrivals', 'New Arrivals · photos', 'About me', 'Why Aram Taj'];
+  const tabs = [...ORDER.filter(t => t.includes('ategor') || t === 'New Arrivals · photos' || sections.includes(t)), ...sections.filter(t => !ORDER.includes(t))];
+  $('#tabs').innerHTML = tabs.map(t => `<button role="tab" aria-selected="false" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => show(b.dataset.t));
+  show(tab && tabs.includes(tab) ? tab : tabs[0]);
+  markDirty();
+}
+
+// ---------- Traducción automática EN → ES ----------
+// Al escribir en inglés se llena el español. Si alguien edita el español a mano, ese campo ya no se sobrescribe.
+const manualEs = new Set();            // campos de texto: key
+const manualItem = new WeakMap();      // piezas: objeto -> Set('es'|'des')
+const timers = new Map();
+async function translateText(text) {
+  const r = await fetch('/api/translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || 'Translation failed');
+  return j.es;
+}
+function autoTranslate(id, text, apply) {
+  clearTimeout(timers.get(id));
+  timers.set(id, setTimeout(async () => {
+    if (!text.trim()) return apply('');
+    status('Translating to Spanish…');
+    try { apply(await translateText(text)); markDirty(); }
+    catch (err) { status('Could not translate automatically — type the Spanish by hand (' + err.message + ')', 'err'); }
+  }, 800));
+}
+function isManual(obj, f) { return manualItem.get(obj)?.has(f); }
+function setManual(obj, f) { if (!manualItem.has(obj)) manualItem.set(obj, new Set()); manualItem.get(obj).add(f); }
+// Enlaza los campos EN/ES de una pieza (New Arrivals o catálogo)
+function wireItem(el, it) {
+  [['en', 'es'], ['den', 'des']].forEach(([en, es]) => {
+    const inEn = el.querySelector(`[data-f="${en}"]`), inEs = el.querySelector(`[data-f="${es}"]`);
+    if (!inEn || !inEs) return;
+    inEs.addEventListener('input', () => { setManual(it, es); inEs.parentElement.classList.remove('auto'); });
+    inEn.addEventListener('input', () => {
+      if (isManual(it, es)) return;
+      autoTranslate(`${es}:${data.catalog.indexOf(it)}:${data.na.indexOf(it)}`, inEn.value, v => {
+        it[es] = v;
+        if (document.body.contains(inEs)) { inEs.value = v; inEs.classList.add('changed'); inEs.parentElement.classList.add('auto'); }
+      });
+    });
+  });
+}
+
+function show(t) {
+  tab = t;
+  $('#tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === t)));
+  const p = $('#panel');
+  if (t === 'Pieces by category') return renderCatalog(p);
+  if (t === 'New Arrivals · photos') return renderNA(p);
+  if (t === 'Category photos') return renderImgs(p);
+  const fields = data.fields.filter(f => f.section === t);
+  p.innerHTML = `<p class="hint">Type <code>*word*</code> to set it in italics and press Enter for a line break. Write in English on the left — the Spanish fills itself in. Edit the Spanish by hand and it stays as you wrote it.</p>` +
+    fields.map(f => `
+      <div class="field">
+        <label>${esc(f.label)}</label>
+        <div class="pair">
+          <div class="lang"><textarea rows="${rows(f.en)}" data-k="${f.key}" data-l="en">${esc(f.en)}</textarea><span>EN</span></div>
+          <div class="lang"><textarea rows="${rows(f.es)}" data-k="${f.key}" data-l="es">${esc(f.es)}</textarea><span>ES</span></div>
+        </div>
+      </div>`).join('');
+  p.querySelectorAll('textarea').forEach(ta => {
+    grow(ta);
+    ta.addEventListener('input', () => {
+      const f = data.fields.find(x => x.key === ta.dataset.k);
+      f[ta.dataset.l] = ta.value; ta.classList.add('changed'); grow(ta); markDirty();
+      if (ta.dataset.l === 'es') { manualEs.add(f.key); ta.parentElement.classList.remove('auto'); return; }
+      if (manualEs.has(f.key)) return;
+      autoTranslate('f:' + f.key, ta.value, v => {
+        f.es = v;
+        const es = p.querySelector(`textarea[data-k="${f.key}"][data-l="es"]`);
+        if (es) { es.value = v; es.classList.add('changed'); es.parentElement.classList.add('auto'); grow(es); }
+      });
+    });
+  });
+  focusPreview(t);
+}
+const grow = ta => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; };
+const rows = v => Math.min(6, Math.max(1, Math.ceil(String(v).length / 34) + (String(v).match(/\n/g) || []).length));
+
+function renderNA(p) {
+  const items = data.na;
+  p.innerHTML = `<p class="hint">The New Arrivals carousel. Change the photo, the name, the category it links to and the order. The short description appears in the shop.</p>
+    <div class="na">${items.map((it, i) => `
+      <div class="item" data-i="${i}">
+        <div class="thumb"><img src="/${esc(it.img)}" alt=""><button data-act="photo">Change photo</button></div>
+        <div class="body">
+          <div class="row"><span class="num">${String(i + 1).padStart(2, '0')}</span>
+            <button class="icon" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Move up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+            <button class="icon" data-act="down" ${i === items.length - 1 ? 'disabled' : ''} aria-label="Move down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="icon del" data-act="del" aria-label="Remove"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <div class="pair">
+            <div class="lang"><input type="text" data-f="en" value="${esc(it.en)}" placeholder="Name"><span>EN</span></div>
+            <div class="lang"><input type="text" data-f="es" value="${esc(it.es)}" placeholder="Name"><span>ES</span></div>
+          </div>
+          <div class="pair">
+            <div class="lang"><input type="text" data-f="den" value="${esc(it.den)}" placeholder="Short description"><span>EN</span></div>
+            <div class="lang"><input type="text" data-f="des" value="${esc(it.des)}" placeholder="Short description"><span>ES</span></div>
+          </div>
+          <select data-f="cat" aria-label="Category">${data.cats.map(c => `<option value="${c}" ${c === it.cat ? 'selected' : ''}>${CAT_ES[c] || c}</option>`).join('')}</select>
+        </div>
+      </div>`).join('')}
+      <button class="add" id="addNA">＋ Add a piece (upload a photo)</button>
+    </div>`;
+  p.querySelectorAll('.item').forEach(el => {
+    const i = +el.dataset.i, it = items[i];
+    el.querySelectorAll('[data-f]').forEach(inp => inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', () => { it[inp.dataset.f] = inp.value; inp.classList.add('changed'); markDirty(); }));
+    wireItem(el, it);
+    el.querySelector('[data-act="photo"]').onclick = () => pick(path => { it.img = path; renderNA(p); markDirty(); });
+    el.querySelector('[data-act="up"]').onclick = () => { [items[i - 1], items[i]] = [items[i], items[i - 1]]; renderNA(p); markDirty(); };
+    el.querySelector('[data-act="down"]').onclick = () => { [items[i + 1], items[i]] = [items[i], items[i + 1]]; renderNA(p); markDirty(); };
+    el.querySelector('[data-act="del"]').onclick = () => {
+      if (items.length === 1) return status('New Arrivals needs at least one piece', 'err');
+      if (confirm(`Remove "${it.en}" from New Arrivals?`)) { items.splice(i, 1); renderNA(p); markDirty(); }
+    };
+  });
+  $('#addNA').onclick = () => pick(path => { items.push({ img: path, cat: 'necklaces', en: '', es: '', den: '', des: '' }); renderNA(p); markDirty(); p.scrollTop = p.scrollHeight; });
+  focusPreview('New Arrivals');
+}
+
+let curCat = 'rings';
+function renderCatalog(p) {
+  const all = data.catalog;
+  const count = c => all.filter(x => x.cat === c).length;
+  const list = all.map((it, idx) => ({ it, idx })).filter(x => x.it.cat === curCat);
+  const scrollTop = p.scrollTop;
+  p.innerHTML = `<p class="hint">The pieces shown in each shop category. Change the photo, name, description, price (empty = "Price on request") or move a piece to another category. Saving updates the shop.</p>
+    <div class="chips">${data.cats.map(c => `<button aria-pressed="${c === curCat}" data-c="${c}">${CAT_ES[c]}<sup>${count(c)}</sup></button>`).join('')}</div>
+    <div class="na">${list.map(({ it, idx }, k) => `
+      <div class="item" data-idx="${idx}">
+        <div class="thumb"><img src="/${esc(it.img)}" alt="" loading="lazy"><button data-act="photo">Change photo</button></div>
+        <div class="body">
+          <div class="row"><span class="num">${String(k + 1).padStart(2, '0')}</span>
+            <button class="icon" data-act="up" ${k === 0 ? 'disabled' : ''} aria-label="Move up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+            <button class="icon" data-act="down" ${k === list.length - 1 ? 'disabled' : ''} aria-label="Move down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="icon del" data-act="del" aria-label="Remove piece"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <div class="pair">
+            <div class="lang"><input type="text" data-f="en" value="${esc(it.en)}" placeholder="Name"><span>EN</span></div>
+            <div class="lang"><input type="text" data-f="es" value="${esc(it.es)}" placeholder="Name"><span>ES</span></div>
+          </div>
+          <div class="pair">
+            <div class="lang"><input type="text" data-f="den" value="${esc(it.den)}" placeholder="Description"><span>EN</span></div>
+            <div class="lang"><input type="text" data-f="des" value="${esc(it.des)}" placeholder="Description"><span>ES</span></div>
+          </div>
+          <div class="cat-row">
+            <div class="price"><b>US$</b><input type="text" inputmode="decimal" data-f="price" value="${it.price ?? ''}" placeholder="On request"></div>
+            <select data-f="cat" aria-label="Category">${data.cats.map(c => `<option value="${c}" ${c === it.cat ? 'selected' : ''}>${CAT_ES[c]}</option>`).join('')}</select>
+          </div>
+        </div>
+      </div>`).join('') || '<p class="hint">This category has no pieces yet.</p>'}
+      <button class="add" id="addPiece">＋ Add a piece to ${CAT_ES[curCat]} (upload a photo)</button>
+    </div>`;
+  p.scrollTop = scrollTop;
+  p.querySelectorAll('.chips button').forEach(b => b.onclick = () => { curCat = b.dataset.c; p.scrollTop = 0; renderCatalog(p); });
+  p.querySelectorAll('.item').forEach(el => {
+    const idx = +el.dataset.idx, it = all[idx];
+    el.querySelectorAll('[data-f]').forEach(inp => {
+      const ev = inp.tagName === 'SELECT' ? 'change' : 'input';
+      inp.addEventListener(ev, () => {
+        it[inp.dataset.f] = inp.dataset.f === 'price' ? inp.value.trim() : inp.value;
+        inp.classList.add('changed'); markDirty();
+        if (inp.dataset.f === 'cat') renderCatalog(p);
+      });
+    });
+    wireItem(el, it);
+    el.querySelector('[data-act="photo"]').onclick = () => pick(path => { it.img = path; renderCatalog(p); markDirty(); });
+    const swap = dir => {
+      const k = list.findIndex(x => x.idx === idx), other = list[k + dir];
+      if (!other) return;
+      [all[idx], all[other.idx]] = [all[other.idx], all[idx]];
+      renderCatalog(p); markDirty();
+    };
+    el.querySelector('[data-act="up"]').onclick = () => swap(-1);
+    el.querySelector('[data-act="down"]').onclick = () => swap(1);
+    el.querySelector('[data-act="del"]').onclick = () => {
+      if (confirm(`Remove "${it.en}" from the shop?`)) { all.splice(idx, 1); renderCatalog(p); markDirty(); }
+    };
+  });
+  $('#addPiece').onclick = () => pick(path => {
+    all.push({ id: '', cat: curCat, img: path, en: '', es: '', den: '', des: '', price: '' });
+    renderCatalog(p); markDirty(); p.scrollTop = p.scrollHeight;
+    const last = p.querySelectorAll('.item'); last[last.length - 1]?.querySelector('[data-f="en"]').focus();
+  });
+  try { $('#pv').contentWindow.location.href !== location.origin + '/shop.html?c=' + curCat && ($('#pv').src = '/shop.html?c=' + curCat); } catch (e) {}
+}
+
+function renderImgs(p) {
+  p.innerHTML = `<p class="hint">The photos on the "Shop by category" cards. The Rings card uses the hero photo (it is part of the zoom animation) and is not changed here.</p>
+    <div class="imgs">${data.images.map((im, i) => `
+      <div class="imgcard"><div class="thumb"><img src="/${esc(im.src)}" alt=""><button data-i="${i}">Change photo</button></div><p>${esc(im.label)}</p></div>`).join('')}</div>`;
+  p.querySelectorAll('.thumb button').forEach(b => b.onclick = () => pick(path => { data.images[+b.dataset.i].src = path; renderImgs(p); markDirty(); }));
+  focusPreview('Shop by category');
+}
+
+// Subir foto: el servidor la optimiza (1800 px) y la guarda en img/uploads/
+let onPick = null;
+function pick(cb) { onPick = cb; $('#file').value = ''; $('#file').click(); }
+$('#file').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file || !onPick) return;
+  status('Uploading photo…');
+  try {
+    const r = await fetch('/api/upload', { method: 'POST', headers: { 'X-Filename': encodeURIComponent(file.name) }, body: file });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Upload failed');
+    onPick(j.path);
+    status('Photo ready: save to put it on the site', '');
+  } catch (err) { status(err.message, 'err'); }
+});
+
+$('#save').onclick = async () => {
+  for (const it of data.na) if (!it.en.trim()) { show('New Arrivals · photos'); return status('Every New Arrivals piece needs a name', 'err'); }
+  for (const it of data.catalog) if (!it.en.trim()) { curCat = it.cat; show('Pieces by category'); return status('A piece in ' + CAT_ES[it.cat] + ' has no name', 'err'); }
+  $('#save').disabled = true; status('Saving…');
+  try {
+    const r = await fetch('/api/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Could not save');
+    await load();
+    $('#pv').contentWindow.location.reload();
+    status('Saved ✓ (backup in ' + j.backup + ')', 'ok');
+  } catch (err) { status(err.message, 'err'); $('#save').disabled = false; }
+};
+$('#discard').onclick = () => { if (confirm('Discard unsaved changes?')) load(); };
+$('#reload').onclick = () => $('#pv').contentWindow.location.reload();
+$('#logout').onclick = async () => {
+  if (dirty && !confirm('You have unsaved changes. Sign out anyway?')) return;
+  dirty = false; await fetch('/api/logout', { method: 'POST' }); location.replace('/admin');
+};
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('#frame').classList.toggle('mobile', b.dataset.v === 'mobile');
+});
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); if (!$('#save').disabled) $('#save').click(); } });
+
+// Lleva la vista previa a la sección que se edita
+const ANCHOR = { 'Hero': 'top', 'Banner "Some pieces…"': 'nosotros', 'New Arrivals': 'coleccion', 'About me': 'about-me', 'Why Aram Taj': 'why', 'Shop by category': null };
+function focusPreview(t) {
+  const id = ANCHOR[t];
+  try {
+    if (!/index\.html$/.test($('#pv').contentWindow.location.pathname)) { $('#pv').src = '/index.html'; return; }
+    const w = $('#pv').contentWindow, d = w.document;
+    if (!id) return;
+    const el = d.getElementById(id);
+    if (el) w.scrollTo({ top: el.getBoundingClientRect().top + w.scrollY - 60, behavior: 'smooth' });
+  } catch (e) {}
+}
+addEventListener('resize', () => document.querySelectorAll('textarea').forEach(grow));
+load();
+</script>
+</body>
+</html>

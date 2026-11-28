@@ -38,7 +38,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .logo__i svg{position:absolute;width:.32em;left:50%;top:-.02em;transform:translateX(-35%)}
 .nav__l,.nav__r{display:flex;align-items:center;gap:calc(22*var(--u));font-size:calc(11*var(--u))}
 .nav__l .logo{margin-right:0}
-.nav__l .burger+a{margin-left:calc(14*var(--u))}
 .nav__r .tag{font-size:calc(8.5*var(--u));margin-left:calc(8*var(--u))}
 .lang{display:flex;align-items:center;gap:calc(5*var(--u));font-size:calc(8.5*var(--u));letter-spacing:.14em;font-weight:600;color:var(--mute)}
 .lang button{padding:4px 2px;color:var(--mute);letter-spacing:inherit;transition:color .3s}
@@ -292,7 +291,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .facts li:nth-child(n+3){border-top:1px solid #ddd6cb}
 
   /* colección */
-  .shop{padding:4vh 20px 8vh}
+  .shop{padding:4vh 20px 3vh}
   .shop__head{grid-template-columns:1fr auto;gap:10px 16px;margin-bottom:4vh}
   .shop__head>div{grid-column:1/-1}
   .shop__head p{font-size:15px;padding-bottom:0}
@@ -311,7 +310,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .add i{width:32px;height:32px;font-size:16px}
 
   /* hecho a mano */
-  .craft{grid-template-columns:1fr;padding:8vh 20px 2vh}
+  .craft{grid-template-columns:1fr;padding:5vh 20px 2vh}
   .craft__intro p{font-size:14px}
   .craft__intro .pill{font-size:10px;padding:7px 7px 7px 18px}
   .craft__intro .pill i{width:26px;height:26px}
@@ -692,3 +691,28 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 .nac.is-dragging{cursor:grabbing}
 .nac.is-dragging .nac-label{transition:none}
+
+/* ---------- "Why Aram Taj" compacto: 4 puntos en una fila ---------- */
+.why{padding:9vh var(--pad) 9vh}
+.why__head .tag{margin-bottom:12px}
+.why__list{margin-top:5vh;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.why__list li{display:block;padding:28px 28px 6px 0;border-bottom:0}
+.why__list li+li{padding-left:28px;border-left:1px solid var(--line)}
+.why__list small{display:block;margin-bottom:12px;font-size:15px}
+.why__list h3{font-size:clamp(22px,1.9vw,28px);line-height:1.1}
+.why__list p{font-size:13.5px;line-height:1.6;margin-top:8px;max-width:22em}
+.why__list li:hover h3{transform:none}
+@media (max-width:1000px) and (min-width:801px){
+  .why__list{grid-template-columns:repeat(2,1fr)}
+  .why__list li:nth-child(3){padding-left:0;border-left:0}
+  .why__list li:nth-child(n+3){border-top:1px solid var(--line);margin-top:22px}
+}
+@media (max-width:800px){
+  .why{padding:7vh 20px 6vh}
+  .why__list{margin-top:4vh;display:block}
+  .why__list li{display:grid;grid-template-columns:34px 1fr;padding:18px 0;border-bottom:1px solid var(--line)}
+  .why__list li+li{padding-left:0;border-left:0}
+  .why__list small{margin:4px 0 0;font-size:14px}
+  .why__list h3{font-size:22px}
+  .why__list p{font-size:13.5px;margin-top:6px}
+}

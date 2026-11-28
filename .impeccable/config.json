@@ -1,0 +1,38 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-11-28T03:59:02.411Z",
+        "reason": "agent decided: the admin reuses the landing's own brand typefaces (Instrument Serif + Inter, landing/style.css) on purpose"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-28T03:59:02.424Z",
+        "reason": "agent decided: Inter is the landing's established UI face (landing/style.css --sans)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "landing/tools/admin/index.html"
+        ],
+        "createdAt": "2026-11-28T03:59:02.437Z",
+        "reason": "agent decided: admin mirrors the site's existing paper token --bg #f6f3ef from landing/style.css"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "landing/tools/admin/login.html"
+        ],
+        "createdAt": "2026-11-28T04:10:27.404Z",
+        "reason": "agent decided: login reuses the landing's paper token --bg #f6f3ef (landing/style.css)"
+      }
+    ]
+  }
+}

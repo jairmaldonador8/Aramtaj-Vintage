@@ -43,3 +43,7 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# admin local de la landing: respaldos automáticos
+landing/tools/admin/.backup/
+__pycache__/

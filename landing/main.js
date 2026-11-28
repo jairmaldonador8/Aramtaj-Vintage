@@ -115,6 +115,7 @@ function heroFrame() {
     s.style.filter = `blur(${t * 12}px)`;
   });
   cta.style.opacity = meta.style.opacity = eyebrow.style.opacity = lede.style.opacity = 1 - range(p, .005, .05);
+  const cnt = document.querySelector('.hero__count'); if (cnt) cnt.style.opacity = eyebrow.style.opacity;
   hint.style.opacity = 1 - range(p, .07, .12);
 
   // 4. ficha y destello

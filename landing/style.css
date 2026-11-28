@@ -975,8 +975,90 @@ a,button{-webkit-tap-highlight-color:transparent}
   .foot__ig:hover,.foot__ig:active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 }
 
-/* ---------- Escritorio: "Collection 01 · Vintage" arriba del título ARAM TAJ ---------- */
+/* ---------- Escritorio: "Collection 01 · Vintage" debajo del isotipo y el menú (como en celular) ---------- */
 @media (min-width:801px){
-  .hero__eyebrow{display:block;position:absolute;left:calc(36*var(--u));bottom:calc(var(--vh) * 0.215 + 114 * var(--u) * .8 - 30 * var(--u));
+  .hero__eyebrow{display:block;position:absolute;left:calc(34*var(--u));top:calc(54*var(--u) + 3vh);bottom:auto;
     margin:0;color:var(--gold-text);font-size:clamp(10.5px,calc(8.5*var(--u)),13px);letter-spacing:.22em;z-index:3}
 }
+
+/* ---------- "The Aram Taj Circle": tarjeta de bienvenida negra ---------- */
+.circle{border:0;padding:0;margin:auto;background:transparent;max-width:none;max-height:none;width:min(1020px,calc(100vw - 48px));overflow:visible;color:#efe6d6}
+.circle::backdrop{background:rgba(10,8,7,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .45s}
+.circle.is-open::backdrop{opacity:1}
+.circle__card{display:grid;grid-template-columns:44% 1fr;min-height:540px;background:#0d0b0a;border:1px solid rgba(239,230,214,.12);
+  box-shadow:0 40px 120px rgba(0,0,0,.45);opacity:0;transform:translateY(18px) scale(.985);transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.circle.is-open .circle__card{opacity:1;transform:none}
+.circle__ph{position:relative;overflow:hidden}
+.circle__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.circle__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,10,0) 55%,#0d0b0a 100%)}
+.circle__body{position:relative;padding:56px 56px 44px 48px;display:flex;flex-direction:column;justify-content:center}
+.circle__x{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#efe6d6}
+.circle__x i{position:absolute;width:18px;height:1px;background:currentColor;transform:rotate(45deg)}
+.circle__x i+i{transform:rotate(-45deg)}
+.circle__x:hover{background:rgba(239,230,214,.08)}
+.circle__brand{display:flex;align-items:center;gap:18px;margin-bottom:30px}
+.circle__brand span{font-family:var(--serif);font-size:22px;letter-spacing:.32em;text-transform:uppercase;font-weight:400;white-space:nowrap}
+.circle__brand b{flex:1;height:1px;background:rgba(239,230,214,.22)}
+.circle__eyebrow{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:#c9a86a}
+.circle__title{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,60px);line-height:.98;letter-spacing:-.015em;margin:14px 0 18px;text-wrap:balance}
+.circle__title em{font-style:italic;color:#dac293}
+.circle__join{font-size:15px;color:#efe6d6;margin-bottom:6px}
+.circle__more{font-size:13.5px;line-height:1.6;color:rgba(239,230,214,.62);max-width:34em}
+.circle__form{display:flex;gap:12px;align-items:stretch;margin-top:28px}
+.circle__form input[type=email]{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid rgba(239,230,214,.35);color:#efe6d6;font:400 16px var(--sans);padding:12px 2px;border-radius:0}
+.circle__form input[type=email]::placeholder{color:rgba(239,230,214,.45)}
+.circle__form input[type=email]:focus{outline:none;border-bottom-color:#dac293}
+.circle__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.circle__cta{display:inline-flex;align-items:center;justify-content:center;padding:15px 28px;border-radius:99px;background:#efe6d6;color:#0d0b0a;
+  font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s;align-self:flex-start}
+.circle__form .circle__cta{align-self:auto}
+.circle__cta:hover{background:#dac293}
+.circle__cta:disabled{opacity:.6}
+.circle__err{min-height:18px;margin-top:8px;font-size:12.5px;color:#e8a598}
+.circle__later{align-self:flex-start;margin-top:14px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(239,230,214,.7);
+  padding:4px 0;border-bottom:1px solid rgba(239,230,214,.3)}
+.circle__later:hover{color:#efe6d6;border-color:#efe6d6}
+.circle__code{display:flex;align-items:center;gap:14px;margin:26px 0;padding:14px 16px;border:1px dashed rgba(218,194,147,.5)}
+.circle__code span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,230,214,.6)}
+.circle__code b{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:.12em;color:#dac293;flex:1}
+.circle__copy{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#efe6d6;border-bottom:1px solid rgba(239,230,214,.4);padding:3px 0}
+@media (max-width:800px){
+  .circle{width:calc(100vw - 24px)}
+  .circle__card{grid-template-columns:1fr;min-height:0;max-height:calc(100dvh - 24px);overflow:auto}
+  .circle__ph{height:clamp(170px,30vh,260px)}
+  .circle__ph img{object-position:50% 62%}
+  .circle__ph::after{background:linear-gradient(180deg,rgba(13,11,10,0) 45%,#0d0b0a 100%)}
+  .circle__body{padding:6px 24px 26px}
+  .circle__brand{margin-bottom:16px}
+  .circle__brand span{font-size:18px}
+  .circle__title{font-size:clamp(34px,9.4vw,42px);margin:10px 0 12px}
+  .circle__join{font-size:14px}
+  .circle__more{font-size:13px}
+  .circle__form{flex-direction:column;gap:14px;margin-top:20px}
+  .circle__form .circle__cta{width:100%;padding:16px}
+  .circle__card{position:relative}
+  .circle__body{position:static}
+  .circle__x{top:12px;right:12px;z-index:2;background:rgba(13,11,10,.55);color:#efe6d6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+}
+@media (prefers-reduced-motion:reduce){.circle__card,.circle::backdrop{transition:none}}
+.circle__more + .circle__cta{margin-top:26px}
+
+/* ---------- Lanzamiento: cuenta regresiva bajo "Collection 01 · Vintage" + WhatsApp bloqueado hasta el 1 de diciembre ---------- */
+.hero__count{position:absolute;left:22px;top:calc(var(--vh)*.115 + 26px);z-index:3;display:grid;gap:6px;animation:hero-fade 1.2s ease 1.15s backwards}
+.hero__count-t{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#6f6a63}
+.hero__count-n{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.hero__count-n b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1;color:var(--ink);letter-spacing:-.01em}
+.hero__count-n i{font-style:normal;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-right:10px}
+.hero__count-n i:last-child{margin-right:0}
+@media (min-width:801px){
+  .hero__count{left:calc(34*var(--u));top:calc(54*var(--u) + 3vh + 26px)}
+  .hero__count-t{font-size:clamp(10.5px,calc(8*var(--u)),12px)}
+  .hero__count-n b{font-size:clamp(28px,calc(26*var(--u)),44px)}
+  .hero__count-n i{font-size:clamp(9.5px,calc(7.5*var(--u)),11px)}
+}
+html.wa-locked a[href*="wa.me/"]:not([data-wa-free]){opacity:.42;cursor:not-allowed}
+.launch-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:90;opacity:0;pointer-events:none;
+  padding:12px 20px;border-radius:99px;background:#100d0b;color:#efe6d6;font-size:12px;letter-spacing:.06em;white-space:nowrap;box-shadow:0 12px 34px rgba(0,0,0,.2);
+  transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.launch-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.launch-toast,.hero__count{transition:none;animation:none}}

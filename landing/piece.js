@@ -93,7 +93,8 @@
     $('pc-add').disabled = sold;
     $('pc-add').classList.toggle('is-sold', sold);
     $('pc-wa').innerHTML = `${t.ask} <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Z"/></svg></i>`;
-    $('pc-wa').href = `${WA}?text=${encodeURIComponent(t.msg(p.en, keyOf(p), p.price ? money(p.price) : ''))}`;
+    const circle = window.AramCircle && window.AramCircle.code();
+    $('pc-wa').href = `${WA}?text=${encodeURIComponent(t.msg(p.en, keyOf(p), p.price ? money(p.price) : '') + (circle ? `\n\n${es ? 'Código del Círculo' : 'Circle code'}: ${circle}` : ''))}`;
     $('pc-note').textContent = t.note;
     const desc = es ? (p.desc_es || p.des) : (p.desc || p.den);
     $('pc-desc').textContent = desc || '';

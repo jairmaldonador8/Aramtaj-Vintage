@@ -36,6 +36,8 @@ const deck = document.querySelector('.deck');
 const toc = document.querySelector('.toc');
 const ringsCard = document.querySelector('.cat--rings');
 const ringImg = document.querySelector('.ring-img');
+// Las fotos de las cartas de categorías se decodifican apenas abre la página: al llegar a la pila ya están listas
+addEventListener('load', () => document.querySelectorAll('.cat img').forEach(i => { if (i.decode) i.decode().catch(() => {}); }), { once: true });
 let deckReset = () => {};
 const car = document.querySelector('.car');
 const bar = document.querySelector('.car__bar');

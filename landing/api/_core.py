@@ -204,7 +204,7 @@ def read_na(src, js):
     items = []
     for m in re.finditer(r'<li class="nac-slide"[^>]*>(.*?)</li>', src, re.S):
         block = m.group(1)
-        img = re.search(r'<img src="([^"]+)"', block).group(1)
+        img = re.search(r'<img[^>]*?\bsrc="([^"]+)"', block).group(1)
         alt = re.search(r'\balt="([^"]*)"', block)
         alt_es = re.search(r'data-es-attr="alt:([^"]*)"', block)
         cat = re.search(r'href="shop\.html\?c=([a-z]+)"', block).group(1)
@@ -230,7 +230,7 @@ def na_markup(items):
         es_attr = html.escape(it['es'].strip() or it['en'].strip(), quote=True)
         alt = html.escape((it.get('alt') or it['en']).strip(), quote=True)
         alt_es = html.escape((it.get('alt_es') or it['es'] or it['en']).strip(), quote=True)
-        lazy = ' loading="lazy"' if i > 2 else ''
+        lazy = ' loading="lazy"'   # la sección está lejos de la portada: todas al acercarse
         slides += (f'      <li class="nac-slide" data-i="{i}">\n'
                    f'        <img src="{html.escape(it["img"], quote=True)}" alt="{alt}" data-es-attr="alt:{alt_es}"{lazy} decoding="async" draggable="false">\n'
                    f'        <a class="nac-label" href="shop.html?c={it["cat"]}" tabindex="-1"><span data-es="{es_attr}">{en}</span></a>\n'

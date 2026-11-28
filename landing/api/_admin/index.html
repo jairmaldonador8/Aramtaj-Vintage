@@ -444,14 +444,63 @@ input::placeholder,textarea::placeholder{color:#81786c}
 .pc-meta{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc-meta .need{color:#9a9083;border:0;font-style:italic}
 @media (max-width:700px){.pc-ctrl .price{width:auto}}
+/* Sales como recibo */
+.rc-per{display:flex;gap:22px;justify-content:center;margin:6px 0 18px;border-bottom:1px solid var(--line-soft)}
+.rc-per button{position:relative;padding:4px 2px 12px;font-family:var(--serif);font-size:19px;color:var(--mute)}
+.rc-per button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .45s var(--ease)}
+.rc-per button[aria-selected="true"]{color:var(--ink);font-style:italic}
+.rc-per button[aria-selected="true"]::after{transform:scaleX(1)}
+.rc-wrap{display:grid;justify-items:center;padding:6px 0 4px;filter:drop-shadow(0 1px 1px rgba(28,24,20,.06)) drop-shadow(0 22px 26px rgba(28,24,20,.13))}
+.rc{--s:7px;width:min(100%,430px);background:#fffdf8;padding:calc(30px + var(--s)) 30px calc(28px + var(--s));color:var(--ink);font-variant-numeric:tabular-nums lining-nums;
+  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--s)) var(--s) repeat-x,linear-gradient(#000 0 0) center/100% calc(100% - 2*var(--s)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--s)) var(--s) repeat-x;
+  mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--s)) var(--s) repeat-x,linear-gradient(#000 0 0) center/100% calc(100% - 2*var(--s)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--s)) var(--s) repeat-x}
+.rc-top{text-align:center;padding-bottom:20px;border-bottom:1px dashed #cfc4b3}
+.rc-top img{height:34px;margin:0 auto 10px;display:block}
+.rc-top h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;letter-spacing:.01em}
+.rc-cap{margin-top:8px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-text);font-weight:600}
+.rc-stamp{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--mute)}
+.rc-cols{display:flex;justify-content:space-between;margin:16px 0 4px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8d8477;font-weight:600}
+.rc-items{list-style:none;counter-reset:rc}
+.rc-item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;width:100%;text-align:left;padding:11px 0;border-bottom:1px dotted #ddd3c4;transition:background .2s}
+.rc-item:hover{background:linear-gradient(90deg,transparent,rgba(168,138,90,.07),transparent)}
+.rc-name{font-family:var(--serif);font-size:18px;line-height:1.2}
+.rc-amt{font-size:14px;font-weight:500;align-self:start;padding-top:2px}
+.rc-sub{grid-column:1 / -1;margin-top:3px;font-size:11.5px;color:#8a8175}
+.rc-none{padding:22px 0;text-align:center;font-family:var(--serif);font-size:18px;line-height:1.35;color:var(--mute);border-bottom:1px dotted #ddd3c4}
+.rc-sum{padding:12px 0 10px;border-bottom:1px dashed #cfc4b3}
+.rc-line{display:flex;align-items:baseline;gap:8px;padding:4px 0;font-size:13px;color:#4f4942}
+.rc-line i{flex:1;border-bottom:1px dotted #cfc4b3;transform:translateY(-3px)}
+.rc-line b{font-weight:500;color:var(--ink)}
+.rc-total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 2px;border-bottom:3px double #1c1814}
+.rc-total span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+.rc-total b{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;letter-spacing:-.01em}
+.rc-margin{text-align:right;font-size:11.5px;color:var(--gold-text);margin:6px 0 0;letter-spacing:.04em}
+.rc-inv{margin-top:18px;padding-top:12px;border-top:1px dashed #cfc4b3}
+.rc-cats{margin-top:10px;font-size:12px;color:#6f675e;text-align:center;line-height:1.8}
+.rc-cats i{font-style:normal;margin:0 8px;color:#c9bfb0}
+.rc-cats b{font-weight:600;color:var(--ink)}
+.rc-foot{margin-top:20px;padding-top:16px;border-top:1px dashed #cfc4b3;text-align:center}
+.rc-foot p{font-family:var(--serif);font-style:italic;font-size:20px}
+.rc-foot span{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#8d8477}
+.rc-actions{display:flex;justify-content:center;margin:18px 0 10px}
+.ghost.danger-link{border-color:transparent;color:var(--err);margin-right:auto;padding-left:0}
+@media (max-width:700px){.rc{padding-left:20px;padding-right:20px}.rc-top h3{font-size:30px}.rc-total b{font-size:34px}.rc-per{gap:18px}.rc-per button{font-size:17px}}
+/* El logotipo de la página (ARAM TAJ) en la cabecera y en el recibo */
+.top h1{display:flex;align-items:center;gap:12px}
+.top .top-word{height:20px;width:auto;display:block}
+.top h1 span{font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-text);padding:4px 9px;border:1px solid rgba(168,138,90,.45);border-radius:99px;line-height:1}
+.rc-word{display:block;height:24px;width:auto;margin:2px auto 0}
+@media (max-width:700px){.top .top-word{height:16px}.top h1 span{font-size:10px;padding:3px 8px}}
+.rc-cats span{white-space:nowrap}
+#panel[data-title="Sales"]::before{text-align:center}
+#panel[data-title="Sales"]>.hint{margin-left:auto;margin-right:auto;text-align:center}
 </style>
 </head>
 <body>
 <div class="app">
   <section class="side">
     <header class="top">
-      <img src="/img/aramtaj-isotipo.svg" alt="">
-      <h1>Admin <em>Aram Taj</em></h1>
+      <h1><img class="top-word" src="/img/aramtaj-wordmark.svg" alt="Aram Taj"><span>Admin</span></h1>
       <span class="where">Local · landing</span>
       <button class="btn ghost" id="logout">Sign out</button>
     </header>
@@ -1067,6 +1116,35 @@ async function unsell(it) {
   if (i >= 0 && confirm(`Remove the sale of "${it.en}" from Sales too?`)) { ledger.entries.splice(i, 1); await saveLedger('Sale removed ✓'); }
   await saveSite('“' + (it.en || 'Piece') + '” is available again ✓');
 }
+// Editar una venta del recibo (precio, costo, envío, fecha, nota) o quitarla
+function editSale(e, p) {
+  if (!e) return;
+  const d = document.createElement('dialog');
+  d.className = 'sale-dlg';
+  d.innerHTML = `<form method="dialog">
+    <h3>Sale: <em>${esc(e.name || 'piece')}</em></h3>
+    <label>Sale price <span class="price"><b>US$</b><input type="text" name="price" inputmode="decimal" value="${e.price || ''}"></span></label>
+    <label>What the piece cost you <span class="price"><b>US$</b><input type="text" name="cost" inputmode="decimal" value="${e.cost || ''}" placeholder="0"></span></label>
+    <label>Delivery cost <span class="price"><b>US$</b><input type="text" name="delivery" inputmode="decimal" value="${e.delivery || ''}" placeholder="0"></span></label>
+    <label>Date <input name="date" type="date" value="${esc(e.date)}"></label>
+    <label>Note <input type="text" name="note" value="${esc(e.note || '')}" placeholder="Buyer, city… (optional)"></label>
+    <div class="sale-dlg__btns"><button value="del" type="submit" class="ghost danger-link">Remove sale</button><button value="cancel" type="submit" class="ghost">Cancel</button><button value="ok" type="submit" class="dark">Save</button></div>
+  </form>`;
+  document.body.appendChild(d);
+  d.addEventListener('close', async () => {
+    const v = d.returnValue, f = d.querySelector('form');
+    const vals = { price: f.price.value, cost: f.cost.value, delivery: f.delivery.value, date: f.date.value, note: f.note.value };
+    d.remove();
+    if (v === 'del') {
+      if (!confirm(`Remove the sale of "${e.name}" from Sales? The piece stays marked as sold.`)) return;
+      ledger.entries = ledger.entries.filter(x => x !== e); renderAccounts(p); return saveLedger('Sale removed ✓');
+    }
+    if (v !== 'ok') return;
+    Object.assign(e, { price: num(vals.price), cost: num(vals.cost), delivery: num(vals.delivery), date: vals.date || e.date, note: vals.note.trim() });
+    renderAccounts(p); saveLedger('Sale updated ✓');
+  });
+  d.showModal();
+}
 function inPeriod(e) {
   if (acctPeriod === 'all') return true;
   const now = new Date(), d = new Date(e.date + 'T12:00:00');
@@ -1084,42 +1162,44 @@ function renderAccounts(p) {
   const profit = rev - cost - del, margin = rev ? Math.round(profit / rev * 100) : 0;
   const byCat = data.cats.map(c => [c, stock.filter(x => x.cat === c).length]).filter(x => x[1]);
   const per = { month: 'This month', year: 'This year', all: 'All time' };
+  const now = new Date();
+  const stamp = acctPeriod === 'month' ? now.toLocaleString('en-US', { month: 'long', year: 'numeric' }) : acctPeriod === 'year' ? String(now.getFullYear()) : 'All time';
+  const fmtDate = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'short' }); } catch (e) { return d; } };
+  const neg = v => v ? '− ' + money(v) : money(0);
   p.innerHTML = `
-    ${ledgerErr ? `<p class="hint err-hint">${esc(ledgerErr)}</p>` : `<p class="hint">Private: only you see this. When you mark a piece as <b>Sold</b>, add the delivery cost and it shows up here.</p>`}
-    <div class="acct-seg">${Object.entries(per).map(([k, v]) => `<button data-per="${k}" aria-pressed="${k === acctPeriod}">${v}</button>`).join('')}</div>
-    <div class="acct-cards">
-      <div class="acct-card"><small>In stock</small><b>${stock.length}</b><span>${money(stockValue)}${onReq ? ` + ${onReq} on request` : ''}</span></div>
-      <div class="acct-card"><small>Sold · ${per[acctPeriod].toLowerCase()}</small><b>${sales.length}</b><span>${pieces.length - stock.length} marked sold now</span></div>
-      <div class="acct-card"><small>Revenue</small><b>${money(rev)}</b></div>
-      <div class="acct-card"><small>Costs</small><b>${money(cost + del)}</b><span>Pieces ${money(cost)} · Delivery ${money(del)}</span></div>
-      <div class="acct-card acct-card--profit"><small>Profit</small><b>${money(profit)}</b><span>${rev ? margin + '% margin' : '—'}</span></div>
-    </div>
-    <h4 class="acct-h">Inventory by category</h4>
-    <div class="acct-inv">${byCat.map(([c, n]) => `<span>${CAT_ES[c]} <b>${n}</b></span>`).join('')}</div>
-    <div class="acct-head"><h4 class="acct-h">Sales · ${per[acctPeriod]}</h4><button class="ghost" id="csv">Export CSV</button></div>
-    ${sales.length ? `<div class="acct-list">${sales.map(e => `
-      <div class="acct-row" data-id="${esc(e.id)}">
-        <img src="/${esc(e.img)}" alt="">
-        <div class="acct-row__main"><b>${esc(e.name)}</b><input type="date" data-f="date" value="${esc(e.date)}"><input type="text" data-f="note" value="${esc(e.note)}" placeholder="Note"></div>
-        <label>Price<span class="price"><b>$</b><input type="text" data-f="price" inputmode="decimal" value="${e.price}"></span></label>
-        <label>Cost<span class="price"><b>$</b><input type="text" data-f="cost" inputmode="decimal" value="${e.cost}"></span></label>
-        <label>Delivery<span class="price"><b>$</b><input type="text" data-f="delivery" inputmode="decimal" value="${e.delivery}"></span></label>
-        <div class="acct-row__profit"><small>Profit</small><b>${money(e.price - e.cost - e.delivery)}</b></div>
-        <button class="icon del" data-del aria-label="Remove sale"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>`).join('')}</div>` : `<p class="hint empty">No sales ${acctPeriod === 'all' ? 'yet' : 'in this period'}. Mark a piece as <b>Sold</b> in “Pieces by category”.</p>`}`;
+    ${ledgerErr ? `<p class="hint err-hint">${esc(ledgerErr)}</p>` : `<p class="hint">Private: only you see this. Every piece you mark as <b>Sold</b> prints here. Tap a sale to edit it.</p>`}
+    <div class="rc-per" role="tablist" aria-label="Period">${Object.entries(per).map(([k, v]) => `<button role="tab" data-per="${k}" aria-selected="${k === acctPeriod}">${v}</button>`).join('')}</div>
+    <div class="rc-wrap"><article class="rc" aria-label="Sales receipt">
+      <header class="rc-top">
+        <img src="/img/aramtaj-isotipo.svg" alt="">
+        <h3><img class="rc-word" src="/img/aramtaj-wordmark.svg" alt="Aram Taj"></h3>
+        <p class="rc-cap">Vintage bijoux · Sales receipt</p>
+        <p class="rc-stamp">${esc(stamp)}</p>
+      </header>
+      <div class="rc-cols"><span>Item</span><span>Amount</span></div>
+      ${sales.length ? `<ol class="rc-items">${sales.map(e => `
+        <li><button class="rc-item" data-sale="${esc(e.id)}" aria-label="Edit the sale of ${esc(e.name)}">
+          <span class="rc-name">${esc(e.name)}</span><span class="rc-amt">${money(e.price)}</span>
+          <span class="rc-sub">${esc(fmtDate(e.date))}${e.cost ? ' · cost ' + money(e.cost) : ''}${e.delivery ? ' · delivery ' + money(e.delivery) : ''}${e.note ? ' · ' + esc(e.note) : ''}</span>
+        </button></li>`).join('')}</ol>` : `<p class="rc-none">No sales ${acctPeriod === 'all' ? 'yet' : 'in this period'}.<br>Mark a piece as <em>Sold</em> and it prints here.</p>`}
+      <div class="rc-sum">
+        <p class="rc-line"><span>Subtotal · ${sales.length} ${sales.length === 1 ? 'piece' : 'pieces'}</span><i></i><b>${money(rev)}</b></p>
+        <p class="rc-line"><span>Cost of pieces</span><i></i><b>${neg(cost)}</b></p>
+        <p class="rc-line"><span>Delivery</span><i></i><b>${neg(del)}</b></p>
+      </div>
+      <div class="rc-total"><span>Profit</span><b>${money(profit)}</b></div>
+      <p class="rc-margin">${rev ? margin + '% margin' : '&nbsp;'}</p>
+      <div class="rc-inv">
+        <p class="rc-line"><span>In the collection</span><i></i><b>${stock.length} pieces</b></p>
+        <p class="rc-line"><span>Value on display</span><i></i><b>${money(stockValue)}</b></p>
+        ${onReq ? `<p class="rc-line"><span>Price on request</span><i></i><b>${onReq}</b></p>` : ''}
+        <p class="rc-cats">${byCat.map(([c, n]) => `<span>${CAT_ES[c]} <b>${n}</b></span>`).join('<i>·</i>')}</p>
+      </div>
+      <footer class="rc-foot"><p>Every piece, one of one.</p><span>aramtajvintage.com</span></footer>
+    </article></div>
+    <div class="rc-actions"><button class="ghost" id="csv">Export CSV</button></div>`;
   p.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { acctPeriod = b.dataset.per; renderAccounts(p); });
-  let t;
-  p.querySelectorAll('.acct-row').forEach(row => {
-    const e = ledger.entries.find(x => x.id === row.dataset.id);
-    row.querySelectorAll('[data-f]').forEach(inp => inp.addEventListener('change', () => {
-      const k = inp.dataset.f; e[k] = ['price', 'cost', 'delivery'].includes(k) ? num(inp.value) : inp.value;
-      clearTimeout(t); t = setTimeout(() => { saveLedger(); renderAccounts(p); }, 200);
-    }));
-    row.querySelector('[data-del]').onclick = () => {
-      if (!confirm(`Remove the sale of "${e.name}" from Sales?`)) return;
-      ledger.entries = ledger.entries.filter(x => x !== e); saveLedger('Sale removed ✓'); renderAccounts(p);
-    };
-  });
+  p.querySelectorAll('[data-sale]').forEach(b => b.onclick = () => editSale(ledger.entries.find(x => x.id === b.dataset.sale), p));
   p.querySelector('#csv').onclick = () => {
     const rows = [['Date', 'Piece', 'Price', 'Piece cost', 'Delivery', 'Profit', 'Note'], ...sales.map(e => [e.date, e.name, e.price, e.cost, e.delivery, +(e.price - e.cost - e.delivery).toFixed(2), e.note])];
     const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');

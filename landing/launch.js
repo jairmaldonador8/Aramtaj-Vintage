@@ -8,7 +8,8 @@
   if (test > 0) LAUNCH = Date.now() + test * 1000;
   const isOpen = () => Date.now() >= LAUNCH;
   window.AramLaunch = { isOpen, at: LAUNCH };
-  if (isOpen()) return;
+  // Ya lanzado: "Collection 01 · Vintage" baja a la altura donde estaba "Launching · December 1"
+  if (isOpen()) { document.documentElement.classList.add('launched'); return; }
 
   const root = document.documentElement;
   root.classList.add('wa-locked');
@@ -49,6 +50,7 @@
     const ms = LAUNCH - Date.now();
     if (ms <= 0) {
       root.classList.remove('wa-locked');
+      root.classList.add('launched');
       if (box) box.remove();
       clearInterval(iv);
       return;

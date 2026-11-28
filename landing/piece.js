@@ -7,7 +7,7 @@
   const p = PRODUCTS.find(x => keyOf(x) === id);
   const bag = window.AramBag;
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
-  const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=5" onerror="this.onerror=null;this.src='${src}'"`;
+  const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=6" onerror="this.onerror=null;this.src='${src}'"`;
   const $ = s => document.getElementById(s);
   let lang = 'en';
 

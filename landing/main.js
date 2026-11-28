@@ -282,6 +282,10 @@ function parallaxFrame() {
     if (e.key === 'ArrowRight') { e.preventDefault(); fling(-1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); bringBack(); }
   });
+  // Con ratón o dedo, los botones de la lista y las flechas no se quedan "seleccionados":
+  // así las flechas del teclado no dibujan el rectángulo de foco (con Tab sí se sigue viendo)
+  document.querySelectorAll('.toc button, .car__btn, .deck').forEach(b =>
+    b.addEventListener('pointerup', () => setTimeout(() => b.blur(), 0)));
   // Flechas del teclado sin tener que enfocar las cartas: mientras las categorías están en pantalla
   document.addEventListener('keydown', e => {
     if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;

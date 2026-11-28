@@ -2,9 +2,9 @@
 
 
 const T = {
-  en: { all: 'All <em>pieces</em>', pieces: n => `${String(n).padStart(2, '0')} ${n === 1 ? 'piece' : 'pieces'}`, add: 'Add', added: 'Added',
+  en: { all: 'All <em>pieces</em>', pieces: n => `${String(n).padStart(2, '0')} ${n === 1 ? 'piece' : 'pieces'}`, add: 'Add to bag', added: 'Added',
         soon: 'New pieces arriving soon', soonSub: 'Write to us on WhatsApp and we’ll let you know first.' },
-  es: { all: 'Todas las <em>piezas</em>', pieces: n => `${String(n).padStart(2, '0')} ${n === 1 ? 'pieza' : 'piezas'}`, add: 'Agregar', added: 'Agregado',
+  es: { all: 'Todas las <em>piezas</em>', pieces: n => `${String(n).padStart(2, '0')} ${n === 1 ? 'pieza' : 'piezas'}`, add: 'Agregar a la bolsa', added: 'Agregado',
         soon: 'Muy pronto llegan piezas nuevas', soonSub: 'Escríbenos por WhatsApp y te avisamos primero.' },
 };
 
@@ -15,7 +15,7 @@ const titleEl = document.getElementById('cp-title');
 // La bolsa vive en bag.js (compartida por todas las páginas y guardada en el navegador)
 const bag = window.AramBag;
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
-const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=5" onerror="this.onerror=null;this.src='${src}'"`;
+const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=6" onerror="this.onerror=null;this.src='${src}'"`;
 const keyOf = p => p.id || p.img + p.en;
 let lang = 'en';
 let current = new URLSearchParams(location.search).get('c') || 'all';
@@ -96,6 +96,7 @@ ${p.saleStatus === 'sold' ? '' : `      <button class="add${done ? ' done' : ''}
     </article>`;
   }).join('');
   requestAnimationFrame(() => gridEl.querySelectorAll('.cp-item').forEach(el => el.classList.add('in')));
+  placeAdds();
 }
 
 filtersEl.addEventListener('click', e => {
@@ -153,3 +154,12 @@ applyLang(saved);
 
 // el filtro activo queda visible en la barra deslizable del celular
 filtersEl.querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+
+// "Add to bag" en la esquina inferior derecha de la foto (la tarjeta incluye el nombre debajo, por eso se mide la foto)
+function placeAdds() {
+  gridEl.querySelectorAll('.cp-item').forEach(it => {
+    const ph = it.querySelector('.ph'), b = it.querySelector('.add');
+    if (ph && b) b.style.top = Math.max(8, ph.offsetHeight - b.offsetHeight - (innerWidth <= 800 ? 10 : 14)) + 'px';
+  });
+}
+addEventListener('resize', () => requestAnimationFrame(placeAdds));

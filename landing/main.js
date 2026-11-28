@@ -36,6 +36,14 @@ const deck = document.querySelector('.deck');
 const toc = document.querySelector('.toc');
 const ringsCard = document.querySelector('.cat--rings');
 const ringImg = document.querySelector('.ring-img');
+// Foto de la mano en 4K (4000 px, mismos colores): se carga después de abrir la página y reemplaza a la de 2000 px
+// para que el zoom al anillo se vea nítido en pantallas retina, sin hacer más lenta la portada.
+addEventListener('load', () => {
+  const hi = new Image();
+  hi.decoding = 'async';
+  hi.onload = () => { (hi.decode ? hi.decode() : Promise.resolve()).catch(() => {}).then(() => { heroImg.src = hi.src; if (ringImg) ringImg.src = hi.src; }); };
+  hi.src = 'img/manos-4k.jpg';
+}, { once: true });
 let deckReset = () => {};
 const car = document.querySelector('.car');
 const bar = document.querySelector('.car__bar');
@@ -61,7 +69,7 @@ function camera(z) {
     s0 = W / 1640 * k;
     c0 = { x: (98 + 1738) / 2 / IW, y: .5 };
     fy0 = .44;                           // mano centrada entre la cuenta regresiva y el título
-    s1 = cover * 1.08;                   // zoom final moderado: la foto (2000 px) no se amplía de más en pantallas retina
+    s1 = cover * 1.25;                   // zoom final: se acerca al anillo sin ampliar la foto de más
   } else {
     s0 = Math.min(W / IW, H / IH) * .76; // mano completa y algo más pequeña: deja el pie libre al logotipo
     c0 = { x: .5, y: .5 };
@@ -79,9 +87,16 @@ function camera(z) {
   return { s, left, top, w, h };
 }
 
+let hp = null;   // progreso suavizado de la portada (celular): la mano sigue al dedo con inercia, sin brincos
 function heroFrame() {
   const r = hero.getBoundingClientRect();
-  const p = clamp(-r.top / (r.height - innerHeight));
+  let p = clamp(-r.top / (r.height - innerHeight));
+  if (tall && !reduce) {
+    if (hp === null || Math.abs(p - hp) > .25) hp = p;
+    hp += (p - hp) * .2;
+    if (Math.abs(p - hp) > .0005) { if (!ticking) { ticking = true; requestAnimationFrame(tick); } } else hp = p;
+    p = hp;
+  }
   line.style.setProperty('--p', range(p, 0, .5));
   nav.classList.toggle('hide', scrollY > 30);
 

@@ -44,14 +44,37 @@ const bar = document.querySelector('.car__bar');
 const IW = 2000, IH = 1328;
 const RUBY = { x: 873 / IW, y: 536 / IH };
 let tall = false;
+// En teléfono (o pantalla táctil) se omiten los desenfoques animados: son lo más caro de pintar.
+const lite = matchMedia('(pointer: coarse)').matches;
+/* Geometría cacheada: se mide solo al cargar y al cambiar el tamaño, nunca en cada cuadro
+   (leer medidas después de escribir estilos obligaba a recalcular el layout en cada scroll). */
+let G = null;
+function offsetIn(el, root) {
+  let x = 0, y = 0, n = el;
+  while (n && n !== root) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+  if (n !== root) { const a = el.getBoundingClientRect(), b = root.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top }; }
+  return { x, y };
+}
+function measure() {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const o = offsetIn(ringsPh, stage); // offsets: no les afectan los transforms de la pila de cartas
+  const rr = { left: o.x, top: o.y, width: ringsPh.offsetWidth, height: ringsPh.offsetHeight };
+  // encuadre final dentro de la carta Rings: el rubí centrado, con zoom de joyería
+  const sc = Math.max(rr.width / IW, rr.height / IH) * 1.8;
+  Object.assign(ringImg.style, { width: IW * sc + 'px', height: IH * sc + 'px',
+    left: rr.width / 2 - RUBY.x * IW * sc + 'px', top: rr.height / 2 - RUBY.y * IH * sc + 'px' });
+  let top = 0, n = hero; while (n) { top += n.offsetTop; n = n.offsetParent; }
+  G = { W, H, rr, sc, heroTop: top, heroH: hero.offsetHeight };
+}
 function layoutMedia() {
   tall = innerWidth / innerHeight < 0.8;
   craftVideoSrc();
   document.documentElement.classList.toggle('is-tall', tall);
+  measure();
   tick();
 }
 function camera(z) {
-  const W = stage.clientWidth, H = stage.clientHeight;
+  const { W, H } = G;
   const cover = Math.max(W / IW, H / IH);
   let s0, s1, c0, fy0;
   if (tall) {
@@ -76,9 +99,12 @@ function camera(z) {
   return { s, left, top, w, h };
 }
 
-function heroFrame() {
-  const r = hero.getBoundingClientRect();
-  const p = clamp(-r.top / (r.height - innerHeight));
+/* progreso real del scroll dentro del hero (0 → 1) */
+function heroTarget() {
+  return clamp((scrollY - G.heroTop) / (G.heroH - innerHeight));
+}
+
+function heroFrame(p) {
   line.style.setProperty('--p', range(p, 0, .5));
   nav.classList.toggle('hide', scrollY > 30);
 
@@ -87,15 +113,11 @@ function heroFrame() {
   const cam = camera(z);
   // 5a. al encogerse hacia la tarjeta "Rings", el rubí viaja con el recorte y queda centrado en ella
   const k = ease(range(p, .76, .9));
-  const sr = stage.getBoundingClientRect(), rr = ringsPh.getBoundingClientRect();
-  // encuadre final dentro de la carta Rings: el rubí centrado, con zoom de joyería
-  const sc = Math.max(rr.width / IW, rr.height / IH) * 1.8;
-  Object.assign(ringImg.style, { width: IW * sc + 'px', height: IH * sc + 'px',
-    left: rr.width / 2 - RUBY.x * IW * sc + 'px', top: rr.height / 2 - RUBY.y * IH * sc + 'px' });
+  const { rr, sc, W, H } = G;
   if (k > 0) {
     const s2 = Math.exp(lerp(Math.log(cam.s), Math.log(sc), k));
-    const px = lerp(cam.left + RUBY.x * cam.w, rr.left - sr.left + rr.width / 2, k);
-    const py = lerp(cam.top + RUBY.y * cam.h, rr.top - sr.top + rr.height / 2, k);
+    const px = lerp(cam.left + RUBY.x * cam.w, rr.left + rr.width / 2, k);
+    const py = lerp(cam.top + RUBY.y * cam.h, rr.top + rr.height / 2, k);
     cam.s = s2; cam.w = IW * s2; cam.h = IH * s2;
     cam.left = px - RUBY.x * cam.w; cam.top = py - RUBY.y * cam.h;
   }
@@ -104,15 +126,17 @@ function heroFrame() {
   clip.style.visibility = landed ? 'hidden' : '';
   ringImg.style.visibility = landed ? 'visible' : 'hidden';
   if (!landed) deckReset();
-  Object.assign(heroImg.style, { width: cam.w + 'px', height: cam.h + 'px', transform: `translate(${cam.left}px, ${cam.top}px)` });
-  heroImg.style.filter = `blur(${Math.sin(Math.PI * range(p, .3, .5)) * 3.5}px)`;
+  // solo transform (GPU): sin cambiar width/height, que obligaba a recalcular el layout en cada cuadro
+  heroImg.style.transform = `translate3d(${cam.left}px, ${cam.top}px, 0) scale(${cam.s})`;
+  const hb = lite ? 0 : Math.sin(Math.PI * range(p, .3, .5)) * 3.5;
+  heroImg.style.filter = hb > .05 ? `blur(${hb.toFixed(2)}px)` : 'none';
   const rx = cam.left + RUBY.x * cam.w, ry = cam.top + RUBY.y * cam.h;
 
   // 2. el título se desenfoca y se va
   titleSpans.forEach((s, i) => {
     const t = range(p, .005 + i * .025, .07 + i * .03);
     s.style.opacity = 1 - t;
-    s.style.filter = `blur(${t * 12}px)`;
+    s.style.filter = !lite && t > .005 ? `blur(${(t * 12).toFixed(2)}px)` : 'none';
   });
   cta.style.opacity = meta.style.opacity = eyebrow.style.opacity = lede.style.opacity = 1 - range(p, .005, .05);
   hint.style.opacity = 1 - range(p, .07, .12);
@@ -120,15 +144,15 @@ function heroFrame() {
   // 4. ficha y destello
   const cap = range(p, .55, .6) - range(p, .7, .74);
   caption.style.opacity = cap;
-  caption.style.filter = `blur(${(1 - cap) * 6}px)`;
+  caption.style.filter = !lite && cap > 0 && cap < .995 ? `blur(${((1 - cap) * 6).toFixed(2)}px)` : 'none';
   const s = range(p, .58, .63) - range(p, .63, .69);
   sparkle.style.opacity = s;
   sparkle.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%) scale(${(.3 + s * .9) * cam.s * 1.6}) rotate(${p * 120}deg)`;
 
   // 5. se encoge hacia la columna central y aparecen los otros dos anillos
   // destino: el hueco de la tarjeta "Rings"
-  const T = [(rr.top - sr.top) / sr.height * 100, (sr.bottom - rr.bottom) / sr.height * 100,
-             (rr.left - sr.left) / sr.width * 100, (sr.right - rr.right) / sr.width * 100];
+  const T = [rr.top / H * 100, (H - rr.top - rr.height) / H * 100,
+             rr.left / W * 100, (W - rr.left - rr.width) / W * 100];
   clip.style.setProperty('--ct', `${k * T[0]}%`);
   clip.style.setProperty('--cb', `${k * T[1]}%`);
   clip.style.setProperty('--cl', `${k * T[2]}%`);
@@ -319,14 +343,29 @@ function parallaxFrame() {
   layout();
 })();
 
-let ticking = false;
+/* El hero sigue al scroll con un suavizado corto: cada golpe de rueda se reparte
+   en unos cuadros, así el recorrido se siente parejo y continuo, no a saltos. */
+let ticking = false, heroP = null, heroDrawn = -1;
+// En el teléfono el dedo ya da un scroll suave: el suavizado es más corto para que la mano responda al instante.
+const SMOOTH = lite ? .5 : .24;
+const near = el => { const r = el.getBoundingClientRect(); return r.bottom > -innerHeight * .25 && r.top < innerHeight * 1.25; };
 function tick() {
-  heroFrame();
-  if (!reduce) { aboutFrame(); parallaxFrame(); }
-  ticking = false;
+  if (!G) measure();
+  const t = heroTarget();
+  heroP = heroP === null || reduce ? t : heroP + (t - heroP) * SMOOTH;
+  if (Math.abs(t - heroP) < .0005) heroP = t;
+  // fuera del hero ya no se redibuja: solo si el progreso cambió
+  if (heroP !== heroDrawn) { heroFrame(heroP); heroDrawn = heroP; }
+  // mientras se recorre la portada, las secciones de abajo ni se miden ni se tocan
+  if (!reduce && scrollY > G.heroTop + G.heroH - innerHeight * 1.6) {
+    if (near(about)) aboutFrame();
+    parallaxFrame();
+  }
+  if (heroP !== t) requestAnimationFrame(tick); else ticking = false;
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
-addEventListener('resize', () => { layoutMedia(); tick(); });
+addEventListener('resize', () => { layoutMedia(); heroDrawn = -1; tick(); });
+addEventListener('load', () => { measure(); heroDrawn = -1; tick(); });
 layoutMedia();
 tick();
 if (reduce) words.forEach(w => w.classList.add('on'));
@@ -341,7 +380,7 @@ const io = new IntersectionObserver(entries => {
       b.dataset.done = 1;
       const to = +b.dataset.count, suf = b.dataset.suffix || '', t0 = performance.now();
       const step = now => {
-        const t = ease(clamp((now - t0) / 1600));
+        const t = ease(clamp((now - t0) / 900));
         b.textContent = Math.round(to * t) + suf;
         if (t < 1) requestAnimationFrame(step);
       };
@@ -349,7 +388,7 @@ const io = new IntersectionObserver(entries => {
     }
     io.unobserve(e.target);
   });
-}, { threshold: .2 });
+}, { threshold: .12, rootMargin: '0px 0px -4% 0px' });
 document.querySelectorAll('.reveal, .stat, .about, .facts, .wordmark').forEach(el => io.observe(el));
 
 /* botón Agregar */
@@ -392,15 +431,19 @@ applyLang(savedLang);
 
 /* video de "Made unhurried": vertical o horizontal según la forma del hueco; solo suena (en silencio) cuando se ve */
 function craftVideoSrc() {
+  if (tex.dataset.near !== '1') return; // no se descarga nada mientras la sección está lejos (la portada carga primero)
   const box = tex.parentElement;
   const src = box.clientWidth / Math.max(1, box.clientHeight) > 1.1 ? 'video/portada-h' : 'video/portada-v';
   if (tex.dataset.src === src) return;
   tex.dataset.src = src;
-  tex.poster = src + '.jpg';
+  tex.poster = src + '.webp';
   tex.src = src + '.mp4';
   if (tex.dataset.visible === '1') tex.play().catch(() => {});
 }
-craftVideoSrc();
+new IntersectionObserver(([e], o) => {
+  if (!e.isIntersecting) return;
+  tex.dataset.near = '1'; craftVideoSrc(); o.disconnect();
+}, { rootMargin: '150% 0px' }).observe(tex.parentElement);
 new IntersectionObserver(([e]) => {
   tex.dataset.visible = e.isIntersecting ? '1' : '';
   if (e.isIntersecting && !reduce) tex.play().catch(() => {}); else tex.pause();

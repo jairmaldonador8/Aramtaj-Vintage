@@ -220,7 +220,7 @@ def na_markup(items):
         es_attr = html.escape(it['es'].strip() or it['en'].strip(), quote=True)
         alt = html.escape((it.get('alt') or it['en']).strip(), quote=True)
         alt_es = html.escape((it.get('alt_es') or it['es'] or it['en']).strip(), quote=True)
-        lazy = ' loading="lazy"' if i > 2 else ''
+        lazy = ' loading="lazy"'  # el carrusel va debajo de la portada: todas diferidas
         slides += (f'      <li class="nac-slide" data-i="{i}">\n'
                    f'        <img src="{html.escape(it["img"], quote=True)}" alt="{alt}" data-es-attr="alt:{alt_es}"{lazy} decoding="async" draggable="false">\n'
                    f'        <a class="nac-label" href="shop.html?c={it["cat"]}" tabindex="-1"><span data-es="{es_attr}">{en}</span></a>\n'

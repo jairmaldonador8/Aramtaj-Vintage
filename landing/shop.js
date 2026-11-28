@@ -13,14 +13,14 @@ const CATS = [
 // Catálogo: cambia o añade piezas aquí (img, categoría, nombres, descripción y precio)
 const PRODUCTS = [
   // New Arrivals (fotos editoriales; precio a consultar: price null)
-  {"cat": "necklaces", "img": "img/na-01.jpg", "en": "Turquoise Cabochon Necklace", "es": "Collar con cabujón turquesa", "den": "Gold-tone curb chain", "des": "Cadena barbada dorada", "price": null},
-  {"cat": "bracelets", "img": "img/na-02.jpg", "en": "Starfish Cabochon Bangle", "es": "Brazalete de cabujones con estrella", "den": "White cabochons, crystal starfish", "des": "Cabujones blancos, estrella de cristal", "price": null},
-  {"cat": "necklaces", "img": "img/na-03.jpg", "en": "Pearl Torsade Necklace", "es": "Collar torsade de perlas", "den": "Faux pearl strands, pavé centrepiece", "des": "Hilos de perlas sintéticas, centro con pavé", "price": null},
-  {"cat": "brooches", "img": "img/na-04.jpg", "en": "Leaping Panther Brooch", "es": "Broche de pantera", "den": "Matte gold-tone, crystal collar", "des": "Tono dorado mate, collar de cristales", "price": null},
-  {"cat": "earrings", "img": "img/na-05.jpg", "en": "Turquoise Drop Earrings", "es": "Aretes colgantes turquesa", "den": "Double cabochon, gold-tone", "des": "Doble cabujón, tono dorado", "price": null},
-  {"cat": "bracelets", "img": "img/na-06.jpg", "en": "Pearl Link Bracelet", "es": "Pulsera de eslabones con perlas", "den": "Gold-tone links, faux pearls & pavé", "des": "Eslabones dorados, perlas y pavé", "price": null},
-  {"cat": "necklaces", "img": "img/na-07.jpg", "en": "Crystal Link Collar", "es": "Collar de eslabones con cristales", "den": "Gold-tone links, crystal bands", "des": "Eslabones dorados, bandas de cristal", "price": null},
-  {"cat": "bracelets", "img": "img/na-08.jpg", "en": "Gold Bangle Stack", "es": "Set de brazaletes dorados", "den": "Pavé, pearl tips & jewelled", "des": "Pavé, puntas de perla y piedras", "price": null},
+  {"cat": "necklaces", "img": "img/na-01.webp", "en": "Turquoise Cabochon Necklace", "es": "Collar con cabujón turquesa", "den": "Gold-tone curb chain", "des": "Cadena barbada dorada", "price": null},
+  {"cat": "bracelets", "img": "img/na-02.webp", "en": "Starfish Cabochon Bangle", "es": "Brazalete de cabujones con estrella", "den": "White cabochons, crystal starfish", "des": "Cabujones blancos, estrella de cristal", "price": null},
+  {"cat": "necklaces", "img": "img/na-03.webp", "en": "Pearl Torsade Necklace", "es": "Collar torsade de perlas", "den": "Faux pearl strands, pavé centrepiece", "des": "Hilos de perlas sintéticas, centro con pavé", "price": null},
+  {"cat": "brooches", "img": "img/na-04.webp", "en": "Leaping Panther Brooch", "es": "Broche de pantera", "den": "Matte gold-tone, crystal collar", "des": "Tono dorado mate, collar de cristales", "price": null},
+  {"cat": "earrings", "img": "img/na-05.webp", "en": "Turquoise Drop Earrings", "es": "Aretes colgantes turquesa", "den": "Double cabochon, gold-tone", "des": "Doble cabujón, tono dorado", "price": null},
+  {"cat": "bracelets", "img": "img/na-06.webp", "en": "Pearl Link Bracelet", "es": "Pulsera de eslabones con perlas", "den": "Gold-tone links, faux pearls & pavé", "des": "Eslabones dorados, perlas y pavé", "price": null},
+  {"cat": "necklaces", "img": "img/na-07.webp", "en": "Crystal Link Collar", "es": "Collar de eslabones con cristales", "den": "Gold-tone links, crystal bands", "des": "Eslabones dorados, bandas de cristal", "price": null},
+  {"cat": "bracelets", "img": "img/na-08.webp", "en": "Gold Bangle Stack", "es": "Set de brazaletes dorados", "den": "Pavé, pearl tips & jewelled", "des": "Pavé, puntas de perla y piedras", "price": null},
   // Catálogo real de Aram (61 piezas, de data/products.json en arturo/catalogo-real). Precios en USD.
   {"id": "vb-r001", "cat": "rings", "img": "img/pieces/vb-r001.jpg", "en": "Ruby Red Square Rhinestone Cocktail Ring", "es": "Anillo de cóctel con cristal cuadrado rojo rubí", "den": "Gold plated, ruby red rhinestone", "des": "Baño de oro, cristal rojo rubí", "price": 80},
   {"id": "vb-r002", "cat": "rings", "img": "img/pieces/vb-r002.jpg", "en": "Blue Square Rhinestone Domed Cocktail Ring", "es": "Anillo de cóctel abombado con cristal cuadrado azul", "den": "Gold plated, blue rhinestone", "des": "Baño de oro, cristal azul", "price": 110},
@@ -86,9 +86,9 @@ const PRODUCTS = [
 ];
 
 const T = {
-  en: { all: 'All <em>pieces</em>', pieces: n => `${String(n).padStart(2, '0')} ${n === 1 ? 'piece' : 'pieces'}`, add: 'Add', added: 'Added',
+  en: { all: 'All <em>pieces</em>', pieces: n => `${String(n).padStart(2, '0')} ${n === 1 ? 'piece' : 'pieces'}`, add: 'Add', added: 'Added', view: 'View larger',
         soon: 'New pieces arriving soon', soonSub: 'Write to us on WhatsApp and we’ll let you know first.' },
-  es: { all: 'Todas las <em>piezas</em>', pieces: n => `${String(n).padStart(2, '0')} ${n === 1 ? 'pieza' : 'piezas'}`, add: 'Agregar', added: 'Agregado',
+  es: { all: 'Todas las <em>piezas</em>', pieces: n => `${String(n).padStart(2, '0')} ${n === 1 ? 'pieza' : 'piezas'}`, add: 'Agregar', added: 'Agregado', view: 'Ver en grande',
         soon: 'Muy pronto llegan piezas nuevas', soonSub: 'Escríbenos por WhatsApp y te avisamos primero.' },
 };
 
@@ -129,6 +129,7 @@ function renderGrid() {
     return `
     <article class="cp-item" style="--d:${i * 70}ms">
       <div class="ph"><img src="${p.img}" alt="${p[lang]}" loading="lazy">
+        <button class="zoom" data-i="${i}" aria-label="${t.view}: ${p[lang]}"></button>
         <button class="add${done ? ' done' : ''}" data-k="${key}">${done ? t.added : t.add} <i>${done ? '✓' : '+'}</i></button>
       </div>
       <div class="cp-item__cap">
@@ -150,7 +151,27 @@ filtersEl.addEventListener('click', e => {
   setTimeout(() => { gridEl.classList.remove('out'); renderGrid(); }, 220);
 });
 
+const priceText = p => (p.price ? 'US$ ' + p.price : (lang === 'es' ? 'Precio a consultar' : 'Price on request'));
+const shown = () => (current === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === current));
+
 gridEl.addEventListener('click', e => {
+  // la foto se abre en grande en La Loupe (loupe.js)
+  const z = e.target.closest('.zoom');
+  if (z && window.Loupe) {
+    const list = shown();
+    Loupe.open({
+      index: Number(z.dataset.i),
+      items: list.map(p => ({
+        src: p.img,
+        title: p[lang],
+        cat: CATS.find(c => c.id === p.cat)?.[lang] || '',
+        sub: lang === 'es' ? p.des : p.den,
+        price: priceText(p),
+      })),
+      thumb: i => gridEl.querySelectorAll('.cp-item .ph img')[i],
+    });
+    return;
+  }
   const b = e.target.closest('.add');
   if (!b) return;
   const k = b.dataset.k;

@@ -17,6 +17,9 @@ const bag = window.AramBag;
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
 const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=6" onerror="this.onerror=null;this.src='${src}'"`;
 const keyOf = p => p.id || p.img + p.en;
+// Encuadre elegido en el admin ("x y zoom"): con encuadre se usa la foto original (la miniatura ya viene recortada)
+const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
+const cardImg = (src, f) => f ? `src="${src}" style="${frameCss(f)}"` : thumbAttrs(src);
 let lang = 'en';
 let current = new URLSearchParams(location.search).get('c') || 'all';
 if (!CATS.some(c => c.id === current)) current = 'all';
@@ -87,7 +90,7 @@ function renderGrid() {
     return `
     <article class="cp-item" style="--d:${Math.min(i, 12) * 70}ms">
       <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}${p._n ? '&f=' + p._n : ''}">
-        <div class="ph"><img ${thumbAttrs(p.img)} alt="${p[lang]}" loading="lazy" decoding="async">${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
+        <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
         <div class="cp-item__cap">
           <h3>${p[lang]}</h3><span>${p.price ? 'US$ ' + p.price : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
         </div>
@@ -115,7 +118,7 @@ gridEl.addEventListener('click', e => {
   const k = b.dataset.k;
   const p = PRODUCTS.find(x => keyOf(x) === k);
   if (!p) return;
-  const done = bag.toggle({ id: k, img: p.img, en: p.en, es: p.es, price: p.price, cat: p.cat });
+  const done = bag.toggle({ id: k, img: p.img, fr: (p.frames && p.frames[p.img]) || null, en: p.en, es: p.es, price: p.price, cat: p.cat });
   b.classList.toggle('done', done);
   b.innerHTML = `${done ? T[lang].added : T[lang].add} <i>${done ? '✓' : '+'}</i>`;
   if (done) { const btn = document.querySelector('.bag-btn'); btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump'); }

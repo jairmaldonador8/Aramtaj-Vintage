@@ -8,6 +8,10 @@
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
   const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=6" onerror="this.onerror=null;this.src='${src}'"`;
 
+  // Encuadre elegido en el admin ("x y zoom"): con encuadre se usa la foto original (la miniatura ya viene recortada)
+  const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
+  const cardImg = (src, f) => f ? `src="${src}" style="${frameCss(f)}"` : thumbAttrs(src);
+
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   let items = read();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} listeners.forEach(fn => fn(items)); };
@@ -52,7 +56,7 @@
     items.forEach(i => {
       const p = byKey.get(i.id);
       if (!p) return;
-      const next = { price: p.price ?? null, en: p.en, es: p.es, img: p.img, sold: p.saleStatus === 'sold' };
+      const next = { price: p.price ?? null, en: p.en, es: p.es, img: p.img, fr: (p.frames && p.frames[p.img]) || null, sold: p.saleStatus === 'sold' };
       for (const k in next) if ((i[k] ?? null) !== (next[k] ?? null)) { i[k] = next[k]; changed = true; }
     });
     if (changed) save();
@@ -97,7 +101,7 @@
     }
     body.innerHTML = `<ul class="bag__list">${items.map(i => `
       <li class="bag__item">
-        <img ${thumbAttrs(i.img)} alt="" loading="lazy">
+        <span class="bag__ph"><img ${cardImg(i.img, i.fr)} alt="" loading="lazy"></span>
         <div><p class="bag__name">${name(i)}</p><p class="bag__price">${i.sold ? `<span class="bag__sold">${t.sold}</span>` : (i.price ? money(i.price) : t.onReq)}</p></div>
         <button class="bag__rm" data-rm="${encodeURIComponent(i.id)}" aria-label="${t.remove}: ${name(i)}"><i></i><i></i></button>
       </li>`).join('')}</ul>`;

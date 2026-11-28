@@ -237,6 +237,36 @@ button.dark{background:#1c1814;color:#f6f3ef;border-radius:99px;padding:10px 18p
 .sub-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdfa}
 .sub-row b{display:block;font-weight:500;font-size:14px;word-break:break-all}
 .sub-row span{font-size:12px;color:var(--mute)}
+/* Encuadre de fotos: mover y acercar */
+.thumb .adj{position:absolute;inset:6px 6px auto auto;padding:5px 9px;border-radius:99px;background:rgba(255,253,250,.94);color:var(--ink);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.ed-ph .adj{position:absolute;top:6px;right:6px;padding:4px 8px;border-radius:99px;background:rgba(255,253,250,.94);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.ed-ph img{cursor:pointer}
+.thumb .adj:hover,.ed-ph .acts button:hover{background:#fff}
+.fr-dlg{width:min(940px,calc(100vw - 24px))}
+.fr-body{padding:14px 22px 20px;gap:16px}
+.fr-hint{color:var(--mute);font-size:13px}
+.fr-views{display:flex;gap:18px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.fr-view{display:grid;gap:8px;justify-items:center;margin:0}
+.fr-view figcaption{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+.fr-box{position:relative;height:var(--h,min(52vh,440px));max-width:100%;border-radius:14px;overflow:hidden;background:#ebe5dd;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px var(--line)}
+.fr-box.drag{cursor:grabbing}
+.fr-box img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.fr-box::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) 33.33% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) 66.66% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) 0 33.33%/100% 1px no-repeat,linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) 0 66.66%/100% 1px no-repeat;opacity:0;transition:opacity .2s}
+.fr-box.drag::after{opacity:1}
+.fr-zoom{display:flex;align-items:center;gap:12px;max-width:460px;width:100%;margin:0 auto}
+.fr-zoom .zb{flex:none;width:38px;height:38px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:20px;line-height:1;display:grid;place-items:center}
+.fr-zoom .zb:hover{border-color:var(--ink)}
+.fr-zoom input{flex:1;accent-color:var(--ink)}
+.fr-zoom b{font-weight:500;font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
+.ed-foot .grow{flex:1}
+@media (max-width:700px){
+  .fr-dlg{width:100vw}
+  .fr-dlg .fr-cancel{display:none}
+  .fr-dlg .ed-foot{gap:8px}
+  .fr-body{padding:12px 16px 18px}
+  .fr-views{gap:12px;flex-direction:column;align-items:center}
+  .fr-box{height:var(--hm,52dvh)}
+}
 </style>
 </head>
 <body>
@@ -277,6 +307,63 @@ button.dark{background:#1c1814;color:#f6f3ef;border-radius:99px;padding:10px 18p
 
 <script>
 const $ = s => document.querySelector(s);
+// ---------- Encuadre de fotos: mover y acercar ("x y zoom") ----------
+const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
+const frStyle = f => f ? ` style="${frameCss(f)}"` : '';
+// Cómo se ve la foto en el sitio (proporción de cada tarjeta)
+const FR_SHOP = { views: [{ label: 'Shop card', r: 3 / 4 }], def: '50 50 1' };
+const FR_CAT = { views: [{ label: 'Category card', r: 1 }], def: '50 50 1' };
+const FR_NA = { views: [{ label: 'Computer', r: 3 / 2 }, { label: 'Phone', r: 289 / 523 }], def: '50 40 1', hs: ['min(44vh,380px)', 'min(44vh,380px)'], hm: ['min(26dvh,calc((100vw - 32px) / 1.5))', '34dvh'] };
+// Abre el editor; devuelve el encuadre nuevo, null (sin encuadre) o undefined (cancelado)
+function adjustPhoto(src, fr, kind) {
+  return new Promise(done => {
+    let [x, y, z] = String(fr || kind.def).split(' ').map(Number);
+    const d = document.createElement('dialog');
+    d.className = 'ed-dlg fr-dlg';
+    d.innerHTML = `
+      <div class="ed-head"><h3>Adjust <em>photo</em></h3><button class="icon" data-x aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="ed-body fr-body">
+        <p class="fr-hint">Drag the photo to move it. Use − and + (or the slider) to zoom out and in. This is exactly how it will look on the site.</p>
+        <div class="fr-views">${kind.views.map((v, i) => `<figure class="fr-view"><div class="fr-box" style="aspect-ratio:${v.r};${kind.hs ? `--h:${kind.hs[i]};` : ''}${kind.hm ? `--hm:${kind.hm[i]}` : ''}"><img src="${esc(srcOf(src))}" alt="" draggable="false"></div>${kind.views.length > 1 ? `<figcaption>${v.label}</figcaption>` : ''}</figure>`).join('')}</div>
+        <div class="fr-zoom"><button type="button" class="zb" data-z="-1" aria-label="Zoom out">−</button><input type="range" min="0.5" max="3" step="0.01" value="${z}" aria-label="Zoom"><button type="button" class="zb" data-z="1" aria-label="Zoom in">+</button><b></b></div>
+      </div>
+      <div class="ed-foot"><button class="btn ghost" id="frc">Center</button><button class="btn ghost" id="frr">Reset</button><span class="grow"></span><button class="btn ghost fr-cancel" data-x>Cancel</button><button class="btn" id="frok">Done <i>✓</i></button></div>`;
+    document.body.appendChild(d);
+    const boxes = [...d.querySelectorAll('.fr-box')], imgs = boxes.map(b => b.querySelector('img')), range = d.querySelector('input'), out = d.querySelector('.fr-zoom b');
+    const ZMIN = 0.5, r2 = v => Math.round(v * 100) / 100, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const draw = () => { const f = `${r2(x)} ${r2(y)} ${r2(z)}`; imgs.forEach(im => im.style.cssText = frameCss(f)); range.value = z; out.textContent = z.toFixed(1) + '×'; };
+    draw();
+    // arrastrar: cuánto sobra de la foto en cada eje decide cuánto se mueve por píxel
+    const ptrs = new Map(); let pinch = 0, pinchZ = 1;
+    boxes.forEach((box, i) => {
+      box.addEventListener('pointerdown', e => { box.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); box.classList.add('drag');
+        if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); pinchZ = z; } });
+      box.addEventListener('pointermove', e => {
+        if (!ptrs.has(e.pointerId)) return;
+        const [px, py] = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+        if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; z = clamp(pinchZ * Math.hypot(a[0] - b[0], a[1] - b[1]) / (pinch || 1), ZMIN, 3); return draw(); }
+        const im = imgs[i], bw = box.clientWidth, bh = box.clientHeight, nw = im.naturalWidth || bw, nh = im.naturalHeight || bh;
+        const c = Math.max(bw / nw, bh / nh), W = nw * c * z, H = nh * c * z;
+        if (Math.abs(W - bw) > 0.5) x = clamp(x - (e.clientX - px) / (W - bw) * 100, 0, 100);
+        if (Math.abs(H - bh) > 0.5) y = clamp(y - (e.clientY - py) / (H - bh) * 100, 0, 100);
+        draw();
+      });
+      const up = e => { ptrs.delete(e.pointerId); if (!ptrs.size) box.classList.remove('drag'); };
+      box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+      box.addEventListener('wheel', e => { e.preventDefault(); z = clamp(z - e.deltaY * 0.0025, ZMIN, 3); draw(); }, { passive: false });
+      box.addEventListener('dblclick', () => { x = 50; y = 50; draw(); });
+    });
+    range.oninput = () => { z = +range.value; draw(); };
+    d.querySelectorAll('.zb').forEach(b => b.onclick = () => { z = clamp(Math.round((z + b.dataset.z * 0.1) * 10) / 10, ZMIN, 3); draw(); });
+    let result;
+    d.querySelector('#frc').onclick = () => { x = 50; y = 50; draw(); };
+    d.querySelector('#frr').onclick = () => { [x, y, z] = kind.def.split(' ').map(Number); draw(); };
+    d.querySelector('#frok').onclick = () => { const f = `${r2(x)} ${r2(y)} ${r2(z)}`; result = f === kind.def ? null : f; d.close(); };
+    d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close());
+    d.addEventListener('close', () => { d.remove(); done(result); });
+    d.showModal();
+  });
+}
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CAT_ES = { rings: 'Rings', necklaces: 'Necklaces', earrings: 'Earrings', bracelets: 'Bracelets', brooches: 'Brooches', home: 'Home' };
 let data = null, original = '', tab = null, dirty = false;
@@ -392,7 +479,7 @@ function renderNA(p) {
   p.innerHTML = `<p class="hint">The New Arrivals carousel. Change the photo, the name, the category it links to and the order. The short description appears in the shop.</p>
     <div class="na">${items.map((it, i) => `
       <div class="item" data-i="${i}">
-        <div class="thumb"><img src="${esc(srcOf(it.img))}" alt=""><button data-act="photo">Change photo</button></div>
+        <div class="thumb"><img src="${esc(srcOf(it.img))}" alt=""${frStyle(it.frame)}><button class="adj" data-act="adj" aria-label="Move or zoom the photo">Adjust</button><button data-act="photo">Change photo</button></div>
         <div class="body">
           <div class="row"><span class="num">${String(i + 1).padStart(2, '0')}</span>
             <button class="icon" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Move up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -416,7 +503,8 @@ function renderNA(p) {
     const i = +el.dataset.i, it = items[i];
     el.querySelectorAll('[data-f]').forEach(inp => inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', () => { it[inp.dataset.f] = inp.value; inp.classList.add('changed'); markDirty(); }));
     wireItem(el, it);
-    el.querySelector('[data-act="photo"]').onclick = () => pick(path => { it.img = path; renderNA(p); markDirty(); });
+    el.querySelector('[data-act="photo"]').onclick = () => pick(async path => { it.img = path; it.frame = null; renderNA(p); markDirty(); const f = await adjustPhoto(path, null, FR_NA); if (f !== undefined) { it.frame = f; renderNA(p); } });
+    el.querySelector('[data-act="adj"]').onclick = async () => { const f = await adjustPhoto(it.img, it.frame, FR_NA); if (f !== undefined) { it.frame = f; renderNA(p); markDirty(); } };
     el.querySelector('[data-act="up"]').onclick = () => { [items[i - 1], items[i]] = [items[i], items[i - 1]]; renderNA(p); markDirty(); };
     el.querySelector('[data-act="down"]').onclick = () => { [items[i + 1], items[i]] = [items[i], items[i + 1]]; renderNA(p); markDirty(); };
     el.querySelector('[data-act="del"]').onclick = () => {
@@ -424,7 +512,7 @@ function renderNA(p) {
       if (confirm(`Remove "${it.en}" from New Arrivals?`)) { items.splice(i, 1); renderNA(p); markDirty(); }
     };
   });
-  $('#addNA').onclick = () => pick(path => { items.push({ img: path, cat: 'necklaces', en: '', es: '', den: '', des: '' }); renderNA(p); markDirty(); p.scrollTop = p.scrollHeight; });
+  $('#addNA').onclick = () => pick(async path => { const it = { img: path, frame: null, cat: 'necklaces', en: '', es: '', den: '', des: '' }; items.push(it); renderNA(p); markDirty(); p.scrollTop = p.scrollHeight; const f = await adjustPhoto(path, null, FR_NA); if (f !== undefined) { it.frame = f; renderNA(p); p.scrollTop = p.scrollHeight; } });
   focusPreview('New Arrivals');
 }
 
@@ -445,7 +533,7 @@ function renderCatalog(p) {
     <datalist id="dl-designers-list">${uniq('designer').map(v => `<option value="${esc(v)}">`).join('')}</datalist>
     <div class="na">${list.map(({ it, idx }, k) => `
       <div class="item" data-idx="${idx}">
-        <div class="thumb"><img src="${esc(srcOf(it.img))}" alt="" loading="lazy"><button data-act="photo">Change photo</button></div>
+        <div class="thumb"><img src="${esc(srcOf(it.img))}" alt="" loading="lazy"${frStyle(it.frames && it.frames[it.img])}><button class="adj" data-act="adj" aria-label="Move or zoom the photo">Adjust</button><button data-act="photo">Change photo</button></div>
         <div class="body">
           <div class="row">${q ? `<span class="tagcat">${CAT_ES[it.cat]}</span><span class="num" style="margin-left:6px"></span>` : `<span class="num">${String(k + 1).padStart(2, '0')}</span>`}
             <button class="icon edit" data-act="edit" aria-label="Edit all details">Details</button>
@@ -498,7 +586,8 @@ function renderCatalog(p) {
     wireItem(el, it);
     el.querySelector('[data-act="edit"]').onclick = () => editPiece(it);
     el.querySelector('.thumb img').onclick = () => editPiece(it);
-    el.querySelector('[data-act="photo"]').onclick = () => pick(path => { it.img = path; if (Array.isArray(it.images) && it.images.length) it.images[0] = path; renderCatalog(p); markDirty(); });
+    el.querySelector('[data-act="photo"]').onclick = () => pick(async path => { it.img = path; if (Array.isArray(it.images) && it.images.length) it.images[0] = path; renderCatalog(p); markDirty(); const f = await adjustPhoto(path, null, FR_SHOP); if (f !== undefined) { setFrame(it, path, f); renderCatalog(p); } });
+    el.querySelector('[data-act="adj"]').onclick = async () => { const f = await adjustPhoto(it.img, it.frames && it.frames[it.img], FR_SHOP); if (f !== undefined) { setFrame(it, it.img, f); renderCatalog(p); markDirty(); } };
     const swap = dir => {
       const k = list.findIndex(x => x.idx === idx), other = list[k + dir];
       if (!other) return;
@@ -526,6 +615,8 @@ const ED_PAIRS = [
   ['condition', 'condition_es', 'Condition', 'Excellent vintage condition'],
   ['origin', 'origin_es', 'Origin', 'France, Italy, United States…'],
 ];
+// encuadre de una foto de la pieza (null = quitarlo)
+function setFrame(it, src, f) { it.frames = { ...(it.frames || {}) }; if (f) it.frames[src] = f; else delete it.frames[src]; if (!Object.keys(it.frames).length) delete it.frames; }
 function uniq(f) { return [...new Set(data.catalog.map(x => x[f]).filter(Boolean))].sort(); }
 function editPiece(orig) {
   const isNew = !orig;
@@ -565,12 +656,15 @@ function editPiece(orig) {
   const note = (m, err) => { const n = d.querySelector('#ednote'); n.textContent = m; n.className = 'note' + (err ? ' err' : ''); };
   const drawPhotos = () => {
     d.querySelector('#edph').innerHTML = it.images.map((src, i) => `
-      <div class="ed-ph"><img src="${esc(srcOf(src))}" alt="">${i === 0 ? '<span class="main">Main</span>' : ''}
+      <div class="ed-ph"><img src="${esc(srcOf(src))}" alt=""${frStyle(it.frames && it.frames[src])}>${i === 0 ? '<span class="main">Main</span>' : ''}
+        <button type="button" class="adj" data-adj="${i}" aria-label="Move or zoom this photo">Adjust</button>
         <div class="acts">${i > 0 ? `<button type="button" data-main="${i}">Main</button>` : ''}<button type="button" data-rm="${i}">Remove</button></div></div>`).join('') +
       `<div class="ed-ph addph" role="button" tabindex="0" id="edadd">＋ Add photo</div>`;
-    d.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { it.images.splice(+b.dataset.rm, 1); it.img = it.images[0] || ''; drawPhotos(); });
+    d.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const [x] = it.images.splice(+b.dataset.rm, 1); setFrame(it, x, null); it.img = it.images[0] || ''; drawPhotos(); });
+    d.querySelectorAll('.ed-ph img').forEach((im, i) => im.onclick = () => d.querySelector(`[data-adj="${i}"]`).click());
+    d.querySelectorAll('[data-adj]').forEach(b => b.onclick = async () => { const src = it.images[+b.dataset.adj]; const f = await adjustPhoto(src, it.frames && it.frames[src], FR_SHOP); if (f !== undefined) { setFrame(it, src, f); drawPhotos(); } });
     d.querySelectorAll('[data-main]').forEach(b => b.onclick = () => { const [x] = it.images.splice(+b.dataset.main, 1); it.images.unshift(x); it.img = x; drawPhotos(); });
-    d.querySelector('#edadd').onclick = () => pick(path => { it.images.push(path); it.img = it.images[0]; drawPhotos(); note('Photo added'); });
+    d.querySelector('#edadd').onclick = () => pick(async path => { it.images.push(path); it.img = it.images[0]; drawPhotos(); note('Photo added'); const f = await adjustPhoto(path, null, FR_SHOP); if (f !== undefined) { setFrame(it, path, f); drawPhotos(); } });
   };
   drawPhotos();
   const tm = new Map();
@@ -624,8 +718,9 @@ function askSaleAfter(name) { const it = data.catalog.find(x => x.en === name); 
 function renderImgs(p) {
   p.innerHTML = `<p class="hint">The photos on the "Shop by category" cards. The Rings card uses the hero photo (it is part of the zoom animation) and is not changed here.</p>
     <div class="imgs">${data.images.map((im, i) => `
-      <div class="imgcard"><div class="thumb"><img src="${esc(srcOf(im.src))}" alt=""><button data-i="${i}">Change photo</button></div><p>${esc(im.label)}</p></div>`).join('')}</div>`;
-  p.querySelectorAll('.thumb button').forEach(b => b.onclick = () => pick(path => { data.images[+b.dataset.i].src = path; renderImgs(p); markDirty(); }));
+      <div class="imgcard"><div class="thumb"><img src="${esc(srcOf(im.src))}" alt=""${frStyle(im.frame)}><button class="adj" data-adj="${i}" aria-label="Move or zoom the photo">Adjust</button><button data-i="${i}">Change photo</button></div><p>${esc(im.label)}</p></div>`).join('')}</div>`;
+  p.querySelectorAll('.thumb [data-i]').forEach(b => b.onclick = () => pick(async path => { const im = data.images[+b.dataset.i]; im.src = path; im.frame = null; renderImgs(p); markDirty(); const f = await adjustPhoto(path, null, FR_CAT); if (f !== undefined) { im.frame = f; renderImgs(p); } }));
+  p.querySelectorAll('.thumb [data-adj]').forEach(b => b.onclick = async () => { const im = data.images[+b.dataset.adj]; const f = await adjustPhoto(im.src, im.frame, FR_CAT); if (f !== undefined) { im.frame = f; renderImgs(p); markDirty(); } });
   focusPreview('Shop by category');
 }
 
@@ -699,6 +794,8 @@ document.querySelectorAll('#mainnav button').forEach(b => b.onclick = () => {
 });
 $('#discard').onclick = () => { if (confirm('Discard unsaved changes?')) load(); };
 $('#reload').onclick = () => $('#pv').contentWindow.location.reload();
+// cuando la vista previa termina de cargar la portada (al venir de la tienda o tras guardar), salta a la sección que se está editando
+$('#pv').addEventListener('load', () => { if (lastSiteTab && ANCHOR[lastSiteTab] && ANCHOR[lastSiteTab] !== 'top') setTimeout(() => focusPreview(lastSiteTab), 150); });
 $('#logout').onclick = async () => {
   if (dirty && !confirm('You have unsaved changes. Sign out anyway?')) return;
   dirty = false; await fetch('/api/logout', { method: 'POST' }); location.replace('/admin');
@@ -718,8 +815,11 @@ function focusPreview(t) {
     if (!/index\.html$/.test($('#pv').contentWindow.location.pathname)) { $('#pv').src = '/index.html'; return; }
     const w = $('#pv').contentWindow, d = w.document;
     if (!id) return;
-    const el = d.getElementById(id);
-    if (el) w.scrollTo({ top: el.getBoundingClientRect().top + w.scrollY - 60, behavior: 'smooth' });
+    // salto directo (como los enlaces del sitio): el scroll suave atravesaba la animación larga del hero y se quedaba ahí
+    const el = id === 'top' ? null : d.getElementById(id);
+    if (id !== 'top' && !el) return;
+    let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop;
+    w.scrollTo({ top: el ? Math.max(0, y - (parseFloat(w.getComputedStyle(el).scrollMarginTop) || 0)) : 0, left: 0, behavior: 'instant' });
   } catch (e) {}
 }
 addEventListener('resize', () => document.querySelectorAll('textarea').forEach(grow));

@@ -8,6 +8,9 @@
   const bag = window.AramBag;
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
   const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=6" onerror="this.onerror=null;this.src='${src}'"`;
+  // Encuadre elegido en el admin ("x y zoom"): con encuadre se usa la foto original (la miniatura ya viene recortada)
+  const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
+  const cardImg = (src, f) => f ? `src="${src}" style="${frameCss(f)}"` : thumbAttrs(src);
   const $ = s => document.getElementById(s);
   let lang = 'en';
 
@@ -118,7 +121,7 @@
     $('pc-more-title').innerHTML = t.more(catName);
     $('pc-grid').innerHTML = more.map(x => `
       <article class="cp-item in"><a class="cp-link" href="piece.html?id=${encodeURIComponent(keyOf(x))}">
-        <div class="ph"><img ${thumbAttrs(x.img)} alt="${esc(es ? x.es : x.en)}" loading="lazy" decoding="async"></div>
+        <div class="ph"><img ${cardImg(x.img, x.frames && x.frames[x.img])} alt="${esc(es ? x.es : x.en)}" loading="lazy" decoding="async"></div>
         <div class="cp-item__cap"><h3>${esc(es ? x.es : x.en)}</h3><span>${x.price ? money(x.price) : t.onReq}</span></div>
       </a></article>`).join('');
   }

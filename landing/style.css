@@ -1312,3 +1312,7 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 /* Bolsa: pieza que se vendió mientras estaba en la bolsa */
 .bag__sold{color:#9b2c2c;font-size:12px;letter-spacing:.02em}
 .bag__item:has(.bag__sold) img{filter:grayscale(.6);opacity:.6}
+
+/* Bolsa: la foto va en un marco que recorta (el encuadre del admin puede acercarla) */
+.bag__ph{display:block;width:76px;aspect-ratio:4/5;overflow:hidden;background:#ebe5dd}
+.bag__ph img{display:block;width:100%;height:100%}

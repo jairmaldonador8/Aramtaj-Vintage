@@ -199,6 +199,46 @@ def set_attr(tag_text, name, value):
     return re.sub(r'(\s*/?>)$', f' {name}="{esc}"\\1', tag_text, count=1)
 
 
+# ---------- Encuadre de fotos ("x y zoom": posición en % y acercamiento) ----------
+FRAME_PROPS = ('object-position', 'transform-origin', 'scale')
+
+
+def clean_frame(fr):
+    """Normaliza '50 40 1.2' (o lista) → '50 40 1.2'; None si es el encuadre por defecto o inválido."""
+    if not fr:
+        return None
+    try:
+        parts = [float(x) for x in (fr.split() if isinstance(fr, str) else fr)][:3]
+        x, y = (max(0.0, min(100.0, v)) for v in parts[:2])
+        z = max(0.5, min(4.0, parts[2] if len(parts) > 2 else 1.0))
+    except (ValueError, TypeError):
+        return None
+    fmt = lambda v: ('%.2f' % v).rstrip('0').rstrip('.')
+    return f'{fmt(x)} {fmt(y)} {fmt(z)}'
+
+
+def frame_css(fr):
+    x, y, z = clean_frame(fr).split()
+    css = f'object-position:{x}% {y}%;transform-origin:{x}% {y}%'
+    return css + (f';scale:{z}' if z != '1' else '')
+
+
+def style_with_frame(style, fr):
+    """Quita el encuadre anterior de un style="" y pone el nuevo (los demás estilos se conservan)."""
+    keep = [d.strip() for d in (style or '').split(';') if d.strip() and d.split(':')[0].strip() not in FRAME_PROPS]
+    if clean_frame(fr):
+        keep.append(frame_css(fr))
+    return ';'.join(keep)
+
+
+def frame_from_style(style):
+    m = re.search(r'object-position:\s*([\d.]+)%\s+([\d.]+)%', style or '')
+    if not m:
+        return None
+    z = re.search(r'(?:^|;)\s*scale:\s*([\d.]+)', style)
+    return clean_frame([m.group(1), m.group(2), z.group(1) if z else 1])
+
+
 # ---------- New Arrivals ----------
 def read_na(src, js):
     items = []
@@ -209,7 +249,8 @@ def read_na(src, js):
         alt_es = re.search(r'data-es-attr="alt:([^"]*)"', block)
         cat = re.search(r'href="shop\.html\?c=([a-z]+)"', block).group(1)
         sp = re.search(r'<span data-es="([^"]*)">(.*?)</span>', block, re.S)
-        items.append({'img': img, 'cat': cat, 'en': html.unescape(sp.group(2)), 'es': html.unescape(sp.group(1)), 'den': '', 'des': '',
+        st = re.search(r'<img[^>]*?\bstyle="([^"]*)"', block)
+        items.append({'frame': frame_from_style(st.group(1)) if st else None, 'img': img, 'cat': cat, 'en': html.unescape(sp.group(2)), 'es': html.unescape(sp.group(1)), 'den': '', 'des': '',
                       'alt': html.unescape(alt.group(1)) if alt else '', 'alt_es': html.unescape(alt_es.group(1)) if alt_es else ''})
     try:
         for line in re.findall(r'^\s*(\{"(?:id|cat)".*?\}),\s*$', js, re.M):
@@ -231,6 +272,8 @@ def na_markup(items):
         alt = html.escape((it.get('alt') or it['en']).strip(), quote=True)
         alt_es = html.escape((it.get('alt_es') or it['es'] or it['en']).strip(), quote=True)
         lazy = ' loading="lazy"'   # la sección está lejos de la portada: todas al acercarse
+        if clean_frame(it.get('frame')):
+            lazy += f' style="{frame_css(it["frame"])}"'
         slides += (f'      <li class="nac-slide" data-i="{i}">\n'
                    f'        <img src="{html.escape(it["img"], quote=True)}" alt="{alt}" data-es-attr="alt:{alt_es}"{lazy} decoding="async" draggable="false">\n'
                    f'        <a class="nac-label" href="shop.html?c={it["cat"]}" tabindex="-1"><span data-es="{es_attr}">{en}</span></a>\n'
@@ -274,8 +317,10 @@ def write_shop_na(js, items):
         nid = base if base.startswith('na-') else 'na-' + base
         rec = {'id': nid, 'cat': it['cat'], 'img': it['img'], 'en': it['en'].replace('*', ''), 'es': (it['es'] or it['en']).replace('*', ''),
                'den': it.get('den', ''), 'des': it.get('des', '') or it.get('den', ''), 'price': None}
+        if clean_frame(it.get('frame')):
+            rec['frames'] = {it['img']: clean_frame(it['frame'])}
         for k, v in prev.get(nid, {}).items():  # conserva fotos extra y datos de la ficha
-            if k not in rec:
+            if k not in rec and k != 'frames':
                 rec[k] = v
         lines += '  ' + json.dumps(rec, ensure_ascii=False) + ',\n'
     return js[:a] + lines + js[b:]
@@ -326,6 +371,13 @@ def write_catalog(js, items):
         for k, v in it.items():
             if k not in rec and not k.startswith('_') and v not in (None, '', []):
                 rec[k] = v
+        if isinstance(rec.get('frames'), dict):   # encuadre solo de las fotos que sigue teniendo la pieza
+            pics = set([rec['img']] + list(rec.get('images') or []))
+            fr = {k: clean_frame(v) for k, v in rec['frames'].items() if k in pics and clean_frame(v)}
+            if fr:
+                rec['frames'] = fr
+            else:
+                del rec['frames']
         if rec.get('saleStatus') == 'available':   # disponible es lo normal: no se escribe (marcar y desmarcar no deja rastro)
             del rec['saleStatus']
         if isinstance(rec.get('images'), list) and rec['images']:
@@ -358,7 +410,7 @@ def read_content(src, js):
     for key, label in IMG_LABELS.items():
         im = f.imgs.get(key)
         if im:
-            images.append({'key': key, 'label': label, 'src': im['attrs'].get('src', '')})
+            images.append({'key': key, 'label': label, 'src': im['attrs'].get('src', ''), 'frame': frame_from_style(im['attrs'].get('style'))})
     return {'fields': fields, 'images': images, 'na': read_na(src, js), 'catalog': read_catalog(js), 'cats': CATS}
 
 
@@ -389,7 +441,10 @@ def apply_content(src, js, data):
     for img in data.get('images', []):
         im = f.imgs.get(img['key'])
         if im and img.get('src'):
-            edits.append((im['start'], im['end'], set_attr(src[im['start']:im['end']], 'src', img['src'])))
+            tag = set_attr(src[im['start']:im['end']], 'src', img['src'])
+            if 'frame' in img and clean_frame(img['frame']) != frame_from_style(im['attrs'].get('style')):
+                tag = set_attr(tag, 'style', style_with_frame(im['attrs'].get('style'), img['frame']))
+            edits.append((im['start'], im['end'], tag))
     for s, e, rep in sorted(edits, key=lambda x: x[0], reverse=True):
         src = src[:s] + rep + src[e:]
     items = data.get('na')

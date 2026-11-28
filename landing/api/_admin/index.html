@@ -138,6 +138,7 @@ async function load() {
   data = await r.json();
   if (data.error) { status(data.error, 'err'); return; }
   original = JSON.stringify(data);
+  document.querySelector('.where').textContent = data.mode === 'online' ? 'Online · saves to GitHub' : 'Local · landing';
   const sections = [...new Set(data.fields.map(f => f.section))];
   // En el orden de la página: portada → categorías → piezas → banner → New Arrivals → About me → Why
   const ORDER = ['Hero', 'Category photos', 'Pieces by category', 'Banner "Some pieces…"', 'New Arrivals', 'New Arrivals · photos', 'About me', 'Why Aram Taj'];
@@ -227,7 +228,7 @@ function renderNA(p) {
   p.innerHTML = `<p class="hint">The New Arrivals carousel. Change the photo, the name, the category it links to and the order. The short description appears in the shop.</p>
     <div class="na">${items.map((it, i) => `
       <div class="item" data-i="${i}">
-        <div class="thumb"><img src="/${esc(it.img)}" alt=""><button data-act="photo">Change photo</button></div>
+        <div class="thumb"><img src="${esc(srcOf(it.img))}" alt=""><button data-act="photo">Change photo</button></div>
         <div class="body">
           <div class="row"><span class="num">${String(i + 1).padStart(2, '0')}</span>
             <button class="icon" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Move up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -273,7 +274,7 @@ function renderCatalog(p) {
     <div class="chips">${data.cats.map(c => `<button aria-pressed="${c === curCat}" data-c="${c}">${CAT_ES[c]}<sup>${count(c)}</sup></button>`).join('')}</div>
     <div class="na">${list.map(({ it, idx }, k) => `
       <div class="item" data-idx="${idx}">
-        <div class="thumb"><img src="/${esc(it.img)}" alt="" loading="lazy"><button data-act="photo">Change photo</button></div>
+        <div class="thumb"><img src="${esc(srcOf(it.img))}" alt="" loading="lazy"><button data-act="photo">Change photo</button></div>
         <div class="body">
           <div class="row"><span class="num">${String(k + 1).padStart(2, '0')}</span>
             <button class="icon" data-act="up" ${k === 0 ? 'disabled' : ''} aria-label="Move up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -333,7 +334,7 @@ function renderCatalog(p) {
 function renderImgs(p) {
   p.innerHTML = `<p class="hint">The photos on the "Shop by category" cards. The Rings card uses the hero photo (it is part of the zoom animation) and is not changed here.</p>
     <div class="imgs">${data.images.map((im, i) => `
-      <div class="imgcard"><div class="thumb"><img src="/${esc(im.src)}" alt=""><button data-i="${i}">Change photo</button></div><p>${esc(im.label)}</p></div>`).join('')}</div>`;
+      <div class="imgcard"><div class="thumb"><img src="${esc(srcOf(im.src))}" alt=""><button data-i="${i}">Change photo</button></div><p>${esc(im.label)}</p></div>`).join('')}</div>`;
   p.querySelectorAll('.thumb button').forEach(b => b.onclick = () => pick(path => { data.images[+b.dataset.i].src = path; renderImgs(p); markDirty(); }));
   focusPreview('Shop by category');
 }
@@ -341,14 +342,34 @@ function renderImgs(p) {
 // Subir foto: el servidor la optimiza (1800 px) y la guarda en img/uploads/
 let onPick = null;
 function pick(cb) { onPick = cb; $('#file').value = ''; $('#file').click(); }
+// Reduce la foto en el navegador (máx. 1800 px, JPEG) y la sube; sirve igual en local y en Vercel.
+function shrink(file) {
+  return new Promise((ok, fail) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', 0.84));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); fail(new Error('This photo format can’t be read here — use JPG or PNG')); };
+    img.src = url;
+  });
+}
+const previews = new Map(); // ruta subida -> vista previa local (en línea la foto tarda ~1 min en publicarse)
+const srcOf = p => previews.get(p) || '/' + p;
 $('#file').addEventListener('change', async e => {
   const file = e.target.files[0];
   if (!file || !onPick) return;
   status('Uploading photo…');
   try {
-    const r = await fetch('/api/upload', { method: 'POST', headers: { 'X-Filename': encodeURIComponent(file.name) }, body: file });
+    const dataUrl = await shrink(file);
+    const r = await fetch('/api/upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: file.name, data: dataUrl }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || 'Upload failed');
+    previews.set(j.path, dataUrl);
     onPick(j.path);
     status('Photo ready: save to put it on the site', '');
   } catch (err) { status(err.message, 'err'); }
@@ -364,7 +385,7 @@ $('#save').onclick = async () => {
     if (!r.ok) throw new Error(j.error || 'Could not save');
     await load();
     $('#pv').contentWindow.location.reload();
-    status('Saved ✓ (backup in ' + j.backup + ')', 'ok');
+    status(j.online ? 'Saved ✓ — publishing now, live on the site in about a minute' : (j.backup ? 'Saved ✓ (backup in ' + j.backup + ')' : 'Saved ✓'), 'ok');
   } catch (err) { status(err.message, 'err'); $('#save').disabled = false; }
 };
 $('#discard').onclick = () => { if (confirm('Discard unsaved changes?')) load(); };

@@ -326,6 +326,8 @@ def write_catalog(js, items):
         for k, v in it.items():
             if k not in rec and not k.startswith('_') and v not in (None, '', []):
                 rec[k] = v
+        if rec.get('saleStatus') == 'available':   # disponible es lo normal: no se escribe (marcar y desmarcar no deja rastro)
+            del rec['saleStatus']
         if isinstance(rec.get('images'), list) and rec['images']:
             rec['images'] = [rec['img']] + [x for x in rec['images'][1:] if x != rec['img']]
         lines += '  ' + json.dumps(rec, ensure_ascii=False) + ',\n'

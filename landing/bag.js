@@ -29,15 +29,45 @@
   const es = () => document.documentElement.lang === 'es';
   const T = () => es()
     ? { title: 'Tu <em>bolsa</em>', empty: 'Tu bolsa está vacía', emptySub: 'Cada pieza es única: agrégala antes de que se vaya.', shop: 'Ver la colección', remove: 'Quitar',
-        onReq: 'Precio a consultar', subtotal: 'Subtotal', plusReq: n => ` + ${n} a consultar`, note: 'Por ahora no hay pago en línea: confirmamos disponibilidad y envío por WhatsApp.',
+        onReq: 'Precio a consultar', sold: 'Vendida · ya no está disponible', subtotal: 'Subtotal', plusReq: n => ` + ${n} a consultar`, note: 'Por ahora no hay pago en línea: confirmamos disponibilidad y envío por WhatsApp.',
         cta: 'Pedir por WhatsApp', clear: 'Vaciar bolsa', close: 'Cerrar bolsa', pieces: n => `${n} ${n === 1 ? 'pieza' : 'piezas'}`,
         msg: list => `Hola Aram, me interesan estas piezas:\n\n${list}\n\n¿Siguen disponibles? ¿Cuánto sería el envío?` }
     : { title: 'Your <em>bag</em>', empty: 'Your bag is empty', emptySub: 'Every piece is one of one — add it before it’s gone.', shop: 'Shop the collection', remove: 'Remove',
-        onReq: 'Price on request', subtotal: 'Subtotal', plusReq: n => ` + ${n} on request`, note: 'No online checkout yet: we confirm availability and shipping on WhatsApp.',
+        onReq: 'Price on request', sold: 'Sold · no longer available', subtotal: 'Subtotal', plusReq: n => ` + ${n} on request`, note: 'No online checkout yet: we confirm availability and shipping on WhatsApp.',
         cta: 'Request on WhatsApp', clear: 'Clear bag', close: 'Close bag', pieces: n => `${n} ${n === 1 ? 'piece' : 'pieces'}`,
         msg: list => `Hi Aram, I'd love these pieces:\n\n${list}\n\nAre they still available? How much would shipping be?` };
   const name = i => (es() ? i.es : i.en) || i.en;
   const money = n => 'US$ ' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+  // ---------- Al día con el catálogo ----------
+  // La bolsa guarda una copia de la pieza al agregarla. Cada vez que se abre, se actualiza con el catálogo:
+  // precio nuevo (cuando Aram lo confirma), nombre, foto y si ya se vendió.
+  const catalog = () => { try { return typeof PRODUCTS !== 'undefined' ? PRODUCTS : null; } catch (e) { return null; } };
+  const keyOf = p => p.id || p.img + p.en;
+  function sync() {
+    const list = catalog();
+    if (!list) return;
+    const byKey = new Map(list.map(p => [keyOf(p), p]));
+    let changed = false;
+    items.forEach(i => {
+      const p = byKey.get(i.id);
+      if (!p) return;
+      const next = { price: p.price ?? null, en: p.en, es: p.es, img: p.img, sold: p.saleStatus === 'sold' };
+      for (const k in next) if ((i[k] ?? null) !== (next[k] ?? null)) { i[k] = next[k]; changed = true; }
+    });
+    if (changed) save();
+  }
+  let loading = false;
+  function ensureCatalog(then) {
+    if (catalog()) { sync(); return then && then(); }
+    if (loading) return;
+    loading = true;   // páginas sin catálogo (inicio, políticas): se carga al abrir la bolsa
+    const cur = document.querySelector('script[src*="catalog.js"]');
+    const s = document.createElement('script');
+    s.src = cur ? cur.getAttribute('src') : '/catalog.js?v=11';
+    s.onload = () => { sync(); then && then(); };
+    document.head.appendChild(s);
+  }
 
   // ---------- Panel ----------
   const root = document.createElement('div');
@@ -68,13 +98,14 @@
     body.innerHTML = `<ul class="bag__list">${items.map(i => `
       <li class="bag__item">
         <img ${thumbAttrs(i.img)} alt="" loading="lazy">
-        <div><p class="bag__name">${name(i)}</p><p class="bag__price">${i.price ? money(i.price) : t.onReq}</p></div>
+        <div><p class="bag__name">${name(i)}</p><p class="bag__price">${i.sold ? `<span class="bag__sold">${t.sold}</span>` : (i.price ? money(i.price) : t.onReq)}</p></div>
         <button class="bag__rm" data-rm="${encodeURIComponent(i.id)}" aria-label="${t.remove}: ${name(i)}"><i></i><i></i></button>
       </li>`).join('')}</ul>`;
-    const priced = items.filter(i => i.price), req = items.length - priced.length;
+    const live = items.filter(i => !i.sold);
+    const priced = live.filter(i => i.price), req = live.length - priced.length;
     const sum = priced.reduce((a, i) => a + Number(i.price), 0);
     const circle = window.AramCircle && window.AramCircle.code();
-    const list = items.map(i => `• ${i.en}${i.price ? ` — ${money(i.price)}` : ''}`).join('\n') + (circle ? `\n\n${es() ? 'Código del Círculo' : 'Circle code'}: ${circle}` : '');
+    const list = live.map(i => `• ${i.en}${i.price ? ` — ${money(i.price)}` : ''}`).join('\n') + (circle ? `\n\n${es() ? 'Código del Círculo' : 'Circle code'}: ${circle}` : '');
     foot.innerHTML = `<p class="bag__sub"><span>${t.subtotal}</span><b>${priced.length ? money(sum) : '—'}${req && priced.length ? `<small>${t.plusReq(req)}</small>` : (req ? `<small>${t.onReq}</small>` : '')}</b></p>
       <p class="bag__note">${t.note}</p>
       <a class="pill pill--dark bag__cta" href="${WA}?text=${encodeURIComponent(t.msg(list))}" target="_blank" rel="noopener">${t.cta} <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Z"/></svg></i></a>
@@ -87,13 +118,16 @@
   }
   Bag.subscribe(() => { badge(); if (!root.hidden) render(); });
   badge();
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => catalog() && sync()); else if (catalog()) sync();
 
   // ---------- Abrir / cerrar ----------
   let last = null;
   function open() {
     last = document.activeElement;
+    if (catalog()) sync();
     render();
     root.hidden = false;
+    ensureCatalog(() => { if (!root.hidden) render(); });
     requestAnimationFrame(() => root.classList.add('is-open'));
     document.documentElement.classList.add('menu-open');
     document.querySelectorAll('.bag-btn').forEach(b => b.setAttribute('aria-expanded', 'true'));

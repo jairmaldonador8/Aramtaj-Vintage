@@ -60,6 +60,9 @@ textarea.changed,input.changed,select.changed{border-color:var(--gold);backgroun
 .chips button sup{font-family:var(--sans);font-size:10px;margin-left:3px;color:var(--gold-text)}
 .chips button[aria-pressed="true"]{color:var(--ink);font-style:italic;border-color:rgba(168,138,90,.55);background:var(--paper)}
 .price{position:relative}
+.designer{position:relative}
+.designer input{padding-left:88px}
+.designer b{position:absolute;left:12px;top:11px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--gold-text)}
 .price input{padding-left:44px}
 .price b{position:absolute;left:12px;top:10px;font-size:12px;font-weight:600;color:var(--mute)}
 .cat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
@@ -161,6 +164,66 @@ button.dark{background:#1c1814;color:#f6f3ef;border-radius:99px;padding:10px 18p
 .sale-dlg h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.1}
 .sale-dlg label{display:grid;gap:5px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .sale-dlg input{font-size:16px}
+.search{position:relative;margin-top:14px}
+.search input{border-radius:99px;padding-right:18px}
+.search input{padding-left:38px;font-size:15px}
+.search svg{position:absolute;left:12px;top:11px;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:1.6}
+.found{font-size:12px;color:var(--mute);margin:10px 2px 0}
+.tagcat{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--gold-text);background:#f3ede3;border-radius:99px;padding:3px 8px}
+.icon.edit{width:auto;padding:0 12px;border-radius:99px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;gap:6px;display:inline-flex;align-items:center}
+.icon.edit:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.add.primary{width:100%;margin-top:14px;border-style:solid;border-color:var(--ink);color:var(--ink);background:#fff;font-weight:600}
+.add.primary:hover{background:var(--ink);color:var(--bg)}
+/* Ficha de pieza (editar / nueva) */
+.ed-dlg{position:fixed;inset:0;margin:auto;border:0;border-radius:18px;padding:0;width:min(760px,calc(100vw - 24px));max-height:min(92dvh,980px);box-shadow:0 30px 80px rgba(0,0,0,.25);background:#fffdfa;display:flex;flex-direction:column}
+.ed-dlg:not([open]){display:none}
+.ed-dlg::backdrop{background:rgba(20,16,12,.4)}
+.ed-head{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.ed-head h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1;margin-right:auto}
+.ed-head h3 em{color:var(--gold-text)}
+.ed-body{overflow:auto;padding:6px 22px 22px;display:grid;gap:4px;-webkit-overflow-scrolling:touch}
+.ed-sec{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold-text);margin:18px 0 8px}
+.ed-sec small{font-weight:400;letter-spacing:0;text-transform:none;color:var(--mute);font-size:12px;margin-left:6px}
+.ed-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ed-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.ed-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.ed-ph{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#ebe5dd;border:1px solid var(--line)}
+.ed-ph img{width:100%;height:100%;object-fit:cover}
+.ed-ph .main{position:absolute;left:6px;top:6px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--ink);color:var(--bg);border-radius:99px;padding:3px 7px}
+.ed-ph .acts{position:absolute;inset:auto 4px 4px 4px;display:flex;gap:4px}
+.ed-ph .acts button{flex:1;font-size:9.5px;font-weight:600;letter-spacing:.04em;background:rgba(255,253,250,.94);border-radius:99px;padding:5px 0}
+.ed-ph.addph{display:grid;place-items:center;border:1px dashed #cfc6b8;background:#fff;color:var(--mute);font-size:12.5px;text-align:center;padding:8px;cursor:pointer}
+.ed-ph.addph:hover{border-color:var(--ink);color:var(--ink)}
+.ed-foot{display:flex;align-items:center;gap:10px;padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fffdfa;border-radius:0 0 18px 18px}
+.ed-foot .note{font-size:12px;color:var(--mute);margin-right:auto}
+.ed-foot .err{color:var(--err)}
+.fld{display:grid;gap:5px}
+.fld>span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+@media (max-width:700px){
+  .ed-dlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;inset:0;border-radius:0}
+  .ed-foot .note{display:none}
+  .ed-foot{border-radius:0}
+  .ed-head{padding:14px 16px}.ed-body{padding:4px 16px 18px}.ed-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .ed-grid,.ed-grid3{grid-template-columns:1fr}
+  .ed-grid3{grid-template-columns:1fr 1fr}
+  .ed-photos{grid-template-columns:repeat(3,1fr)}
+}
+/* Tres secciones: editar la página · cuentas · suscriptores */
+.mainnav{display:flex;gap:4px;margin:12px 20px 0;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--paper);width:fit-content}
+.mainnav button{padding:9px 18px;border-radius:99px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mute);transition:background .25s,color .25s}
+.mainnav button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.mainnav button:not([aria-pressed="true"]):hover{color:var(--ink)}
+.app.solo{grid-template-columns:minmax(0,1fr)}
+.app.solo .preview,.app.solo .tabs,.app.solo #discard,.app.solo #save{display:none}
+.app.solo .side{border-right:0}
+.app.solo .scroll{padding-left:max(24px,calc((100% - 980px) / 2));padding-right:max(24px,calc((100% - 980px) / 2))}
+.app.solo .mainnav{margin-left:max(20px,calc((100% - 980px) / 2))}
+@media (max-width:700px){
+  .mainnav{margin:10px 12px 0;width:auto;display:grid;grid-template-columns:1.3fr 1fr 1fr}
+  .mainnav button{padding:9px 6px;font-size:10px;letter-spacing:.08em}
+  .app.solo .scroll{padding-left:16px;padding-right:16px}
+  .app.solo .mainnav{margin-left:12px}
+}
 .sale-dlg__btns{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
 @media (max-width:700px){
   .acct-row{grid-template-columns:56px repeat(2,minmax(0,1fr)) 34px}
@@ -185,6 +248,11 @@ button.dark{background:#1c1814;color:#f6f3ef;border-radius:99px;padding:10px 18p
       <span class="where">Local · landing</span>
       <button class="btn ghost" id="logout">Sign out</button>
     </header>
+    <nav class="mainnav" id="mainnav" aria-label="Sections">
+      <button data-m="site" aria-pressed="true">Edit website</button>
+      <button data-m="Accounts" aria-pressed="false">Accounts</button>
+      <button data-m="Subscribers" aria-pressed="false">Subscribers</button>
+    </nav>
     <nav class="tabs" id="tabs" role="tablist"></nav>
     <div class="scroll" id="panel"></div>
     <div class="bar">
@@ -231,11 +299,10 @@ async function load() {
   // En el orden de la página: portada → categorías → piezas → banner → New Arrivals → About me → Why
   const ORDER = ['Hero', 'Category photos', 'Pieces by category', 'Banner "Some pieces…"', 'New Arrivals', 'New Arrivals · photos', 'About me', 'Why Aram Taj'];
   const tabs = [...ORDER.filter(t => t.includes('ategor') || t === 'New Arrivals · photos' || sections.includes(t)), ...sections.filter(t => !ORDER.includes(t))];
-  tabs.push('Accounts', 'Subscribers');
   $('#tabs').innerHTML = tabs.map(t => `<button role="tab" aria-selected="false" data-t="${esc(t)}">${esc(t)}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => show(b.dataset.t));
   await loadLedger();
-  show(tab && tabs.includes(tab) ? tab : tabs[0]);
+  show(tab && (tabs.includes(tab) || tab === 'Accounts' || tab === 'Subscribers') ? tab : tabs[0]);
   markDirty();
 }
 
@@ -277,8 +344,13 @@ function wireItem(el, it) {
   });
 }
 
+let lastSiteTab = null;
 function show(t) {
   tab = t;
+  const solo = t === 'Accounts' || t === 'Subscribers';
+  if (!solo) lastSiteTab = t;
+  document.querySelector('.app').classList.toggle('solo', solo);
+  document.querySelectorAll('#mainnav button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === (solo ? t : 'site'))));
   $('#tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === t)));
   const p = $('#panel');
   if (t === 'Accounts') return renderAccounts(p);
@@ -356,31 +428,36 @@ function renderNA(p) {
   focusPreview('New Arrivals');
 }
 
-let curCat = 'rings';
+let curCat = 'rings', query = '';
+const norm = v => String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 function renderCatalog(p) {
   const all = data.catalog;
   const count = c => all.filter(x => x.cat === c).length;
-  const list = all.map((it, idx) => ({ it, idx })).filter(x => x.it.cat === curCat);
+  const q = norm(query.trim());
+  const list = all.map((it, idx) => ({ it, idx })).filter(x => q
+    ? [x.it.en, x.it.es, x.it.designer, x.it.den, x.it.id, x.it.decade].some(v => norm(v).includes(q))
+    : x.it.cat === curCat);
   const scrollTop = p.scrollTop;
-  p.innerHTML = `<p class="hint">The pieces shown in each shop category. Change the photo, name, description, price (empty = "Price on request"), move a piece to another category or mark it as Sold. Saving updates the shop.</p>
-    <div class="chips">${data.cats.map(c => `<button aria-pressed="${c === curCat}" data-c="${c}">${CAT_ES[c]}<sup>${count(c)}</sup></button>`).join('')}</div>
+  p.innerHTML = `<p class="hint">Find a piece, tap <b>Details</b> to edit everything about it, or mark it <b>Sold</b> — that saves by itself. Price empty = "Price on request".</p>
+    <button class="add primary" id="newPiece">＋ Add a new piece</button>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="q" placeholder="Search by name or designer…" value="${esc(query)}" autocomplete="off" aria-label="Search pieces"></div>
+    ${q ? `<p class="found">${list.length} ${list.length === 1 ? 'piece' : 'pieces'} found in all categories</p>` : `<div class="chips">${data.cats.map(c => `<button aria-pressed="${c === curCat}" data-c="${c}">${CAT_ES[c]}<sup>${count(c)}</sup></button>`).join('')}</div>`}
+    <datalist id="dl-designers-list">${uniq('designer').map(v => `<option value="${esc(v)}">`).join('')}</datalist>
     <div class="na">${list.map(({ it, idx }, k) => `
       <div class="item" data-idx="${idx}">
         <div class="thumb"><img src="${esc(srcOf(it.img))}" alt="" loading="lazy"><button data-act="photo">Change photo</button></div>
         <div class="body">
-          <div class="row"><span class="num">${String(k + 1).padStart(2, '0')}</span>
-            <button class="icon" data-act="up" ${k === 0 ? 'disabled' : ''} aria-label="Move up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
-            <button class="icon" data-act="down" ${k === list.length - 1 ? 'disabled' : ''} aria-label="Move down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="row">${q ? `<span class="tagcat">${CAT_ES[it.cat]}</span><span class="num" style="margin-left:6px"></span>` : `<span class="num">${String(k + 1).padStart(2, '0')}</span>`}
+            <button class="icon edit" data-act="edit" aria-label="Edit all details">Details</button>
+            ${q ? '' : `<button class="icon" data-act="up" ${k === 0 ? 'disabled' : ''} aria-label="Move up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+            <button class="icon" data-act="down" ${k === list.length - 1 ? 'disabled' : ''} aria-label="Move down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`}
             <button class="icon del" data-act="del" aria-label="Remove piece"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
           <div class="pair">
             <div class="lang"><input type="text" data-f="en" value="${esc(it.en)}" placeholder="Name"><span>EN</span></div>
             <div class="lang"><input type="text" data-f="es" value="${esc(it.es)}" placeholder="Name"><span>ES</span></div>
           </div>
-          <div class="pair">
-            <div class="lang"><input type="text" data-f="den" value="${esc(it.den)}" placeholder="Description"><span>EN</span></div>
-            <div class="lang"><input type="text" data-f="des" value="${esc(it.des)}" placeholder="Description"><span>ES</span></div>
-          </div>
+          <div class="designer"><b>Designer</b><input type="text" data-f="designer" list="dl-designers-list" value="${esc(it.designer || '')}" placeholder="Givenchy, Monet, Unsigned…" aria-label="Designer"></div>
           <div class="cat-row">
             <div class="price"><b>US$</b><input type="text" inputmode="decimal" data-f="price" value="${it.price ?? ''}" placeholder="On request"></div>
             <select data-f="cat" aria-label="Category">${data.cats.map(c => `<option value="${c}" ${c === it.cat ? 'selected' : ''}>${CAT_ES[c]}</option>`).join('')}</select>
@@ -390,16 +467,24 @@ function renderCatalog(p) {
             </select>
           </div>
         </div>
-      </div>`).join('') || '<p class="hint">This category has no pieces yet.</p>'}
-      <button class="add" id="addPiece">＋ Add a piece to ${CAT_ES[curCat]} (upload a photo)</button>
+      </div>`).join('') || `<p class="hint">${q ? 'No piece matches “' + esc(query) + '”.' : 'This category has no pieces yet.'}</p>`}
     </div>`;
   p.scrollTop = scrollTop;
+  const qi = $('#q');
+  qi.oninput = () => { query = qi.value; const pos = qi.selectionStart; renderCatalog(p); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
+  $('#newPiece').onclick = () => editPiece(null);
   p.querySelectorAll('.chips button').forEach(b => b.onclick = () => { curCat = b.dataset.c; p.scrollTop = 0; renderCatalog(p); });
   p.querySelectorAll('.item').forEach(el => {
     const idx = +el.dataset.idx, it = all[idx];
     el.querySelectorAll('[data-f]').forEach(inp => {
       const ev = inp.tagName === 'SELECT' ? 'change' : 'input';
       inp.addEventListener(ev, () => {
+        if (inp.dataset.f === 'designer') {   // la línea corta "Diseñador · década" sigue al diseñador
+          const auto = v => [v, it.decade].filter(Boolean).join(' · ');
+          const prev = auto(it.designer);
+          if (!it.den || it.den === prev || it.den === it.decade) it.den = auto(inp.value.trim());
+          if (!it.des || it.des === prev || it.des === it.decade) it.des = auto(inp.value.trim());
+        }
         it[inp.dataset.f] = inp.dataset.f === 'price' ? inp.value.trim() : inp.value;
         inp.classList.add('changed'); markDirty();
         if (inp.dataset.f === 'cat') renderCatalog(p);
@@ -411,26 +496,130 @@ function renderCatalog(p) {
       });
     });
     wireItem(el, it);
-    el.querySelector('[data-act="photo"]').onclick = () => pick(path => { it.img = path; renderCatalog(p); markDirty(); });
+    el.querySelector('[data-act="edit"]').onclick = () => editPiece(it);
+    el.querySelector('.thumb img').onclick = () => editPiece(it);
+    el.querySelector('[data-act="photo"]').onclick = () => pick(path => { it.img = path; if (Array.isArray(it.images) && it.images.length) it.images[0] = path; renderCatalog(p); markDirty(); });
     const swap = dir => {
       const k = list.findIndex(x => x.idx === idx), other = list[k + dir];
       if (!other) return;
       [all[idx], all[other.idx]] = [all[other.idx], all[idx]];
       renderCatalog(p); markDirty();
     };
-    el.querySelector('[data-act="up"]').onclick = () => swap(-1);
-    el.querySelector('[data-act="down"]').onclick = () => swap(1);
-    el.querySelector('[data-act="del"]').onclick = () => {
-      if (confirm(`Remove "${it.en}" from the shop?`)) { all.splice(idx, 1); renderCatalog(p); markDirty(); }
+    el.querySelector('[data-act="up"]')?.addEventListener('click', () => swap(-1));
+    el.querySelector('[data-act="down"]')?.addEventListener('click', () => swap(1));
+    el.querySelector('[data-act="del"]').onclick = async () => {
+      if (!confirm(`Remove "${it.en}" from the shop? This saves right away.`)) return;
+      all.splice(idx, 1); renderCatalog(p); await saveSite('“' + it.en + '” removed ✓');
     };
-  });
-  $('#addPiece').onclick = () => pick(path => {
-    all.push({ id: '', cat: curCat, img: path, en: '', es: '', den: '', des: '', price: '' });
-    renderCatalog(p); markDirty(); p.scrollTop = p.scrollHeight;
-    const last = p.querySelectorAll('.item'); last[last.length - 1]?.querySelector('[data-f="en"]').focus();
   });
   try { $('#pv').contentWindow.location.href !== location.origin + '/shop.html?c=' + curCat && ($('#pv').src = '/shop.html?c=' + curCat); } catch (e) {}
 }
+
+// ---------- Ficha completa de una pieza (editar o agregar nueva) ----------
+// Todos los datos que se ven en la página de la pieza. Al escribir en inglés se llena el español (si no se editó a mano).
+const ED_PAIRS = [
+  ['en', 'es', 'Name', 'Designer first: “Givenchy Gold Curb Chain Necklace”'],
+  ['den', 'des', 'Short line under the name', 'Designer · decade — fills itself if empty'],
+  ['desc', 'desc_es', 'Description', 'What makes it special, signature, how it wears…', true],
+  ['materials', 'materials_es', 'Materials', 'Gold-tone, rhinestones, faux pearl…'],
+  ['measurements', 'measurements_es', 'Measurements', '45 cm long (17 3/4 in)'],
+  ['condition', 'condition_es', 'Condition', 'Excellent vintage condition'],
+  ['origin', 'origin_es', 'Origin', 'France, Italy, United States…'],
+];
+function uniq(f) { return [...new Set(data.catalog.map(x => x[f]).filter(Boolean))].sort(); }
+function editPiece(orig) {
+  const isNew = !orig;
+  const it = isNew ? { id: '', cat: query.trim() ? 'necklaces' : curCat, img: '', images: [], en: '', es: '', den: '', des: '', price: '', saleStatus: 'available', condition: 'Excellent vintage condition', condition_es: 'Excelente estado vintage' } : JSON.parse(JSON.stringify(orig));
+  if (!Array.isArray(it.images) || !it.images.length) it.images = it.img ? [it.img] : [];
+  const manual = new Set(Object.keys(it).filter(k => k.endsWith('_es') || k === 'es' || k === 'des').filter(k => it[k]));  // el español que ya existe no se pisa
+  const d = document.createElement('dialog');
+  d.className = 'ed-dlg';
+  const pair = ([en, es, label, ph, long]) => `
+    <div class="ed-sec">${label}</div>
+    <div class="pair">
+      <div class="lang">${long ? `<textarea rows="3" data-e="${en}" placeholder="${esc(ph)}">${esc(it[en] || '')}</textarea>` : `<input type="text" data-e="${en}" value="${esc(it[en] || '')}" placeholder="${esc(ph)}">`}<span>EN</span></div>
+      <div class="lang">${long ? `<textarea rows="3" data-e="${es}">${esc(it[es] || '')}</textarea>` : `<input type="text" data-e="${es}" value="${esc(it[es] || '')}">`}<span>ES</span></div>
+    </div>`;
+  d.innerHTML = `
+    <div class="ed-head"><h3>${isNew ? 'New <em>piece</em>' : 'Edit <em>piece</em>'}</h3><button class="icon" data-x aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="ed-body">
+      <div class="ed-sec">Photos <small>The first one is the main photo. Add as many as you like.</small></div>
+      <div class="ed-photos" id="edph"></div>
+      ${pair(ED_PAIRS[0])}
+      <div class="ed-sec">Shop details</div>
+      <div class="ed-grid3">
+        <label class="fld"><span>Designer / signature</span><input type="text" data-e="designer" list="dl-designers" value="${esc(it.designer || '')}" placeholder="Givenchy, Unsigned…"></label>
+        <label class="fld"><span>Decade</span><input type="text" data-e="decade" list="dl-decades" value="${esc(it.decade || '')}" placeholder="1980s"></label>
+        <label class="fld"><span>Price</span><span class="price"><b>US$</b><input type="text" inputmode="decimal" data-e="price" value="${esc(it.price ?? '')}" placeholder="On request"></span></label>
+        <label class="fld"><span>Category</span><select data-e="cat">${data.cats.map(c => `<option value="${c}" ${c === it.cat ? 'selected' : ''}>${CAT_ES[c]}</option>`).join('')}</select></label>
+        ${it.cat === 'earrings' ? `<label class="fld"><span>Earring type</span><select data-e="earring"><option value="">—</option><option value="clip" ${it.earring === 'clip' ? 'selected' : ''}>Clip-on</option><option value="pierced" ${it.earring === 'pierced' ? 'selected' : ''}>Pierced</option></select></label>` : ''}
+        <label class="fld"><span>Status</span><select data-e="saleStatus"><option value="available">Available</option><option value="sold" ${it.saleStatus === 'sold' ? 'selected' : ''}>Sold</option></select></label>
+      </div>
+      <datalist id="dl-designers">${uniq('designer').map(v => `<option value="${esc(v)}">`).join('')}</datalist>
+      <datalist id="dl-decades">${[...new Set(['1950s', '1960s', '1970s', '1980s', '1990s', ...uniq('decade')])].map(v => `<option value="${esc(v)}">`).join('')}</datalist>
+      ${ED_PAIRS.slice(1).map(pair).join('')}
+    </div>
+    <div class="ed-foot"><span class="note" id="ednote">${isNew ? 'Start with a photo, then the name.' : 'Changes publish when you tap Save.'}</span>
+      <button class="btn ghost" data-x>Cancel</button><button class="btn" id="edsave">${isNew ? 'Add to shop' : 'Save'} <i>✓</i></button></div>`;
+  document.body.appendChild(d);
+  const note = (m, err) => { const n = d.querySelector('#ednote'); n.textContent = m; n.className = 'note' + (err ? ' err' : ''); };
+  const drawPhotos = () => {
+    d.querySelector('#edph').innerHTML = it.images.map((src, i) => `
+      <div class="ed-ph"><img src="${esc(srcOf(src))}" alt="">${i === 0 ? '<span class="main">Main</span>' : ''}
+        <div class="acts">${i > 0 ? `<button type="button" data-main="${i}">Main</button>` : ''}<button type="button" data-rm="${i}">Remove</button></div></div>`).join('') +
+      `<div class="ed-ph addph" role="button" tabindex="0" id="edadd">＋ Add photo</div>`;
+    d.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { it.images.splice(+b.dataset.rm, 1); it.img = it.images[0] || ''; drawPhotos(); });
+    d.querySelectorAll('[data-main]').forEach(b => b.onclick = () => { const [x] = it.images.splice(+b.dataset.main, 1); it.images.unshift(x); it.img = x; drawPhotos(); });
+    d.querySelector('#edadd').onclick = () => pick(path => { it.images.push(path); it.img = it.images[0]; drawPhotos(); note('Photo added'); });
+  };
+  drawPhotos();
+  const tm = new Map();
+  d.querySelectorAll('[data-e]').forEach(inp => {
+    const f = inp.dataset.e;
+    inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', () => {
+      it[f] = inp.value; inp.classList.add('changed');
+      const pr = ED_PAIRS.find(x => x[1] === f);
+      if (pr) { manual.add(f); inp.parentElement.classList.remove('auto'); return; }
+      const en = ED_PAIRS.find(x => x[0] === f);
+      if (!en || manual.has(en[1])) return;
+      clearTimeout(tm.get(f));
+      tm.set(f, setTimeout(async () => {
+        if (!inp.value.trim()) return;
+        try {
+          const v = await translateText(inp.value);
+          if (manual.has(en[1])) return;
+          it[en[1]] = v;
+          const out = d.querySelector(`[data-e="${en[1]}"]`);
+          if (out) { out.value = v; out.classList.add('changed'); out.parentElement.classList.add('auto'); }
+        } catch (e) { note('Could not translate automatically — type the Spanish by hand', true); }
+      }, 700));
+    });
+  });
+  d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close());
+  d.addEventListener('close', () => d.remove());
+  d.querySelector('#edsave').onclick = async () => {
+    if (!it.images.length) return note('Add at least one photo', true);
+    if (!(it.en || '').trim()) { d.querySelector('[data-e="en"]').focus(); return note('Give the piece a name', true); }
+    if (it.price !== '' && it.price != null && !isFinite(parseFloat(String(it.price).replace(/[$,\s]/g, '')))) return note('Price must be a number (or empty for “on request”)', true);
+    it.img = it.images[0];
+    const sub = [it.designer, it.decade].filter(Boolean).join(' · ');
+    if (!(it.den || '').trim() && sub) it.den = sub;
+    if (!(it.des || '').trim() && it.den) it.des = it.den;
+    for (const k of Object.keys(it)) if (typeof it[k] === 'string') it[k] = it[k].trim();
+    const wasSold = orig && orig.saleStatus === 'sold';
+    if (isNew) data.catalog.push(it); else Object.keys(orig).forEach(k => delete orig[k]), Object.assign(orig, it);
+    if (!isNew && !query.trim()) curCat = it.cat;
+    if (isNew) { curCat = it.cat; query = ''; }
+    d.close();
+    markDirty();
+    const ok = await saveSite(isNew ? '“' + it.en + '” added to ' + CAT_ES[it.cat] + ' ✓' : '“' + it.en + '” saved ✓');
+    if (ok && it.saleStatus === 'sold' && !wasSold) askSaleAfter(it.en);
+  };
+  d.showModal();
+  if (isNew) setTimeout(() => d.querySelector('#edadd').click(), 50);
+}
+// si se marcó vendida desde la ficha, ofrece registrar la venta en Cuentas
+function askSaleAfter(name) { const it = data.catalog.find(x => x.en === name); if (it) askSale(it, true); }
 
 function renderImgs(p) {
   p.innerHTML = `<p class="hint">The photos on the "Shop by category" cards. The Rings card uses the hero photo (it is part of the zoom animation) and is not changed here.</p>
@@ -476,6 +665,20 @@ $('#file').addEventListener('change', async e => {
   } catch (err) { status(err.message, 'err'); }
 });
 
+async function saveSite(msg) {
+  for (const it of data.na) if (!it.en.trim()) { show('New Arrivals · photos'); status('Every New Arrivals piece needs a name', 'err'); return false; }
+  for (const it of data.catalog) if (!it.en.trim()) { curCat = it.cat; show('Pieces by category'); status('A piece in ' + CAT_ES[it.cat] + ' has no name', 'err'); return false; }
+  $('#save').disabled = true; status('Saving…');
+  try {
+    const r = await fetch('/api/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Could not save');
+    await load();
+    try { $('#pv').contentWindow.location.reload(); } catch (e) {}
+    status((msg || 'Saved ✓') + (j.online ? ' — live on the site in about a minute' : ''), 'ok');
+    return true;
+  } catch (err) { status(err.message, 'err'); $('#save').disabled = false; return false; }
+}
 $('#save').onclick = async () => {
   for (const it of data.na) if (!it.en.trim()) { show('New Arrivals · photos'); return status('Every New Arrivals piece needs a name', 'err'); }
   for (const it of data.catalog) if (!it.en.trim()) { curCat = it.cat; show('Pieces by category'); return status('A piece in ' + CAT_ES[it.cat] + ' has no name', 'err'); }
@@ -489,6 +692,11 @@ $('#save').onclick = async () => {
     status(j.online ? 'Saved ✓ — publishing now, live on the site in about a minute' : (j.backup ? 'Saved ✓ (backup in ' + j.backup + ')' : 'Saved ✓'), 'ok');
   } catch (err) { status(err.message, 'err'); $('#save').disabled = false; }
 };
+document.querySelectorAll('#mainnav button').forEach(b => b.onclick = () => {
+  if (b.dataset.m === 'site') show(lastSiteTab || $('#tabs button')?.dataset.t);
+  else show(b.dataset.m);
+  $('#panel').scrollTop = 0;
+});
 $('#discard').onclick = () => { if (confirm('Discard unsaved changes?')) load(); };
 $('#reload').onclick = () => $('#pv').contentWindow.location.reload();
 $('#logout').onclick = async () => {
@@ -538,7 +746,7 @@ async function saveLedger(msg = 'Accounts saved ✓') {
     status(msg + (dirty ? ' · remember to Save changes for the site' : ''), 'ok');
   } catch (e) { status(e.message, 'err'); }
 }
-function askSale(it) {
+function askSale(it, already = false) {   // already = la pieza ya se guardó como vendida (desde la ficha)
   const prev = ledger.entries.find(e => e.pieceId === it.id);
   const d = document.createElement('dialog');
   d.className = 'sale-dlg';
@@ -550,25 +758,34 @@ function askSale(it) {
     <label>Delivery cost <span class="price"><b>US$</b><input type="text" name="delivery" inputmode="decimal" value="${prev ? prev.delivery || '' : ''}" placeholder="0"></span></label>
     <label>Date <input name="date" type="date" value="${prev ? prev.date : today()}"></label>
     <label>Note <input type="text" name="note" value="${esc(prev ? prev.note : '')}" placeholder="Buyer, city… (optional)"></label>
-    <div class="sale-dlg__btns"><button value="skip" type="submit" class="ghost">Skip</button><button value="ok" type="submit" class="dark">Save sale</button></div>
+    <div class="sale-dlg__btns"><button value="skip" type="submit" class="ghost">Sold, skip accounts</button><button value="ok" type="submit" class="dark">Mark as sold</button></div>
   </form>`;
   document.body.appendChild(d);
-  d.addEventListener('close', () => {
-    if (d.returnValue === 'ok') {
-      const f = d.querySelector('form');
-      const e = prev || { id: 's' + Date.now().toString(36), pieceId: it.id };
-      Object.assign(e, { name: it.en, img: it.img, price: num(f.price.value), cost: num(f.cost.value), delivery: num(f.delivery.value), date: f.date.value || today(), note: f.note.value.trim() });
-      if (!prev) ledger.entries.push(e);
-      saveLedger('Sale added to Accounts ✓');
-    }
+  d.addEventListener('close', async () => {
+    const v = d.returnValue;
+    const f0 = d.querySelector('form');
+    const vals = f0 ? { price: f0.price.value, cost: f0.cost.value, delivery: f0.delivery.value, date: f0.date.value, note: f0.note.value } : {};
     d.remove();
+    if (already && v !== 'ok') return status('“' + (it.en || 'Piece') + '” marked as sold ✓', 'ok');
+    if (v !== 'ok' && v !== 'skip') {   // cerró sin decidir (Esc / fuera): la pieza sigue disponible
+      it.saleStatus = 'available'; markDirty(); if (tab === 'Pieces by category') renderCatalog($('#panel'));
+      return status('Not marked as sold', '');
+    }
+    if (v === 'ok') {
+      const e = prev || { id: 's' + Date.now().toString(36), pieceId: it.id };
+      Object.assign(e, { name: it.en, img: it.img, price: num(vals.price), cost: num(vals.cost), delivery: num(vals.delivery), date: vals.date || today(), note: (vals.note || '').trim() });
+      if (!prev) ledger.entries.push(e);
+      await saveLedger('Sale added to Accounts ✓');
+    }
+    if (!already) await saveSite('“' + (it.en || 'Piece') + '” marked as sold ✓');
   });
   d.showModal();
   d.querySelector('[name=delivery]').focus();
 }
-function unsell(it) {
+async function unsell(it) {
   const i = ledger.entries.findIndex(e => e.pieceId === it.id);
-  if (i >= 0 && confirm(`Remove the sale of "${it.en}" from your accounts too?`)) { ledger.entries.splice(i, 1); saveLedger('Sale removed ✓'); }
+  if (i >= 0 && confirm(`Remove the sale of "${it.en}" from your accounts too?`)) { ledger.entries.splice(i, 1); await saveLedger('Sale removed ✓'); }
+  await saveSite('“' + (it.en || 'Piece') + '” is available again ✓');
 }
 function inPeriod(e) {
   if (acctPeriod === 'all') return true;
@@ -661,7 +878,7 @@ async function renderSubs(p) {
         <div class="acct-card"><small>This month</small><b>${thisMonth}</b></div>
       </div>
       <div class="acct-head" style="margin-top:18px;gap:10px">
-        <input type="text" id="subq" placeholder="Search email" value="${esc(subsQ)}" style="flex:1">
+        <div class="search pill-search" style="flex:1;margin:0"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="subq" placeholder="Search email" value="${esc(subsQ)}" autocomplete="off"></div>
         <button class="ghost" id="subcsv">Export CSV</button>
       </div>
       ${list.length ? `<div class="sub-list">${list.map(e => `

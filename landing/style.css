@@ -1308,3 +1308,7 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 .about__text .w{filter:blur(10px);opacity:.15;transition:filter 1s,opacity 1s}
 .about__text .w.on{filter:blur(0);opacity:1}
 @media (prefers-reduced-motion:reduce){.about__text .w{filter:none;opacity:1;transition:none}}
+
+/* Bolsa: pieza que se vendió mientras estaba en la bolsa */
+.bag__sold{color:#9b2c2c;font-size:12px;letter-spacing:.02em}
+.bag__item:has(.bag__sold) img{filter:grayscale(.6);opacity:.6}

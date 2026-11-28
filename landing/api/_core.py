@@ -479,8 +479,19 @@ def _translate_long(text):
     return ' '.join(_translate_chunk(s) for s in sentences if s.strip())
 
 
+# Español de México y vocabulario del catálogo (el traductor automático tiende al español de España)
+_MX = [(r'\bpendientes\b', 'aretes'), (r'\bpendiente\b', 'arete'), (r'\bdiamantes de imitación\b', 'cristales'),
+       (r'\bdiamante de imitación\b', 'cristal'), (r'\bstrass\b', 'cristales')]
+
+
+def _mx(text):
+    for pat, rep in _MX:
+        text = re.sub(pat, lambda m, rep=rep: rep[0].upper() + rep[1:] if m.group(0)[0].isupper() else rep, text, flags=re.I)
+    return text
+
+
 def translate(text):
-    return '\n'.join(_translate_line(l) if l.strip() else '' for l in text.replace('\r', '').split('\n'))
+    return '\n'.join(_mx(_translate_line(l)) if l.strip() else '' for l in text.replace('\r', '').split('\n'))
 
 
 

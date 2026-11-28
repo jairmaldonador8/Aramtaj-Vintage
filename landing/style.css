@@ -1333,3 +1333,5 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 /* iPhone: cuando Safari esconde su barra al hacer scroll, la pantalla crece y bajo la portada (alto fijo) asoma una franja.
    El fondo de la sección es el mismo que el de la portada, así no se nota el corte. */
 .hero{background:#f2ecea}
+/* Celular: el video de About me llega justo hasta la sección beige de Why (sin franja clara en medio) */
+@media (max-width:800px){.craft{padding-bottom:0}}

@@ -12,8 +12,9 @@
     requestAnimationFrame(() => menu.classList.add('is-open'));
     burger.setAttribute('aria-expanded', 'true');
     document.documentElement.classList.add('menu-open');
-    const first = panel.querySelector('.menu__body a');
-    if (first) first.focus({ preventScroll: true });
+    // el foco va al panel (sin marco); con teclado, Tab entra a los links y ahí sí se ve el indicador
+    if (!panel.hasAttribute('tabindex')) panel.setAttribute('tabindex', '-1');
+    panel.focus({ preventScroll: true });
   }
 
   function close() {

@@ -1107,3 +1107,4 @@ html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · ab
   .hero__caption{background:rgba(250,248,245,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 16px 12px 12px}
   .tag--plain[data-edit="na.count"]{display:none}
 }
+.menu__panel:focus{outline:none}

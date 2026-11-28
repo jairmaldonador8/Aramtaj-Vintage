@@ -594,12 +594,65 @@ def _gh(method, path, body=None):
         raise ValueError(f'GitHub {e.code}: {msg}')
 
 
-def gh_read(rel):
-    """Texto de un archivo del sitio en la rama (rel = ruta dentro de la carpeta del sitio)."""
+def gh_read(rel, ref=None):
+    """Texto de un archivo del sitio en la rama (o en un commit, ref) — rel = ruta dentro de la carpeta del sitio."""
     c = _gh_cfg()
     p = f"{c['dir']}/{rel}" if c['dir'] else rel
-    d = _gh('GET', f"/repos/{c['repo']}/contents/{urllib.parse.quote(p)}?ref={urllib.parse.quote(c['branch'])}")
+    d = _gh('GET', f"/repos/{c['repo']}/contents/{urllib.parse.quote(p)}?ref={urllib.parse.quote(ref or c['branch'])}")
+    if d.get('content') is None or d.get('encoding') == 'none':   # archivos grandes: se piden como blob
+        d = _gh('GET', f"/repos/{c['repo']}/git/blobs/{d['sha']}")
     return base64.b64decode(d['content']).decode('utf-8')
+
+
+# ---------- Historial (deshacer) ----------
+# Cada guardado del admin es un commit "Admin: <qué cambió>". Volver atrás = tomar los textos, fotos, piezas y precios
+# de antes de ese cambio y ponerlos sobre los archivos actuales (las mejoras de diseño del código no se pierden).
+ADMIN_TAG = 'Saved from the admin panel'   # firma de los guardados del admin (el historial solo muestra estos)
+
+
+def note_line(note):
+    note = re.sub(r'\s+', ' ', str(note or '')).replace('✓', '').strip()
+    return (note or 'Site content saved')[:120]
+
+
+def restore_data(cur_src, cur_js, old_src, old_js):
+    old = read_content(old_src, old_js)
+    data = {'fields': old['fields'], 'images': old['images'], 'na': old['na'], 'catalog': old['catalog']}
+    return apply_content(cur_src, cur_js, data)
+
+
+def gh_history(limit=20):
+    c = _gh_cfg()
+    seen, items = set(), []
+    for rel in ('catalog.js', 'index.html'):
+        p = f"{c['dir']}/{rel}" if c['dir'] else rel
+        for cm in _gh('GET', f"/repos/{c['repo']}/commits?sha={urllib.parse.quote(c['branch'])}&path={urllib.parse.quote(p)}&per_page=40"):
+            msg = cm['commit']['message'].split('\n')[0]
+            full = cm['commit']['message']
+            if cm['sha'] in seen or not (ADMIN_TAG in full or msg == 'Admin: update site content'):
+                continue
+            seen.add(cm['sha'])
+            items.append({'id': cm['sha'], 'date': cm['commit']['author']['date'], 'note': msg[6:].strip(),
+                          'parent': (cm.get('parents') or [{}])[0].get('sha', '')})
+    items.sort(key=lambda x: x['date'], reverse=True)
+    return items[:limit]
+
+
+def gh_restore_before(sha):
+    c = _gh_cfg()
+    cm = _gh('GET', f"/repos/{c['repo']}/commits/{urllib.parse.quote(sha)}")
+    parent = cm['parents'][0]['sha']
+    note = cm['commit']['message'].split('\n')[0][6:].strip()
+    cur_src, cur_js = gh_read('index.html'), gh_read('catalog.js')
+    new_src, new_js = restore_data(cur_src, cur_js, gh_read('index.html', parent), gh_read('catalog.js', parent))
+    files = {}
+    if new_src != cur_src:
+        files['index.html'] = new_src
+    if new_js != cur_js:
+        files['catalog.js'] = new_js
+    if not files:
+        return None
+    return gh_commit(files, f'Admin: Undo — back to before: {note_line(note)}\n\n{ADMIN_TAG}')
 
 
 def gh_commit(files, message):

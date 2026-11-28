@@ -34,12 +34,27 @@ def read(p):
     return open(p, encoding='utf-8').read()
 
 
-def backup():
+def backup(note=''):
+    """Copia de index.html y catalog.js ANTES de un guardado, con la nota de qué cambió (para deshacer)."""
     d = os.path.join(BACKUPS, time.strftime('%Y%m%d-%H%M%S') + f'-{int(time.time() * 1000) % 1000:03d}')
     os.makedirs(d, exist_ok=True)
     for p in (INDEX, SHOPJS):
         shutil.copy2(p, d)
+    open(os.path.join(d, 'note.txt'), 'w', encoding='utf-8').write(core.note_line(note))
     return d
+
+
+def local_history(limit=20):
+    if not os.path.isdir(BACKUPS):
+        return []
+    items = []
+    for name in sorted(os.listdir(BACKUPS), reverse=True)[:limit]:
+        d = os.path.join(BACKUPS, name)
+        nf = os.path.join(d, 'note.txt')
+        note = read(nf).strip() if os.path.exists(nf) else 'Site content saved'
+        t = time.strptime(name[:15], '%Y%m%d-%H%M%S')
+        items.append({'id': name, 'date': time.strftime('%Y-%m-%dT%H:%M:%S', t), 'note': note, 'local': True})
+    return items
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -84,6 +99,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 return self.send_json(401, {'error': 'Access code required'})
             data = json.load(open(LEDGER, encoding='utf-8')) if os.path.exists(LEDGER) else {'entries': []}
             return self.send_json(200, core.clean_ledger(data))
+        if path == '/api/history':
+            if not self.authed():
+                return self.send_json(401, {'error': 'Access code required'})
+            return self.send_json(200, {'items': local_history(), 'online': False})
         if path == '/api/content':
             if not self.authed():
                 return self.send_json(401, {'error': 'Access code required'})
@@ -132,10 +151,22 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         try:
             if path == '/api/content':
                 src, js = core.apply_content(read(INDEX), read(SHOPJS), body)
-                where = backup()
+                where = backup(body.get('_note'))
                 open(INDEX, 'w', encoding='utf-8').write(src)
                 open(SHOPJS, 'w', encoding='utf-8').write(js)
                 return self.send_json(200, {'ok': True, 'backup': os.path.relpath(where, ROOT)})
+            if path == '/api/history':   # volver a como estaba antes de un guardado (sus copias de respaldo)
+                name = os.path.basename(str(body.get('id', '')))
+                d = os.path.join(BACKUPS, name)
+                if not name or not os.path.isdir(d):
+                    return self.send_json(404, {'error': 'That version no longer exists'})
+                nf = os.path.join(d, 'note.txt')
+                note = read(nf).strip() if os.path.exists(nf) else 'Site content saved'
+                src, js = core.restore_data(read(INDEX), read(SHOPJS), read(os.path.join(d, 'index.html')), read(os.path.join(d, 'catalog.js')))
+                where = backup(f'Undo — back to before: {note}')
+                open(INDEX, 'w', encoding='utf-8').write(src)
+                open(SHOPJS, 'w', encoding='utf-8').write(js)
+                return self.send_json(200, {'ok': True, 'id': os.path.basename(where)})
             if path == '/api/upload':
                 raw = base64.b64decode(str(body.get('data', '')).split(',')[-1])
                 if not raw:

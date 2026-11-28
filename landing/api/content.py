@@ -29,7 +29,7 @@ class handler(Base):
                 files['catalog.js'] = new_js
             if not files:
                 return self.send_json(200, {'ok': True, 'note': 'No changes'})
-            sha = core.gh_commit(files, 'Admin: update site content')
-            self.send_json(200, {'ok': True, 'commit': sha[:7], 'online': True})
+            sha = core.gh_commit(files, 'Admin: ' + core.note_line(data.get('_note')) + '\n\n' + core.ADMIN_TAG)
+            self.send_json(200, {'ok': True, 'commit': sha[:7], 'id': sha, 'online': True})
         except Exception as e:  # noqa: BLE001
             self.send_json(400, {'error': str(e)})

@@ -562,6 +562,34 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 .dp-foot button{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold-text);padding:6px 8px;border-radius:99px}
 .dp-foot button:hover{background:#f1e9dc}
 @media (max-width:400px){.dp-grid button{width:34px;height:34px}}
+/* Deshacer e historial */
+.undo{display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 10px;border-radius:99px;border:1px solid rgba(168,138,90,.5);background:var(--card);color:var(--gold-text);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-right:auto;transition:background .2s,color .2s}
+.undo:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.undo svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.undo[hidden]{display:none}
+.status:has(+ .undo:not([hidden])){margin-right:10px}
+.hist-btn{display:inline-flex;align-items:center;gap:7px;border-color:var(--line-soft);background:var(--card)}
+.hist-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hist-btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hist-dlg{width:min(620px,calc(100vw - 24px))}
+.hist-hint{font-size:13px;color:var(--mute);line-height:1.55;margin:14px 0 8px}
+.hist-list{list-style:none}
+.hist-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.hist-when{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#8a8175}
+.hist-when b{margin-left:6px;color:var(--bg);background:var(--gold);border-radius:99px;padding:2px 7px;font-weight:600}
+.hist-note{font-family:var(--serif);font-size:19px;line-height:1.25;margin-top:4px}
+.hist-go{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line-soft);background:var(--card);font-size:12px;color:var(--ink);transition:background .2s,color .2s}
+.hist-go:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hist-load{padding:24px 0;text-align:center;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--mute)}
+@media (max-width:700px){
+  .hist-btn{padding:7px 10px;font-size:11px}
+  .hist-btn svg{width:14px;height:14px}
+  .hist-item{flex-direction:column;align-items:flex-start;gap:10px}
+  .bar:has(.undo:not([hidden])) #discard{display:none}
+  .bar .undo{flex:1;justify-content:center;margin:0}
+}
+#logout{white-space:nowrap}
+@media (max-width:700px){.hist-btn{width:38px;height:38px;padding:0;justify-content:center;font-size:0;gap:0}.hist-btn svg{width:17px;height:17px}}
 </style>
 </head>
 <body>
@@ -569,7 +597,8 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   <section class="side">
     <header class="top">
       <h1><img class="top-word" src="/img/aramtaj-wordmark.svg" alt="Aram Taj"><span>Admin</span></h1>
-      <button class="btn ghost" id="logout" style="margin-left:auto">Sign out</button>
+      <button class="btn ghost hist-btn" id="history" type="button" style="margin-left:auto" aria-label="History — undo past changes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.3l3 1.8"/></svg>History</button>
+      <button class="btn ghost" id="logout">Sign out</button>
     </header>
     <nav class="mainnav" id="mainnav" aria-label="Sections">
       <button data-m="site" aria-pressed="true">Edit website</button>
@@ -580,6 +609,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     <div class="scroll" id="panel"></div>
     <div class="bar">
       <span class="status" id="status" role="status">Loading…</span>
+      <button class="undo" id="undo" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4.5 11.5 9 16"/><path d="M5 11.5h9.5a5 5 0 0 1 0 10H12"/></svg>Undo</button>
       <button class="btn ghost" id="discard" disabled>Discard</button>
       <button class="btn" id="save" disabled>Save changes <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5"/></svg></i></button>
     </div>
@@ -1050,19 +1080,74 @@ $('#file').addEventListener('change', async e => {
 async function saveSite(msg) {
   for (const it of data.na) if (!it.en.trim()) { show('New Arrivals · photos'); status('Every New Arrivals piece needs a name', 'err'); return false; }
   for (const it of data.catalog) if (!it.en.trim()) { curCat = it.cat; show('Pieces by category'); status('A piece in ' + CAT_ES[it.cat] + ' has no name', 'err'); return false; }
-  $('#save').disabled = true; status('Saving…');
+  $('#save').disabled = true; status('Saving…'); showUndo(null);
+  const note = msg || ('Changes in ' + (TITLES[tab] || tab || 'the site') + ' saved');
   try {
-    const r = await fetch('/api/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const r = await fetch('/api/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, _note: note }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || 'Could not save');
     await load();
+    showUndo(j.id || (j.backup ? j.backup.split('/').pop() : null), note);
     try { $('#pv').contentWindow.location.reload(); } catch (e) {}
     if (j.online && j.commit) watchLive(j.commit, msg || 'Saved ✓');
-    else status((msg || 'Saved ✓') + (j.backup ? ' (backup in ' + j.backup + ')' : ''), 'ok');
+    else status(msg || 'Saved ✓', 'ok');
     return true;
   } catch (err) { status(err.message, 'err'); $('#save').disabled = false; return false; }
 }
 $('#save').onclick = () => saveSite();
+// ---------- Deshacer e historial ----------
+// Cada guardado queda guardado. "Undo" regresa los textos, fotos, piezas y precios a como estaban antes de ese cambio
+// (un guardado nuevo: nada se borra, y el propio Undo aparece en el historial). Sales y Subscribers no se tocan.
+let undoId = null, undoNote = '';
+function showUndo(id, note) {
+  undoId = id; undoNote = note || '';
+  const b = $('#undo'); if (b) b.hidden = !id;
+}
+async function goBack(id, note) {
+  if (dirty && !confirm('You have unsaved changes. Going back will discard them. Continue?')) return false;
+  status('Going back…', 'pub'); showUndo(null);
+  try {
+    const r = await fetch('/api/history', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Could not go back');
+    await load();
+    try { $('#pv').contentWindow.location.reload(); } catch (e) {}
+    const m = 'Undone — ' + (note || 'last change').replace(/ ✓$/, '');
+    if (j.online && j.commit) watchLive(j.commit, m); else status(m + ' ✓', 'ok');
+    return true;
+  } catch (e) { status(e.message, 'err'); return false; }
+}
+$('#undo').onclick = () => undoId && goBack(undoId, undoNote);
+$('#history').onclick = async () => {
+  const d = document.createElement('dialog');
+  d.className = 'ed-dlg hist-dlg';
+  d.innerHTML = `<div class="ed-head"><h3>History</h3><button class="icon" data-x aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="ed-body"><p class="hist-hint">Every save is kept here. Going back never deletes anything — it simply brings the site back to how it was, and you can undo that too. Sales and subscribers are not affected.</p>
+    <ol class="hist-list"><li class="hist-load">Loading…</li></ol></div>`;
+  document.body.appendChild(d);
+  d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close());
+  d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
+  d.addEventListener('close', () => d.remove());
+  d.showModal();
+  const ol = d.querySelector('.hist-list');
+  try {
+    const r = await fetch('/api/history'); const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'History unavailable');
+    const when = iso => { const t = new Date(iso); return isNaN(t) ? iso : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' + t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase(); };
+    ol.innerHTML = j.items.length ? j.items.map((it, i) => `
+      <li class="hist-item">
+        <div><span class="hist-when">${esc(when(it.date))}${i === 0 ? ' <b>Latest</b>' : ''}</span><p class="hist-note">${esc(it.note)}</p></div>
+        <button type="button" class="hist-go" data-i="${i}">Go back to before this</button>
+      </li>`).join('') : '<li class="hist-load">Nothing saved yet. Every change you save will appear here.</li>';
+    ol.querySelectorAll('[data-i]').forEach(b => b.onclick = async () => {
+      const it = j.items[+b.dataset.i];
+      const later = +b.dataset.i;
+      if (!confirm(later ? `Go back to before “${it.note}”? This also undoes the ${later} newer ${later === 1 ? 'change' : 'changes'} above it.` : `Undo “${it.note}”?`)) return;
+      d.close(); goBack(it.id, it.note);
+    });
+  } catch (e) { ol.innerHTML = `<li class="hist-load">${esc(e.message)}</li>`; }
+};
+
 // En línea, guardar = un commit en GitHub y Vercel publica solo (~1 min). Se pregunta al sitio qué versión tiene
 // hasta que coincida, para decir con certeza "ya está en el sitio".
 let liveWatch = 0;
@@ -1236,12 +1321,13 @@ async function quietSave(msg) {
   if (bad) return status('Price of “' + bad.en + '” must be a number (or empty for “On request”)', 'err');
   const snap = JSON.stringify(data);
   if (snap === original) return status(msg, 'ok');
-  priceSaving = true;
+  priceSaving = true; showUndo(null);
   try {
-    const r = await fetch('/api/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: snap });
+    const r = await fetch('/api/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...JSON.parse(snap), _note: msg }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || 'Could not save the price');
     original = snap; markDirty();
+    showUndo(j.id || (j.backup ? j.backup.split('/').pop() : null), msg);
     document.querySelectorAll('.pc-ctrl input.changed').forEach(i => { if (!dirty) i.classList.remove('changed'); });
     if (j.online && j.commit) watchLive(j.commit, msg);
     else status(msg, 'ok');

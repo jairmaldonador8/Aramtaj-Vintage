@@ -965,3 +965,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pc-slide:hover .sold-pill{background:#100d0b;border-color:#100d0b;text-shadow:none}
 .pc-add.is-sold{opacity:.55;cursor:not-allowed;justify-content:center;padding:13px 22px}
 @media (prefers-reduced-motion:reduce){.sold-pill{transition:none}}
+
+/* ---------- Footer: ícono de Instagram (solo celular, debajo de "Back to top") ---------- */
+.foot__ig{display:none}
+@media (max-width:800px){
+  .foot__ig{display:inline-grid;place-items:center;width:38px;height:38px;margin-top:2px;border:1px solid var(--line);border-radius:50%;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+  .foot__ig svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+  .foot__ig svg .dot{fill:currentColor;stroke:none}
+  .foot__ig:hover,.foot__ig:active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+}

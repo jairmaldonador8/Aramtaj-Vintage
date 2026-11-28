@@ -55,7 +55,10 @@ function camera(z) {
   const cover = Math.max(W / IW, H / IH);
   let s0, s1, c0, fy0;
   if (tall) {
-    s0 = W / 1640;                       // de las uñas a la muñeca, a todo el ancho
+    // de las uñas a la muñeca, a todo el ancho; en pantallas bajas (iPhone SE, Safari con barras) la mano se achica
+    // para quedar entre la cuenta regresiva y el título, sin encimarse
+    const k = Math.min(1, Math.max(.9, (H / W - 1.3) / .45));   // .9 = la foto sigue cubriendo todo el ancho
+    s0 = W / 1640 * k;
     c0 = { x: (98 + 1738) / 2 / IW, y: .5 };
     fy0 = .455;                          // mano un poco más abajo, cerca del logotipo
     s1 = cover * 1.5;

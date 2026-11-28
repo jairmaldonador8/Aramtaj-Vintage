@@ -1062,3 +1062,13 @@ html.wa-locked a[href*="wa.me/"]:not([data-wa-free]){opacity:.42;cursor:not-allo
   transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .launch-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.launch-toast,.hero__count{transition:none;animation:none}}
+/* Celular con pantalla baja (iPhone SE, Safari con barras): portada más compacta para que nada se encime */
+@media (max-width:800px) and (max-height:620px){
+  .hero__eyebrow{top:calc(var(--vh)*.1)}
+  .hero__count{top:calc(var(--vh)*.1 + 22px);gap:3px}
+  .hero__count-n b{font-size:22px}
+  .hero__title{bottom:calc(var(--vh)*.215)}
+  .hero__title img{width:86%}
+  .hero__lede{bottom:calc(var(--vh)*.125);font-size:17px}
+  .hero__actions{bottom:calc(var(--vh)*.035 + env(safe-area-inset-bottom))}
+}

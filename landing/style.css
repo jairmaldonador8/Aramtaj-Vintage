@@ -764,7 +764,15 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* ---------- Tienda (Collection y categorías): cuadrícula editorial a sangre ----------
    Fotos grandes de orilla a orilla, separadas por una línea fina; debajo solo nombre y precio. */
 .cp-grid{grid-template-columns:repeat(2,1fr);gap:2px;margin:0 calc(-1 * var(--pad));padding-bottom:12vh}
-@media (min-width:1100px){.cp-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.cp-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1200px){.cp-grid{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:900px){
+  /* que foto + nombre + precio quepan en la pantalla junto con el header y los filtros */
+  .cp-item .ph{aspect-ratio:4/5;max-height:calc(100svh - 54*var(--u) - 190px)}
+  .cp-item__cap{padding:14px 14px 30px}
+  .cp-item__cap h3{font-size:15px}
+  .cp-item__cap span{font-size:14px}
+}
 .cp-grid .cp-empty{grid-column:1/-1;margin:0 var(--pad)}
 .cp-item .ph{aspect-ratio:3/4}
 .cp-item:hover .ph img{transform:scale(1.03)}

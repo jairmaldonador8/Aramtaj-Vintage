@@ -191,6 +191,7 @@ button.dark{background:#1c1814;color:#f6f3ef;border-radius:99px;padding:10px 18p
 .ed-ph img{width:100%;height:100%;object-fit:cover}
 .ed-ph .main{position:absolute;left:6px;top:6px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--ink);color:var(--bg);border-radius:99px;padding:3px 7px}
 .ed-ph .acts{position:absolute;inset:auto 4px 4px 4px;display:flex;gap:4px}
+.ed-ph .acts button[data-mv]{flex:0 0 26px;font-size:15px;line-height:1;padding:3px 0}
 .ed-ph .acts button{flex:1;font-size:9.5px;font-weight:600;letter-spacing:.04em;background:rgba(255,253,250,.94);border-radius:99px;padding:5px 0}
 .ed-ph.addph{display:grid;place-items:center;border:1px dashed #cfc6b8;background:#fff;color:var(--mute);font-size:12.5px;text-align:center;padding:8px;cursor:pointer}
 .ed-ph.addph:hover{border-color:var(--ink);color:var(--ink)}
@@ -266,6 +267,21 @@ button.dark{background:#1c1814;color:#f6f3ef;border-radius:99px;padding:10px 18p
   .fr-body{padding:12px 16px 18px}
   .fr-views{gap:12px;flex-direction:column;align-items:center}
   .fr-box{height:var(--hm,52dvh)}
+}
+/* Pulido: publicación visible, filas compactas en el celular */
+.status.pub{color:var(--gold-text)}
+.status.pub::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:7px;vertical-align:1px;animation:pub 1s ease-in-out infinite alternate}
+@keyframes pub{from{opacity:.25}to{opacity:1}}
+.hint.tip{padding:8px 12px;font-size:12px}
+.nm{display:none}
+.acct-card--profit{grid-column:1 / -1}
+@media (max-width:700px){
+  .cat-list .item .pair,.cat-list .item .designer,.cat-list .item .cat-row select[data-f="cat"]{display:none}
+  .cat-list .item .thumb .adj,.cat-list .item .thumb [data-act="photo"]{display:none}
+  .nm{display:block;margin:2px 0 8px;font-family:var(--serif);font-size:19px;line-height:1.2;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .nm small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--mute);margin-top:3px;-webkit-line-clamp:1}
+  .cat-list .item .cat-row{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .cat-list .item .cat-row .status-sel{grid-column:auto}
 }
 </style>
 </head>
@@ -446,7 +462,7 @@ function show(t) {
   if (t === 'New Arrivals · photos') return renderNA(p);
   if (t === 'Category photos') return renderImgs(p);
   const fields = data.fields.filter(f => f.section === t);
-  p.innerHTML = `<p class="hint">Type <code>*word*</code> to set it in italics and press Enter for a line break. Write in English on the left — the Spanish fills itself in. Edit the Spanish by hand and it stays as you wrote it.</p>` +
+  p.innerHTML = `<p class="hint tip"><code>*word*</code> = italics · Enter = new line · the Spanish fills itself in (edit it and it stays)</p>` +
     fields.map(f => `
       <div class="field">
         <label>${esc(f.label)}</label>
@@ -529,9 +545,9 @@ function renderCatalog(p) {
   p.innerHTML = `<p class="hint">Find a piece, tap <b>Details</b> to edit everything about it, or mark it <b>Sold</b> — that saves by itself. Price empty = "Price on request".</p>
     <button class="add primary" id="newPiece">＋ Add a new piece</button>
     <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="q" placeholder="Search by name or designer…" value="${esc(query)}" autocomplete="off" aria-label="Search pieces"></div>
-    ${q ? `<p class="found">${list.length} ${list.length === 1 ? 'piece' : 'pieces'} found in all categories</p>` : `<div class="chips">${data.cats.map(c => `<button aria-pressed="${c === curCat}" data-c="${c}">${CAT_ES[c]}<sup>${count(c)}</sup></button>`).join('')}</div>`}
+    ${q ? `<p class="found">${list.length} ${list.length === 1 ? 'piece' : 'pieces'} found in all categories</p>` : `<div class="chips">${data.cats.filter(c => count(c) || c === curCat).map(c => `<button aria-pressed="${c === curCat}" data-c="${c}">${CAT_ES[c]}<sup>${count(c)}</sup></button>`).join('')}</div>`}
     <datalist id="dl-designers-list">${uniq('designer').map(v => `<option value="${esc(v)}">`).join('')}</datalist>
-    <div class="na">${list.map(({ it, idx }, k) => `
+    <div class="na cat-list">${list.map(({ it, idx }, k) => `
       <div class="item" data-idx="${idx}">
         <div class="thumb"><img src="${esc(srcOf(it.img))}" alt="" loading="lazy"${frStyle(it.frames && it.frames[it.img])}><button class="adj" data-act="adj" aria-label="Move or zoom the photo">Adjust</button><button data-act="photo">Change photo</button></div>
         <div class="body">
@@ -541,6 +557,7 @@ function renderCatalog(p) {
             <button class="icon" data-act="down" ${k === list.length - 1 ? 'disabled' : ''} aria-label="Move down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`}
             <button class="icon del" data-act="del" aria-label="Remove piece"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
+          <p class="nm" data-act="edit2">${esc(it.en)}<small>${esc([it.designer, it.decade].filter(Boolean).join(' · ') || CAT_ES[it.cat])}</small></p>
           <div class="pair">
             <div class="lang"><input type="text" data-f="en" value="${esc(it.en)}" placeholder="Name"><span>EN</span></div>
             <div class="lang"><input type="text" data-f="es" value="${esc(it.es)}" placeholder="Name"><span>ES</span></div>
@@ -586,6 +603,7 @@ function renderCatalog(p) {
     wireItem(el, it);
     el.querySelector('[data-act="edit"]').onclick = () => editPiece(it);
     el.querySelector('.thumb img').onclick = () => editPiece(it);
+    el.querySelector('.nm').onclick = () => editPiece(it);
     el.querySelector('[data-act="photo"]').onclick = () => pick(async path => { it.img = path; if (Array.isArray(it.images) && it.images.length) it.images[0] = path; renderCatalog(p); markDirty(); const f = await adjustPhoto(path, null, FR_SHOP); if (f !== undefined) { setFrame(it, path, f); renderCatalog(p); } });
     el.querySelector('[data-act="adj"]').onclick = async () => { const f = await adjustPhoto(it.img, it.frames && it.frames[it.img], FR_SHOP); if (f !== undefined) { setFrame(it, it.img, f); renderCatalog(p); markDirty(); } };
     const swap = dir => {
@@ -634,7 +652,7 @@ function editPiece(orig) {
   d.innerHTML = `
     <div class="ed-head"><h3>${isNew ? 'New <em>piece</em>' : 'Edit <em>piece</em>'}</h3><button class="icon" data-x aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="ed-body">
-      <div class="ed-sec">Photos <small>The first one is the main photo. Add as many as you like.</small></div>
+      <div class="ed-sec">Photos <small>The first one is the main photo. Use ‹ › to change the order.</small></div>
       <div class="ed-photos" id="edph"></div>
       ${pair(ED_PAIRS[0])}
       <div class="ed-sec">Shop details</div>
@@ -658,11 +676,12 @@ function editPiece(orig) {
     d.querySelector('#edph').innerHTML = it.images.map((src, i) => `
       <div class="ed-ph"><img src="${esc(srcOf(src))}" alt=""${frStyle(it.frames && it.frames[src])}>${i === 0 ? '<span class="main">Main</span>' : ''}
         <button type="button" class="adj" data-adj="${i}" aria-label="Move or zoom this photo">Adjust</button>
-        <div class="acts">${i > 0 ? `<button type="button" data-main="${i}">Main</button>` : ''}<button type="button" data-rm="${i}">Remove</button></div></div>`).join('') +
+        <div class="acts">${i > 0 ? `<button type="button" data-mv="${i}" data-d="-1" aria-label="Move left (the first one is the main photo)">‹</button>` : ''}<button type="button" data-rm="${i}">Remove</button>${i < it.images.length - 1 ? `<button type="button" data-mv="${i}" data-d="1" aria-label="Move right">›</button>` : ''}</div></div>`).join('') +
       `<div class="ed-ph addph" role="button" tabindex="0" id="edadd">＋ Add photo</div>`;
     d.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const [x] = it.images.splice(+b.dataset.rm, 1); setFrame(it, x, null); it.img = it.images[0] || ''; drawPhotos(); });
     d.querySelectorAll('.ed-ph img').forEach((im, i) => im.onclick = () => d.querySelector(`[data-adj="${i}"]`).click());
     d.querySelectorAll('[data-adj]').forEach(b => b.onclick = async () => { const src = it.images[+b.dataset.adj]; const f = await adjustPhoto(src, it.frames && it.frames[src], FR_SHOP); if (f !== undefined) { setFrame(it, src, f); drawPhotos(); } });
+    d.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const i = +b.dataset.mv, j = i + +b.dataset.d; [it.images[i], it.images[j]] = [it.images[j], it.images[i]]; it.img = it.images[0]; drawPhotos(); });
     d.querySelectorAll('[data-main]').forEach(b => b.onclick = () => { const [x] = it.images.splice(+b.dataset.main, 1); it.images.unshift(x); it.img = x; drawPhotos(); });
     d.querySelector('#edadd').onclick = () => pick(async path => { it.images.push(path); it.img = it.images[0]; drawPhotos(); note('Photo added'); const f = await adjustPhoto(path, null, FR_SHOP); if (f !== undefined) { setFrame(it, path, f); drawPhotos(); } });
   };
@@ -770,23 +789,32 @@ async function saveSite(msg) {
     if (!r.ok) throw new Error(j.error || 'Could not save');
     await load();
     try { $('#pv').contentWindow.location.reload(); } catch (e) {}
-    status((msg || 'Saved ✓') + (j.online ? ' — live on the site in about a minute' : ''), 'ok');
+    if (j.online && j.commit) watchLive(j.commit, msg || 'Saved ✓');
+    else status((msg || 'Saved ✓') + (j.backup ? ' (backup in ' + j.backup + ')' : ''), 'ok');
     return true;
   } catch (err) { status(err.message, 'err'); $('#save').disabled = false; return false; }
 }
-$('#save').onclick = async () => {
-  for (const it of data.na) if (!it.en.trim()) { show('New Arrivals · photos'); return status('Every New Arrivals piece needs a name', 'err'); }
-  for (const it of data.catalog) if (!it.en.trim()) { curCat = it.cat; show('Pieces by category'); return status('A piece in ' + CAT_ES[it.cat] + ' has no name', 'err'); }
-  $('#save').disabled = true; status('Saving…');
-  try {
-    const r = await fetch('/api/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error || 'Could not save');
-    await load();
-    $('#pv').contentWindow.location.reload();
-    status(j.online ? 'Saved ✓ — publishing now, live on the site in about a minute' : (j.backup ? 'Saved ✓ (backup in ' + j.backup + ')' : 'Saved ✓'), 'ok');
-  } catch (err) { status(err.message, 'err'); $('#save').disabled = false; }
-};
+$('#save').onclick = () => saveSite();
+// En línea, guardar = un commit en GitHub y Vercel publica solo (~1 min). Se pregunta al sitio qué versión tiene
+// hasta que coincida, para decir con certeza "ya está en el sitio".
+let liveWatch = 0;
+function watchLive(commit, msg) {
+  const run = ++liveWatch, t0 = Date.now();
+  status(msg + ' — publishing to the site…', 'pub');
+  const tick = async () => {
+    if (run !== liveWatch) return;   // otro guardado más nuevo ya está esperando
+    let live = '';
+    try { live = (await (await fetch('/api/version', { cache: 'no-store' })).json()).commit || ''; } catch (e) {}
+    if (live && live === commit.slice(0, 7)) {
+      status(msg + ' — live on the site ✓', 'ok');
+      try { $('#pv').contentWindow.location.reload(); } catch (e) {}
+      return;
+    }
+    if (Date.now() - t0 > 240000) return status(msg + ' — it should be on the site now (reload it to check)', 'ok');
+    setTimeout(tick, 5000);
+  };
+  setTimeout(tick, 8000);
+}
 document.querySelectorAll('#mainnav button').forEach(b => b.onclick = () => {
   if (b.dataset.m === 'site') show(lastSiteTab || $('#tabs button')?.dataset.t);
   else show(b.dataset.m);

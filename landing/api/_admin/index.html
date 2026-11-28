@@ -543,8 +543,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   <section class="side">
     <header class="top">
       <h1><img class="top-word" src="/img/aramtaj-wordmark.svg" alt="Aram Taj"><span>Admin</span></h1>
-      <span class="where">Local · landing</span>
-      <button class="btn ghost" id="logout">Sign out</button>
+      <button class="btn ghost" id="logout" style="margin-left:auto">Sign out</button>
     </header>
     <nav class="mainnav" id="mainnav" aria-label="Sections">
       <button data-m="site" aria-pressed="true">Edit website</button>
@@ -649,7 +648,6 @@ async function load() {
   data = await r.json();
   if (data.error) { status(data.error, 'err'); return; }
   original = JSON.stringify(data);
-  document.querySelector('.where').textContent = data.mode === 'online' ? 'Online · saves to GitHub' : 'Local · landing';
   const sections = [...new Set(data.fields.map(f => f.section))];
   // En el orden de la página: portada → categorías → piezas → banner → New Arrivals → About me → Why
   const ORDER = ['Hero', 'Category photos', 'Pieces by category', 'Banner "Some pieces…"', 'New Arrivals', 'New Arrivals · photos', 'About me', 'Why Aram Taj'];

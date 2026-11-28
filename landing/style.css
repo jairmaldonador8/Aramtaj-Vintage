@@ -182,8 +182,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .na-track{display:inline-flex;animation:na-run 38s linear infinite;will-change:transform}
 .na-track span{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,32px);color:#5b4a35;padding-right:.3em}
 @keyframes na-run{to{transform:translateX(-50%)}}
-.na-body{display:grid;grid-template-columns:.95fr 1.25fr;gap:5vw;align-items:center;margin-top:8vh}
-.na-stage{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ebe5dd}
+.na-body{display:grid;grid-template-columns:.95fr 1.25fr;gap:5vw;align-items:start;margin-top:8vh}
+.na-stage{position:sticky;top:calc(54*var(--u) + 48px);aspect-ratio:4/5;max-height:calc(100vh - 54*var(--u) - 96px);overflow:hidden;background:#ebe5dd}
 .na-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),transform 1.6s cubic-bezier(.2,.7,.2,1);z-index:1}
 .na-img.on{clip-path:inset(0 0 0 0);transform:scale(1);z-index:2}
 .na-img.out{clip-path:inset(0 0 0 0);z-index:1}
@@ -504,12 +504,7 @@ html.menu-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.menu__scrim,.menu__panel{transition:none}}
 
 /* ---------- Por qué Aram Taj ---------- */
-.why{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(20px,2.4vw,36px);padding:14vh var(--pad) 12vh;border-top:1px solid var(--line)}
-.why__head,.why__list{grid-column:1/8}
-.why__head{grid-row:1}
-.why__img{grid-column:9/13;grid-row:1/3;align-self:start;position:sticky;top:calc(54*var(--u) + 40px);margin:0;aspect-ratio:3/4;overflow:hidden;background:#1a1612}
-.why__img img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
-.why__img.in img,.why:hover .why__img img{transform:none}
+.why{padding:14vh var(--pad) 12vh;border-top:1px solid var(--line)}
 .why__head .tag{display:block;margin-bottom:16px;color:var(--gold-text)}
 .why__head h2 em{font-style:italic;color:#5b4a35}
 .why__list{list-style:none;margin:8vh 0 0;padding:0;border-top:1px solid var(--line)}
@@ -522,10 +517,7 @@ html.menu-open{overflow:hidden}
 .why__list .reveal:nth-child(3){transition-delay:.16s}
 .why__list .reveal:nth-child(4){transition-delay:.24s}
 @media (max-width:800px){
-  .why{display:flex;flex-direction:column;padding:9vh 20px 7vh}
-  .why__head{order:0}.why__img{order:1}.why__list{order:2}
-  .why__img{position:relative;top:auto;margin:5vh -20px 0;aspect-ratio:4/5}
-  .why__head{margin-bottom:0}
+  .why{padding:9vh 20px 7vh}
   .why__list{margin-top:5vh}
   .why__list li{grid-template-columns:40px 1fr}
   .why__list p{font-size:14px}

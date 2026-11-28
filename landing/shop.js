@@ -12,11 +12,15 @@ const CATS = [
 
 // Catálogo: cambia o añade piezas aquí (img, categoría, nombres, descripción y precio)
 const PRODUCTS = [
-  // New Arrivals (precio a consultar: price null)
-  { cat: 'necklaces', img: 'img/new-01.jpg', en: 'Turquoise Cabochon Necklace', es: 'Collar con cabujón turquesa', den: 'Gold curb chain', des: 'Cadena barbada dorada', price: null },
-  { cat: 'bracelets', img: 'img/new-02.jpg', en: 'Gold Bangle Stack', es: 'Set de brazaletes dorados', den: 'Fluted, jewelled & pavé', des: 'Estriados, con piedras y pavé', price: null },
-  { cat: 'necklaces', img: 'img/new-03.jpg', en: 'Mesh V Necklace', es: 'Collar malla en V', den: 'Gold mesh with pavé slides', des: 'Malla dorada con pavé', price: null },
-  { cat: 'earrings', img: 'img/new-04.jpg', en: 'Enamel Clip Earrings', es: 'Aretes de clip esmaltados', den: 'White enamel, green stone', des: 'Esmalte blanco, piedra verde', price: null },
+  // New Arrivals (fotos editoriales; precio a consultar: price null)
+  {"cat": "necklaces", "img": "img/na-01.jpg", "en": "Turquoise Cabochon Necklace", "es": "Collar con cabujón turquesa", "den": "Gold-tone curb chain", "des": "Cadena barbada dorada", "price": null},
+  {"cat": "bracelets", "img": "img/na-02.jpg", "en": "Starfish Cabochon Bangle", "es": "Brazalete de cabujones con estrella", "den": "White cabochons, crystal starfish", "des": "Cabujones blancos, estrella de cristal", "price": null},
+  {"cat": "necklaces", "img": "img/na-03.jpg", "en": "Pearl Torsade Necklace", "es": "Collar torsade de perlas", "den": "Faux pearl strands, pavé centrepiece", "des": "Hilos de perlas sintéticas, centro con pavé", "price": null},
+  {"cat": "brooches", "img": "img/na-04.jpg", "en": "Leaping Panther Brooch", "es": "Broche de pantera", "den": "Matte gold-tone, crystal collar", "des": "Tono dorado mate, collar de cristales", "price": null},
+  {"cat": "earrings", "img": "img/na-05.jpg", "en": "Turquoise Drop Earrings", "es": "Aretes colgantes turquesa", "den": "Double cabochon, gold-tone", "des": "Doble cabujón, tono dorado", "price": null},
+  {"cat": "bracelets", "img": "img/na-06.jpg", "en": "Pearl Link Bracelet", "es": "Pulsera de eslabones con perlas", "den": "Gold-tone links, faux pearls & pavé", "des": "Eslabones dorados, perlas y pavé", "price": null},
+  {"cat": "necklaces", "img": "img/na-07.jpg", "en": "Crystal Link Collar", "es": "Collar de eslabones con cristales", "den": "Gold-tone links, crystal bands", "des": "Eslabones dorados, bandas de cristal", "price": null},
+  {"cat": "bracelets", "img": "img/na-08.jpg", "en": "Gold Bangle Stack", "es": "Set de brazaletes dorados", "den": "Pavé, pearl tips & jewelled", "des": "Pavé, puntas de perla y piedras", "price": null},
   // Catálogo real de Aram (61 piezas, de data/products.json en arturo/catalogo-real). Precios en USD.
   {"id": "vb-r001", "cat": "rings", "img": "img/pieces/vb-r001.jpg", "en": "Ruby Red Square Rhinestone Cocktail Ring", "es": "Anillo de cóctel con cristal cuadrado rojo rubí", "den": "Gold plated, ruby red rhinestone", "des": "Baño de oro, cristal rojo rubí", "price": 80},
   {"id": "vb-r002", "cat": "rings", "img": "img/pieces/vb-r002.jpg", "en": "Blue Square Rhinestone Domed Cocktail Ring", "es": "Anillo de cóctel abombado con cristal cuadrado azul", "den": "Gold plated, blue rhinestone", "des": "Baño de oro, cristal azul", "price": 110},

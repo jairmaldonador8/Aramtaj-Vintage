@@ -340,7 +340,7 @@ const io = new IntersectionObserver(entries => {
     io.unobserve(e.target);
   });
 }, { threshold: .2 });
-document.querySelectorAll('.reveal, .stat, .about, .facts, .wordmark, .why__img').forEach(el => io.observe(el));
+document.querySelectorAll('.reveal, .stat, .about, .facts, .wordmark').forEach(el => io.observe(el));
 
 /* botón Agregar */
 document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {

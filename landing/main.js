@@ -55,9 +55,9 @@ function camera(z) {
   const cover = Math.max(W / IW, H / IH);
   let s0, s1, c0, fy0;
   if (tall) {
-    s0 = W / 1640;                       // de las uñas a la muñeca, a todo el ancho
-    c0 = { x: (98 + 1738) / 2 / IW, y: .5 };
-    fy0 = .41;                           // mano en el centro óptico, logotipo debajo
+    s0 = W / 1320;                       // mano más grande: los anillos protagonistas, las uñas entran justas
+    c0 = { x: .47, y: .5 };
+    fy0 = .43;                           // mano en el centro óptico, pegada al logotipo
     s1 = cover * 1.5;
   } else {
     s0 = Math.min(W / IW, H / IH) * .76; // mano completa y algo más pequeña: deja el pie libre al logotipo
@@ -268,6 +268,16 @@ function parallaxFrame() {
     if (e.key === 'ArrowRight') { e.preventDefault(); fling(-1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); bringBack(); }
   });
+  // Flechas del teclado sin tener que enfocar las cartas: mientras las categorías están en pantalla
+  document.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (!trio.classList.contains('on') || document.documentElement.classList.contains('menu-open')) return;
+    if (hero.getBoundingClientRect().bottom < innerHeight * .6) return; // la portada ya quedó atrás
+    if (e.target.closest && e.target.closest('input, textarea, select, .deck')) return;
+    e.preventDefault();
+    if (e.key === 'ArrowRight') fling(-1); else bringBack();
+  });
 
   // arrastre con ratón o dedo: la carta se inclina con el gesto y la foto se desplaza dentro
   let drag = null, moved = false;
@@ -396,32 +406,3 @@ new IntersectionObserver(([e]) => {
   if (e.isIntersecting && !reduce) tex.play().catch(() => {}); else tex.pause();
 }, { threshold: .15 }).observe(tex.parentElement);
 
-/* New Arrivals: al pasar por una pieza su foto entra con cortinilla; si nadie toca, rotan solas */
-(() => {
-  const rows = [...document.querySelectorAll('.na-row')];
-  const imgs = [...document.querySelectorAll('.na-img')];
-  const countB = document.querySelector('.na-count b');
-  if (!rows.length) return;
-  let cur = 0, hover = false, visible = false, timer = null;
-  function show(i) {
-    if (i === cur) return;
-    imgs.forEach(im => im.classList.remove('out'));
-    imgs[cur].classList.remove('on');
-    imgs[cur].classList.add('out');
-    imgs[i].classList.add('on');
-    rows.forEach((r, k) => r.classList.toggle('on', k === i));
-    countB.textContent = String(i + 1).padStart(2, '0');
-    cur = i;
-  }
-  rows.forEach((r, i) => {
-    r.addEventListener('mouseenter', () => { hover = true; show(i); });
-    r.addEventListener('focus', () => show(i));
-  });
-  document.querySelector('.na-list').addEventListener('mouseleave', () => { hover = false; });
-  const tick = () => { if (!hover && visible && innerWidth > 800) show((cur + 1) % rows.length); };
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    clearInterval(timer);
-    if (visible && !reduce) timer = setInterval(tick, 3200);
-  }, { threshold: .3 }).observe(document.querySelector('.na-body'));
-})();

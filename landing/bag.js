@@ -3,7 +3,7 @@
    No hay checkout todavía: el botón final arma un mensaje de WhatsApp con la lista. */
 (() => {
   const KEY = 'at_bag';
-  const WA = 'https://wa.me/'; // TODO: agregar el número de Aram (formato internacional, sin + ni espacios)
+  const WA = 'https://wa.me/447734884545'; // WhatsApp de Aram (+44 7734 884545)
   const listeners = new Set();
 
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };

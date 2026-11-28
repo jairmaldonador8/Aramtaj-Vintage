@@ -38,7 +38,7 @@ function renderGrid() {
 
   if (!list.length) {
     gridEl.innerHTML = `<div class="cp-empty"><img src="img/aramtaj-isotipo.svg" alt=""><h2>${t.soon}</h2><p>${t.soonSub}</p>
-      <a class="pill" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp <i>+</i></a></div>`;
+      <a class="pill" href="https://wa.me/447734884545" target="_blank" rel="noopener">WhatsApp <i>+</i></a></div>`;
     return;
   }
   gridEl.innerHTML = list.map((p, i) => {

@@ -1,7 +1,7 @@
 /* Ficha de cada pieza: piece.html?id=vb-r001 — fotos, firma, década, medidas, estado, bolsa y WhatsApp.
    Las piezas vienen de catalog.js (PRODUCTS / CATS). */
 (() => {
-  const WA = 'https://wa.me/'; // TODO: número de Aram (formato internacional, sin + ni espacios)
+  const WA = 'https://wa.me/447734884545'; // WhatsApp de Aram (+44 7734 884545)
   const id = new URLSearchParams(location.search).get('id');
   const keyOf = p => p.id || p.img + p.en;
   const p = PRODUCTS.find(x => keyOf(x) === id);

@@ -55,9 +55,9 @@ function camera(z) {
   const cover = Math.max(W / IW, H / IH);
   let s0, s1, c0, fy0;
   if (tall) {
-    s0 = W / 1320;                       // mano más grande: los anillos protagonistas, las uñas entran justas
-    c0 = { x: .47, y: .5 };
-    fy0 = .43;                           // mano en el centro óptico, pegada al logotipo
+    s0 = W / 1640;                       // de las uñas a la muñeca, a todo el ancho
+    c0 = { x: (98 + 1738) / 2 / IW, y: .5 };
+    fy0 = .41;                           // mano en el centro óptico, logotipo debajo
     s1 = cover * 1.5;
   } else {
     s0 = Math.min(W / IW, H / IH) * .76; // mano completa y algo más pequeña: deja el pie libre al logotipo

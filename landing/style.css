@@ -664,3 +664,10 @@ a,button{-webkit-tap-highlight-color:transparent}
   .nav{padding-top:calc(18px + env(safe-area-inset-top));padding-left:calc(22px + env(safe-area-inset-left));padding-right:calc(22px + env(safe-area-inset-right))}
   .menu__panel{padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 }
+
+/* Botón de WhatsApp de la portada: misma pill que "Discover", con el ícono en el círculo */
+.hero__wa.pill{display:inline-flex;border-radius:99px;width:auto;height:auto;border-color:rgba(27,25,22,.6)}
+.hero__wa.pill i svg{width:56%;height:auto;fill:var(--bg);transition:fill .3s}
+.hero__wa.pill:hover{background:var(--ink);border-color:var(--ink)}
+.hero__wa.pill:hover i{transform:none;background:#25d366}
+.hero__wa.pill:hover i svg{fill:#fff}

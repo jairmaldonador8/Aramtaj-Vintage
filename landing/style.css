@@ -57,10 +57,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    linear-gradient(0deg,transparent 8%,rgba(255,255,255,.95) 50%,transparent 92%) center/1.6% 100% no-repeat,
    linear-gradient(45deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%) center/1.1% 70% no-repeat;
   filter:drop-shadow(0 0 4px #fff)}
-.hero__title{position:absolute;left:calc(33*var(--u));bottom:calc(var(--vh) * 0.14);font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:calc(114*var(--u));line-height:.8;letter-spacing:-.012em;transform-origin:left bottom}
+.hero__title{position:absolute;left:calc(33*var(--u));bottom:calc(var(--vh) * 0.215);font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:calc(114*var(--u));line-height:.8;letter-spacing:-.012em;transform-origin:left bottom}
 .hero__title span{display:block;will-change:filter,opacity}
 .hero__title img{display:block;width:calc(400*var(--u));height:auto}
-.hero__eyebrow,.hero__lede{display:none}
+.hero__eyebrow{display:none}
+.hero__lede{position:absolute;left:calc(33*var(--u));bottom:calc(var(--vh) * 0.125);font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.6vw,24px);line-height:1.25;color:#3d3934}
 .hero__caption{position:absolute;left:calc(48*var(--u));top:calc(var(--vh)*0.25);padding:calc(10*var(--u)) calc(14*var(--u)) calc(10*var(--u)) calc(8*var(--u));background:rgba(250,248,245,.55);opacity:0}
 .hero__caption .tag{color:#8b867f;display:block;font-size:calc(7.5*var(--u));margin-bottom:calc(6*var(--u))}
 .hero__caption strong{display:block;font-family:var(--serif);font-weight:400;font-size:calc(29*var(--u));line-height:1;letter-spacing:-.01em}

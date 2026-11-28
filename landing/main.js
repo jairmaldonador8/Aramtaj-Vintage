@@ -134,7 +134,7 @@ function heroFrame() {
   clip.style.setProperty('--cl', `${k * T[2]}%`);
   clip.style.setProperty('--cr', `${k * T[3]}%`);
   const g = range(p, .82, .94);
-  stage.style.background = g > 0 ? `color-mix(in srgb, #f0ebe9 ${(1 - g) * 100}%, #f6f3ef)` : '';
+  stage.style.background = g > 0 ? `color-mix(in srgb, #f2ecea ${(1 - g) * 100}%, #f6f3ef)` : '';
   trioHead.style.opacity = g;
   trio.classList.toggle('on', g > .5);
   car.style.opacity = bar.style.opacity = range(p, .88, .98);

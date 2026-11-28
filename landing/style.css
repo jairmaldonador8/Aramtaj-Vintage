@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- HERO ---------- */
 .hero{height:640vh;position:relative}
-.hero__stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#f0ebe9}
+.hero__stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#f2ecea}
 .hero__clip{position:absolute;inset:0;overflow:hidden;clip-path:inset(var(--ct,0%) var(--cr,0%) var(--cb,0%) var(--cl,0%));will-change:clip-path}
 .hero__img{position:absolute;left:0;top:0;width:2000px;height:1328px;max-width:none;display:block}
 .hero__img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%);mask-composite:intersect}
@@ -913,3 +913,22 @@ a,button{-webkit-tap-highlight-color:transparent}
   .cp-sig{order:3;margin:10px 0 0 20px}
 }
 .pc-sig a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}.pc-sig a:hover{text-decoration-color:currentColor}
+
+/* ---------- Ficha: promesa de marca (mismos textos que "Why Aram Taj") ---------- */
+.pc-trust{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.pc-trust li{display:grid;gap:3px;padding-left:18px;position:relative}
+.pc-trust li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--gold-text)}
+.pc-trust b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.1}
+.pc-trust span{font-size:13.5px;line-height:1.5;color:var(--mute)}
+
+/* ---------- Escritorio grande (≥1600px): texto más legible, sin agrandar el resto ---------- */
+@media (min-width:1600px){
+  body{font-size:15px}
+  .cp-lede,.about__text + p,.craft p,.why p,.foot p,.foot a,.foot li{font-size:15px}
+  .cp-filters button{font-size:22px}
+  .cp-item__cap h3{font-size:16px}
+  .cp-item__cap span{font-size:15px}
+  .pc-desc{font-size:17px}
+  .pc-specs dd{font-size:15.5px}
+  .pc-trust span{font-size:14.5px}
+}

@@ -1,4 +1,6 @@
 """POST /api/upload {name, data(base64 JPEG ya reducido en el navegador)} → commit de la foto a img/uploads/."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import base64
 from _http import Base, core
 

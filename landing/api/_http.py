@@ -34,7 +34,10 @@ class Base(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def authed(self):
-        return core.session_from_cookie(self.headers.get('Cookie'))
+        try:
+            return core.session_from_cookie(self.headers.get('Cookie'))
+        except PermissionError:  # falta ADMIN_SECRET en Vercel: nadie entra, pero la página no se cae
+            return False
 
     def body_json(self):
         n = int(self.headers.get('Content-Length') or 0)

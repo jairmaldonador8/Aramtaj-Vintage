@@ -1,4 +1,6 @@
 """GET /api/content → contenido editable (desde la rama de GitHub). POST → aplica y guarda en un commit."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _http import Base, core
 
 

@@ -1,4 +1,6 @@
 """POST /api/login {code} → cookie de sesión firmada (12 h)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import time
 from _http import Base, core
 

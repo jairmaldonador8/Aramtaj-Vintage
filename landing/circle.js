@@ -39,7 +39,7 @@
   dlg.className = 'circle';
   dlg.setAttribute('aria-labelledby', 'circle-title');
   document.body.appendChild(dlg);
-  let view = 'form', lastEmail = '';
+  let view = 'form', lastEmail = '', entrySource = 'welcome_popup';   // de dónde llegó el correo (se guarda en la lista del admin)
 
   function render() {
     const t = T();
@@ -116,7 +116,7 @@
     let ok = false;
     try {
       const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, company: f.company.value, source: new URLSearchParams(location.search).get('circle') || 'welcome_popup', lang: es() ? 'es' : 'en' }) });
+        body: JSON.stringify({ email, company: f.company.value, source: entrySource, lang: es() ? 'es' : 'en' }) });
       ok = r.ok;
     } catch (x) { ok = false; }
     if (ok) {
@@ -136,6 +136,7 @@
     params.delete('circle');
     try { history.replaceState(history.state, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash); } catch (e) {}
     view = joined() ? 'ok' : 'form';
+    entrySource = 'qr';
     setTimeout(() => open('qr'), 400);
     return;
   }

@@ -25,6 +25,7 @@ SHOPJS = os.path.join(ROOT, 'catalog.js')
 PAGES = os.path.join(ROOT, 'api', '_admin')
 BACKUPS = os.path.join(ROOT, 'tools', 'admin', '.backup')
 LEDGER = os.path.join(ROOT, 'tools', 'admin', 'ledger.json')  # cuentas privadas: fuera de git
+SUBS = os.path.join(ROOT, 'tools', 'admin', 'subscribers.json')  # correos (privados): fuera de git
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5181
 _fails = {'n': 0, 'until': 0.0}
 
@@ -73,6 +74,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Length', str(len(body)))
             self.end_headers()
             return self.wfile.write(body)
+        if path == '/api/subscribers':
+            if not self.authed():
+                return self.send_json(401, {'error': 'Access code required'})
+            data = json.load(open(SUBS, encoding='utf-8')) if os.path.exists(SUBS) else {'entries': []}
+            return self.send_json(200, core.clean_subs(data))
         if path == '/api/ledger':
             if not self.authed():
                 return self.send_json(401, {'error': 'Access code required'})
@@ -108,6 +114,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 return self.send_json(401, {'error': 'Incorrect code'})
             _fails['n'] = 0
             return self.send_json(200, {'ok': True}, cookie=core.session_cookie(core.new_session(), secure=False))
+        if path == '/api/subscribe':   # público: la tarjeta del 10% y el newsletter
+            if str(body.get('company', '')).strip():
+                return self.send_json(200, {'ok': True})
+            email = str(body.get('email', '')).strip().lower()
+            if len(email) > 254 or not core.EMAIL_RE.match(email):
+                return self.send_json(400, {'error': 'invalid'})
+            data = json.load(open(SUBS, encoding='utf-8')) if os.path.exists(SUBS) else {'entries': []}
+            data, _ = core.add_sub(data, email, str(body.get('source', 'site')), str(body.get('lang', 'en')))
+            os.makedirs(os.path.dirname(SUBS), exist_ok=True)
+            json.dump(data, open(SUBS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            return self.send_json(200, {'ok': True})
         if path == '/api/logout':
             return self.send_json(200, {'ok': True}, cookie=core.session_cookie('', clear=True, secure=False))
         if not self.authed():
@@ -127,6 +144,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 os.makedirs(os.path.join(ROOT, 'img', 'uploads'), exist_ok=True)
                 open(os.path.join(ROOT, rel), 'wb').write(raw)
                 return self.send_json(200, {'ok': True, 'path': rel})
+            if path == '/api/subscribers':
+                os.makedirs(os.path.dirname(SUBS), exist_ok=True)
+                json.dump(core.clean_subs(body), open(SUBS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                return self.send_json(200, {'ok': True})
             if path == '/api/ledger':
                 os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
                 json.dump(core.clean_ledger(body), open(LEDGER, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

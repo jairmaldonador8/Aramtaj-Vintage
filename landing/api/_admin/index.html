@@ -170,6 +170,10 @@ button.dark{background:#1c1814;color:#f6f3ef;border-radius:99px;padding:10px 18p
   .acct-row label,.acct-row__profit{grid-row:auto}
 }
 
+.sub-list{display:grid;gap:6px;margin-top:12px}
+.sub-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdfa}
+.sub-row b{display:block;font-weight:500;font-size:14px;word-break:break-all}
+.sub-row span{font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -227,7 +231,7 @@ async function load() {
   // En el orden de la página: portada → categorías → piezas → banner → New Arrivals → About me → Why
   const ORDER = ['Hero', 'Category photos', 'Pieces by category', 'Banner "Some pieces…"', 'New Arrivals', 'New Arrivals · photos', 'About me', 'Why Aram Taj'];
   const tabs = [...ORDER.filter(t => t.includes('ategor') || t === 'New Arrivals · photos' || sections.includes(t)), ...sections.filter(t => !ORDER.includes(t))];
-  tabs.push('Accounts');
+  tabs.push('Accounts', 'Subscribers');
   $('#tabs').innerHTML = tabs.map(t => `<button role="tab" aria-selected="false" data-t="${esc(t)}">${esc(t)}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => show(b.dataset.t));
   await loadLedger();
@@ -278,6 +282,7 @@ function show(t) {
   $('#tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === t)));
   const p = $('#panel');
   if (t === 'Accounts') return renderAccounts(p);
+  if (t === 'Subscribers') return renderSubs(p);
   if (t === 'Pieces by category') return renderCatalog(p);
   if (t === 'New Arrivals · photos') return renderNA(p);
   if (t === 'Category photos') return renderImgs(p);
@@ -624,6 +629,59 @@ function renderAccounts(p) {
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })), download: `aramtaj-sales-${acctPeriod}-${today()}.csv` });
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
+}
+
+// ---------- Subscribers: correos de la tarjeta del 10%, el newsletter y el QR (privado) ----------
+let subs = { entries: [] }, subsErr = '', subsQ = '';
+const SRC = { welcome_popup: '10% card', footer: 'Newsletter', qr: 'QR code', manual: 'Manual' };
+async function loadSubs() {
+  subsErr = '';
+  try { const r = await fetch('/api/subscribers'); const j = await r.json(); if (!r.ok) { subsErr = j.error || 'List unavailable'; subs = { entries: [] }; } else subs = j; }
+  catch (e) { subsErr = 'List unavailable'; }
+}
+async function saveSubs(msg) {
+  try {
+    const r = await fetch('/api/subscribers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(subs) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Could not save');
+    status(msg, 'ok');
+  } catch (e) { status(e.message, 'err'); }
+}
+async function renderSubs(p) {
+  p.innerHTML = '<p class="hint">Loading…</p>';
+  await loadSubs();
+  const draw = () => {
+    const q = subsQ.trim().toLowerCase();
+    const list = subs.entries.filter(e => !q || e.email.includes(q));
+    const month = new Date().toISOString().slice(0, 7);
+    const thisMonth = subs.entries.filter(e => (e.date || '').startsWith(month)).length;
+    p.innerHTML = `
+      ${subsErr ? `<p class="hint err-hint">${esc(subsErr)}</p>` : `<p class="hint">Private: everyone who left their email on the site (10% card, newsletter, QR), newest first. Only you see this list.</p>`}
+      <div class="acct-cards">
+        <div class="acct-card"><small>Subscribers</small><b>${subs.entries.length}</b></div>
+        <div class="acct-card"><small>This month</small><b>${thisMonth}</b></div>
+      </div>
+      <div class="acct-head" style="margin-top:18px;gap:10px">
+        <input type="text" id="subq" placeholder="Search email" value="${esc(subsQ)}" style="flex:1">
+        <button class="ghost" id="subcsv">Export CSV</button>
+      </div>
+      ${list.length ? `<div class="sub-list">${list.map(e => `
+        <div class="sub-row"><div><b>${esc(e.email)}</b><span>${esc(e.date || '')} · ${esc(SRC[e.source] || e.source || '—')}${e.lang ? ' · ' + esc(e.lang.toUpperCase()) : ''}</span></div>
+          <button class="icon del" data-email="${esc(e.email)}" aria-label="Remove"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}</div>`
+        : `<p class="hint">${subs.entries.length ? 'No emails match your search.' : 'No emails yet. They appear here as soon as someone signs up on the site.'}</p>`}`;
+    const qi = p.querySelector('#subq');
+    qi.oninput = () => { subsQ = qi.value; const pos = qi.selectionStart; draw(); const n = p.querySelector('#subq'); n.focus(); n.setSelectionRange(pos, pos); };
+    p.querySelectorAll('[data-email]').forEach(b => b.onclick = () => {
+      if (!confirm(`Remove ${b.dataset.email} from the list?`)) return;
+      subs.entries = subs.entries.filter(x => x.email !== b.dataset.email); saveSubs('Email removed ✓'); draw();
+    });
+    p.querySelector('#subcsv').onclick = () => {
+      const rows = [['Email', 'Date (UTC)', 'Source', 'Language'], ...subs.entries.map(e => [e.email, e.date, SRC[e.source] || e.source, e.lang])];
+      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })), download: `aramtaj-subscribers-${today()}.csv` });
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+  };
+  draw();
 }
 
 load();

@@ -592,3 +592,67 @@ def gh_ledger_write(data):
     if sha:
         body['sha'] = sha
     _gh('PUT', f'/repos/{repo}/contents/ledger.json', body)
+
+
+# ---------- Lista de correos (tarjeta del 10%, newsletter, QR): PRIVADA ----------
+# Local: tools/admin/subscribers.json (fuera de git). En línea: subscribers.json en el repo privado LEDGER_REPO.
+EMAIL_RE = re.compile(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$')
+
+
+def clean_subs(data):
+    out, seen = [], set()
+    for e in (data or {}).get('entries', [])[:20000]:
+        em = str(e.get('email', '')).strip().lower()[:254]
+        if not EMAIL_RE.match(em) or em in seen:
+            continue
+        seen.add(em)
+        out.append({'email': em, 'date': str(e.get('date', ''))[:20], 'source': str(e.get('source', ''))[:30], 'lang': str(e.get('lang', ''))[:2]})
+    out.sort(key=lambda x: x['date'], reverse=True)   # más nuevo primero
+    return {'entries': out}
+
+
+def add_sub(data, email, source='site', lang='en'):
+    """Agrega un correo (sin duplicar). Devuelve (data, nuevo?)."""
+    data = clean_subs(data)
+    em = email.strip().lower()
+    if any(x['email'] == em for x in data['entries']):
+        return data, False
+    data['entries'].insert(0, {'email': em, 'date': time.strftime('%Y-%m-%d %H:%M', time.gmtime()), 'source': source[:30], 'lang': lang[:2]})
+    return data, True
+
+
+def gh_private_read(name):
+    repo = ledger_repo()
+    if not repo:
+        raise LookupError('The private list is not set up online yet: add LEDGER_REPO (a private GitHub repo) in Vercel')
+    try:
+        r = _gh('GET', f'/repos/{repo}/contents/{name}')
+    except ValueError as e:
+        if 'GitHub 404' in str(e):
+            return {'entries': []}, None
+        raise
+    return json.loads(base64.b64decode(r['content']).decode('utf-8') or '{}'), r.get('sha')
+
+
+def gh_private_write(name, data, sha, message):
+    repo = ledger_repo()
+    body = {'message': message, 'content': base64.b64encode(json.dumps(data, ensure_ascii=False, indent=1).encode('utf-8')).decode()}
+    if sha:
+        body['sha'] = sha
+    _gh('PUT', f'/repos/{repo}/contents/{name}', body)
+
+
+def gh_add_sub(email, source, lang):
+    """Agrega en el repo privado; reintenta si dos personas se registran al mismo tiempo."""
+    for _ in range(3):
+        data, sha = gh_private_read('subscribers.json')
+        data, new = add_sub(data, email, source, lang)
+        if not new:
+            return
+        try:
+            gh_private_write('subscribers.json', data, sha, 'Subscribers: new sign-up')
+            return
+        except ValueError as e:
+            if 'GitHub 409' not in str(e):
+                raise
+    raise ValueError('Could not save, try again')

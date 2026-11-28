@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/aramtaj-isotipo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=133">
+<link rel="stylesheet" href="style.css?v=134">
 </head>
 <body class="page-shop page-curate">
 
@@ -104,7 +104,7 @@
     <div><h5 data-es="Síguenos">Follow us</h5><p><a href="#">Instagram</a></p></div>
     <div class="foot__news">
       <h5>Newsletter</h5><p data-es="Nuevas piezas por correo. 10% en tu primera pieza.">New arrivals by email. 10% off your first piece.</p>
-      <form class="news" onsubmit="event.preventDefault();this.classList.add('ok');this.querySelector('input').value='';">
+      <form class="news" novalidate>
         <input type="email" placeholder="Your email" required aria-label="Your email" data-es-attr="placeholder:Tu correo|aria-label:Tu correo">
         <button><i>+</i> <span data-es="Suscribirme">Subscribe</span></button>
       </form>
@@ -116,8 +116,9 @@
 
 <script src="menu.js?v=3"></script>
 <script src="bag.js?v=6"></script>
-<script src="circle.js?v=6"></script>
+<script src="circle.js?v=7"></script>
 <script src="curate.js?v=51"></script>
 <script src="launch.js?v=2"></script>
+<script src="news.js?v=1"></script>
 </body>
 </html>

@@ -1126,3 +1126,4 @@ html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · ab
   .foot__ig svg .dot{fill:currentColor;stroke:none}
   .foot__ig:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 }
+.news__msg{margin-top:10px;font-size:12.5px;min-height:1em}.news__msg.ok{color:#4b6b45}.news__msg.err{color:#9a3b2b}

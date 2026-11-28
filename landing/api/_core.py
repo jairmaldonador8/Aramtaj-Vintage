@@ -29,7 +29,10 @@ def check_code(code):
 def _secret():
     s = os.environ.get('ADMIN_SECRET')
     if not s:
-        s = CODE_HASH  # en local basta; en Vercel se define ADMIN_SECRET
+        if os.environ.get('VERCEL'):
+            # En línea, sin un secreto privado la sesión se podría falsificar: el admin queda cerrado.
+            raise PermissionError('Admin is not set up yet: add ADMIN_SECRET in the Vercel project settings')
+        s = CODE_HASH  # solo en local
     return s.encode('utf-8')
 
 
@@ -48,10 +51,13 @@ def valid_session(tok):
 
 
 def session_from_cookie(cookie):
-    for part in (cookie or '').split(';'):
-        k, _, v = part.strip().partition('=')
-        if k == 'at_admin' and valid_session(v):
-            return True
+    try:
+        for part in (cookie or '').split(';'):
+            k, _, v = part.strip().partition('=')
+            if k == 'at_admin' and valid_session(v):
+                return True
+    except PermissionError:
+        return False
     return False
 
 

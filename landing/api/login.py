@@ -9,4 +9,8 @@ class handler(Base):
         if not core.check_code(code):
             time.sleep(0.8)  # frena intentos a ciegas
             return self.send_json(401, {'error': 'Incorrect code'})
-        self.send_json(200, {'ok': True}, cookie=core.session_cookie(core.new_session()))
+        try:
+            tok = core.new_session()
+        except PermissionError as e:
+            return self.send_json(503, {'error': str(e)})
+        self.send_json(200, {'ok': True}, cookie=core.session_cookie(tok))

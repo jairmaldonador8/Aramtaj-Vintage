@@ -1,6 +1,7 @@
 import { SignatureLoader } from "@/components/signature-mark";
 import { ShopBar } from "@/components/shop-bar";
-import { ShopGrid, ShopStories } from "@/components/shop-grid";
+import { ShopGrid } from "@/components/shop-grid";
+import { ShopLookbook } from "@/components/shop-lookbook";
 import { getFacets, listPieces } from "@/lib/catalog";
 import type { Category, EarringType } from "@/lib/catalog/types";
 import { localePath } from "@/lib/i18n";
@@ -13,7 +14,8 @@ function first(v: string | string[] | undefined) {
 
 /**
  * The shop (28 nov 2026, fashion-house listing): a quiet centred title, the
- * sticky bar (categories · filters · sort · view) and the edge-to-edge grid.
+ * sticky bar (categories · filters · sort · view), then the lookbook when
+ * nothing is filtered, or the edge-to-edge grid when it is.
  * Reads searchParams, so it must render inside <Suspense>.
  */
 export async function ShopListing({
@@ -52,12 +54,10 @@ export async function ShopListing({
 
   return (
     <>
-      <header className="container-site pt-12 pb-9 text-center md:pt-20 md:pb-12">
-        <p className="eyebrow hero-in">{category ? t.shop.collection : t.shop.eyebrow}</p>
-        <h1 className="display-lg hero-in mt-4" style={{ ["--i" as string]: 1 }}>
-          {title}
-        </h1>
-        <p className="hero-in mt-4 text-[0.75rem] tracking-[0.14em] text-muted uppercase" style={{ ["--i" as string]: 2 }}>
+      {/* Quiet, like ysl.com's "NOVEDADES EN JOYERÍA": the photographs do the talking */}
+      <header className="container-site pt-10 pb-8 text-center md:pt-14 md:pb-10">
+        <h1 className="lk-caption hero-in font-semibold">{title}</h1>
+        <p className="lk-caption hero-in mt-1 text-muted" style={{ ["--i" as string]: 1 }}>
           {t.shop.count(pieces.length)}
         </p>
       </header>
@@ -74,11 +74,13 @@ export async function ShopListing({
       />
 
       <div id="pieces" className="pb-24">
-        {pieces.length === 0 ? null : !filtered && !category ? (
-          <ShopStories
-            groups={CATEGORY_ORDER.map((c) => ({ category: c, pieces: pieces.filter((p) => p.category === c) })).filter(
-              (g) => g.pieces.length > 0,
-            )}
+        {pieces.length === 0 ? null : !filtered ? (
+          // Lookbook (28 nov 2026, Jair, ysl.com / Van Cleef): photograph, three, one, three…
+          <ShopLookbook
+            groups={(category ? [category] : CATEGORY_ORDER)
+              .map((c) => ({ category: c, pieces: pieces.filter((p) => p.category === c) }))
+              .filter((g) => g.pieces.length > 0)}
+            limitPerCategory={category ? undefined : 7}
           />
         ) : (
           <ShopGrid pieces={pieces} />

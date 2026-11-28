@@ -22,6 +22,9 @@ import type { LitePiece } from "@/lib/nav-data";
  */
 
 const SPEED = 28; // px per second, the same on any screen
+
+/** One-letter words ("A little…", "…dorados y…") never end a line: tie them to the next word. */
+const keepShortWords = (text: string) => text.replace(/(^|\s)(\p{L})\s+/gu, "$1$2\u00a0");
 const SLOW = 8; // under the pointer
 
 export function WinterEdit({
@@ -59,19 +62,27 @@ export function WinterEdit({
     const view = el.parentElement ?? el;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => io.disconnect();
 
-    // Endless drift on the GPU (transform, not native scrolling). A finger can
-    // take hold of it and swipe either way, with a little glide on release;
-    // then the drift picks up again by itself. The list is drawn twice and
-    // wraps by exactly one copy, so the loop has no seam.
-    let w = 1;
+    // Endless drift on the GPU. Each card moves on its own (a small layer per
+    // card) and wraps from the left edge back to the right: iPhone Safari stops
+    // painting one giant moving strip past a few thousand pixels, which left the
+    // last pieces (the brooches) blank. A finger can take hold and swipe either
+    // way, with a little glide on release; then the drift picks up again.
+    let items: HTMLElement[] = [];
+    let rel: number[] = [];
+    let widths: number[] = [];
+    let total = 1;
     const measure = () => {
-      const first = el.querySelector<HTMLElement>("[data-copy='0']");
-      const second = el.querySelector<HTMLElement>("[data-copy='1']");
-      if (first && second) w = second.offsetLeft - first.offsetLeft || 1;
+      items = Array.from(el.children) as HTMLElement[];
+      items.forEach((it) => (it.style.transform = ""));
+      if (items.length < 2) return;
+      const first = items[0].offsetLeft;
+      const gap = items[1].offsetLeft - (items[0].offsetLeft + items[0].offsetWidth);
+      rel = items.map((it) => it.offsetLeft - first);
+      widths = items.map((it) => it.offsetWidth);
+      const lastIt = items[items.length - 1];
+      total = lastIt.offsetLeft - first + lastIt.offsetWidth + gap || 1;
+      paint();
     };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
 
     let x = 0; // current offset (px, positive = moved left)
     let speed = SPEED;
@@ -81,8 +92,13 @@ export function WinterEdit({
     let visible = false;
     let last = performance.now();
     let frame = 0;
-    const wrap = (v: number) => ((v % w) + w) % w;
-    const paint = () => (el.style.transform = `translate3d(${-wrap(x)}px,0,0)`);
+    function paint() {
+      for (let i = 0; i < items.length; i++) {
+        const w = widths[i];
+        const p = ((((rel[i] - x + w) % total) + total) % total) - w; // in [-w, total - w)
+        items[i].style.transform = `translate3d(${p - rel[i]}px,0,0)`;
+      }
+    }
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -94,6 +110,9 @@ export function WinterEdit({
       x += (speed + glide) * dt;
       paint();
     };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(view);
     frame = requestAnimationFrame(tick);
     const seen = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     seen.observe(view);
@@ -239,7 +258,7 @@ export function WinterEdit({
               ))}
             </h2>
             <div className="we-fade mt-8 max-w-md" style={{ ["--i" as string]: 2 }}>
-              <p className="lede text-[color:var(--we-text)]">{h.winterBody}</p>
+              <p className="lede text-[color:var(--we-text)]">{keepShortWords(h.winterBody)}</p>
               <Link href={ctaHref} className="link-line mt-7">
                 {h.winterCta}
               </Link>
@@ -258,16 +277,10 @@ export function WinterEdit({
           </Link>
         </div>
 
-        <p
-          className="we-fade label mt-12 border-t border-[color:var(--we-line)] pt-4 text-[0.6875rem] text-[color:var(--we-muted)] md:mt-16"
-          style={{ ["--i" as string]: 3 }}
-        >
-          {h.winterLead} · {t.search.results(pieces.length)}
-        </p>
       </div>
 
       {/* The window display: always drifting, edge to edge */}
-      <div className="we-window mt-6 md:mt-8">
+      <div className="we-window mt-3 md:mt-6">
         <ul ref={rail} aria-label={h.winterLead} className="we-rail we-rail--drift">
           {cards(0)}
           {cards(1)}

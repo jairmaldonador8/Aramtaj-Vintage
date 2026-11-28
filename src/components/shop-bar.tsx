@@ -64,6 +64,30 @@ export function ShopBar({
   const [panel, setPanel] = useState(false);
   const cols = useSyncExternalStore(subscribeCols, readCols, () => "4");
   const sortId = useId();
+  const cats = useRef<HTMLElement>(null);
+
+  // Phones: the categories slide sideways; the fades and the "›" hint show only
+  // where there is more to see, so the last one is never half-hidden.
+  useEffect(() => {
+    const el = cats.current;
+    if (!el) return;
+    const sync = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      el.toggleAttribute("data-more-left", el.scrollLeft > 4);
+      el.toggleAttribute("data-more-right", el.scrollLeft < max - 4);
+    };
+    sync();
+    // Bring the current category into view (sideways only; the page itself never moves).
+    const cur = el.querySelector<HTMLElement>('[aria-current="page"]');
+    if (cur) el.scrollLeft = Math.max(0, cur.offsetLeft - (el.clientWidth - cur.offsetWidth) / 2);
+    sync();
+    el.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      el.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
+  }, [current]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-shop-cols", cols);
@@ -85,7 +109,8 @@ export function ShopBar({
   return (
     <div className={`shop-bar sticky top-[var(--header-h)] z-30 border-y border-line ${pending ? "is-pending" : ""}`}>
       <div className="container-site flex h-12 items-center justify-between gap-6 md:h-14">
-        <nav aria-label={t.shop.categories} className="shop-cats -ml-1 flex min-w-0 items-center gap-5 overflow-x-auto md:gap-7">
+        <div className="shop-cats-wrap relative min-w-0 flex-1">
+        <nav ref={cats} aria-label={t.shop.categories} className="shop-cats -ml-1 flex min-w-0 items-center gap-5 overflow-x-auto md:gap-7">
           <Link href={localePath(lang, "/shop")} className={link(!current)} aria-current={!current ? "page" : undefined}>
             {t.shop.allTab}
           </Link>
@@ -100,8 +125,14 @@ export function ShopBar({
             </Link>
           ))}
         </nav>
+          <span aria-hidden className="shop-cats-hint">
+            <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.4">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </div>
 
-        <div className="flex shrink-0 items-center gap-4 md:gap-7">
+        <div className="shop-bar-tools flex shrink-0 items-center gap-4 md:gap-7">
           <button type="button" onClick={() => setPanel(true)} className="shop-cat" aria-haspopup="dialog">
             {t.shop.filters}
             {nFilters > 0 && <span className="ml-1 tabular-nums">({nFilters})</span>}

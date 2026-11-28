@@ -389,6 +389,12 @@ const en = {
     storiesLive: "New today",
     instagramBody: "New finds appear first in Aram’s Instagram Stories. Follow along, and claim yours before it’s gone.",
   },
+  lookbook: {
+    discover: "Discover",
+    viewAllIn: (label: string) => `View all ${label.toLowerCase()}`,
+    viewAll: "View all jewellery",
+    allPieces: "All pieces",
+  },
   shop: {
     eyebrow: "The shop",
     all: "All pieces",
@@ -872,6 +878,12 @@ const es: Dict = {
     watchStories: "Ver sus Stories",
     storiesLive: "Nuevas hoy",
     instagramBody: "Los nuevos hallazgos aparecen primero en las Stories de Instagram de Aram. Síguela y aparta la tuya antes de que se vaya.",
+  },
+  lookbook: {
+    discover: "Descubrir",
+    viewAllIn: (label: string) => `Ver todo en ${label.toLowerCase()}`,
+    viewAll: "Ver toda la joyería",
+    allPieces: "Todas las piezas",
   },
   shop: {
     eyebrow: "La tienda",

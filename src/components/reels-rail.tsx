@@ -8,13 +8,13 @@ export type Reel = { id: string; video: string; poster: string; label: string };
  * Hand-picked reels from Aram's own footage (public/reels/), shown until the live
  * Instagram feed is connected. Vertical 9:16 clips, muted, looping only while on
  * screen; each one opens her Reels on Instagram (the app on phones).
- * Phones: a swipeable row; desktop: one row of four.
+ * Phones: a swipeable row; tablet: 3 per row; desktop: one row of six.
  */
 export function ReelsRail({ reels, href, openLabel }: { reels: Reel[]; href: string; openLabel: string }) {
   return (
-    <ul className="container-site mt-14 flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2 [scrollbar-width:none] md:grid md:grid-cols-4 md:gap-3 md:overflow-visible">
+    <ul className="container-site mt-14 flex snap-x snap-mandatory scroll-px-4 gap-1.5 overflow-x-auto [scrollbar-width:none] md:grid md:grid-cols-3 md:gap-2 md:overflow-visible lg:grid-cols-6">
       {reels.map((r, i) => (
-        <li key={r.id} data-reveal="image" style={{ ["--i" as string]: i }} className="w-[62vw] shrink-0 snap-start md:w-auto">
+        <li key={r.id} data-reveal="image" style={{ ["--i" as string]: i }} className="w-[58vw] shrink-0 snap-start md:w-auto">
           <ReelTile reel={r} href={href} openLabel={openLabel} />
         </li>
       ))}

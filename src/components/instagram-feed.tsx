@@ -15,8 +15,9 @@ export function InstagramFeed({ posts, labels }: { posts: GramPost[]; labels: La
   return (
     <ul className="container-site mt-14 grid grid-cols-3 gap-1.5 md:grid-cols-6 md:gap-2">
       {posts.map((p, i) => (
-        <li key={p.id} data-reveal="image" style={{ ["--i" as string]: i % 6 }} className={i >= 9 ? "max-md:hidden" : undefined}>
-          <GramTile post={p} labels={labels} priority={i < 3} />
+        // No per-tile reveal: the clip/zoom entrance read as flashes on phones (Jair, 28 nov 2026).
+        <li key={p.id} className={i >= 9 ? "max-md:hidden" : undefined}>
+          <GramTile post={p} labels={labels} priority={i < 9} />
         </li>
       ))}
     </ul>

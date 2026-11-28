@@ -94,6 +94,79 @@ export const editorial = {
       es: "Aram Taj con una gargantilla de perlas vintage y aretes de perla",
     },
   },
+  // Lookbook: Aram's own campaign photos (her Drive, "Homepage website Pictures"; via the static landing), 28 nov 2026.
+  look01: {
+    src: "/editorial/lookbook/look-01.webp",
+    width: 1200,
+    height: 1800,
+    alt: {
+      en: "Vintage gold-tone chain necklace with a turquoise cabochon, worn with a white top",
+      es: "Collar vintage de cadena dorada con cabujón turquesa, puesto con una blusa blanca",
+    },
+  },
+  look02: {
+    src: "/editorial/lookbook/look-02.webp",
+    width: 1200,
+    height: 1800,
+    alt: {
+      en: "Vintage cream cabochon bangle with crystal details, worn on the wrist",
+      es: "Brazalete vintage de cabujones crema con detalles de cristal, puesto en la muñeca",
+    },
+  },
+  look03: {
+    src: "/editorial/lookbook/look-03.webp",
+    width: 1200,
+    height: 1800,
+    alt: {
+      en: "Vintage pearl torsade necklace and pearl clip earrings, worn",
+      es: "Collar torsade de perlas y aretes de perla vintage, puestos",
+    },
+  },
+  look04: {
+    src: "/editorial/lookbook/look-04.webp",
+    width: 1200,
+    height: 1800,
+    alt: {
+      en: "Vintage gold-tone leaping panther brooch on a cream jacket",
+      es: "Broche vintage de pantera en tono dorado sobre un saco crema",
+    },
+  },
+  look05: {
+    src: "/editorial/lookbook/look-05.webp",
+    width: 1200,
+    height: 1800,
+    alt: {
+      en: "Vintage turquoise drop earrings and gold-tone chain necklace, worn",
+      es: "Aretes colgantes turquesa y collar de cadena dorada vintage, puestos",
+    },
+  },
+  look06: {
+    src: "/editorial/lookbook/look-06.webp",
+    width: 1200,
+    height: 1800,
+    alt: {
+      en: "Vintage gold-tone link bracelet with faux pearls, worn",
+      es: "Pulsera vintage de eslabones dorados con perlas de imitación, puesta",
+    },
+  },
+  look07: {
+    src: "/editorial/lookbook/look-07.webp",
+    width: 1200,
+    height: 1800,
+    alt: {
+      en: "Vintage crystal link collar necklace, worn",
+      es: "Collar vintage de eslabones con cristales, puesto",
+    },
+  },
+  look08: {
+    src: "/editorial/lookbook/look-08.webp",
+    width: 1200,
+    height: 1800,
+    alt: {
+      en: "A stack of vintage gold-tone bangles with crystals and pearls, worn",
+      es: "Varios brazaletes vintage dorados con cristales y perlas, puestos",
+    },
+  },
 } satisfies Record<string, EditorialImage>;
 
 /** The image fields only (for next/image `getImageProps`, which takes `alt` separately). */

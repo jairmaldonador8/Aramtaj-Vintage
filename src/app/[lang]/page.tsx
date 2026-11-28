@@ -13,6 +13,8 @@ import { getI18n } from "@/lib/locale-server";
 import { site } from "@/lib/site";
 import { getInstagramFeed, STORIES_URL } from "@/lib/instagram";
 import { InstagramFeed, InstagramIcon } from "@/components/instagram-feed";
+import { ReelsRail } from "@/components/reels-rail";
+import { reelsFor } from "@/lib/reels";
 
 /*
  * Home — Maison rebrand (27 nov 2026).
@@ -89,9 +91,8 @@ export default async function HomePage() {
     .sort((a, b) => b.images[0].width - a.images[0].width)
     .slice(0, 8);
 
-  // Instagram band: six of her real photos (pieces with more views first).
+  // Instagram band: her live feed when connected; otherwise six hand-picked reels.
   const feed = await getInstagramFeed();
-  const gram = [...available].filter((p) => p.images[0]).sort((a, b) => b.images.length - a.images.length).slice(0, 6);
 
 
   const jsonLd = {
@@ -275,25 +276,8 @@ export default async function HomePage() {
             posts={feed.posts}
             labels={{ open: h.gramOpen, reel: h.gramReel, video: h.gramVideo, carousel: h.gramCarousel }}
           />
-        ) : gram.length > 0 && (
-          <ul className="container-site mt-14 grid grid-cols-3 gap-2 md:grid-cols-6 md:gap-3">
-            {gram.map((p, i) => (
-              <li key={p.id} data-reveal="image" style={{ ["--i" as string]: i }}>
-                <a href={site.instagram} target="_blank" rel="noreferrer" className="group gram-tile relative block aspect-square overflow-hidden bg-cream">
-                  <span className="zoom-frame absolute inset-0 block">
-                    <Image src={(p.images[1] ?? p.images[0]).url} alt={p.images[0].alt} fill sizes="(min-width: 768px) 16vw, 33vw" className="object-cover" />
-                  </span>
-                  <span aria-hidden className="gram-veil">
-                    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.2">
-                      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-                      <circle cx="12" cy="12" r="4" />
-                      <circle cx="17.3" cy="6.7" r="0.8" fill="currentColor" />
-                    </svg>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+        ) : (
+          <ReelsRail reels={reelsFor(lang)} href={`${site.instagram.replace(/\/$/, "")}/reels/`} openLabel={h.gramOpen} />
         )}
       </section>
 

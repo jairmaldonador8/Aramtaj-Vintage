@@ -88,33 +88,60 @@ export function SiteHeader({ showArchive, navData }: { showArchive: boolean; nav
       }
     }
     let frame = 0;
+    let lastHero = "";
+    let lastP = "";
     const update = () => {
       frame = 0;
       const header = document.querySelector(".site-header");
+      const brand = header?.querySelector<HTMLElement>(".header-brand");
+      const mark = brand?.querySelector<HTMLElement>(".wordmark");
       const solidFrom = document.querySelector("[data-header-solid]");
       const hero = document.getElementById("hero");
-      if (!header) return;
+      if (!header || !brand || !mark) return;
       const headerBottom = header.getBoundingClientRect().bottom;
       // Clear while something dark is still under the bar.
       const over = solidFrom
         ? solidFrom.getBoundingClientRect().top > headerBottom + 1
         : !!hero && hero.getBoundingClientRect().bottom > headerBottom + 1;
-      root.style.setProperty("--hero-p", over ? "0" : "1");
+      const heroV = over ? "0" : "1";
+      if (heroV !== lastHero) {
+        lastHero = heroV;
+        root.style.setProperty("--hero-p", heroV);
+      }
+      // The logo shrinks by scale only (GPU, no relayout), and its numbers live
+      // on the logo itself, never on <html>: changing a variable on the root
+      // restyled the whole page on every frame and made phones stutter.
       const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.35)));
-      root.style.setProperty("--logo-p", p.toFixed(4));
+      const pv = p.toFixed(3);
+      if (pv === lastP) return;
+      lastP = pv;
+      const big = mark.offsetWidth || 1; // laid out at the large size (--logo-b)
+      const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+      const small = rem * (window.innerWidth >= 768 ? 12.5 : 10); // --logo-s
+      const kMin = Math.min(1, small / big);
+      brand.style.setProperty("--logo-p", pv);
+      brand.style.setProperty("--logo-k", (kMin + (1 - kMin) * (1 - p)).toFixed(4));
+      brand.style.setProperty("--logo-k-min", kMin.toFixed(4));
     };
     const request = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const onResize = () => {
+      lastP = "";
+      request();
+    };
     update();
     window.addEventListener("scroll", request, { passive: true });
-    window.addEventListener("resize", request);
+    window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", request);
-      window.removeEventListener("resize", request);
+      window.removeEventListener("resize", onResize);
       root.style.removeProperty("--hero-p");
-      root.style.removeProperty("--logo-p");
+      const brand = document.querySelector<HTMLElement>(".site-header .header-brand");
+      brand?.style.removeProperty("--logo-p");
+      brand?.style.removeProperty("--logo-k");
+      brand?.style.removeProperty("--logo-k-min");
     };
   }, [isHome]);
 

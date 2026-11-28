@@ -1794,7 +1794,9 @@ html[data-shop-cols="3"] .shop-title {
   scroll-snap-type: none;
   padding-left: 0;
   width: max-content;
-  will-change: transform;
+}
+.we-rail--drift > li {
+  will-change: transform; /* one small layer per card (iPhone limit on huge layers) */
 }
 .we-rail--drift .we-tail {
   display: none;
@@ -2278,7 +2280,6 @@ html[data-menu-open] .wa-float {
 .hl-slide,
 .hl-slide[data-active] {
   transition: none;
-  will-change: transform, opacity;
 }
 .hl-track {
   scroll-behavior: smooth;
@@ -2424,7 +2425,6 @@ html[data-menu-open] .wa-float {
 .hl-slide,
 .hl-slide[data-active] {
   opacity: 1 !important;
-  will-change: transform;
 }
 .hl-copy {
   animation: none !important;
@@ -2434,10 +2434,6 @@ html[data-menu-open] .wa-float {
 .hl-slide:not([data-active]) .hl-heart {
   opacity: 0 !important;
   pointer-events: none;
-}
-.hl-slide img {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 
 /* ─── Entering a section: ivory curtain + the isotipo signing once (28 nov 2026) ─── */
@@ -2742,4 +2738,206 @@ html[data-ptr] {
     opacity 0.35s var(--ease-lux),
     transform 0.35s var(--ease-lux),
     visibility 0s linear 0.35s;
+}
+
+/* Phones: running text justified (Jair, 28 nov 2026), with hyphenation so the
+   lines don't open gaps; centred blocks keep their last line centred. */
+@media (max-width: 767px) {
+  .lede,
+  .policy-body p,
+  .prose-piece p,
+  main article p:not([class*="label"]):not([class*="eyebrow"]),
+  main p.leading-relaxed,
+  main .leading-relaxed > p {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+  .text-center .lede,
+  .text-center > p.lede {
+    text-align-last: center;
+  }
+}
+
+/* ─── Shop lookbook (28 nov 2026, Jair: ysl.com jewellery / Van Cleef) ─────────
+ * Photograph → three pieces → one piece with words → three… Lots of air, tiny
+ * tight captions, and every image settles with a slow zoom-out as it scrolls in. */
+.lk-caption {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.lk-caption-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.lk-desc {
+  max-width: 34ch;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.lookbook {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 2rem + 6vw, 8rem);
+  padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+/* campaign photograph: inset, portrait */
+.lk-story {
+  width: min(100% - 2 * var(--page-pad), 34rem);
+  margin-inline: auto;
+}
+.lk-photo {
+  aspect-ratio: 4 / 5;
+}
+@media (min-width: 1024px) {
+  .lk-story {
+    width: min(40vw, 38rem);
+  }
+}
+/* three pieces: edge to edge on phones, a calm wide row on desktop */
+.lk-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+.lk-trio[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  width: 34%;
+  margin-inline: auto;
+}
+.lk-trio[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 67%;
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .lk-trio {
+    gap: 1rem;
+    width: min(100% - 2 * var(--page-pad), 78rem);
+    margin-inline: auto;
+  }
+  .lk-trio[data-count="1"] {
+    width: min(26%, 20rem);
+  }
+  .lk-trio[data-count="2"] {
+    width: min(52%, 40rem);
+  }
+}
+/* one piece, alone, with its words */
+.lk-feature {
+  width: min(64vw, 26rem);
+  margin-inline: auto;
+}
+.lk-more,
+.lk-index {
+  text-align: center;
+}
+.lk-index {
+  padding-block: 1rem 2rem;
+}
+.lk-index-link:hover,
+.lk-story a:hover .lk-caption-link,
+.lk-feature a:hover .lk-caption-link {
+  opacity: 0.6;
+}
+/* the slow zoom-out, tied to scroll where the browser can, else a one-time settle */
+.lk-zoom-host img {
+  transform-origin: 50% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lk-zoom-host img {
+      animation: lk-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+@keyframes lk-zoom {
+  from {
+    transform: scale(1.16);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+/* The featured piece's words are captions, not running text: keep them centred on phones
+   (same specificity as the "running text justified" rule above, and later, so it wins). */
+main article.lk-feature p[class] {
+  text-align: center;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+/* ─── Home logo: shrink by scale only (28 nov 2026, smooth on phones) ───
+ * The wordmark is laid out once at its large size and only *scaled* as the
+ * page scrolls (GPU, no relayout, crisp because it is scaled down, never up).
+ * site-header.tsx writes --logo-p / --logo-k / --logo-k-min on the logo itself. */
+.site-header[data-home] .header-brand {
+  --logo-k-eff: var(--logo-k, 1);
+  transform-origin: 50% 0;
+  transform: translate(-50%, calc((1 - var(--lp)) * var(--logo-drop))) scale(var(--logo-k-eff));
+  will-change: transform;
+}
+.site-header[data-home] .header-brand .wordmark {
+  width: var(--logo-b);
+}
+html[data-menu-open] .site-header[data-home] .header-brand,
+html[data-mega-open] .site-header[data-home] .header-brand {
+  --logo-k-eff: var(--logo-k-min, 1);
+}
+
+/* Shop bar on phones: categories slide; fades and "›" only where there is more */
+@media (max-width: 767px) {
+  .shop-cats {
+    mask-image: none !important;
+    padding-right: 1.25rem;
+    scroll-padding-inline: 1rem;
+  }
+  .shop-cats[data-more-right] {
+    mask-image: linear-gradient(to right, #000 78%, transparent) !important;
+  }
+  .shop-cats[data-more-left] {
+    mask-image: linear-gradient(to right, transparent, #000 12%) !important;
+  }
+  .shop-cats[data-more-left][data-more-right] {
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 78%, transparent) !important;
+  }
+  .shop-cats-hint {
+    position: absolute;
+    right: -0.15rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--muted);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-lux);
+  }
+  .shop-cats-wrap:has(.shop-cats[data-more-right]) .shop-cats-hint {
+    opacity: 1;
+    animation: cats-nudge 1.8s var(--ease-hand) 0.6s 2;
+  }
+  .shop-bar-tools {
+    border-left: 1px solid var(--line);
+    padding-left: 0.9rem;
+  }
+}
+@media (min-width: 768px) {
+  .shop-cats-hint {
+    display: none;
+  }
+}
+@keyframes cats-nudge {
+  50% {
+    translate: 4px -50%;
+  }
+}
+/* Instagram tiles: no grey tap flash */
+.gram-tile {
+  -webkit-tap-highlight-color: transparent;
 }

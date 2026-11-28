@@ -1,7 +1,7 @@
 :root{
   --title:clamp(48px,5.6vw,88px);
   --gold:#a88a5a;
-  --gold-text:#86693c;
+  --gold-text:#7a5f35;
   --bg:#f6f3ef;
   --ink:#1b1916;
   --mute:#6f6a63;
@@ -224,8 +224,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .news button i{font-style:normal;font-size:13px}
 .news.ok button span::after{content:" ✓"}
 .foot__legal{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:9vh;padding-top:18px}
-.wordmark{display:flex;justify-content:center;padding:12vh 0 8vh}
-.wordmark .sig{display:block;width:clamp(180px,24vw,360px);height:auto;overflow:visible;color:#100d0b}
+.wordmark{display:flex;justify-content:center;padding:7vh 0 6vh}
+.wordmark .sig{display:block;width:clamp(64px,6vw,92px);height:auto;overflow:visible;color:#100d0b}
 
 /* ---------- reveals ---------- */
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
@@ -339,8 +339,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .news input{font-size:16px}
   .news button{font-size:10px;padding:11px 16px 11px 12px}
   .foot__legal{flex-direction:column;align-items:flex-start;gap:10px;font-size:12px}
-  .wordmark{padding:9vh 0 7vh}
-  .wordmark .sig{width:46vw}
+  .wordmark{padding:6vh 0 5vh}
+  .wordmark .sig{width:72px}
 }
 @media (prefers-reduced-motion:reduce){
   .reveal,.stat,.about__text .w,.about__eyebrow,.facts li{transition:none;opacity:1;transform:none;filter:none}
@@ -657,7 +657,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   .foot__legal{margin-top:7vh;padding-top:22px;gap:18px}
   .foot__policies{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;width:100%;font-size:12.5px}
   .foot__policies a{padding:9px 0;border-bottom:1px solid var(--line)}
-  .wordmark{padding:8vh 0 calc(6vh + env(safe-area-inset-bottom))}
+  .wordmark{padding:6vh 0 calc(5vh + env(safe-area-inset-bottom))}
 }
 @media (max-width:800px){
   .nav{padding-top:calc(18px + env(safe-area-inset-top));padding-left:calc(22px + env(safe-area-inset-left));padding-right:calc(22px + env(safe-area-inset-right))}
@@ -1099,7 +1099,7 @@ html.wa-locked a[href*="wa.me/"]:not([data-wa-free]){opacity:.42;cursor:not-allo
 
 /* ---------- Limpieza en celular y antes del lanzamiento ---------- */
 html.wa-locked .foot a[href*="wa.me/"]{opacity:1;cursor:default;font-size:0}
-html.wa-locked .foot a[href*="wa.me/"]::after{content:"WhatsApp · opens Dec 1";font-size:13px;color:var(--mute)}
+html.wa-locked .foot a[href*="wa.me/"]::after{content:"WhatsApp · opens Dec 1";font-size:11px;color:var(--mute);line-height:inherit}
 html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · abre el 1 dic"}
 @media (min-width:1600px){html.wa-locked .foot a[href*="wa.me/"]::after{font-size:15px}}
 @media (max-width:800px){
@@ -1127,3 +1127,93 @@ html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · ab
   .foot__ig:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 }
 .news__msg{margin-top:10px;font-size:12.5px;min-height:1em}.news__msg.ok{color:#4b6b45}.news__msg.err{color:#9a3b2b}
+
+/* Footer: foto de brazaletes. Fondo blanco + multiply = el blanco se vuelve exactamente el beige del footer (sin recuadro en ningún monitor) */
+.foot__art{margin:-4vh auto 5vh;max-width:min(980px,100%);isolation:auto}
+.foot__art img{display:block;width:100%;height:auto;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 89%,rgba(0,0,0,.72) 93%,rgba(0,0,0,.32) 97%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 89%,rgba(0,0,0,.72) 93%,rgba(0,0,0,.32) 97%,transparent 100%)}
+@media (max-width:800px){.foot__art{margin:-6vh -6px 4vh}}
+
+/* Cartas de categoría minimalistas: foto a sangre (sin marco blanco) y nombre en píldora marfil */
+.cat,.cat:is(*){padding:0}
+.cat::before{background:#ebe5dd;box-shadow:0 34px 60px -34px rgba(70,48,24,.32),0 1px 4px rgba(70,48,24,.06)}
+.cat__cap{position:absolute;left:0;right:0;bottom:calc(22*var(--u));z-index:2;justify-content:center;padding:0;pointer-events:none}
+.cat__cap>div{background:#f6f3ef;border-radius:999px;padding:calc(11*var(--u)) calc(24*var(--u));box-shadow:0 6px 18px -10px rgba(40,28,14,.35);transition:background .4s,color .4s}
+.cat__cap small,.cat__cap span{display:none}
+.cat__cap strong{display:block;font-family:var(--sans);font-style:normal;font-weight:600;font-size:clamp(10.5px,calc(9*var(--u)),13px);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);line-height:1.2;white-space:nowrap}
+.cat:hover .cat__cap>div{background:#100d0b}
+.cat:hover .cat__cap strong{color:#f6f3ef}
+@media (max-width:800px){
+  .cat{padding:0}
+  .cat__cap{bottom:16px}
+  .cat__cap>div{padding:11px 22px}
+  .cat__cap strong{font-size:11px}
+}
+
+/* Inicio: el brazalete arranca justo donde termina la banda arena, sin espacio; conserva el desvanecido suave arriba */
+.why + .foot{padding-top:0}
+.why + .foot .foot__art{margin-top:0}
+@media (max-width:800px){.why + .foot{padding-top:0}.why + .foot .foot__art{margin-top:0}}
+
+/* Tienda: encabezado más compacto y la frase en un solo renglón (en escritorio) */
+.cp-head{padding:5vh 0 3vh}
+.cp-back{margin-bottom:3vh}
+.cp-lede{margin-top:12px;max-width:none}
+@media (min-width:801px){.cp-lede{white-space:nowrap}}
+@media (max-width:800px){.cp-head{padding:4vh 0 2.5vh}.cp-back{margin-bottom:3vh}}
+
+/* Footer más compacto */
+.foot{padding-top:7vh}
+.foot__legal{margin-top:5vh}
+.foot__art{margin-bottom:3vh}
+.wordmark{padding:5vh 0 4.5vh}
+@media (max-width:800px){
+  .foot{padding-top:6vh}
+  .foot__cols{gap:26px}
+  .foot__legal{margin-top:4vh}
+  .wordmark{padding:4.5vh 0 calc(4vh + env(safe-area-inset-bottom))}
+}
+.why + .foot{padding-top:0}
+@media (max-width:800px){html.wa-locked .foot a[href*="wa.me/"]::after{font-size:13px}}
+
+/* Footer móvil, acomodo final: políticas 2×2, "Back to top" + Instagram en una fila, © al final */
+@media (max-width:800px){
+  .foot__cols{gap:28px 20px}
+  .foot h5{margin-bottom:8px}
+  .foot__legal{display:grid;grid-template-columns:1fr auto;grid-template-areas:"pol pol" "top ig" "copy copy";align-items:center;gap:0;margin-top:34px;padding-top:6px}
+  .foot__policies{grid-area:pol;margin:0}
+  .foot__legal>.tag{grid-area:top;padding:18px 0 0}
+  .foot__ig{grid-area:ig;margin:16px 0 0 !important}
+  .foot__legal>p{grid-area:copy;margin-top:22px;font-size:11.5px;color:var(--mute)}
+  .wordmark{padding:4vh 0 calc(3.5vh + env(safe-area-inset-bottom))}
+}
+
+/* About me: menos aire arriba (después del carrusel) y abajo (antes de "Why Aram Taj") */
+.shop{padding-bottom:4vh}
+.craft{padding:5vh var(--pad) 6vh}
+@media (max-width:800px){.shop{padding-bottom:2vh}.craft{padding:3vh 20px 4vh}}
+
+/* How I curate: el video siempre cabe completo en la pantalla */
+@media (min-width:801px){
+  .cu-video{height:calc(100svh - (54*var(--u) + 40px) - 5vh - 70px);width:auto;max-width:100%;justify-self:start}
+}
+@media (max-width:800px){
+  .cu-video{max-height:74svh;aspect-ratio:auto;height:min(74svh,calc((100vw) * 14 / 9))}
+}
+
+/* How I curate: título a la derecha, alineado con el inicio del video; descripción debajo */
+.cu-titles{display:flex;flex-direction:column;align-items:flex-start}
+.cu-titles .cp-tag{margin-bottom:14px}
+@media (min-width:801px){
+  .cu-head{padding:4vh 0 3vh}
+  .cu-body{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"vid head" "vid text";grid-template-rows:auto 1fr;gap:0 6vw;align-items:start}
+  .cu-video{grid-area:vid}
+  .cu-titles{grid-area:head;margin-bottom:5vh}
+  .cu-text{grid-area:text;padding-top:0;max-width:36em}
+}
+@media (max-width:800px){
+  .cu-titles{order:-1}
+}
+@media (min-width:801px){
+  .cu-body{grid-template-areas:"vid ." "vid head" "vid text" "vid .";grid-template-rows:1fr auto auto 1.15fr}
+  .cu-titles{margin-bottom:4vh}
+}

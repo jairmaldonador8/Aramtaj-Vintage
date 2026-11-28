@@ -6,7 +6,7 @@
   const WA = 'https://wa.me/447734884545'; // WhatsApp de Aram (+44 7734 884545)
   const listeners = new Set();
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
-  const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=2" onerror="this.onerror=null;this.src='${src}'"`;
+  const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=5" onerror="this.onerror=null;this.src='${src}'"`;
 
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   let items = read();
@@ -47,7 +47,7 @@
   root.innerHTML = `<div class="bag__scrim" data-bag-close></div>
     <aside class="bag__panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
       <header class="bag__top"><h2 id="bag-title" class="bag__title"></h2><span class="bag__count tag"></span>
-        <button class="menu__close bag__x" data-bag-close><i></i><i></i></button></header>
+        <button class="menu__close bag__x" type="button" aria-label="${document.documentElement.lang === 'es' ? 'Cerrar' : 'Close'}" data-bag-close><i></i><i></i></button></header>
       <div class="bag__body"></div>
       <footer class="bag__foot"></footer>
     </aside>`;

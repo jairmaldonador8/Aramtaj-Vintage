@@ -5,6 +5,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "@/components/providers";
 import { WhatsAppIcon } from "@/components/whatsapp-float";
+import { logReservation } from "@/lib/account";
 import { track } from "@/lib/analytics";
 import type { Money } from "@/lib/catalog/types";
 import { INTL_LOCALE, localePath } from "@/lib/i18n";
@@ -24,7 +25,7 @@ export interface InquiryPiece {
 }
 
 /** The real price is always USD, as "$185 USD" (pesos are only ever an approximation on screen). */
-function usdText(price: Money | null, lang: "en" | "es") {
+export function usdText(price: Money | null, lang: "en" | "es") {
   if (!price) return "";
   return `$${new Intl.NumberFormat(INTL_LOCALE[lang], { maximumFractionDigits: 0 }).format(price.amount)} ${price.currencyCode}`;
 }
@@ -59,17 +60,20 @@ export function InquirySheet({
   piece,
   location,
   onClose,
+  initialIntent = "buy",
 }: {
   piece: InquiryPiece;
   location: string;
   onClose: () => void;
+  /** "buy" from Reserve this piece, "question" from Ask a question. */
+  initialIntent?: InquiryIntent;
 }) {
   const { lang, t } = useI18n();
   const q = t.inquiry;
   const uid = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [shown, setShown] = useState(false);
-  const [intent, setIntent] = useState<InquiryIntent>("buy");
+  const [intent, setIntent] = useState<InquiryIntent>(initialIntent);
   // Mounted only after a click, so reading localStorage in the initializer is safe.
   const [saved] = useState(readSaved);
   const [name, setName] = useState(saved.name);
@@ -118,6 +122,8 @@ export function InquirySheet({
   };
   const go = (loc: string, i: InquiryIntent) => {
     track("whatsapp_click", { location: loc, piece: piece.handle, intent: i });
+    // Signed-in clients see it later in My account → Reservations (no-op when signed out).
+    void logReservation({ handle: piece.handle, sku: piece.sku, title: piece.title, image: piece.image?.url, price: piece.price, intent: i });
     window.setTimeout(close, 400);
   };
 

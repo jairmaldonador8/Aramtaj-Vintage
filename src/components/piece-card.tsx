@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeartToggle } from "@/components/bag";
 import { PieceImage } from "@/components/piece-image";
 import { Price } from "@/components/price";
 import type { Piece } from "@/lib/catalog/types";
@@ -34,6 +35,18 @@ export async function PieceCard({
     <Link href={localePath(lang, `/pieces/${piece.handle}`)} className="group block">
       <div className="relative">
         <PieceImage image={piece.images[0]} hoverImage={piece.images[1]} sizes={sizes} priority={priority} label={piece.designer} />
+        {!sold && (
+          <HeartToggle
+            className="card-heart"
+            piece={{
+              handle: piece.handle,
+              title: piece.title,
+              sku: piece.id.toUpperCase(),
+              price: piece.price,
+              image: piece.images[0] && { url: piece.images[0].url, alt: piece.images[0].alt },
+            }}
+          />
+        )}
         {piece.saleStatus !== "available" && (
           <span className="label absolute top-3 left-3 bg-paper px-2.5 py-1 text-[0.6875rem] text-ink">
             {t.status[piece.saleStatus]}

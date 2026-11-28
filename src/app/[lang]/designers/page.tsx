@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { PieceGrid } from "@/components/piece-card";
+import { Price } from "@/components/price";
 import { getFacets, listPieces } from "@/lib/catalog";
-import { localePath } from "@/lib/i18n";
+import type { Piece } from "@/lib/catalog/types";
+import { decadeLabel, localePath } from "@/lib/i18n";
 import { alternatesFor, getI18n } from "@/lib/locale-server";
 import { slugify } from "@/lib/site";
 
@@ -11,68 +13,99 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.meta.designers.title, description: t.meta.designers.description, alternates: alternatesFor(lang, "/designers") };
 }
 
+/**
+ * Designers, fashion-house edition (28 nov 2026, Jair, ysl.com): its own page,
+ * every signature A–Z with all of its pieces, small tight uppercase type.
+ * Every house has an anchor (#slug), so the DESIGNERS panel in the bar lands
+ * right on it, including the houses with a single piece.
+ */
 export default async function DesignersPage() {
   const { lang, t } = await getI18n();
   const [{ designers }, pieces] = await Promise.all([getFacets(), listPieces({}, lang)]);
-  const byDesigner = new Map(designers.map((d) => [d, pieces.filter((p) => p.designer === d)]));
-  // Houses with several pieces get their own section; single pieces share one grid.
-  const houses = designers.filter((d) => (byDesigner.get(d)?.length ?? 0) > 1);
-  const singles = designers.filter((d) => byDesigner.get(d)?.length === 1);
-  const singlePieces = singles.flatMap((d) => byDesigner.get(d) ?? []);
+  const houses = [...designers]
+    .sort((a, b) => a.localeCompare(b))
+    .map((name) => ({ name, slug: slugify(name), pieces: pieces.filter((p) => p.designer === name) }))
+    .filter((h) => h.pieces.length > 0);
+  const letters = [...new Set(houses.map((h) => h.name.charAt(0).toUpperCase()))];
+  const firstOf = (l: string) => houses.find((h) => h.name.charAt(0).toUpperCase() === l)?.slug;
 
   return (
-    <div className="container-site pt-12 md:pt-16">
-      <p className="eyebrow">{t.designers.eyebrow}</p>
-      <h1 className="display-lg mt-3">{t.designers.title}</h1>
+    <div className="house-page pt-10 md:pt-14">
+      <header className="container-site text-center">
+        <h1 className="house-h1">{t.designers.title}</h1>
+        <p className="house-meta mt-2 text-muted">{t.search.results(houses.reduce((n, h) => n + h.pieces.length, 0))}</p>
+      </header>
 
-      {/* Index: numbered A–Z list in columns, hairline-separated, with piece counts */}
-      <nav aria-label="Designers" className="mt-10 border-t border-line sm:columns-2 sm:gap-x-12 lg:columns-3">
-        {designers.map((d) => {
-          const own = byDesigner.get(d) ?? [];
-          const href = own.length > 1 ? `#${slugify(d)}` : localePath(lang, `/pieces/${own[0]?.handle}`);
-          return (
-            <Link
-              key={d}
-              href={href}
-              className="row-fx group grid break-inside-avoid grid-cols-[1fr_auto] items-baseline border-b border-line py-3.5"
-            >
-              <span className="fx-shift font-serif text-[1.3rem] text-ink">{d}</span>
-              <span className="text-[0.75rem] tracking-[0.12em] text-muted tabular-nums">{own.length}</span>
-            </Link>
-          );
-        })}
+      {/* A–Z: sticky strip of initials under the bar */}
+      <nav aria-label={t.designers.title} className="house-az sticky top-[var(--header-h)] z-20 mt-8">
+        <ul className="container-site house-az__list flex gap-x-5 overflow-x-auto py-2.5 md:justify-center">
+          {letters.map((l) => (
+            <li key={l}>
+              <a href={`#${firstOf(l)}`} className="house-meta inline-flex min-h-8 items-center hover:underline">
+                {l}
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
 
-      {houses.map((designer) => {
-        const own = byDesigner.get(designer) ?? [];
-        return (
-          <section key={designer} id={slugify(designer)} className="mt-20 scroll-mt-24 md:mt-28">
-            <div className="mb-8 flex items-end justify-between gap-6 border-b border-line pb-4">
-              <h2 className="display-md">{designer}</h2>
-              <Link
-                href={`${localePath(lang, "/shop")}?designer=${encodeURIComponent(designer)}`}
-                className="link-underline shrink-0 text-xs tracking-[0.14em] uppercase"
-              >
-                {own.length > 4 ? t.designers.viewAll(own.length) : t.designers.pieces(own.length)}
-              </Link>
-            </div>
-            {/* TODO: short designer bio (house history, signature marks) */}
-            <PieceGrid pieces={own.slice(0, 4)} />
-          </section>
-        );
-      })}
+      {/* Index of every house, in columns */}
+      <ul className="container-site mt-10 columns-2 gap-x-6 sm:columns-3 lg:columns-5">
+        {houses.map((h) => (
+          <li key={h.slug} className="break-inside-avoid">
+            <a href={`#${h.slug}`} className="house-meta inline-flex min-h-7 items-center gap-2 hover:underline">
+              {h.name}
+              <span className="text-muted tabular-nums">{h.pieces.length}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
 
-      {singlePieces.length > 0 && (
-        <section id="more-signatures" className="mt-20 scroll-mt-24 md:mt-28">
-          <div className="mb-8 border-b border-line pb-4">
-            <p className="eyebrow mb-3">{t.designers.singlesEyebrow}</p>
-            <h2 className="display-md">
-              {t.designers.singlesTitle[0]} <span className="accent">{t.designers.singlesTitle[1]}</span>
+      {houses.map((h) => (
+        <section key={h.slug} id={h.slug} aria-labelledby={`${h.slug}-title`} className="house-section mt-20 md:mt-28">
+          <div className="container-site mb-6 flex items-baseline justify-between gap-6">
+            <h2 id={`${h.slug}-title`} className="house-h2">
+              {h.name}
             </h2>
+            <Link
+              href={`${localePath(lang, "/shop")}?designer=${encodeURIComponent(h.name)}`}
+              className="house-meta shrink-0 underline underline-offset-4"
+            >
+              {t.search.results(h.pieces.length)} · {t.nav.viewAll}
+            </Link>
           </div>
-          <PieceGrid pieces={singlePieces} />
+          <ul className="container-site grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-5">
+            {h.pieces.map((p) => (
+              <li key={p.handle}>
+                <HouseTile piece={p} lang={lang} />
+              </li>
+            ))}
+          </ul>
         </section>
-      )}
+      ))}
+      <div className="h-24" />
     </div>
+  );
+}
+
+function HouseTile({ piece, lang }: { piece: Piece; lang: "en" | "es" }) {
+  const img = piece.images[0];
+  return (
+    <Link href={localePath(lang, `/pieces/${piece.handle}`)} className="group block text-center">
+      <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+        {img && (
+          <Image
+            src={img.url}
+            alt={img.alt}
+            fill
+            sizes="(min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw"
+            className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-hand)] group-hover:scale-[1.03]"
+          />
+        )}
+      </div>
+      <p className="house-meta mx-auto mt-3 max-w-[26ch]">{piece.title}</p>
+      {piece.decade && <p className="house-meta text-muted normal-case">{decadeLabel(piece.decade, lang)}</p>}
+      <Price price={piece.price} className="house-meta mt-0.5 block" />
+    </Link>
   );
 }

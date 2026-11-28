@@ -3,10 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { AccountButton } from "@/components/account/account-button";
+import { AccountSync } from "@/components/account/account-sync";
+import { BagButton, WishlistButton } from "@/components/bag";
+import { MegaNav, SearchButton } from "@/components/header-menus";
 import { MobileNav } from "@/components/mobile-nav";
 import { useI18n } from "@/components/providers";
 import { CurrencySwitcher, LocaleSwitcher } from "@/components/switchers";
 import { localePath, stripLocale } from "@/lib/i18n";
+import type { NavData } from "@/lib/nav-data";
 
 /**
  * House header (27 nov 2026, fashion-house reference): "☰ Menu" on the left at
@@ -15,12 +20,20 @@ import { localePath, stripLocale } from "@/lib/i18n";
  *
  * Home only: the wordmark starts monumental over the hero film and shrinks
  * into the bar over the first ~35% of a screen of scroll (--logo-p, 0 → 1).
- * The header stays clear (white type) until the Winter curtain
- * ([data-header-solid]) reaches it, then settles on white paper (--hero-p).
+ * The header stays clear (white type) over the film and the Winter curtain,
+ * and only settles on white paper (--hero-p) when the first paper section
+ * ([data-header-solid], the Winter pieces) reaches it.
  * Both are pure CSS driven by two numbers, so the server render already shows
  * the big logo and nothing jumps on hydration.
  */
-export function SiteHeader({ showArchive }: { showArchive: boolean }) {
+/** Only the first home render of a page load resets the scroll (not in-app back/forward). */
+let homeOpenedOnce = false;
+/** Set by a click on the logo: the home must open on the hero film, at the very top. */
+let heroFromLogo = false;
+
+const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+export function SiteHeader({ showArchive, navData }: { showArchive: boolean; navData: NavData }) {
   const { lang, t } = useI18n();
   const pathname = usePathname();
   const isHome = stripLocale(pathname) === "/";
@@ -31,6 +44,18 @@ export function SiteHeader({ showArchive }: { showArchive: boolean }) {
       root.style.removeProperty("--hero-p");
       root.style.removeProperty("--logo-p");
       return;
+    }
+    // A fresh visit or reload of the home always opens on the hero film (white
+    // logo over the video), not wherever the browser restored the scroll to.
+    if (!homeOpenedOnce || heroFromLogo) {
+      homeOpenedOnce = true;
+      heroFromLogo = false;
+      if (!window.location.hash) {
+        try {
+          window.history.scrollRestoration = "manual";
+        } catch {}
+        toTop();
+      }
     }
     let frame = 0;
     const update = () => {
@@ -70,17 +95,72 @@ export function SiteHeader({ showArchive }: { showArchive: boolean }) {
       style={{ ["--hp-default" as string]: isHome ? 0 : 1 }}
     >
       <div className="container-site flex h-[var(--header-h)] items-center justify-between">
-        <MobileNav showArchive={showArchive} />
-        <div className="-mr-1 flex items-center gap-3 md:gap-5">
-          {/* Step 2: cart button goes here. */}
-          <LocaleSwitcher />
-          <span className="hidden md:contents">
+        {/* Fashion-house bar (28 nov 2026, Jair, ysl.com): HIGHLIGHTS · SHOP · DESIGNERS on
+            the left (each unfolds a text-only panel), ABOUT ARAM · HELP · JOIN · search ·
+            wishlist · bag on the right, small tight uppercase. Phones: ☰ search | logo |
+            wishlist bag; language, currency and contact live in the ☰ panel. */}
+        <div className="-ml-2 flex items-center gap-1 xl:ml-0 xl:gap-6">
+          {/* ☰ Menu below 1280 px (it carries language and currency); from xl the bar itself is the menu (ysl.com). Breakpoints chosen so nothing ever touches the centred logo. */}
+          <span className="xl:hidden">
+            <MobileNav showArchive={showArchive} data={navData} />
+          </span>
+          <span className="xl:hidden">
+            <SearchButton />
+          </span>
+          <MegaNav data={navData} />
+        </div>
+        <div className="-mr-2 flex items-center gap-1 xl:gap-6">
+          <span className="header-switch hidden items-center gap-4 xl:flex">
+            <LocaleSwitcher />
             <CurrencySwitcher />
           </span>
+          <Link href={localePath(lang, "/about")} className="nav-link hidden min-[1800px]:inline-flex">
+            {t.nav.about}
+          </Link>
+          <Link href={localePath(lang, "/help")} className="nav-link hidden min-[1800px]:inline-flex">
+            {t.nav.help}
+          </Link>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("circle:open"))}
+            className="nav-link hidden xl:inline-flex"
+          >
+            {t.nav.join}
+          </button>
+          <span className="hidden xl:contents">
+            <SearchButton />
+          </span>
+          {/* Desktop only (phones reach it from the ☰ menu); `.icon-btn` would beat `hidden`. */}
+          <span className="hidden xl:contents">
+            <AccountButton />
+          </span>
+          <WishlistButton />
+          {/* Step 2: the same bag becomes the Shopify cart (bag.tsx). */}
+          <BagButton />
+          <AccountSync pieces={navData.pieces} />
         </div>
       </div>
-      <Link href={localePath(lang)} aria-label={t.nav.home} className="header-brand">
+      <Link
+        href={localePath(lang)}
+        aria-label={t.nav.home}
+        className="header-brand"
+        onClick={(e) => {
+          // The logo always lands on the hero film, at the top, playing (Jair, 28 nov 2026).
+          if (isHome && !window.location.hash) {
+            e.preventDefault();
+            toTop();
+            window.dispatchEvent(new Event("hero:play"));
+          } else {
+            heroFromLogo = true;
+          }
+        }}
+      >
         <span className="wordmark" />
+        {isHome && (
+          <span aria-hidden className="header-tagline">
+            Vintage Bijoux
+          </span>
+        )}
       </Link>
     </header>
   );

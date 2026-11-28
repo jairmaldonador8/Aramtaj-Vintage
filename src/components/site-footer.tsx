@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CookieSettingsLink } from "@/components/cookie-settings-link";
 import { localePath } from "@/lib/i18n";
 import { getI18n } from "@/lib/locale-server";
+import { POLICIES, POLICY_ORDER } from "@/lib/policies";
 import { navItems, site } from "@/lib/site";
 
 export async function SiteFooter({ showArchive }: { showArchive: boolean }) {
@@ -10,9 +11,9 @@ export async function SiteFooter({ showArchive }: { showArchive: boolean }) {
   return (
     <footer className="mt-28 border-t border-marfil/10 bg-onyx text-marfil">
       <div className="container-site pt-20 pb-12 md:pt-28">
-        <span aria-hidden className="logo-full mx-auto w-[min(26rem,78vw)] text-marfil" />
+        <span aria-hidden className="logo-full mx-auto w-[min(14rem,56vw)] text-marfil" />
         <p className="sr-only">{site.name}</p>
-        <div className="mt-16 grid gap-12 border-t border-marfil/12 pt-12 md:mt-24 md:grid-cols-3">
+        <div className="mt-16 grid gap-12 border-t border-marfil/12 pt-12 md:mt-24 md:grid-cols-4">
           <p className="max-w-xs text-[0.875rem] leading-relaxed text-marfil/60">{t.meta.description}</p>
           <nav aria-label="Footer">
             <p className="eyebrow !text-marfil/50">{t.footer.explore}</p>
@@ -21,6 +22,19 @@ export async function SiteFooter({ showArchive }: { showArchive: boolean }) {
                 <li key={item.path}>
                   <Link href={localePath(lang, item.path)} className={row}>
                     <span className="fx-shift">{t.nav[item.key]}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {/* Aram's policies, at the addresses she asked for (05_Developer_Instructions) */}
+          <nav aria-label={t.footer.policies}>
+            <p className="eyebrow !text-marfil/50">{t.footer.policies}</p>
+            <ul className="mt-4 text-[0.875rem]">
+              {POLICY_ORDER.map((slug) => (
+                <li key={slug}>
+                  <Link href={localePath(lang, `/pages/${slug}`)} className={row}>
+                    <span className="fx-shift">{POLICIES[slug].short}</span>
                   </Link>
                 </li>
               ))}
@@ -37,6 +51,11 @@ export async function SiteFooter({ showArchive }: { showArchive: boolean }) {
               <li>
                 <a href={`https://wa.me/${site.whatsappNumber}`} className={row} target="_blank" rel="noreferrer">
                   <span className="fx-shift">WhatsApp</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:vintagebijouxbyaramtaj@gmail.com" className={row}>
+                  <span className="fx-shift">vintagebijouxbyaramtaj@gmail.com</span>
                 </a>
               </li>
             </ul>

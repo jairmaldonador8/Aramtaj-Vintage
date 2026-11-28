@@ -5,11 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useActionState, useCallback, useEffect, useId, useRef, useState } from "react";
 import { joinLaunchList, type LaunchListState } from "@/app/actions/launch-list";
-import { editorial } from "@/lib/editorial";
 import { useI18n } from "@/components/providers";
 import { track } from "@/lib/analytics";
 import { localePath, stripLocale } from "@/lib/i18n";
 import { PROMO_STORAGE, promo } from "@/lib/promo";
+
+/** Christmas still life for the card (Higgsfield flux_3_image, 28 nov 2026, Jair: no jewellery in it). */
+const XMAS_CARD = "/editorial/xmas-card.jpg";
 
 const PIECE_GRACE_MS = 15000;
 const SCROLL_TRIGGER = 0.45;
@@ -41,10 +43,13 @@ const markShownThisSession = () => {
     window.sessionStorage.setItem(SESSION_SHOWN, "1");
   } catch {}
 };
+/** The Christmas card opens by itself only once per browser (Jair, 28 nov 2026); JOIN reopens it. */
+const shownEver = () => read(PROMO_STORAGE.shown) === "1";
+const markShownEver = () => write(PROMO_STORAGE.shown, "1");
 
 function snoozed() {
   if (promo.showOnEveryLoad) return false;
-  if (shownThisSession()) return true;
+  if (shownThisSession() || shownEver()) return true;
   const at = Date.parse(read(PROMO_STORAGE.dismissedAt) ?? "");
   return Number.isFinite(at) && Date.now() - at < promo.popupSnoozeDays * 86_400_000;
 }
@@ -164,6 +169,7 @@ export function CirclePopup() {
       }
       autoDone.current = true;
       markShownThisSession();
+      markShownEver();
       show();
     };
 
@@ -264,75 +270,58 @@ export function CirclePopup() {
         pressedBackdrop.current = false;
       }}
     >
-      <div className="circle-panel grid text-marfil md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      {/* Christmas card, fashion-house edition (28 nov 2026, Jair, ysl.com): white paper, the
+          velvet still life (Higgsfield, no jewellery) on one side, one monumental "10% off". */}
+      <div className="circle-panel circle-panel--house grid text-ink md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <button
           type="button"
           onClick={dismiss}
           aria-label={t.circle.close}
-          className="absolute top-1 right-1 z-20 grid size-11 place-items-center text-marfil/75 transition-colors hover:text-arena focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-6 focus-visible:outline-arena"
+          className="absolute top-1 right-1 z-20 grid size-11 place-items-center text-paper transition-opacity hover:opacity-60 focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-6 focus-visible:outline-current md:text-ink"
         >
           <svg viewBox="0 0 14 14" aria-hidden className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1">
             <path d="M1.5 1.5l11 11m0-11-11 11" />
           </svg>
         </button>
 
-        <div className="circle-art relative h-[7.5rem] md:h-auto md:min-h-[26rem]">
-          <Image
-            src={editorial.editBand.src}
-            alt={editorial.editBand.alt[lang]}
-            fill
-            sizes="(min-width: 768px) 344px, 358px"
-            className="object-cover object-[40%_50%]"
-          />
-          <div aria-hidden className="circle-art-fade absolute inset-0" />
+        <div className="relative h-[12.5rem] md:h-auto md:min-h-[33rem]">
+          <Image src={XMAS_CARD} alt="" fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover object-[50%_62%]" />
         </div>
 
-        <div className="circle-body relative flex flex-col justify-center px-6 pt-4 pb-5 md:px-10 md:py-10">
-
-          <div className="flex items-center gap-3">
-            <span aria-hidden className="wordmark w-32 text-marfil" />
-            <span aria-hidden className="mr-9 h-px flex-1 bg-marfil/20 md:mr-8" />
-          </div>
-
-          <p className="label mt-4 text-[0.75rem] tracking-[0.3em] text-arena md:mt-6">{t.circle.xmasEyebrow}</p>
-          <h2 id={titleId} tabIndex={-1} autoFocus className="display mt-2 text-[1.75rem] leading-[1.06] outline-none md:mt-3 md:text-[2.5rem]">
-            {success ? (
-              <>
-                {t.circle.okTitle[0]} <span className="accent">{t.circle.okTitle[1]}</span>
-              </>
-            ) : (
-              <>
-                {t.circle.xmasTitle[0]} <span className="accent">{t.circle.xmasTitle[1]}</span>
-              </>
-            )}
-          </h2>
+        <div className="relative flex flex-col justify-center px-6 pt-6 pb-6 md:px-12 md:py-12">
+          <p className="house-label">{t.circle.xmasEyebrow}</p>
 
           {success ? (
-            <div role="status" className="mt-4 flex flex-col">
-              <p className="text-[0.9375rem] leading-[1.6] font-light text-marfil/85">{t.circle.okBody}</p>
-              <div className="mt-4 flex items-center justify-between gap-3 border border-dashed border-arena/60 py-2 pr-2 pl-4">
-                <span className="flex flex-col">
-                  <span className="label text-[0.75rem] text-arena/80">{t.circle.codeLabel}</span>
-                  <span className="display text-[1.75rem] tracking-[0.18em] [font-variant-numeric:lining-nums] text-marfil">{promo.welcomeCode}</span>
-                </span>
-                <button
-                  type="button"
-                  onClick={copy}
-                  className="label min-h-11 shrink-0 px-3 text-[0.75rem] text-arena underline decoration-arena/40 underline-offset-[6px] transition-colors hover:decoration-arena focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-arena"
-                >
-                  <span aria-live="polite">{copied ? t.circle.copied : t.circle.copy}</span>
-                </button>
+            <>
+              <h2 id={titleId} tabIndex={-1} autoFocus className="house-title mt-5 outline-none">
+                {t.circle.okTitle[0]} {t.circle.okTitle[1]}
+              </h2>
+              <div role="status" className="mt-5 flex flex-col">
+                <p className="house-text">{t.circle.okBody}</p>
+                <div className="mt-5 flex items-center justify-between gap-3 border-y border-ink/15 py-3">
+                  <span className="flex flex-col">
+                    <span className="house-label text-muted">{t.circle.codeLabel}</span>
+                    <span className="mt-1 text-[1.5rem] font-normal tracking-[0.08em]">{promo.welcomeCode}</span>
+                  </span>
+                  <button type="button" onClick={copy} className="house-label min-h-11 shrink-0 px-1 underline underline-offset-4">
+                    <span aria-live="polite">{copied ? t.circle.copied : t.circle.copy}</span>
+                  </button>
+                </div>
+                <Link href={localePath(lang, "/shop")} onClick={dismiss} className="house-btn mt-6">
+                  {t.circle.shop}
+                </Link>
               </div>
-              <Link href={localePath(lang, "/shop")} onClick={dismiss} className="btn-arena mt-4 w-full md:w-auto md:self-start">
-                {t.circle.shop}
-              </Link>
-            </div>
+            </>
           ) : (
             <>
-              <p className="mt-3 text-[16px] font-light text-marfil md:mt-4 md:text-[17px]">{t.circle.xmasJoin}</p>
-              <p className="mt-1 text-[0.875rem] leading-[1.5] font-light text-marfil/60">{t.circle.xmasMore}</p>
+              <p className="house-label mt-5 md:mt-7">{t.circle.xmasTitle[0]}</p>
+              <h2 id={titleId} tabIndex={-1} autoFocus className="house-title mt-2 outline-none">
+                {t.circle.xmasTitle[1]}
+              </h2>
+              <p className="house-label mt-5 md:mt-6">{t.circle.xmasJoin}</p>
+              <p className="house-text mt-2">{t.circle.xmasMore}</p>
 
-              <form action={action} noValidate className="mt-4 flex flex-col gap-3 md:mt-5 md:flex-row md:items-end md:gap-4">
+              <form action={action} noValidate className="mt-6 flex flex-col gap-3 md:mt-8">
                 <input type="hidden" name="source" value={source} />
                 <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
                 <label className="sr-only" htmlFor={`${uid}-email`}>
@@ -348,21 +337,17 @@ export function CirclePopup() {
                   placeholder={t.circle.placeholder}
                   aria-invalid={state.status === "error" && state.reason === "invalid"}
                   aria-describedby={msgId}
-                  className="circle-field min-h-12 min-w-0 bg-transparent px-0.5 text-base text-marfil outline-none md:flex-1"
+                  className="house-field min-h-12 w-full bg-transparent text-base outline-none"
                 />
-                <button type="submit" disabled={pending} className="btn-arena w-full shrink-0 disabled:opacity-60 md:w-auto">
+                <button type="submit" disabled={pending} className="house-btn disabled:opacity-60">
                   {pending ? t.circle.joining : t.circle.cardCta}
                 </button>
               </form>
-              <p id={msgId} aria-live="polite" className="min-h-4 pt-1 text-[0.875rem] text-marfil">
+              <p id={msgId} aria-live="polite" className="min-h-4 pt-1 text-[0.8125rem] text-velvet">
                 {state.status === "error" ? errors[state.reason] : ""}
               </p>
               <div>
-                <button
-                  type="button"
-                  onClick={dismiss}
-                  className="label -mb-3 min-h-11 pr-3 text-[0.75rem] text-marfil/65 underline decoration-marfil/25 underline-offset-[6px] transition-colors hover:text-arena hover:decoration-arena focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-arena"
-                >
+                <button type="button" onClick={dismiss} className="house-label -mb-3 min-h-11 pr-3 text-muted underline underline-offset-4 hover:text-ink">
                   {t.circle.later}
                 </button>
               </div>

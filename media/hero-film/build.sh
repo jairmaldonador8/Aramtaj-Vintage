@@ -24,5 +24,8 @@ for s in "${SEGS[@]}"; do read f st d y <<<"$s"
 prev="v0"; off=0; durs=(); for s in "${SEGS[@]}"; do read f st d y <<<"$s"; durs+=($d); done
 acc=${durs[0]}
 for ((k=1;k<i;k++)); do off=$(awk "BEGIN{print $acc-$X}"); fc+="[$prev][v$k]xfade=transition=fade:duration=$X:offset=$off[x$k];"; prev="x$k"; acc=$(awk "BEGIN{print $off+${durs[$k]}}"); done
-fc=${fc%;}
-ffmpeg -v error -y "${inputs[@]}" -filter_complex "$fc" -map "[$prev]" -an -c:v libx264 -preset slow -crf ${CRF:-23} -profile:v high -pix_fmt yuv420p -movflags +faststart "$OUT"
+# Seamless loop: the last segment ends X seconds into the first one's source,
+# so drop the first X seconds of the film; its last frame then flows straight
+# into its first frame (no jump when the browser loops it).
+fc+="[$prev]trim=start=$X,setpts=PTS-STARTPTS[loop]"; prev="loop"
+ffmpeg -v error -y "${inputs[@]}" -filter_complex "$fc" -map "[$prev]" -an -c:v libx264 -preset slow -crf ${CRF:-27} -profile:v high -pix_fmt yuv420p -movflags +faststart "$OUT"

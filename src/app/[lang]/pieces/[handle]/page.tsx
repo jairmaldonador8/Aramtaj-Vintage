@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { PiecePending, ScrollToTop } from "./piece-pending";
 import { TrackPieceView } from "@/components/analytics";
 import { PieceGrid } from "@/components/piece-card";
 import { PieceImage } from "@/components/piece-image";
 import { Price, PriceNote } from "@/components/price";
 import { PurchaseAction, StickyInquiry } from "@/components/purchase-action";
-import { SignatureLoader } from "@/components/signature-mark";
 import { CurrencySwitcher } from "@/components/switchers";
 import { getPiece, listAllHandles, listPieces } from "@/lib/catalog";
 import type { Piece } from "@/lib/catalog/types";
@@ -242,11 +242,12 @@ async function PieceContent(props: PageProps<"/[lang]/pieces/[handle]">) {
 export default function PiecePage(props: PageProps<"/[lang]/pieces/[handle]">) {
   return (
     <div className="container-site pt-6 md:pt-12">
+      <ScrollToTop />
       <Suspense
         fallback={
-          <div className="flex min-h-[70svh] items-center justify-center">
-            <SignatureLoader />
-          </div>
+          // Full-height quiet paper while the piece loads: the footer never peeks in
+          // before the piece (Jair, 28 nov 2026: "que me lleve directo al producto").
+          <PiecePending />
         }
       >
         <PieceContent {...props} />

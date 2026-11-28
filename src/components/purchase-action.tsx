@@ -1,18 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AddToBag } from "@/components/bag";
 import { Price } from "@/components/price";
 import { useI18n } from "@/components/providers";
-import { WhatsAppIcon } from "@/components/whatsapp-float";
 import { InquirySheet, type InquiryPiece, useClaimMessage } from "@/components/inquiry-sheet";
 import { track } from "@/lib/analytics";
 import type { Money, SaleStatus } from "@/lib/catalog/types";
 import { whatsappLink } from "@/lib/site";
 
 /**
- * The ONLY place that decides how a piece is bought.
- * Step 1: WhatsApp inquiry. Step 2: swap the body for "Add to cart"
- * without touching the product page.
+ * The ONLY place that decides how a piece is bought ("Reserve this piece", Jair 28 nov 2026).
+ *
+ * Step 1 · Mexico, now (no checkout): a black full-width RESERVE THIS PIECE opens the
+ *   claim sheet ready to buy → WhatsApp with the piece, SKU, price, name, city and Circle
+ *   code; ASK A QUESTION (quiet text link) opens the same sheet on "size or condition".
+ *   Bag + wishlist stay as the secondary row. Reserved → "Reserved" (no new inquiries);
+ *   sold → Archive + "Ask for something similar".
+ * Step 2 · US launch (Shopify checkout in USD): RESERVE becomes ADD TO BAG (Shopify cart),
+ *   ASK A QUESTION stays as the concierge link to WhatsApp; "reserved" also covers a piece
+ *   held in someone's checkout. Only this file changes; the product page doesn't.
+ * Step 3 · Growth: optional BOOK A VIEWING / private appointment next to the bag.
  */
 export function PurchaseAction({
   handle,
@@ -37,7 +45,7 @@ export function PurchaseAction({
   location?: string;
 }) {
   const { t } = useI18n();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<false | "buy" | "question">(false);
   const piece: InquiryPiece = { handle, title, sku, price, image };
   const claim = useClaimMessage(piece);
 
@@ -85,14 +93,31 @@ export function PurchaseAction({
             return;
           }
           e.preventDefault();
-          setOpen(true);
+          setOpen("buy");
         }}
         className="btn-primary w-full"
       >
-        <WhatsAppIcon className="size-4" />
-        {t.piece.ask}
+        {t.piece.reserve}
       </a>
-      {open && <InquirySheet piece={piece} location={location} onClose={() => setOpen(false)} />}
+      {location === "piece" && (
+        <>
+          <div className="mt-3">
+            <AddToBag piece={piece} />
+          </div>
+          <div className="mt-5 flex flex-col items-center gap-2 text-center">
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setOpen("question")}
+              className="min-h-11 text-[0.6875rem] tracking-[0.04em] uppercase underline underline-offset-4 hover:opacity-60"
+            >
+              {t.piece.askQuestion}
+            </button>
+            <p className="max-w-[34ch] text-[0.75rem] leading-relaxed text-muted">{t.piece.reserveNote}</p>
+          </div>
+        </>
+      )}
+      {open && <InquirySheet piece={piece} location={location} initialIntent={open} onClose={() => setOpen(false)} />}
     </>
   );
 }

@@ -26,6 +26,26 @@ export const editorial = {
       es: "Collar vintage de eslabones en tono dorado con cristales, puesto con una blusa blanca",
     },
   },
+  // First frame of each hero film (ffmpeg, untouched): painted at once under the
+  // video so the film appears to start instantly and takes over seamlessly.
+  heroFilmWide: {
+    src: "/editorial/hero-film-wide.jpg",
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: "Vintage gold-tone and crystal link necklace, worn",
+      es: "Collar vintage de eslabones en tono dorado con cristales, puesto",
+    },
+  },
+  heroFilmTall: {
+    src: "/editorial/hero-film-tall.jpg",
+    width: 1080,
+    height: 1920,
+    alt: {
+      en: "Vintage gold-tone and crystal link necklace, worn",
+      es: "Collar vintage de eslabones en tono dorado con cristales, puesto",
+    },
+  },
   heroTall: {
     src: "/editorial/hero-tall.jpg",
     width: 1440,

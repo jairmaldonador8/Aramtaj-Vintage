@@ -374,9 +374,7 @@ body {
   }
 
   /* Hero: the photograph settles, then the words arrive line by line */
-  .hero-img {
-    animation: hero-img 3.2s var(--ease-hand) both;
-  }
+  /* (.hero-img no longer zooms: it is the film's first frame and must match the video exactly) */
   .hero-in {
     animation: hero-in 1.5s var(--ease-hand) both;
     animation-delay: calc(var(--i, 0) * 160ms + 450ms);
@@ -425,7 +423,7 @@ body {
   --hp: var(--hero-p, var(--hp-default, 1));
   transition: --hp 0.8s var(--ease-lux);
   background: color-mix(in srgb, var(--cream) calc(var(--hp) * 100%), transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--line) calc(var(--hp) * 100%), transparent);
+  border-bottom: 0; /* no hairline under the bar (ysl.com) */
   color: color-mix(in srgb, var(--ink) calc(var(--hp) * 100%), var(--paper));
 }
 
@@ -434,8 +432,12 @@ body {
  * SiteHeader). Width, not scale, so the vector mask stays sharp at every size. */
 .header-brand {
   --logo-s: 10rem; /* small, in the bar (Bodoni hairlines vanish below ~10rem) */
-  --logo-b: min(88vw, 96rem); /* monumental, over the hero */
-  --logo-drop: calc(var(--header-h) * 0.55);
+  --logo-b: min(56vw, 22rem); /* large, centred over the hero (back to the 27 nov size, Jair 28 nov) */
+  /* Drop that puts the big wordmark's centre at the centre of the hero film
+     (hero = 100svh minus the announcement bar, starting under the header top). */
+  --logo-drop: calc(
+    (100svh - var(--announce-h) - var(--header-h)) / 2 - (var(--logo-b) - var(--logo-s)) * 0.06945
+  );
   --lp: 1;
   position: absolute;
   left: 50%;
@@ -448,25 +450,61 @@ body {
 .site-header[data-home] .header-brand {
   --lp: var(--logo-p, 0);
 }
-html[data-menu-open] .header-brand {
+/* While the Christmas (Circle) card is open on the home, the bar stays clear
+ * and the logo stays white over the film. */
+html:has(dialog.circle-dialog[open]) .site-header[data-home] {
+  --hp: 0;
+}
+/* "VINTAGE BIJOUX" under the big wordmark (home hero only). Absolutely placed
+ * so it doesn't shift the wordmark's centring; fades out as the logo shrinks
+ * into the bar, where it would be too small to read. */
+.header-tagline {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: calc(var(--logo-b) * 0.035);
+  transform: translateX(-50%);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(0.625rem, calc(var(--logo-b) * 0.024), 0.95rem);
+  letter-spacing: 0.42em;
+  padding-left: 0.42em; /* balance the trailing tracking so it reads centred */
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+  color: currentColor;
+  opacity: calc(1 - var(--lp) * 2.5);
+  pointer-events: none;
+}
+html[data-menu-open] .header-tagline,
+html[data-mega-open] .header-tagline {
+  opacity: 0;
+}
+html[data-menu-open] .site-header .header-brand,
+html[data-mega-open] .site-header .header-brand {
   --lp: 1;
 }
 @media (min-width: 768px) {
   .header-brand {
     --logo-s: 12.5rem;
-    --logo-drop: calc(var(--header-h) * 0.35);
+    --logo-b: min(34vw, 32rem);
   }
 }
-html[data-menu-open] .site-header {
+html[data-menu-open] .site-header,
+html[data-mega-open] .site-header {
   --hp: 1;
 }
 .nav-link {
   position: relative;
   padding-block: 0.5rem;
-  font-size: 0.75rem;
+  font-size: 0.6875rem; /* fashion-house bar: small caps, wide tracking (28 nov 2026) */
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+.nav-link[data-active]::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 .nav-link::after {
   content: "";
@@ -581,6 +619,113 @@ html[data-menu-open] .site-header {
   }
 }
 
+/* ─── Isotipo signature (restored 28 nov 2026, Winter curtain) ────────
+ * <SignatureMark>: a hairline traces the monogram like a pen signature, the
+ * gold fills in as the hairline dissolves, then light crosses the metal, on a
+ * calm loop. <SigningMark> only runs it while on screen ([data-playing]).
+ * No motion: the mark simply sits there, filled.
+ */
+.sig {
+  --sign-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --fill-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --sheen-ease: cubic-bezier(0.5, 0, 0.25, 1);
+  --sig-t: 4.2s;
+}
+.sig-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0;
+}
+.sig-fill {
+  fill: currentColor;
+}
+.sig-sheen {
+  transform-box: fill-box;
+  transform: translateX(-100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sig-live .sig-stroke {
+    animation: sig-draw-loop var(--sig-t) var(--sign-ease) infinite paused;
+  }
+  .sig-live .sig-fill {
+    animation: sig-fill-loop var(--sig-t) var(--fill-ease) infinite paused;
+  }
+  .sig-live .sig-sheen {
+    animation: sig-sheen-loop var(--sig-t) var(--sheen-ease) infinite paused;
+  }
+  .sig-live[data-playing] * {
+    animation-play-state: running;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig-sheen {
+    display: none;
+  }
+}
+@keyframes sig-draw-loop {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  44% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  54%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sig-fill-loop {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  44%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sig-sheen-loop {
+  0%,
+  45% {
+    transform: translateX(-100%);
+  }
+  70%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ─── Header icons (bag) ─────────────────────────────────────────────── */
+.bag-count {
+  position: absolute;
+  top: 0.45rem;
+  right: -0.2rem;
+  min-width: 1rem;
+  height: 1rem;
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+  background: currentColor;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: 0;
+  text-align: center;
+}
+.bag-count > span {
+  color: color-mix(in srgb, var(--cream) calc(var(--hp) * 100%), var(--ink));
+}
+
 /* === Inquiry sheet (P2) === */
 .inquiry-sheet {
   transition:
@@ -647,8 +792,17 @@ html[data-menu-open] .site-header {
   box-shadow: 0 30px 80px -24px rgb(15 13 11 / 0.5);
   scrollbar-width: none;
 }
+/* Christmas gift-card detail: a gold hairline frame set just inside the edge. */
+.circle-dialog .circle-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--arena) 38%, transparent);
+  pointer-events: none;
+  z-index: 10;
+}
 .circle-art-fade {
-  background: linear-gradient(to bottom, transparent 60%, var(--velvet) 100%);
+  background: linear-gradient(to bottom, transparent 72%, var(--velvet) 100%);
 }
 @media (min-width: 768px) {
   .circle-art-fade {
@@ -774,8 +928,1800 @@ html[data-cursor-on] body dialog.circle-dialog :is(button, a, summary) {
 /* Hero film: hidden until it actually plays, then breathes in over the photograph */
 .hero-video {
   opacity: 0;
-  transition: opacity 1.6s var(--ease-hand);
+  transition: opacity 0.25s linear;
 }
 .hero-video[data-ready] {
+  opacity: 1;
+}
+
+
+/* ─── Fashion-house header pieces (28 nov 2026) ───────────────────────── */
+.icon-btn {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s var(--ease-lux);
+}
+.icon-btn:hover {
+  opacity: 0.6;
+}
+
+/* Full-width panels that unfold from the bar (HIGHLIGHTS, SHOP, search) */
+.mega-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.75s var(--ease-hand),
+    visibility 0s linear 0.75s;
+}
+.mega-panel[data-open] {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition:
+    clip-path 0.85s var(--ease-hand),
+    visibility 0s;
+}
+.mega-panel:not(.mega-panel--search) {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .mega-panel:not(.mega-panel--search) {
+    display: block;
+  }
+}
+.mega-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s var(--ease-lux),
+    transform 0.5s var(--ease-lux);
+}
+.mega-panel[data-open] .mega-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s var(--ease-hand) calc(0.18s + var(--i, 0) * 0.055s),
+    transform 0.9s var(--ease-hand) calc(0.18s + var(--i, 0) * 0.055s);
+}
+.mega-link {
+  display: inline-block;
+  padding-block: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 1.1rem + 0.6vw, 1.75rem);
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    opacity 0.4s var(--ease-lux),
+    transform 0.6s var(--ease-hand);
+}
+.mega-link:hover {
+  transform: translateX(0.4rem);
+}
+@media (hover: hover) {
+  ul:has(> li > .mega-link:hover) .mega-link:not(:hover),
+  ul:has(> li > .mega-link:hover) li .mega-link:not(:hover) {
+    opacity: 0.45;
+  }
+}
+.chip {
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    border-color 0.4s var(--ease-lux),
+    background 0.4s var(--ease-lux);
+}
+.chip:hover {
+  border-color: var(--ink);
+}
+
+/* Photos that lean in slowly under the pointer (menus, rails, editorial tiles) */
+.zoom-frame img {
+  transition:
+    transform 1.6s var(--ease-hand),
+    opacity 0.9s var(--ease-lux);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .zoom-frame img {
+    transform: scale(1.06);
+  }
+}
+
+/* Heart (wishlist) on cards and the piece page */
+.heart-toggle {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  color: var(--ink);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.5s var(--ease-hand),
+    color 0.4s var(--ease-lux);
+  z-index: 2;
+}
+.heart-toggle:hover {
+  transform: scale(1.08);
+}
+.heart-toggle.is-on {
+  color: var(--velvet);
+}
+.heart-toggle.is-on svg {
+  animation: heart-pop 0.5s var(--ease-hand);
+}
+.heart-toggle--box {
+  width: 3.25rem;
+  height: auto;
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  background: transparent;
+}
+@keyframes heart-pop {
+  40% {
+    transform: scale(1.25);
+  }
+}
+
+/* Menu panel groups (Highlights / Shop) */
+.menu-plus {
+  position: relative;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+.menu-plus::before,
+.menu-plus::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.5s var(--ease-hand);
+}
+.menu-plus::after {
+  transform: rotate(90deg);
+}
+.menu-group[open] .menu-plus::after {
+  transform: rotate(0deg);
+}
+
+
+/* ─── Home, maison pass (28 nov 2026, Jair) ───────────────────────────── */
+
+/* Left edge of the page content, also when the screen is wider than the container */
+:root {
+  --page-pad: 1.25rem;
+}
+@media (min-width: 640px) {
+  :root {
+    --page-pad: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --page-pad: 3rem;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --page-pad: calc((100vw - 1440px) / 2 + 3rem);
+  }
+}
+
+/* Christmas in vintage: on white paper (Jair, 28 nov 2026; the gold version was dropped) */
+.winter-edit {
+  --we-bg: var(--cream); /* the page's own white: one white everywhere (Jair) */
+  --we-ink: var(--ink);
+  --we-text: color-mix(in srgb, var(--ink) 80%, transparent);
+  --we-muted: var(--muted);
+  --we-line: var(--line);
+  --we-frame: var(--sand);
+  background: var(--we-bg);
+  color: var(--we-ink);
+}
+.winter-edit .link-line,
+.winter-edit .eyebrow {
+  color: var(--we-ink);
+}
+
+/* Title: each word rises out of its own line */
+.we-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+.we-word > span {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .we-word > span {
+    transform: translateY(105%);
+    transition: transform 1.3s var(--ease-hand) calc(var(--i, 0) * 0.09s);
+  }
+  .winter-edit[data-inview] .we-word > span {
+    transform: none;
+  }
+  .we-fade {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 1.2s var(--ease-hand) calc(0.25s + var(--i, 0) * 0.1s),
+      transform 1.2s var(--ease-hand) calc(0.25s + var(--i, 0) * 0.1s);
+  }
+  .winter-edit[data-inview] .we-fade {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The rail: from the content's left edge to the screen's right edge */
+.we-rail {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--page-pad);
+  padding-left: var(--page-pad);
+  scrollbar-width: none;
+}
+.we-rail::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .we-rail {
+    gap: 1.5rem;
+  }
+}
+.we-rail {
+  --card-w: 62vw;
+}
+@media (min-width: 640px) {
+  .we-rail {
+    --card-w: 38vw;
+  }
+}
+@media (min-width: 1024px) {
+  .we-rail {
+    --card-w: calc((min(100vw, 1440px) - 6rem - 4.5rem) / 4.35);
+  }
+}
+.we-card {
+  flex: 0 0 var(--card-w);
+  scroll-snap-align: start;
+}
+.we-card--lead {
+  flex-basis: 84vw;
+}
+@media (min-width: 640px) {
+  .we-card--lead {
+    flex-basis: calc(var(--card-w) * 2 + 1.5rem);
+  }
+}
+.we-card--lead .we-media {
+  height: calc(var(--card-w) * 4 / 3);
+}
+.we-tail {
+  flex: 0 0 calc(var(--page-pad) - 0.75rem);
+}
+.we-media {
+  background: var(--we-frame);
+}
+/* Cards unveil one after another, photo first (curtain from the bottom), then the words */
+@media (prefers-reduced-motion: no-preference) {
+  .we-card .we-media {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.4s var(--ease-hand) calc(0.2s + var(--i, 0) * 0.12s);
+  }
+  .we-card .we-media img:first-child {
+    transform: scale(1.12);
+    transition:
+      transform 2.2s var(--ease-hand) calc(0.2s + var(--i, 0) * 0.12s),
+      opacity 0.9s var(--ease-lux);
+  }
+  .we-card > a > div:last-child:not(.we-media) {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 1.1s var(--ease-hand) calc(0.55s + var(--i, 0) * 0.12s),
+      transform 1.1s var(--ease-hand) calc(0.55s + var(--i, 0) * 0.12s);
+  }
+  .winter-edit[data-inview] .we-card .we-media {
+    clip-path: inset(0 0 0 0);
+  }
+  .winter-edit[data-inview] .we-card .we-media img:first-child {
+    transform: none;
+  }
+  .winter-edit[data-inview] .we-card > a > div:last-child:not(.we-media) {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Hover: lean in, second view crossfades, a Discover bar slides up */
+.we-swap {
+  opacity: 0;
+}
+@media (hover: hover) {
+  .group:hover .we-swap {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .winter-edit[data-inview] .group:hover .we-media img:first-child,
+    .group:hover .zoom-frame img {
+      transform: scale(1.06);
+    }
+  }
+}
+.we-discover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.95rem 1rem;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--ink);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  transform: translateY(101%);
+  transition: transform 0.7s var(--ease-hand);
+}
+@media (hover: hover) {
+  .group:hover .we-discover,
+  .group:focus-visible .we-discover {
+    transform: none;
+  }
+}
+@media (hover: none) {
+  .we-discover {
+    display: none;
+  }
+}
+.we-arrow {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--we-line);
+  border-radius: 999px;
+  color: var(--we-ink);
+  transition:
+    background 0.5s var(--ease-lux),
+    color 0.5s var(--ease-lux),
+    border-color 0.5s var(--ease-lux),
+    opacity 0.4s;
+}
+.we-arrow:hover:not(:disabled) {
+  background: var(--we-ink);
+  border-color: var(--we-ink);
+  color: var(--we-bg);
+}
+.we-arrow:disabled {
+  opacity: 0.3;
+}
+
+/* The highlights: split block (Van Cleef reference). One piece at a time,
+ * the neighbours wait smaller and paler at the sides. */
+.hl-track {
+  --slide: min(62vw, 17rem);
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-inline: calc(50% - var(--slide) / 2);
+  outline-offset: 4px;
+}
+.hl-track::-webkit-scrollbar {
+  display: none;
+}
+.hl-slide {
+  flex: 0 0 var(--slide);
+  scroll-snap-align: center;
+  padding-inline: 0.75rem;
+  opacity: 0.4;
+  transform: scale(0.6);
+  transition:
+    transform 0.9s var(--ease-hand),
+    opacity 0.9s var(--ease-hand);
+}
+.hl-slide[data-active] {
+  opacity: 1;
+  transform: none;
+}
+@media (min-width: 1024px) {
+  .hl-track {
+    --slide: min(24vw, 22rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hl-copy {
+    animation: hl-copy 0.9s var(--ease-hand) both;
+  }
+}
+@keyframes hl-copy {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.hl-dot {
+  position: relative;
+  width: 1.25rem;
+  height: 1.75rem;
+}
+.hl-dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ink);
+  opacity: 0.25;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 0.5s var(--ease-lux),
+    width 0.6s var(--ease-hand);
+}
+.hl-dot[aria-current]::after {
+  opacity: 1;
+  width: 1rem;
+}
+.hl-arrow {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s;
+}
+.hl-arrow:disabled {
+  opacity: 0.25;
+}
+.hl-arrow:hover:not(:disabled) {
+  opacity: 0.6;
+}
+
+/* Words that rise one by one (statement, Aram's quote) */
+.words-reveal[data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.wr-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: top;
+}
+.wr-word > span {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .words-reveal .wr-word > span {
+    transform: translateY(105%);
+    transition: transform 1.2s var(--ease-hand) calc(var(--w, 0) * 0.06s);
+  }
+  .words-reveal[data-shown] .wr-word > span {
+    transform: none;
+  }
+}
+
+/* House facts: a bronze rule draws across the top */
+.facts-rule {
+  position: relative;
+}
+.facts-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--bronze);
+  transform-origin: center;
+  transition: transform 1.8s var(--ease-hand) 0.3s;
+}
+.facts-rule:not([data-shown])::before {
+  transform: scaleX(0);
+}
+
+/* Meet Aram: a gold frame offset behind the portrait */
+.meet-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #dac293;
+  transform: translate(1rem, 1rem);
+  transition: transform 1.4s var(--ease-hand);
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .meet-frame::before {
+    transform: translate(1.75rem, 1.75rem);
+  }
+}
+@media (hover: hover) {
+  .meet-frame:hover::before {
+    transform: translate(0.75rem, 0.75rem);
+  }
+}
+
+/* Promise: a bronze line draws in above each column */
+.promise-item {
+  position: relative;
+}
+.promise-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-hand) calc(0.2s + var(--i, 0) * 0.12s);
+}
+.promise-item:not([data-shown])::before {
+  transform: scaleX(0);
+}
+.promise-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 2.5rem;
+  height: 3px;
+  background: #dac293;
+}
+
+/* "Watch her Stories": Instagram-style ring around the camera mark */
+.stories-ring {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  color: var(--ink);
+}
+.stories-ring-mark {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background:
+    linear-gradient(var(--sand), var(--sand)) padding-box,
+    conic-gradient(from 200deg, var(--arena), var(--velvet), var(--bronze), var(--arena)) border-box;
+  border: 2px solid transparent;
+  transition: transform 0.6s var(--ease-lux);
+}
+@media (hover: hover) {
+  .stories-ring:hover .stories-ring-mark {
+    transform: scale(1.06);
+  }
+}
+
+/* Instagram tiles: a veil with the camera mark on hover */
+.gram-veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--onyx) 40%, transparent);
+  color: var(--paper);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-lux);
+}
+@media (hover: hover) {
+  .gram-tile:hover .gram-veil {
+    opacity: 1;
+  }
+}
+
+/* Product card: heart in the corner, revealed on hover on desktop */
+.card-heart {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+}
+@media (hover: hover) {
+  .card-heart:not(.is-on) {
+    opacity: 0;
+    transition:
+      opacity 0.5s var(--ease-lux),
+      transform 0.5s var(--ease-hand);
+  }
+  .group:hover .card-heart,
+  .card-heart:focus-visible {
+    opacity: 1;
+  }
+}
+
+/* Search field: no native blue clear button */
+#site-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Search sheet: category tiles that flip through their pieces */
+.search-tiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 40%;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.search-tiles::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .search-tiles {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.25rem;
+    overflow: visible;
+  }
+}
+.flip-tile img {
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 0.9s var(--ease-lux),
+    transform 3.2s linear;
+}
+.flip-tile img[data-on] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ─── Shop (28 nov 2026): sticky bar + edge-to-edge grid ──────────────── */
+.shop-bar {
+  background: color-mix(in srgb, var(--cream) 94%, transparent);
+  backdrop-filter: blur(10px);
+  transition: opacity 0.3s;
+}
+.shop-bar.is-pending {
+  opacity: 0.75;
+}
+.shop-cats {
+  scrollbar-width: none;
+}
+.shop-cats::-webkit-scrollbar {
+  display: none;
+}
+.shop-cat {
+  position: relative;
+  flex-shrink: 0;
+  padding-block: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.4s var(--ease-lux);
+}
+.shop-cat:hover,
+.shop-cat.is-active {
+  color: var(--ink);
+}
+.shop-cat::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.16em;
+  bottom: 0.25rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.7s var(--ease-hand);
+}
+.shop-cat.is-active::after,
+.shop-cat:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.shop-sort {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.5rem 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+}
+.shop-view {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: color 0.4s;
+}
+.shop-view[aria-pressed="true"],
+.shop-view:hover {
+  color: var(--ink);
+}
+.filter-opt {
+  display: block;
+  width: 100%;
+  padding-block: 0.45rem;
+  text-align: left;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  transition:
+    color 0.4s,
+    transform 0.6s var(--ease-hand);
+}
+.filter-opt:hover {
+  color: var(--ink);
+  transform: translateX(0.3rem);
+}
+.filter-opt.is-on {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: 2px;
+}
+@media (min-width: 768px) {
+  .shop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .shop-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  html[data-shop-cols="3"] .shop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Campaign photographs: two columns wide, two cards tall */
+.shop-story {
+  grid-column: span 2;
+}
+@media (min-width: 768px) {
+  .shop-story {
+    grid-row: span 2;
+  }
+}
+.shop-story--right {
+  grid-column-end: -1;
+}
+.shop-media {
+  background: #f3f0ea;
+}
+.shop-copy {
+  padding: 0.9rem 0.85rem 2.25rem;
+}
+@media (min-width: 768px) {
+  .shop-copy {
+    padding: 1.1rem 1.25rem 2.75rem;
+  }
+}
+.shop-kicker {
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shop-title {
+  margin-top: 0.45rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.shop-price {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+html[data-shop-cols="3"] .shop-title {
+  font-size: 0.875rem;
+}
+@media (max-width: 767px) {
+  .shop-cats {
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+    padding-right: 1.5rem;
+  }
+}
+
+/* Policy pages: long-form reading, one comfortable measure */
+.policy-body > * + * {
+  margin-top: 2rem;
+}
+.policy-body section > p {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--ink) 85%, transparent);
+}
+
+/* Christmas rail: endless drift (no snapping, so the motion stays smooth) */
+.we-window {
+  overflow: hidden;
+  padding-left: var(--page-pad);
+}
+.we-rail--drift {
+  overflow: visible;
+  scroll-snap-type: none;
+  padding-left: 0;
+  width: max-content;
+  will-change: transform;
+}
+.we-rail--drift .we-tail {
+  display: none;
+}
+
+/* Highlights stage: arrows either side of the piece, words under the pointer */
+.hl-arrow {
+  position: absolute;
+  top: calc(var(--slide) / 2);
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  translate: 0 -50%;
+  color: var(--ink);
+}
+.hl-stage {
+  --slide: min(62vw, 17rem);
+}
+@media (min-width: 1024px) {
+  .hl-stage {
+    --slide: min(24vw, 22rem);
+  }
+}
+.hl-arrow--prev {
+  left: calc(50% - var(--slide) / 2 - 3.5rem);
+}
+.hl-arrow--next {
+  left: calc(50% + var(--slide) / 2 + 0.75rem);
+}
+@media (max-width: 1023px) {
+  .hl-arrow--prev {
+    left: 0.25rem;
+  }
+  .hl-arrow--next {
+    left: auto;
+    right: 0.25rem;
+  }
+}
+@media (hover: hover) {
+  .hl-copy {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: none !important;
+    transition:
+      opacity 0.7s var(--ease-hand),
+      transform 0.7s var(--ease-hand);
+  }
+  .hl-stage:hover .hl-copy,
+  .hl-stage:focus-within .hl-copy {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ─── Saint Laurent bar & panels (28 nov 2026, Jair, ysl.com recording) ───
+ * Small, tight, regular-weight uppercase in a neo-grotesk (Inter Tight standing
+ * in for YSL's Helvetica): no wide tracking. Panels are text only: a bold
+ * column heading, a short list below, on frosted white over the page. */
+.site-header .nav-link,
+.site-header .header-switch button {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  min-width: 0;
+  padding-inline: 0;
+}
+.site-header .header-switch [role="group"] {
+  gap: 0.35rem;
+}
+.site-header .nav-link::after {
+  right: 0.02em;
+  bottom: 0.25rem;
+}
+.site-header .nav-link[data-dim] {
+  opacity: 0.45;
+}
+.mega-panel--text {
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  backdrop-filter: blur(18px) saturate(1.1);
+  border-bottom: 0;
+}
+.mega-veil {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--paper) 55%, transparent), color-mix(in srgb, var(--paper) 10%, transparent) 60%);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.mega-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  padding: 2.75rem clamp(1.25rem, 2.4vw, 2.5rem) 3.5rem;
+}
+.mega-col__head {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 1.35em;
+}
+.mega-col__link {
+  display: inline-block;
+  font-size: 0.6875rem;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ink);
+  transition: opacity 0.3s var(--ease-lux);
+}
+.mega-col__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.mega-col__link:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Christmas card, fashion-house edition (28 nov 2026): white paper, YSL-like type */
+.circle-dialog .circle-panel--house {
+  background: var(--paper);
+  border: 0;
+  color: var(--ink);
+}
+.circle-dialog .circle-panel--house::after {
+  display: none;
+}
+.circle-panel--house .house-label {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.circle-panel--house .house-title {
+  font-size: clamp(3.25rem, 9vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.circle-panel--house .house-text {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 26rem;
+}
+.circle-panel--house .house-field {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  transition: border-color 0.4s var(--ease-lux);
+}
+.circle-panel--house .house-field:focus {
+  border-color: var(--ink);
+}
+.circle-panel--house .house-field::placeholder {
+  color: var(--muted);
+}
+.circle-panel--house .house-btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: opacity 0.3s var(--ease-lux);
+}
+.circle-panel--house .house-btn:hover {
+  opacity: 0.82;
+}
+.circle-panel--house .house-btn:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+.mega-col__link--lower {
+  text-transform: none;
+}
+.site-header .header-switch [role="group"] > span {
+  gap: 0.35rem;
+}
+
+/* Designers page, fashion-house edition (28 nov 2026): YSL-like small tight uppercase */
+.house-page .house-h1 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.house-page .house-h2 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.house-page .house-meta {
+  font-size: 0.6875rem;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.house-page .house-meta.normal-case {
+  text-transform: none;
+}
+.house-page .house-az {
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-block: 1px solid var(--line);
+}
+.house-page .house-section {
+  scroll-margin-top: calc(var(--header-h) + 3.75rem);
+}
+.house-page .house-az__list {
+  scrollbar-width: none;
+}
+.house-page .house-az__list::-webkit-scrollbar {
+  display: none;
+}
+.house-page .house-az__list > li {
+  flex: none;
+}
+
+/* ─── Phone menu, ysl.com style (28 nov 2026) ──────────────────────────
+ * The page blurs under a veil of white; sections centred in bold capitals,
+ * each slides to its own list. The bar's own items (✕, search, bag) stay on top. */
+.m-menu {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(26px) saturate(1.05);
+  backdrop-filter: blur(26px) saturate(1.05);
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.55s var(--ease-lux),
+    visibility 0s linear 0.55s;
+}
+.m-menu[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.55s var(--ease-lux),
+    visibility 0s;
+}
+html[data-menu-open] .site-header .header-brand {
+  opacity: 0;
+  filter: blur(6px);
+  transition:
+    opacity 0.4s var(--ease-lux),
+    filter 0.4s var(--ease-lux);
+}
+.m-menu-views {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+.m-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: calc(var(--header-h) + var(--announce-h) + 1.75rem) 1.5rem max(2.5rem, env(safe-area-inset-bottom));
+  opacity: 0;
+  transform: translateX(-6%);
+  pointer-events: none;
+  transition:
+    opacity 0.5s var(--ease-lux),
+    transform 0.7s var(--ease-hand);
+}
+.m-view--sub {
+  transform: translateX(6%);
+}
+.m-view[data-active] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.m-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+}
+.m-main-link {
+  font-family: var(--font-sans);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transition: opacity 0.4s;
+}
+.m-main-link:active {
+  opacity: 0.5;
+}
+.m-foot {
+  margin-top: auto;
+  padding-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.95rem;
+}
+.m-foot-link {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.m-switches {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.m-back {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.m-sub {
+  margin-top: 2.5rem;
+}
+.m-sub-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+/* Items rise in one after another each time a view opens */
+.m-in {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.m-menu[data-open] .m-view[data-active] .m-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s var(--ease-hand) calc(0.12s + var(--i, 0) * 0.05s),
+    transform 0.8s var(--ease-hand) calc(0.12s + var(--i, 0) * 0.05s);
+}
+@media (min-width: 768px) {
+  .m-main-link,
+  .m-back {
+    font-size: 1.375rem;
+  }
+  .m-view {
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+}
+
+/* ─── Saint Laurent zoom-out (28 nov 2026) ─────────────────────────────
+ * Big photographs arrive a little close and settle back to their frame as
+ * they scroll into view, tied to the scroll itself (CSS scroll-driven
+ * animations; browsers without them simply show the photo still). The hero
+ * film leans in slowly as the Winter curtain rises over it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .zoom-out img {
+      animation: zoom-out linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+    #hero video,
+    #hero .hero-img {
+      animation: hero-lean linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+    .shop-story img {
+      animation: zoom-out linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+@keyframes zoom-out {
+  from {
+    transform: scale(1.22);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes hero-lean {
+  to {
+    transform: scale(1.12);
+  }
+}
+
+/* House facts: one quiet centred line, small capitals, separated by fine dots */
+.facts-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.75rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.facts-line li {
+  position: relative;
+}
+.facts-line li + li::before {
+  content: "";
+  position: absolute;
+  left: -0.95rem;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--bronze);
+  transform: translateY(-50%);
+}
+
+/* Highlights on phones: a bigger piece, the words always shown */
+@media (max-width: 1023px) {
+  .hl-track,
+  .hl-stage {
+    --slide: min(70vw, 19rem);
+  }
+}
+
+html[data-menu-open] .wa-float {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .facts-line {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 1rem;
+    text-align: center;
+  }
+  .facts-line li + li::before {
+    display: none;
+  }
+}
+
+/* Christmas rail: a finger can take it (horizontal), the page still scrolls (vertical) */
+.we-rail--drift {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.we-rail--drift img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.we-caption {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Highlights: scale and light are set per frame from the scroll (JS); no stepped transitions */
+.hl-slide,
+.hl-slide[data-active] {
+  transition: none;
+  will-change: transform, opacity;
+}
+.hl-track {
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Shop, ysl.com jewellery style (28 nov 2026) ─────────────────────── */
+.shop-bar {
+  border: 0 !important;
+}
+.shop-media {
+  background: #f2f1ee;
+}
+.shop-grid {
+  gap: 3px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 768px) {
+  .shop-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  html[data-shop-cols="3"] .shop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Words rise in under the pointer (desktop); hidden on touch, kept for screen readers */
+.tile-info {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.9rem 1rem 1rem;
+  background: linear-gradient(to top, color-mix(in srgb, #f2f1ee 96%, transparent) 70%, transparent);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.6s var(--ease-hand),
+    transform 0.6s var(--ease-hand);
+}
+.tile-info .shop-title {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+}
+.tile-info .shop-price {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+}
+@media (hover: hover) {
+  .group:hover .tile-info,
+  .group:focus-visible .tile-info {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: none) {
+  .tile-info {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.shop-tile .card-heart {
+  top: 0.4rem;
+  right: 0.4rem;
+  transform: scale(0.85);
+}
+/* Category stories: photograph + caption, then a strip of pieces to swipe */
+.shop-story-block + .shop-story-block {
+  margin-top: 3.5rem;
+}
+@media (min-width: 768px) {
+  .shop-story-block + .shop-story-block {
+    margin-top: 5.5rem;
+  }
+}
+.shop-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 6px) / 3);
+  gap: 3px;
+  margin-top: 3px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.shop-strip::-webkit-scrollbar {
+  display: none;
+}
+.shop-strip > li {
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .shop-strip {
+    grid-auto-columns: calc((100% - 15px) / 6);
+  }
+}
+.shop-strip-more {
+  display: flex;
+  height: 100%;
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: #f2f1ee;
+  text-align: center;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Small tight uppercase caption, fashion-house (28 nov 2026): manifesto signature, house promise */
+.house-caption {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.house-caption.font-semibold {
+  font-weight: 600;
+}
+/* Touch screens: pieces stand alone in their frames (ysl.com); the heart lives on the piece page */
+@media (hover: none) {
+  .shop-tile .card-heart,
+  .we-card .card-heart {
+    display: none;
+  }
+}
+
+/* Highlights on phones: no glow while swiping (no fades, no tap flash, no re-animating words) */
+.hl-split,
+.hl-split * {
+  -webkit-tap-highlight-color: transparent;
+}
+.hl-slide,
+.hl-slide[data-active] {
+  opacity: 1 !important;
+  will-change: transform;
+}
+.hl-copy {
+  animation: none !important;
+}
+
+/* Highlights: the heart shows on the centre piece only (kept mounted, so nothing reloads) */
+.hl-slide:not([data-active]) .hl-heart {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.hl-slide img {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ─── Entering a section: ivory curtain + the isotipo signing once (28 nov 2026) ─── */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  animation: curtain-in 0.28s var(--ease-lux) both;
+}
+.page-curtain[data-phase="out"] {
+  animation: curtain-out 0.38s var(--ease-hand) both;
+}
+.page-curtain__mark {
+  width: 3.25rem;
+  height: auto;
+  color: var(--bronze);
+}
+@media (min-width: 768px) {
+  .page-curtain__mark {
+    width: 4rem;
+  }
+}
+/* One quick signature: the hairline closes, the gold fills, light crosses */
+.sig-once .sig-stroke {
+  animation: sig-once-draw 0.56s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.sig-once .sig-fill {
+  animation: sig-once-fill 0.2s cubic-bezier(0.2, 0.7, 0.3, 1) 0.44s both;
+}
+.sig-once .sig-sheen {
+  animation: sig-once-sheen 0.6s cubic-bezier(0.5, 0, 0.25, 1) 0.52s both;
+}
+@keyframes sig-once-draw {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  85% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sig-once-fill {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sig-once-sheen {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes curtain-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes curtain-out {
+  to {
+    opacity: 0;
+    transform: translateY(-2%);
+  }
+}
+
+/* ─── My account (28 nov 2026): fashion-house, quiet, small tight uppercase ─── */
+.acc .acc-h1,
+.acc .acc-label,
+.acc .acc-tab,
+.acc .acc-link,
+.acc .acc-btn {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.acc .acc-h1 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.acc .acc-text {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.acc .acc-hello {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.acc .acc-field {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  background: transparent;
+  font-size: 16px; /* no zoom on iOS */
+  color: var(--ink);
+  border-radius: 0;
+  transition: border-color 0.4s var(--ease-lux);
+}
+.acc .acc-field:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+.acc .acc-field--code {
+  text-align: center;
+  font-size: 1.75rem;
+  letter-spacing: 0.5em;
+  padding-left: 0.5em;
+}
+.acc .acc-btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--paper);
+  letter-spacing: 0.04em;
+  transition: opacity 0.3s var(--ease-lux);
+}
+.acc .acc-btn:hover {
+  opacity: 0.82;
+}
+.acc .acc-btn:disabled {
+  opacity: 0.55;
+}
+.acc .acc-link {
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.3s var(--ease-lux);
+}
+.acc .acc-link:hover {
+  opacity: 0.6;
+}
+.acc .acc-check {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--ink);
+  flex: none;
+}
+.acc .acc-tabs {
+  border-block: 1px solid var(--line);
+}
+.acc .acc-tabs ul {
+  scrollbar-width: none;
+}
+.acc .acc-tab {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+  transition: opacity 0.3s var(--ease-lux);
+}
+.acc .acc-tab:hover {
+  opacity: 0.6;
+}
+.acc .acc-tab[aria-current="page"] {
+  font-weight: 600;
+  border-color: var(--ink);
+}
+.acc .acc-card {
+  background: var(--sand);
+  padding: 3rem 2rem;
+}
+.acc .acc-code {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+}
+.acc .acc-chip span {
+  display: inline-flex;
+  min-height: 2.75rem;
+  min-width: 4.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s, color 0.3s;
+}
+.acc .acc-chip input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.acc .acc-chip input:focus-visible + span,
+.acc .acc-switch:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+.acc .acc-switch {
+  appearance: none;
+  flex: none;
+  width: 2.25rem;
+  height: 1.25rem;
+  border-radius: 99px;
+  background: var(--line);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s var(--ease-lux);
+}
+.acc .acc-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.25rem - 4px);
+  height: calc(1.25rem - 4px);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform 0.3s var(--ease-lux);
+}
+.acc .acc-switch:checked {
+  background: var(--ink);
+}
+.acc .acc-switch:checked::after {
+  transform: translateX(1rem);
+}
+.acc [data-status="reserved"],
+.acc [data-status="purchased"] {
+  font-weight: 600;
+}
+
+/* ─── Pull to refresh with the isotipo (phones, 28 nov 2026) ─────────────
+ * The browser's own spinner is off on touch screens. Pulling from the top
+ * moves the whole page down (transform on <body>, set by pull-refresh.tsx);
+ * the AT sits in the gap that opens above it, drawing itself as the page is
+ * pulled (--ptr-p 0 → 1), filling at the threshold, signing while it reloads. */
+html[data-ptr],
+html[data-ptr] body {
+  overscroll-behavior-y: none;
+}
+html[data-ptr] {
+  background: var(--cream); /* the gap above the page is the page's own white */
+}
+.ptr {
+  /* Inside the transformed <body>: top 0 is the page's top edge, so the mark
+     is centred in the opened gap (half the pull above it). */
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 90;
+  width: 1.6rem;
+  opacity: min(1, calc(var(--ptr-p, 0) * 1.8));
+  transform: translate(-50%, calc(-50% - var(--ptr-y, 0px) / 2));
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-lux);
+}
+.ptr[data-state="idle"] {
+  opacity: 0;
+}
+.ptr-mark {
+  display: block;
+  width: 100%;
+  color: var(--bronze);
+}
+.ptr:not([data-state="refreshing"]) .sig-stroke {
+  opacity: 1;
+  stroke-dashoffset: calc(1 - var(--ptr-p, 0));
+}
+.ptr:not([data-state="refreshing"]) .sig-fill {
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-lux);
+}
+.ptr[data-ready]:not([data-state="refreshing"]) .sig-fill {
   opacity: 1;
 }

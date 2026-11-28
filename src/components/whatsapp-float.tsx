@@ -17,7 +17,7 @@ export function WhatsAppFloat() {
       rel="noreferrer"
       aria-label={t.whatsapp.floatLabel}
       onClick={() => track("whatsapp_click", { location: "floating_button" })}
-      className={`fixed right-4 bottom-4 z-40 size-13 ${onPiece ? "hidden md:flex" : "flex"} items-center justify-center rounded-full bg-ink text-marfil transition-colors duration-500 hover:bg-velvet md:right-6 md:bottom-6`}
+      className={`wa-float fixed right-4 bottom-4 z-40 size-13 ${onPiece ? "hidden md:flex" : "flex"} items-center justify-center rounded-full bg-ink text-marfil transition-colors duration-500 hover:bg-velvet md:right-6 md:bottom-6`}
       hidden={!site.whatsappNumber}
     >
       <WhatsAppIcon className="size-6" />

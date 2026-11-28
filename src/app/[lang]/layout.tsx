@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Inter_Tight } from "next/font/google";
 import { Analytics } from "@/components/analytics";
 import { CirclePopup } from "@/components/circle-popup";
-import { CircleTab } from "@/components/circle-tab";
+import { BagProvider } from "@/components/bag";
+import { PageTransition } from "@/components/page-transition";
+import { PullRefresh } from "@/components/pull-refresh";
 import { CookieConsent } from "@/components/cookie-consent";
 import { Providers } from "@/components/providers";
 import { RevealObserver } from "@/components/reveal-observer";
@@ -12,6 +14,7 @@ import { SiteHeader } from "@/components/site-header";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { listArchive } from "@/lib/catalog";
 import { getDict } from "@/lib/dictionary";
+import { getNavData } from "@/lib/nav-data";
 import { INTL_LOCALE, LOCALES } from "@/lib/i18n";
 import { alternatesFor, getLang } from "@/lib/locale-server";
 import { getUsdMxnRate } from "@/lib/rates";
@@ -63,22 +66,25 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const lang = await getLang();
-  const [rate, archive] = await Promise.all([getUsdMxnRate(), listArchive()]);
+  const [rate, archive, navData] = await Promise.all([getUsdMxnRate(), listArchive(), getNavData(lang)]);
   return (
     <html lang={lang} className={`${sans.variable} ${serif.variable} antialiased`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <Providers lang={lang} rate={rate}>
+          <BagProvider>
           <AnnouncementBar />
           {/* Archive is only linked once something has sold (no empty sections, §7). */}
-          <SiteHeader showArchive={archive.length > 0} />
+          <SiteHeader showArchive={archive.length > 0} navData={navData} />
           <main className="flex-1">{children}</main>
           <SiteFooter showArchive={archive.length > 0} />
           <WhatsAppFloat />
           <RevealObserver />
           <CirclePopup />
-          <CircleTab />
           <CookieConsent />
+          <PageTransition />
+          <PullRefresh />
           <Analytics />
+          </BagProvider>
         </Providers>
       </body>
     </html>

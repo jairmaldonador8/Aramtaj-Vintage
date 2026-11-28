@@ -21,7 +21,7 @@ export const promo = {
    * "already shown this session", the 7-day snooze and "already joined".
    * Set to false before launch so real visitors see it once per session.
    */
-  showOnEveryLoad: true,
+  showOnEveryLoad: false,
 };
 
 /** localStorage keys (per-viewer conveniences only; every read/write is try/catch'd). */
@@ -30,6 +30,8 @@ export const PROMO_STORAGE = {
   joined: "at_circle_joined",
   /** ISO date of the last dismissal of the welcome pop-up. */
   dismissedAt: "at_circle_dismissed_at",
+  /** "1" once the Christmas card has opened by itself: it never auto-opens again in this browser. */
+  shown: "at_circle_shown",
   /** Remembered name/city for the WhatsApp inquiry sheet. */
   inquiry: "at_inquiry_details",
 };

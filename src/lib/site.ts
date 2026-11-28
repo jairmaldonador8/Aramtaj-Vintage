@@ -16,7 +16,7 @@ export const site = {
 export const CATEGORY_ORDER: Category[] = ["necklaces", "earrings", "bracelets", "rings", "brooches"];
 
 /** Paths without locale; labels come from the dictionary (t.nav[key]). */
-export const NAV: { path: string; key: keyof Dict["nav"] }[] = [
+export const NAV: { path: string; key: Exclude<keyof Dict["nav"], "hl"> }[] = [
   { path: "/shop", key: "shop" },
   { path: "/designers", key: "designers" },
   { path: "/archive", key: "archive" },

@@ -10,7 +10,12 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   images: {
     // Product photos served by Shopify's CDN once the catalog is connected.
-    remotePatterns: [{ protocol: "https", hostname: "cdn.shopify.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn.shopify.com" },
+      // Aram's Instagram posts and reel covers (home "Available in Stories" band).
+      { protocol: "https", hostname: "**.cdninstagram.com" },
+      { protocol: "https", hostname: "**.fbcdn.net" },
+    ],
     // 85 for the hero photo (premium sharpness); 75 is the default elsewhere.
     qualities: [75, 85],
   },

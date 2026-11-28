@@ -1,0 +1,9 @@
+.env*
+!.env.example
+.launch-list.local.jsonl
+/entregables
+/media
+/brand
+.next
+node_modules
+*.tsbuildinfo

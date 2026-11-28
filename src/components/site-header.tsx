@@ -2,67 +2,166 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SignatureMark } from "@/components/signature-mark";
+import { useEffect } from "react";
+import { AccountButton } from "@/components/account/account-button";
+import { AccountSync } from "@/components/account/account-sync";
+import { BagButton, WishlistButton } from "@/components/bag";
+import { MegaNav, SearchButton } from "@/components/header-menus";
 import { MobileNav } from "@/components/mobile-nav";
-import { NAV } from "@/lib/site";
+import { useI18n } from "@/components/providers";
+import { CurrencySwitcher, LocaleSwitcher } from "@/components/switchers";
+import { localePath, stripLocale } from "@/lib/i18n";
+import type { NavData } from "@/lib/nav-data";
 
 /**
- * Header with the isotipo centered. On the home page the header floats
- * transparent over the hero; as you scroll, the big hero mark dissolves
- * and this one signs itself (see <HeroScroll>).
+ * House header (27 nov 2026, fashion-house reference): "☰ Menu" on the left at
+ * every size, the ARAM TAJ wordmark small and centred, language · currency on
+ * the right. Nothing else competes with the photograph.
+ *
+ * Home only: the wordmark starts monumental over the hero film and shrinks
+ * into the bar over the first ~35% of a screen of scroll (--logo-p, 0 → 1).
+ * The header stays clear (white type) over the film and the Winter curtain,
+ * and only settles on white paper (--hero-p) when the first paper section
+ * ([data-header-solid], the Winter pieces) reaches it.
+ * Both are pure CSS driven by two numbers, so the server render already shows
+ * the big logo and nothing jumps on hydration.
  */
-export function SiteHeader() {
+/** Only the first home render of a page load resets the scroll (not in-app back/forward). */
+let homeOpenedOnce = false;
+/** Set by a click on the logo: the home must open on the hero film, at the very top. */
+let heroFromLogo = false;
+
+const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+export function SiteHeader({ showArchive, navData }: { showArchive: boolean; navData: NavData }) {
+  const { lang, t } = useI18n();
   const pathname = usePathname();
-  const isHome = pathname === "/";
-  const current = (href: string) => (pathname === href || pathname.startsWith(href + "/") ? "page" : undefined);
+  const isHome = stripLocale(pathname) === "/";
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!isHome) {
+      root.style.removeProperty("--hero-p");
+      root.style.removeProperty("--logo-p");
+      return;
+    }
+    // A fresh visit or reload of the home always opens on the hero film (white
+    // logo over the video), not wherever the browser restored the scroll to.
+    if (!homeOpenedOnce || heroFromLogo) {
+      homeOpenedOnce = true;
+      heroFromLogo = false;
+      if (!window.location.hash) {
+        try {
+          window.history.scrollRestoration = "manual";
+        } catch {}
+        toTop();
+      }
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const header = document.querySelector(".site-header");
+      const solidFrom = document.querySelector("[data-header-solid]");
+      const hero = document.getElementById("hero");
+      if (!header) return;
+      const headerBottom = header.getBoundingClientRect().bottom;
+      // Clear while something dark is still under the bar.
+      const over = solidFrom
+        ? solidFrom.getBoundingClientRect().top > headerBottom + 1
+        : !!hero && hero.getBoundingClientRect().bottom > headerBottom + 1;
+      root.style.setProperty("--hero-p", over ? "0" : "1");
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.35)));
+      root.style.setProperty("--logo-p", p.toFixed(4));
+    };
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+      root.style.removeProperty("--hero-p");
+      root.style.removeProperty("--logo-p");
+    };
+  }, [isHome]);
+
   return (
     <header
       className="site-header sticky top-0 z-40"
-      // Home starts clear over the hero (before <HeroScroll> takes over); other pages solid.
+      data-home={isHome ? "" : undefined}
       style={{ ["--hp-default" as string]: isHome ? 0 : 1 }}
     >
-      <div className="container-site grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center gap-6">
-        <div className="flex items-center">
-          <MobileNav />
-          <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex items-center gap-10">
-              {NAV.slice(0, 3).map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="nav-link" aria-current={current(item.href)}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+      <div className="container-site flex h-[var(--header-h)] items-center justify-between">
+        {/* Fashion-house bar (28 nov 2026, Jair, ysl.com): HIGHLIGHTS · SHOP · DESIGNERS on
+            the left (each unfolds a text-only panel), ABOUT ARAM · HELP · JOIN · search ·
+            wishlist · bag on the right, small tight uppercase. Phones: ☰ search | logo |
+            wishlist bag; language, currency and contact live in the ☰ panel. */}
+        <div className="-ml-2 flex items-center gap-1 xl:ml-0 xl:gap-6">
+          {/* ☰ Menu below 1280 px (it carries language and currency); from xl the bar itself is the menu (ysl.com). Breakpoints chosen so nothing ever touches the centred logo. */}
+          <span className="xl:hidden">
+            <MobileNav showArchive={showArchive} data={navData} />
+          </span>
+          <span className="xl:hidden">
+            <SearchButton />
+          </span>
+          <MegaNav data={navData} />
         </div>
-        <Link
-          href="/"
-          id="brand-slot"
-          aria-label="Aram Taj, home"
-          className="flex h-9 w-[2.4rem] items-center justify-center justify-self-center md:h-11 md:w-[2.9rem]"
-        >
-          {/* On home the mark waits until the hero mark dissolves, then signs itself. */}
-          <SignatureMark
-            uid="nav"
-            variant="nav"
-            title="Aram Taj"
-            className={`nav-mark h-full w-auto ${isHome ? "nav-mark-home" : ""}`}
-          />
-        </Link>
-        <nav aria-label="Secondary" className="hidden justify-self-end md:block">
-          {/* Step 2: cart button goes here. */}
-          <ul className="flex items-center gap-10">
-            {NAV.slice(3).map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="nav-link" aria-current={current(item.href)}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="-mr-2 flex items-center gap-1 xl:gap-6">
+          <span className="header-switch hidden items-center gap-4 xl:flex">
+            <LocaleSwitcher />
+            <CurrencySwitcher />
+          </span>
+          <Link href={localePath(lang, "/about")} className="nav-link hidden min-[1800px]:inline-flex">
+            {t.nav.about}
+          </Link>
+          <Link href={localePath(lang, "/help")} className="nav-link hidden min-[1800px]:inline-flex">
+            {t.nav.help}
+          </Link>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("circle:open"))}
+            className="nav-link hidden xl:inline-flex"
+          >
+            {t.nav.join}
+          </button>
+          <span className="hidden xl:contents">
+            <SearchButton />
+          </span>
+          {/* Desktop only (phones reach it from the ☰ menu); `.icon-btn` would beat `hidden`. */}
+          <span className="hidden xl:contents">
+            <AccountButton />
+          </span>
+          <WishlistButton />
+          {/* Step 2: the same bag becomes the Shopify cart (bag.tsx). */}
+          <BagButton />
+          <AccountSync pieces={navData.pieces} />
+        </div>
       </div>
+      <Link
+        href={localePath(lang)}
+        aria-label={t.nav.home}
+        className="header-brand"
+        onClick={(e) => {
+          // The logo always lands on the hero film, at the top, playing (Jair, 28 nov 2026).
+          if (isHome && !window.location.hash) {
+            e.preventDefault();
+            toTop();
+            window.dispatchEvent(new Event("hero:play"));
+          } else {
+            heroFromLogo = true;
+          }
+        }}
+      >
+        <span className="wordmark" />
+        {isHome && (
+          <span aria-hidden className="header-tagline">
+            Vintage Bijoux
+          </span>
+        )}
+      </Link>
     </header>
   );
 }

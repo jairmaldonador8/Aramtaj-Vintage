@@ -1,107 +1,103 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SignatureMark } from "@/components/signature-mark";
 
-/** Long enough for the quick signature to close and fill (see .sig-transition). */
-const MIN_VISIBLE_MS = 1150;
-/** Never trap the visitor behind the curtain. */
-const MAX_VISIBLE_MS = 6000;
-
-type State = "idle" | "in" | "out";
-
-/**
- * Marfil curtain with the isotipo signing itself, shown every time the
- * visitor enters a new section (link click or back/forward). It stays up
- * for at least one full signature, even if the page is already there, then
- * lifts. Filters (same path, new query) and in-page anchors don't trigger it.
+/*
+ * Entering a section (28 nov 2026, Jair): an ivory curtain covers the whole
+ * screen and the AT isotipo signs itself (stroke → fill → sheen, the loader
+ * animation), then the curtain lifts onto the new page.
+ *
+ * - Only for in-site links to another page: not for #anchors, filters/sort
+ *   (same path, new query), new tabs, downloads, mail/WhatsApp, or Back.
+ * - It covers everything, so the footer never shows while a piece loads, and it
+ *   lifts as soon as the new page is there (a short minimum lets the signature
+ *   read; a safety timeout never leaves it stuck).
+ * - Off with prefers-reduced-motion.
  */
+
+const MIN_MS = 600; // long enough for the signature to close, no more
+
+/** Call from a click handler that cancels a link's navigation (a drag, a carousel step): no curtain. */
+export function skipTransition(e: Event | { nativeEvent: Event }) {
+  const ev = "nativeEvent" in e ? e.nativeEvent : e;
+  (ev as Event & { atNoTransition?: boolean }).atNoTransition = true;
+}
+const SAFETY_MS = 5000;
+
+type Phase = "idle" | "in" | "out";
+
 export function PageTransition() {
   const pathname = usePathname();
-  const [state, setState] = useState<State>("idle");
+  const [phase, setPhase] = useState<Phase>("idle");
   const [run, setRun] = useState(0); // remounts the mark so the signature replays
   const startedAt = useRef(0);
-  const fromPath = useRef(pathname);
+  const from = useRef(pathname);
   const timers = useRef<number[]>([]);
 
-  const clearTimers = () => {
+  const clear = useCallback(() => {
     timers.current.forEach((t) => window.clearTimeout(t));
     timers.current = [];
-  };
+  }, []);
+  const lift = useCallback(
+    (delay: number) => {
+      clear();
+      timers.current.push(
+        window.setTimeout(() => {
+          setPhase("out");
+          timers.current.push(window.setTimeout(() => setPhase("idle"), 380));
+        }, delay),
+      );
+    },
+    [clear],
+  );
 
-  const lift = () => {
-    clearTimers();
-    const wait = Math.max(0, MIN_VISIBLE_MS - (performance.now() - startedAt.current));
-    timers.current.push(
-      window.setTimeout(() => {
-        setState("out");
-        timers.current.push(window.setTimeout(() => setState("idle"), 500));
-      }, wait),
-    );
-  };
-
-  // Start: intercept navigations to a different pathname.
+  // Start on a click on an in-site link to another page.
   useEffect(() => {
-    const begin = () => {
-      clearTimers();
-      fromPath.current = window.location.pathname;
-      startedAt.current = performance.now();
-      setRun((n) => n + 1);
-      setState("in");
-      timers.current.push(window.setTimeout(lift, MAX_VISIBLE_MS));
-    };
-
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as Element | null)?.closest?.("a");
-      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || a.target === "_blank" || a.hasAttribute("download") || a.dataset.noTransition !== undefined) return;
+      // A button inside a card link (the heart) acts on its own; it never navigates.
+      const btn = (e.target as Element).closest("button");
+      if (btn && a.contains(btn)) return;
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin) return;
-      if (url.pathname === window.location.pathname) return; // filters, anchors, same page
-      begin();
+      if (url.pathname === window.location.pathname) return; // anchors, filters, sort
+      const fromPath = window.location.pathname;
+      // Decide once the click has gone through every handler: Next's <Link>
+      // always cancels the native navigation, so only an explicit
+      // skipTransition() (a drag, a carousel step) keeps the curtain down.
+      window.setTimeout(() => {
+        if ((e as MouseEvent & { atNoTransition?: boolean }).atNoTransition) return;
+        from.current = fromPath;
+        startedAt.current = performance.now();
+        clear();
+        setRun((n) => n + 1);
+        setPhase("in");
+        timers.current.push(window.setTimeout(() => lift(0), SAFETY_MS));
+      }, 0);
     };
-    const onPop = () => {
-      if (window.location.pathname !== fromPath.current) begin();
-    };
-
     document.addEventListener("click", onClick, true);
-    window.addEventListener("popstate", onPop);
     return () => {
       document.removeEventListener("click", onClick, true);
-      window.removeEventListener("popstate", onPop);
-      clearTimers();
+      clear();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [clear, lift]);
 
-  // While the curtain is up, the page beneath holds its own entrance animations.
+  // The new page is in: lift the curtain (after the short minimum).
   useEffect(() => {
-    const root = document.documentElement;
-    if (state === "in") root.setAttribute("data-curtain", "");
-    else root.removeAttribute("data-curtain");
-  }, [state]);
+    if (phase !== "in" || pathname === from.current) return;
+    const left = Math.max(0, MIN_MS - (performance.now() - startedAt.current));
+    lift(left);
+  }, [pathname, phase, lift]);
 
-  // End: the new section has rendered.
-  useEffect(() => {
-    if (state === "in" && pathname !== fromPath.current) lift();
-    if (state === "idle") fromPath.current = pathname;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, state]);
-
+  if (phase === "idle") return null;
   return (
-    <div
-      className="page-curtain fixed inset-0 z-[70] flex items-center justify-center bg-cream"
-      data-state={state === "idle" ? undefined : state}
-      aria-hidden={state === "idle"}
-      role={state === "in" ? "status" : undefined}
-      aria-label={state === "in" ? "Loading" : undefined}
-    >
-      {state !== "idle" && (
-        <div className="curtain-mark flex flex-col items-center">
-          <SignatureMark key={run} uid={`curtain-${run}`} variant="transition" className="h-14 w-auto text-bronze md:h-16" />
-        </div>
-      )}
+    <div aria-hidden className="page-curtain" data-phase={phase}>
+      <SignatureMark key={run} uid={`pt-${run}`} className="page-curtain__mark sig-once" />
     </div>
   );
 }

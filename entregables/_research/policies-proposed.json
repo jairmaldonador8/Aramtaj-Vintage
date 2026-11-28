@@ -1,0 +1,878 @@
+{
+  "brandName": "Aramtaj Vintage",
+  "lastUpdated": "[[TO CONFIRM: date of publication]]",
+  "status": "DRAFT FOR REVIEW. These are suggested edits for Aram to approve. They are not legal advice and have not been reviewed by a lawyer. A lawyer in Mexico must review the policies, above all the Privacy Notice and the Returns policy, before publication.",
+  "legend": {
+    "[[TO CONFIRM: ...]]": "Information only Aram (or her lawyer/accountant) can provide. Nothing here has been invented.",
+    "change.type": "edit = wording changed; add = new text; remove = text deleted; question = no text change, needs Aram's decision"
+  },
+  "policies": [
+    {
+      "slug": "terms-and-conditions",
+      "title": "Terms & Conditions",
+      "intro": "Welcome to Aramtaj Vintage. We thoughtfully curate vintage jewellery, each piece selected for its beauty, history and individuality. These Terms & Conditions explain how purchases, payments, shipping and customer enquiries are handled. Please read them alongside the product photographs and descriptions before purchasing.",
+      "introChanges": [
+        {
+          "type": "question",
+          "original": "Welcome to Vintage Bijoux.",
+          "proposed": "Welcome to Aramtaj Vintage.",
+          "why": "Your documents say 'Vintage Bijoux', the website is aramtajvintage.com and Instagram says 'Vintage Bijoux by Aram Taj'. Customers should see one consistent name. We suggest 'Aramtaj Vintage' (matches the website) and 'Vintage Bijoux by Aram Taj' only as the Instagram handle. Which name do you want to use?"
+        },
+        {
+          "type": "remove",
+          "original": "vintage and antique jewellery and objects",
+          "proposed": "vintage jewellery",
+          "why": "Objects/décor are not on the website right now, and 'antique' (usually 100+ years) may not be accurate for 1960s-1990s pieces. Mexican law prohibits misleading descriptions, so we suggest only what is published today. Objects can be added back when you sell them."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "1. General Information",
+          "paragraphs": [
+            "Aramtaj Vintage is operated by [[TO CONFIRM: full legal name of the person or company that sells (for example Aram Taj's full legal name, or the company name)]].",
+            "Physical address: [[TO CONFIRM: business address in Mexico, to be shown to customers before a purchase]]. WhatsApp: [[TO CONFIRM: sales WhatsApp number]]. Email: vintagebijouxbyaramtaj@gmail.com [[TO CONFIRM: keep this email address or use one on your own domain]].",
+            "For assistance, please contact us by email or through the WhatsApp contact option on our website. These terms may be updated; the terms communicated when you purchase will apply, subject to applicable law."
+          ],
+          "changes": [
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "Aramtaj Vintage is operated by [[...]]. Physical address: [[...]]. WhatsApp: [[...]]. Email: ...",
+              "why": "Mexican consumer law requires a seller that sells by electronic means to give the buyer its physical address and phone number BEFORE the sale (LFPC art. 76 Bis, fr. III). Your documents do not say who the seller is or where it is located."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: full legal name ...]]",
+              "why": "We are not inventing business details. Please tell us the name that should appear as the seller (you personally or a company). RFC is NOT needed on the website unless you want it there."
+            }
+          ]
+        },
+        {
+          "heading": "2. Our Vintage Collection",
+          "paragraphs": [
+            "Our pieces are individually sourced and selected with care. All pieces are pre-owned. As vintage items, they may show signs of age and previous use, even when in excellent condition. Some pieces may have been polished or treated before we acquired them from dealers; Aramtaj Vintage does not itself undertake restoration, polishing or repairs. Each item is offered in the condition in which we sourced it, as described and photographed on its product page."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "2. Our Vintage & Antique Collection",
+              "proposed": "2. Our Vintage Collection",
+              "why": "Same reason as the introduction: we suggest not using 'antique' unless a piece truly is."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "All pieces are pre-owned.",
+              "why": "Mexican law says used goods must be clearly identified as used (LFPC art. 39). This sentence makes it explicit."
+            },
+            {
+              "type": "edit",
+              "original": "Each item is offered in the condition in which we sourced it.",
+              "proposed": "Each item is offered in the condition in which we sourced it, as described and photographed on its product page.",
+              "why": "'As is' alone can be read as hiding defects. Tying it to the description protects you: what is described is what you sell."
+            }
+          ]
+        },
+        {
+          "heading": "3. Product Descriptions & Condition",
+          "paragraphs": [
+            "We aim to describe and photograph each item accurately, including its known materials, measurements, condition and notable imperfections. Please review all images and details before purchasing. Colours may vary slightly with lighting and screen settings, and descriptions of origin, materials and provenance reflect information reasonably available to us. We will not knowingly misrepresent an item. If you need further photographs or clarification, please ask before paying."
+          ],
+          "changes": [
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "No text change.",
+              "why": "Do you give any warranty or authenticity guarantee on pieces (for example 'signed pieces are guaranteed authentic')? If you do, it must be written clearly and last at least 90 days (LFPC art. 77). If you do not, we leave this section as you wrote it."
+            }
+          ]
+        },
+        {
+          "heading": "4. One-of-a-Kind Pieces & Availability",
+          "paragraphs": [
+            "Most pieces are one of a kind and cannot be replaced once sold. Occasionally, similar designs may be available in limited quantities. Pieces are offered on a first-come, first-served basis. Claiming a piece through WhatsApp expresses your interest in purchasing it but does not guarantee a reservation; a piece is officially reserved only once payment has been received and confirmed.",
+            "While we confirm availability and arrange payment with you, we may mark the piece as “Reserved” on our website for up to [[TO CONFIRM: how long you hold a piece while the customer pays, for example 24 hours]]. If payment is not received in that time, the piece may be released to other customers. If two customers claim the same piece, the first confirmed payment prevails and any other payment received will be refunded in full.",
+            "New releases may be announced through our website, Instagram or The Aram Taj Circle email list. If a sold piece catches your eye, you are welcome to enquire about sourcing something similar, although availability cannot be guaranteed."
+          ],
+          "changes": [
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "While we confirm availability ... may mark the piece as 'Reserved' ... for up to [[...]]. ... first confirmed payment prevails ... refunded in full.",
+              "why": "Your text says a piece is reserved only after payment, but the website shows pieces as 'Reserved' while you close the sale by WhatsApp. The terms and the website must say the same thing. We also added what happens if two people pay for the same one-of-a-kind piece."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: hold time]]",
+              "why": "How long do you hold a piece for a customer who has claimed it? (e.g. 24 hours, 48 hours, none)."
+            },
+            {
+              "type": "edit",
+              "original": "newsletter",
+              "proposed": "The Aram Taj Circle email list",
+              "why": "Matches the name of the sign-up on the website."
+            }
+          ]
+        },
+        {
+          "heading": "5. Ordering & Payment",
+          "paragraphs": [
+            "During our initial launch, purchases are arranged directly through WhatsApp rather than through an online checkout. To order, tap “Claim this piece” on the product page, or send us a message claiming your chosen piece. We will promptly confirm its availability, ask for your name, delivery city and postal code, and provide the shipping cost, an estimated delivery date and the full amount payable before sending payment instructions. Once you decide to proceed, we will also ask for your full delivery address.",
+            "Accepted payment methods: [[TO CONFIRM: for example bank transfer (SPEI); say exactly which methods you accept]]. You can pay for the piece and shipping together in one transaction. Please pay only to the account details we send you directly in our WhatsApp conversation.",
+            "After payment is received and verified, we will send you a written order confirmation (by WhatsApp or email) with our name and address, the piece(s) and SKU, the price, shipping cost, total paid and estimated delivery date [[TO CONFIRM: and whether you can issue an invoice (factura) on request]]. Your order is confirmed and your piece officially reserved once payment has been received and verified. Please provide accurate contact and delivery details.",
+            "If we cannot fulfil a confirmed order, we will contact you and, unless we agree another solution with you, refund in full the amount you paid, in accordance with applicable law."
+          ],
+          "changes": [
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "Accepted payment methods: [[...]].",
+              "why": "Your documents never say how customers pay. Mexican law says the buyer has the right to know the payment methods before buying (LFPC art. 76 Bis, fr. V)."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "Please pay only to the account details we send you directly in our WhatsApp conversation.",
+              "why": "Protects buyers (and you) from payment-fraud messages. Optional; delete if you prefer."
+            },
+            {
+              "type": "edit",
+              "original": "ask for your delivery city and postal code",
+              "proposed": "ask for your name, delivery city and postal code ... Once you decide to proceed, we will also ask for your full delivery address.",
+              "why": "Matches what the website and the WhatsApp message actually collect (name, city) and what you need to ship (full address)."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "we will send you a written order confirmation ...",
+              "why": "For sales made outside a shop, Mexican law expects a written record with the seller's name and address and the details of the sale (LFPC arts. 52 and 55). A WhatsApp or email summary is enough."
+            },
+            {
+              "type": "edit",
+              "original": "we will contact you and provide an appropriate resolution in accordance with applicable law",
+              "proposed": "we will contact you and, unless we agree another solution with you, refund in full the amount you paid, in accordance with applicable law",
+              "why": "'Appropriate resolution' is vague. Saying 'full refund' is clearer for customers and is what the law would require in most cases."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: factura on request]]",
+              "why": "Can you issue an invoice (factura) when a customer asks? Please check with your accountant. We do not give tax advice."
+            }
+          ]
+        },
+        {
+          "heading": "6. Pricing & Currency",
+          "paragraphs": [
+            "Prices on our website are shown in US dollars (USD). Where an approximate amount in Mexican pesos (MXN) is shown, it is for reference only; the final amount payable will be confirmed by us through WhatsApp before payment, in [[TO CONFIRM: currency in which the customer pays: MXN, USD or both]].",
+            "The full amount payable, including delivery and any applicable taxes or other mandatory charges, will be confirmed through WhatsApp before payment. [[TO CONFIRM: are taxes (IVA) already included in the displayed prices? Confirm with your accountant.]] Prices and availability may change before an order is confirmed; confirmed orders will be honoured subject to applicable law."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "Prices are shown in the currency indicated on our website.",
+              "proposed": "Prices on our website are shown in US dollars (USD). Where an approximate amount in Mexican pesos (MXN) is shown, it is for reference only ...",
+              "why": "Your original sentence is vague, and the website shows USD with an approximate MXN while your shipping fees are in MXN. This says exactly what the website does."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: payment currency]]",
+              "why": "In which currency does the customer actually pay you in Mexico: pesos, dollars, or both? This must match the bank details you give."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: IVA included?]]",
+              "why": "Mexican law says the total price shown must include taxes and any extra charges (LFPC art. 7 Bis). Please ask your accountant whether IVA applies to your sales and whether the price already includes it."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "No text change.",
+              "why": "Legal flag for your lawyer: Mexican law says prices on products and advertising must be expressed in Mexican pesos, 'without prejudice' to also showing another currency (LFPC art. 34). The site currently shows USD first and an approximate MXN second. VANTA will adjust the site design once your lawyer confirms what is required."
+            }
+          ]
+        },
+        {
+          "heading": "7. Shipping & Delivery",
+          "paragraphs": [
+            "Shipping charges and delivery arrangements are explained in our separate Shipping & Delivery Policy. The total cost, including shipping, and an estimated delivery date are confirmed via WhatsApp before payment.",
+            "Read Shipping & Delivery Policy"
+          ],
+          "changes": [
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "and an estimated delivery date",
+              "why": "Mexican law says the buyer must be told the price, the approximate delivery date and the freight and insurance costs before buying (LFPC art. 53, fr. IV)."
+            }
+          ]
+        },
+        {
+          "heading": "8. Returns, Refunds & Delivery Issues",
+          "paragraphs": [
+            "Please review our Returns & Refunds Policy for information about your right to change your mind within five business days of delivery, damaged, defective or incorrect items, delayed or missing parcels and remedies available under applicable law.",
+            "Read Returns & Refunds Policy"
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "information about final sales,",
+              "proposed": "information about your right to change your mind within five business days of delivery,",
+              "why": "Mexican consumer law gives buyers a 5-business-day right to cancel remote sales (LFPC art. 56). See the Returns & Refunds Policy for the full explanation. Your lawyer should validate."
+            }
+          ]
+        },
+        {
+          "heading": "9. Promotions & Releases",
+          "paragraphs": [
+            "Promotions, discounts and new releases may be announced on our website, Instagram or by email. Offers are subject to their stated terms, time limits and stock availability. Announcing a piece does not reserve it. Genuine pricing or technical errors will be addressed in accordance with applicable law.",
+            "The Aram Taj Circle welcome offer: when you join The Aram Taj Circle you receive a 10% discount on your first piece with the code CIRCLE10. [[TO CONFIRM: one use per customer; applies to the piece price only and not to shipping; cannot be combined with other offers; valid until (date) or no expiry; applies only to pieces available at the time]]. To use it, mention the code in your WhatsApp message before payment is confirmed. It cannot be applied to an order already paid."
+          ],
+          "changes": [
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "The Aram Taj Circle welcome offer: ... CIRCLE10 ...",
+              "why": "Your documents do not mention the 10% Circle offer that the website promises. Offers must state their conditions (LFPC arts. 7 Bis and 76 Bis, fr. V). We wrote a draft with your confirmed facts only (10%, first piece, code CIRCLE10)."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: promo conditions]]",
+              "why": "Please confirm: (a) one use per customer? (b) discount on the piece only, not shipping? (c) not combinable with other offers? (d) expiry date? (e) does it apply to all pieces, including already reduced ones?"
+            }
+          ]
+        },
+        {
+          "heading": "10. Customer Responsibilities",
+          "paragraphs": [
+            "Please provide accurate contact and delivery information, review product details before purchasing, use authorised payment methods and cooperate reasonably if an order or delivery concern needs investigation. Our website must not be used fraudulently or unlawfully."
+          ],
+          "changes": []
+        },
+        {
+          "heading": "11. Intellectual Property",
+          "paragraphs": [
+            "Photographs, descriptions, logos, graphics and other website content belong to Aramtaj Vintage or are used with permission. Unauthorised reproduction or commercial use is prohibited except as permitted by law."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "belong to Vintage Bijoux",
+              "proposed": "belong to Aramtaj Vintage",
+              "why": "Brand name made consistent (see the introduction)."
+            }
+          ]
+        },
+        {
+          "heading": "12. Website Availability",
+          "paragraphs": [
+            "We make reasonable efforts to maintain the website, but occasional interruptions, maintenance or technical errors may occur. Nothing in this section affects rights relating to confirmed orders."
+          ],
+          "changes": []
+        },
+        {
+          "heading": "13. Privacy & Confidentiality",
+          "paragraphs": [
+            "We respect the privacy and confidentiality of our customers. Information shared through our website, WhatsApp or email is handled as described in our Privacy Notice (Aviso de Privacidad), including information needed to answer enquiries, process orders and arrange deliveries.",
+            "Read Privacy Notice (Aviso de Privacidad)"
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "Read Privacy Policy",
+              "proposed": "Read Privacy Notice (Aviso de Privacidad)",
+              "why": "In Mexico the document is called 'Aviso de Privacidad'. Using the same name in every link avoids confusion."
+            }
+          ]
+        },
+        {
+          "heading": "14. Customer Service & Claims",
+          "paragraphs": [
+            "For questions about products, orders, delivery or claims, contact vintagebijouxbyaramtaj@gmail.com or use the WhatsApp contact option on our website [[TO CONFIRM: sales WhatsApp number]]. Our address is [[TO CONFIRM: business address]]. We aim to respond promptly. Customers may also contact PROFECO (www.profeco.gob.mx) or another competent authority where applicable."
+          ],
+          "changes": [
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "WhatsApp number and address",
+              "why": "Same legal reason as section 1: contact details must be available before the sale (LFPC art. 76 Bis, fr. III)."
+            },
+            {
+              "type": "edit",
+              "original": "Customers may also contact PROFECO",
+              "proposed": "Customers may also contact PROFECO (www.profeco.gob.mx)",
+              "why": "Gives customers a real way to find the authority. Optional."
+            }
+          ]
+        },
+        {
+          "heading": "15. Applicable Law & Consumer Rights",
+          "paragraphs": [
+            "These terms are governed by applicable Mexican law, including consumer protection and personal data protection requirements. Nothing in these terms waives or restricts mandatory consumer rights. If any provision is unenforceable, the remaining provisions continue to apply to the extent permitted by law."
+          ],
+          "changes": [
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "No text change.",
+              "why": "Do you want to name the courts that handle disputes (for example those of Monterrey, Nuevo León)? This is a business and legal decision, so we did not add one. Your lawyer should advise. Also: will you sell to customers outside Mexico in this first phase?"
+            }
+          ]
+        },
+        {
+          "heading": "16. Acceptance of Terms",
+          "paragraphs": [
+            "By confirming a purchase through WhatsApp, you acknowledge that you have had an opportunity to review these Terms & Conditions, the product information, delivery arrangements and full amount payable before making payment, subject to your rights under applicable law."
+          ],
+          "changes": []
+        },
+        {
+          "heading": "Closing note",
+          "paragraphs": [
+            "Thank you for choosing Aramtaj Vintage. Every piece has a story, and we are delighted to be part of its next chapter."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "Thank you for choosing Vintage Bijoux.",
+              "proposed": "Thank you for choosing Aramtaj Vintage.",
+              "why": "Brand name made consistent."
+            }
+          ]
+        },
+        {
+          "heading": "Related Policies",
+          "paragraphs": [
+            "Shipping & Delivery Policy",
+            "Returns & Refunds Policy",
+            "Privacy Notice (Aviso de Privacidad)"
+          ],
+          "changes": []
+        }
+      ]
+    },
+    {
+      "slug": "shipping-and-delivery",
+      "title": "Shipping & Delivery Policy",
+      "intro": "All purchases are currently arranged through WhatsApp. Shipping is confirmed before payment, so you pay for your piece and delivery together in one transaction.",
+      "introChanges": [],
+      "sections": [
+        {
+          "heading": "Shipping Fees & How to Order",
+          "paragraphs": [
+            "For jewellery deliveries within Mexico, standard shipping is MXN $130 per item [[TO CONFIRM: does a set sold together, such as a necklace and earrings, count as one item or two?]]. Complimentary standard shipping applies to orders of at least two jewellery items with a combined merchandise value of [[TO CONFIRM: MXN $3,100, or an equivalent amount in USD. Say which currency decides, because prices on the website are in USD]] or more.",
+            "To purchase, simply claim your chosen piece through WhatsApp and share your delivery city and postal code. We will promptly confirm availability and quote the applicable shipping cost, so you receive one total amount for the item(s) and delivery, together with an estimated delivery date, before making a single payment. Your piece is officially reserved once payment is confirmed, and no additional shipping fee will be charged without your agreement.",
+            "We currently deliver within Mexico only [[TO CONFIRM: or explain how an order outside Mexico would be quoted]]."
+          ],
+          "changes": [
+            {
+              "type": "remove",
+              "original": "this offer does not apply to objects. As vintage objects vary in size, weight and packaging requirements, their shipping costs depend on the item and destination. ... including for mixed jewellery and objects orders,",
+              "proposed": "(removed)",
+              "why": "Objects are not for sale on the website now. Mentioning them could confuse customers. We can add these sentences back the day you publish objects."
+            },
+            {
+              "type": "question",
+              "original": "MXN $130 per item",
+              "proposed": "[[TO CONFIRM: sets = one item or two?]]",
+              "why": "The website has 3 sets (necklace + earrings). Please decide whether a set pays one shipping fee or two."
+            },
+            {
+              "type": "question",
+              "original": "MXN $3,100",
+              "proposed": "[[TO CONFIRM: threshold currency]]",
+              "why": "The threshold is in pesos but prices are in USD, so the same order could qualify or not depending on the exchange rate. Options: (A) keep MXN $3,100 and calculate it with the rate used on the quote; (B) state the threshold in USD. Please choose."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "together with an estimated delivery date",
+              "why": "Mexican law says the buyer must be told the price, approximate delivery date and freight and insurance costs before the sale (LFPC art. 53, fr. IV)."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "We currently deliver within Mexico only [[...]].",
+              "why": "The policy only talks about Mexico, but the site also shows USD and a US launch. A clear sentence avoids requests you cannot serve."
+            }
+          ]
+        },
+        {
+          "heading": "Order Processing & Delivery Times",
+          "paragraphs": [
+            "We carefully prepare each order after payment confirmation. Within our local delivery area in Monterrey, Nuevo León [[TO CONFIRM: list the municipalities included]], delivery is generally arranged for the next business day, subject to availability [[TO CONFIRM: is local delivery included in the MXN $130 fee, and is it made by courier or by hand?]]. For the rest of Mexico, orders are generally dispatched on the next business day [[TO CONFIRM: courier or parcel service used, and the usual transit time, for example 2 to 5 business days]], with arrival times depending on the destination and courier.",
+            "Orders confirmed on weekends or public holidays are handled on the next business day. Business days exclude weekends and applicable public holidays. Delivery estimates are not guaranteed and may be affected by courier operations, weather or other circumstances beyond our reasonable control. We will share tracking information when available. Parcels are sent [[TO CONFIRM: insured for their value / with signature on delivery]]."
+          ],
+          "changes": [
+            {
+              "type": "question",
+              "original": "our local delivery area in Monterrey",
+              "proposed": "[[TO CONFIRM: municipalities]]",
+              "why": "'Local delivery area' is not defined. Which municipalities do you cover?"
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: courier and transit time]]",
+              "why": "Which courier do you use and how long does it usually take? We did not invent a time. Customers are told an estimated date before paying, so it must be realistic."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: insured / signature]]",
+              "why": "Are jewellery parcels insured and sent with a signature on delivery? It helps a lot with lost-parcel claims. If you do not insure them, delete the last sentence."
+            }
+          ]
+        },
+        {
+          "heading": "Delivery Enquiries",
+          "paragraphs": [
+            "If you have questions about a delivery or tracking, contact vintagebijouxbyaramtaj@gmail.com or message us through WhatsApp [[TO CONFIRM: sales WhatsApp number]]. For lost or damaged orders, please see our Returns & Refunds Policy."
+          ],
+          "changes": [
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "WhatsApp number",
+              "why": "The customer needs the number written down, not only the website button."
+            }
+          ]
+        },
+        {
+          "heading": "Related Policies",
+          "paragraphs": [
+            "Terms & Conditions",
+            "Returns & Refunds Policy",
+            "Privacy Notice (Aviso de Privacidad)"
+          ],
+          "changes": []
+        }
+      ]
+    },
+    {
+      "slug": "returns-and-refunds",
+      "title": "Returns & Refunds Policy",
+      "intro": "",
+      "introChanges": [],
+      "sections": [
+        {
+          "heading": "Returns & Exchanges",
+          "paragraphs": [
+            "Your right to change your mind. Because purchases are arranged remotely (through our website and WhatsApp), Mexican consumer law gives you the right to cancel your purchase, without giving a reason, within five business days after you receive your piece (Ley Federal de Protección al Consumidor, art. 56). To do so, tell us by WhatsApp or email within that period and return the piece. We will refund the price you paid for the piece once it is back with us [[TO CONFIRM with your lawyer: whether the original shipping fee is also refunded, and the refund time, for example within X business days, using the same payment method]]. The cost of return shipping and insurance is paid by you; please send the piece tracked and insured, in the same condition as received and with its original packaging [[TO CONFIRM with your lawyer: the condition requirement]].",
+            "After that period, because our pieces are vintage, pre-owned and often one of a kind, we do not ordinarily offer returns or exchanges for changes of mind, personal preference or characteristics accurately disclosed before purchase. Please check photographs, descriptions and measurements carefully, and contact us with any questions. This policy does not limit your rights or remedies under applicable consumer protection law."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "Final Sale — Returns & Exchanges",
+              "proposed": "Returns & Exchanges",
+              "why": "A heading that says 'Final Sale' promises something Mexican law does not allow for remote sales (see next change). Better not to say it."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "Your right to change your mind ... within five business days ...",
+              "why": "IMPORTANT. Mexican law (LFPC arts. 51 and 56) gives buyers of goods sold away from a shop (including online and by messaging) five business days from delivery to cancel without liability, and the seller must refund the price. The law we read has no exception for used or one-of-a-kind goods. Your draft's 'we do not offer returns' could be challenged by PROFECO. We cannot give legal advice: your lawyer must confirm this applies to your sales and how to word it."
+            },
+            {
+              "type": "edit",
+              "original": "we do not ordinarily offer discretionary returns or exchanges",
+              "proposed": "After that period, ... we do not ordinarily offer returns or exchanges ...",
+              "why": "Your original idea is kept, but it now applies after the legal period."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM with your lawyer: refund of original shipping; refund time; condition requirement]]",
+              "why": "These details are not fixed by the law text we read: whether the original shipping you charged is returned, how fast you refund, and what condition the piece must come back in. Please decide with your lawyer."
+            }
+          ]
+        },
+        {
+          "heading": "Damaged, Defective or Incorrect Items",
+          "paragraphs": [
+            "If your order arrives damaged, has an undisclosed defect or materially differs from what you purchased, please email vintagebijouxbyaramtaj@gmail.com or message us on WhatsApp as soon as possible. We kindly request notification within 48 hours of delivery to help us document and investigate the issue; this is not a deadline that removes statutory rights. Please include your order details, a description of the issue and clear photographs of the item, outer and inner packaging and shipping label. Keep the packaging and avoid altering or repairing the item while we review your claim. We will assess the circumstances and offer any remedy required by applicable law, which may include a replacement where possible, a price reduction or a refund; an identical replacement may not be possible. If the item is damaged, defective or incorrect, we will cover the return shipping cost."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "please email vintagebijouxbyaramtaj@gmail.com",
+              "proposed": "please email ... or message us on WhatsApp",
+              "why": "The law says claims and returns must be possible by a channel similar to the one used for the sale (LFPC art. 53, fr. II). You sell by WhatsApp, so customers must be able to claim by WhatsApp."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "which may include a replacement where possible, a price reduction or a refund;",
+              "why": "For hidden defects, the buyer chooses between replacement, cancellation with refund, or price reduction (LFPC art. 82). Saying so is more transparent than 'any remedy required by law'."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "If the item is damaged, defective or incorrect, we will cover the return shipping cost.",
+              "why": "The law puts the transport cost of returns covered by a guarantee on the seller unless otherwise agreed (LFPC art. 53, fr. III). If you prefer a different rule, tell us and your lawyer can word it."
+            },
+            {
+              "type": "question",
+              "original": "We kindly request notification within 48 hours of delivery",
+              "proposed": "No change",
+              "why": "Confirmed: the 48-hour wording is already soft ('kindly request', 'not a deadline') and does not remove legal rights, so it is fine to keep. It is also shorter than the 5-business-day legal period, so keep the 'not a deadline' phrase."
+            }
+          ]
+        },
+        {
+          "heading": "Lost, Missing or Delayed Parcels",
+          "paragraphs": [
+            "If a parcel is delayed, missing or marked delivered but not received, please contact us by email or WhatsApp so we can help investigate with the courier. You may also check with household members, neighbours or building management. Use of a third-party carrier does not remove any responsibilities that legally remain with Aramtaj Vintage. We will review confirmed loss or non-delivery and provide the remedy required by applicable law."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "please contact us",
+              "proposed": "please contact us by email or WhatsApp",
+              "why": "Same channel reason as above."
+            },
+            {
+              "type": "edit",
+              "original": "Vintage Bijoux",
+              "proposed": "Aramtaj Vintage",
+              "why": "Brand name made consistent."
+            }
+          ]
+        },
+        {
+          "heading": "How to Contact Us",
+          "paragraphs": [
+            "Email vintagebijouxbyaramtaj@gmail.com or message us on WhatsApp [[TO CONFIRM: sales WhatsApp number]] with your name, order details and a description of the issue. We will review your enquiry and explain the next steps [[TO CONFIRM: how quickly you aim to reply, for example within 2 business days]]. Any refund or other remedy will be handled in accordance with applicable consumer protection law."
+          ],
+          "changes": [
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "or message us on WhatsApp [[...]]",
+              "why": "Same channel reason as above."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: reply time]]",
+              "why": "How fast can you realistically reply to claims? Do not promise more than you can do."
+            }
+          ]
+        },
+        {
+          "heading": "Related Policies",
+          "paragraphs": [
+            "Terms & Conditions",
+            "Shipping & Delivery Policy",
+            "Privacy Notice (Aviso de Privacidad)"
+          ],
+          "changes": []
+        }
+      ]
+    },
+    {
+      "slug": "privacy-notice",
+      "title": "Privacy Notice (Aviso de Privacidad)",
+      "intro": "This notice explains how Aramtaj Vintage handles the personal data you provide when you browse our website, contact us, join The Aram Taj Circle or purchase through WhatsApp. It is issued under Mexico's Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).",
+      "introChanges": [
+        {
+          "type": "remove",
+          "original": "Before publication, the business must confirm and complete the details identified in the publication checklist below.",
+          "proposed": "(removed)",
+          "why": "That is an internal note, not text for customers. It must not appear on the public page."
+        },
+        {
+          "type": "edit",
+          "original": "Vintage Bijoux by Aram Taj handles personal information",
+          "proposed": "Aramtaj Vintage handles the personal data ... joins The Aram Taj Circle ... issued under the LFPDPPP",
+          "why": "Adds the email list (a real data flow on the site) and names the Mexican law. Mexico enacted a new data protection law in March 2025, and the old INAI authority no longer exists."
+        },
+        {
+          "type": "question",
+          "original": "",
+          "proposed": "No text change.",
+          "why": "The people this notice protects live in Mexico, and the website also has a Spanish version. We recommend publishing this notice in BOTH English and Spanish, and having your lawyer review the Spanish text, because that is the one Mexican customers and the authority will read."
+        }
+      ],
+      "simplifiedNotice": {
+        "note": "Short form notice (aviso simplificado). The law asks for a short notice at the point where data is collected electronically (forms, pop-up), with a link to the full notice (LFPDPPP art. 16, fr. II). Developer: show it under the Circle pop-up and the launch-list form.",
+        "paragraphs": [
+          "Responsible for your data: [[TO CONFIRM: full legal name]], trading as Aramtaj Vintage, [[TO CONFIRM: business address in Mexico]].",
+          "We use your email (and name, if you give it) to send you The Aram Taj Circle newsletter, new releases, offers and your welcome code. This purpose is optional: you can refuse it by not subscribing, or stop it at any time using the unsubscribe link or by writing to vintagebijouxbyaramtaj@gmail.com.",
+          "Read the full Privacy Notice (Aviso de Privacidad): [[link]]."
+        ]
+      },
+      "sections": [
+        {
+          "heading": "1. Who Handles Your Information",
+          "paragraphs": [
+            "Responsible for your personal data: [[TO CONFIRM: full legal name of the individual or company that owns the business]], trading as Aramtaj Vintage (Vintage Bijoux by Aram Taj).",
+            "Address: [[TO CONFIRM: physical address in Mexico. This is required by law and has NOT been provided]].",
+            "Website: https://aramtajvintage.com/ | Email: vintagebijouxbyaramtaj@gmail.com | WhatsApp: [[TO CONFIRM: sales WhatsApp number]].",
+            "Person or department in charge of data protection requests: [[TO CONFIRM: name or role, which can be Aram Taj herself]], contact: vintagebijouxbyaramtaj@gmail.com."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "Privacy contact and address for exercising data protection rights: [INSERT VERIFIED BUSINESS CONTACT ADDRESS AND ANY REQUIRED CONTACT DETAILS BEFORE PUBLICATION].",
+              "proposed": "Address: [[TO CONFIRM: physical address in Mexico ...]]",
+              "why": "The law requires the identity and address ('domicilio') of the person responsible (LFPDPPP art. 15, fr. I). We kept your placeholder as an open item. We will NOT invent an address. The notice cannot go live without it."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "Person or department in charge of data protection requests",
+              "why": "The law requires you to name a person or department that handles requests (art. 29). It can be you."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: legal name]]",
+              "why": "Who is legally responsible for the data: you personally (persona física) or a company? We need the exact name."
+            }
+          ]
+        },
+        {
+          "heading": "2. Personal Data We Collect",
+          "paragraphs": [
+            "Depending on how you interact with us, we collect:",
+            "Contact data: your name, WhatsApp phone number and profile name, and email address.",
+            "Delivery data: street address, city, state, postal code and a phone number for the courier.",
+            "Order data: the pieces you ask about or buy, prices, shipping, any promo code you use, and the content of our messages with you (WhatsApp, email).",
+            "Payment confirmation data: proof of payment or bank transfer receipt you send us, which may show your name, bank and account details [[TO CONFIRM: how you receive payments and what you see about the payer]]. We do not collect card numbers on our website.",
+            "Email list data: your email address and name (if provided) when you join The Aram Taj Circle or our launch list.",
+            "Technical data: IP address, device and browser type, pages viewed, language and currency preferences, and clicks on our WhatsApp buttons, collected through cookies and similar technologies (see section 7).",
+            "We do not intentionally ask for sensitive personal data (for example health, religion or sexual life). Please do not send it to us. Our website is not directed to children under 18."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "we may collect your name, contact details, WhatsApp messages, shipping address and postal code, order and payment confirmation information, product enquiries, and information you voluntarily share.",
+              "proposed": "(detailed list)",
+              "why": "The law requires the notice to say which data is processed and to point out any sensitive data (art. 15, fr. II). We replaced the general list with the data your website and WhatsApp process today, taken from how the site works."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "Email list data ... Technical data ...",
+              "why": "The website has the Circle pop-up/launch list and plans Google Analytics and Meta Pixel. Your draft did not cover them."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: payment details]]",
+              "why": "How do customers pay you (bank transfer, other)? What do you see (name of payer, bank, tracking key)? Financial data needs the customer's EXPRESS consent under Mexican law (LFPDPPP art. 7), see section 3."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "We do not intentionally ask for sensitive personal data ... not directed to children under 18.",
+              "why": "Standard protective statement. Optional but recommended."
+            }
+          ]
+        },
+        {
+          "heading": "3. How We Use Your Information and Your Consent",
+          "paragraphs": [
+            "Purposes needed for your purchase (we cannot serve you without them): to answer your enquiries; to check availability; to quote shipping and the total price; to arrange and confirm payment; to prepare, ship and deliver your order and share tracking; to handle cancellations, returns, claims and after-sales questions; to prevent fraud; and to comply with legal, accounting and tax obligations [[TO CONFIRM with your accountant]].",
+            "Optional purposes (you can refuse them and still buy from us): (a) to send you The Aram Taj Circle newsletter, new releases, offers and your welcome code by email; (b) to measure how our website is used and improve it (analytics); and (c) to measure and improve our advertising, including on Instagram and Facebook.",
+            "How to refuse optional purposes: do not subscribe, untick the box on the form, use the unsubscribe link in any email, use the cookie settings (section 7), or write to vintagebijouxbyaramtaj@gmail.com at any time. Refusing does not affect your purchase or the legal purposes above.",
+            "Consent: by contacting us or buying through WhatsApp and sharing your data, you accept the processing described in this notice for the purposes needed for your purchase. Because payment confirmations may contain financial data, when you send us a proof of payment you give your express consent for us to use it only to verify your payment. You can withdraw your consent at any time by writing to vintagebijouxbyaramtaj@gmail.com, without retroactive effect; we may keep what the law requires us to keep.",
+            "We will ask for your consent again if we want to use your data for a new purpose."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "We use information as necessary to answer enquiries, check product availability, confirm payment, prepare and deliver orders, provide customer support, investigate delivery issues, prevent fraud and comply with applicable legal obligations. Any optional marketing communications should be handled in accordance with the applicable consent and opt-out requirements.",
+              "proposed": "(primary vs secondary purposes, how to refuse, consent)",
+              "why": "The law requires the notice to separate the purposes that need the customer's consent from the rest and to give a way to limit use (art. 15, fr. III and IV). Email marketing, analytics and advertising are optional purposes, so they are listed separately with a way to say no. Your draft only said marketing 'should be handled', which does not meet the rule."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "Consent ... express consent for financial data ... withdraw consent ...",
+              "why": "Financial or asset-related data (like payment proofs) needs express consent, and the notice must explain how to withdraw consent (art. 7). This paragraph covers both."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "No text change.",
+              "why": "Do you want the 10% Circle code to be given ONLY to people who accept the newsletter? That is how the pop-up works today. Your lawyer should confirm this is acceptable."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM with your accountant]]",
+              "why": "Do you keep sales records for tax purposes? If yes, how long? Do not guess; we use the sentence only if it is true."
+            }
+          ]
+        },
+        {
+          "heading": "4. Sharing, Service Providers and Transfers",
+          "paragraphs": [
+            "We share your data only when needed, with:",
+            "Delivery companies [[TO CONFIRM: courier names]]: your name, address, postal code and phone number, to deliver your order.",
+            "Banks or payment providers [[TO CONFIRM: which]]: to receive and verify your payment.",
+            "Website hosting and infrastructure: Vercel Inc. (United States), which hosts aramtajvintage.com and processes technical data such as IP address.",
+            "Email provider for The Aram Taj Circle and launch list: [[TO CONFIRM: provider name and country. Not chosen yet]].",
+            "Analytics and advertising providers, only when enabled: Google LLC (Google Analytics 4) and Meta Platforms, Inc. (Meta Pixel), in the United States, as described in section 7.",
+            "WhatsApp (Meta): our conversations take place in WhatsApp and are also subject to its own terms and privacy policy.",
+            "Authorities, when a law or a competent authority requires it.",
+            "Some of these providers are outside Mexico, so your data may be transferred or stored abroad. Transfers needed for your purchase or required by law do not need your consent. Transfers to analytics and advertising providers happen only if you accept them. If you do not want them, tell us at vintagebijouxbyaramtaj@gmail.com or use the cookie settings. If you do not refuse, we understand that you accept these transfers. All providers must protect your data in line with this notice.",
+            "We do not sell or rent your contact details."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "Information may be shared where necessary with delivery companies, payment or banking providers, website hosting and communications service providers, or authorities when legally required.",
+              "proposed": "(named providers, countries, transfer clause)",
+              "why": "The law requires telling customers whether their data is transferred and asking whether they accept it (art. 35). Your draft was generic and said 'should be described more specifically once the final services are confirmed'. We named the services the website uses (Vercel, GA4, Meta Pixel, WhatsApp) and left TBD ones open."
+            },
+            {
+              "type": "remove",
+              "original": "International processing or transfers, if applicable, should be described more specifically once the final services and settings are confirmed.",
+              "proposed": "(replaced by the paragraph on providers outside Mexico)",
+              "why": "This was a drafting note; now replaced by a real statement."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: courier names, payment provider, email provider]]",
+              "why": "Which courier(s) do you use? Which tool will send The Aram Taj Circle emails (VANTA and you will choose it)? We update this list when decided."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "We do not sell or rent your contact details.",
+              "why": "Please confirm this is true for you."
+            }
+          ]
+        },
+        {
+          "heading": "5. Security and Retention",
+          "paragraphs": [
+            "We use reasonable administrative, technical and physical safeguards appropriate to the data we handle. If a security breach significantly affects your property or personal rights, we will tell you immediately so you can protect yourself. No electronic system can be guaranteed completely secure.",
+            "We keep your data only as long as needed for the purposes in this notice and for legal obligations [[TO CONFIRM: how long you keep order records; email list data is kept until you unsubscribe]]. When you cancel your data, it is kept blocked for the legal period that applies and then deleted."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "We use reasonable administrative and technical safeguards",
+              "proposed": "We use reasonable administrative, technical and physical safeguards",
+              "why": "Mexican law names three kinds of safeguards: administrative, technical and physical (art. 18)."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "If a security breach significantly affects your property or personal rights, we will tell you immediately",
+              "why": "Required by law (art. 19)."
+            },
+            {
+              "type": "edit",
+              "original": "then deleted or anonymised as appropriate",
+              "proposed": "kept blocked for the legal period that applies and then deleted",
+              "why": "When someone asks to cancel their data, the law requires a blocking period before deletion (art. 24)."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM: retention period for order records]]",
+              "why": "How long do you keep order records (names, addresses, payment proofs)? Ask your accountant; it may be tied to tax rules."
+            }
+          ]
+        },
+        {
+          "heading": "6. Your Rights (ARCO) and How to Use Them",
+          "paragraphs": [
+            "You have the right to Access your personal data and know how we use it; to Rectify it if it is wrong or incomplete; to Cancel it so that we no longer hold it; and to Oppose its use, for a legitimate reason. These are called ARCO rights. You can also withdraw your consent or limit the use of your data at any time.",
+            "To exercise any of them, write to vintagebijouxbyaramtaj@gmail.com with: your name and an email or address to reply to; a copy of an ID that proves who you are (or of your representative); a clear description of the data and the right you want to use; and anything that helps us find your data. For corrections, tell us what to change and send proof.",
+            "We will answer within 20 days of receiving your request [[TO CONFIRM with your lawyer: whether business days or calendar days]], and if it is approved we will carry it out within the following 15 days. These terms can be extended once for the same period. Exercising your rights is free; we can only charge for copying or sending the information.",
+            "We may refuse a request in the cases the law allows, for example if we cannot confirm your identity or if we need to keep data to meet a legal obligation or to carry out a contract, and we will explain why.",
+            "If you think your rights have not been respected, you can go to the Secretaría Anticorrupción y Buen Gobierno, the federal authority that took over private-sector data protection from the former INAI [[TO CONFIRM with your lawyer: the correct authority name and contact route at publication]]."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "Subject to applicable Mexican law, you may request access to, correction or cancellation of your personal information, object to certain uses, or withdraw consent where legally available. To make a request, contact ... We may need to verify your identity and will respond in accordance with applicable legal requirements.",
+              "proposed": "(ARCO procedure with what to send, deadlines, free of charge, refusal, authority)",
+              "why": "The law requires the notice to explain HOW to use these rights (art. 15, fr. V): what to send, who answers, how long it takes. The text now follows the law (arts. 21 to 34): ID proof, 20-day answer, 15 days to carry it out, free of charge."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "If you think your rights have not been respected, you can go to the Secretaría Anticorrupción y Buen Gobierno ...",
+              "why": "Since March 2025, the INAI no longer exists and the Secretaría Anticorrupción y Buen Gobierno is the authority named in the new law. Your lawyer must confirm the exact route and name at the time of publication."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM with your lawyer: 20 days business or calendar]]",
+              "why": "The law says '20 días' without specifying. Your lawyer should confirm."
+            }
+          ]
+        },
+        {
+          "heading": "7. Cookies and External Services",
+          "paragraphs": [
+            "Our website uses cookies and similar technologies (such as local storage) of three kinds:",
+            "Necessary: to remember your language (EN/ES) and your price-currency preference. [[TO CONFIRM (developer): full list of cookies and storage items, e.g. whether the Circle pop-up stores a flag]].",
+            "Analytics: Google Analytics 4 collects data such as pages viewed, device, approximate location and clicks on our WhatsApp buttons, to understand how the website is used.",
+            "Advertising: Meta Pixel sends Meta events such as page views, product views, clicks on WhatsApp buttons and sign-ups, to measure and improve our ads on Instagram and Facebook.",
+            "Analytics and advertising tools are loaded only when we have enabled them [[TO CONFIRM (developer): and only after you accept them in our cookie settings, if a consent banner is implemented]]. We do not send the content of your WhatsApp messages to Google or Meta. You can refuse or delete cookies in your browser settings or in our cookie settings, use the Google Analytics opt-out add-on, or manage ads in your Meta account settings.",
+            "WhatsApp, Instagram and other third-party services work under their own privacy terms."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "The final published notice and any consent controls should reflect the actual Shopify, analytics and advertising tools in use.",
+              "proposed": "(real tools listed: Google Analytics 4, Meta Pixel)",
+              "why": "Shopify is NOT used in this first phase (the store is password-protected), so it must not appear. The website actually uses (when IDs are set) Google Analytics 4 and Meta Pixel, plus a language cookie and a local currency preference. The notice now says so."
+            },
+            {
+              "type": "add",
+              "original": "",
+              "proposed": "Analytics ... Advertising ... We do not send the content of your WhatsApp messages ...",
+              "why": "Customers must be told what tracking exists and how to limit it (art. 15, fr. IV). Mexican law accepts 'tacit' consent when the notice is available, but a cookie banner with real choices is the safe practice, and is required if you ever market to EU or some US visitors."
+            },
+            {
+              "type": "question",
+              "original": "",
+              "proposed": "[[TO CONFIRM (developer): cookie list and banner]]",
+              "why": "For VANTA/Jair: confirm the real cookie list and decide on the consent banner before launch. Also check whether Google Fonts load from Google's servers (if fonts are self-hosted by the framework, no external request is made and nothing needs to be said)."
+            }
+          ]
+        },
+        {
+          "heading": "8. Changes to this Notice and Contact",
+          "paragraphs": [
+            "We may update this notice to reflect changes in our operations or legal requirements. We will publish the latest version on our website with its date, and we will tell The Aram Taj Circle subscribers by email if the changes are important [[TO CONFIRM: you agree to notify subscribers by email]]. For privacy questions, email vintagebijouxbyaramtaj@gmail.com.",
+            "Last updated: [[TO CONFIRM: date of publication]]."
+          ],
+          "changes": [
+            {
+              "type": "edit",
+              "original": "The latest published version will be available on our website.",
+              "proposed": "We will publish the latest version on our website with its date, and we will tell ... subscribers by email ...",
+              "why": "The law requires the notice to say how changes are communicated (art. 15, fr. VI)."
+            }
+          ]
+        },
+        {
+          "heading": "Related Policies",
+          "paragraphs": [
+            "Terms & Conditions",
+            "Shipping & Delivery Policy",
+            "Returns & Refunds Policy"
+          ],
+          "changes": []
+        }
+      ]
+    }
+  ]
+}

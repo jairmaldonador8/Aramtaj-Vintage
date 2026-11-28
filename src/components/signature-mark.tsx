@@ -1,40 +1,24 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { ISOTIPO_PATHS, ISOTIPO_VIEWBOX } from "@/components/brand-paths";
 
 const [VX, VY, VW, VH] = ISOTIPO_VIEWBOX.split(" ").map(Number);
 
 /**
- * The AT isotipo with its "signature" animation, in pure CSS (see the
- * `.sig-*` rules in globals.css):
- *   1. a hairline traces the monogram like a pen signature,
- *   2. the gold fills in as the hairline dissolves,
- *   3. a band of light sweeps across the metal.
+ * The AT isotipo "signing" itself, in pure CSS (`.sig-*` in globals.css):
+ * a hairline traces the monogram like a pen, the gold fills in as the line
+ * dissolves, then a band of light crosses the metal. Loops.
  *
- * Variants:
- *   hero   — plays once on load (large, center of the home hero)
- *   nav    — plays when <html data-nav-mark> is set (header, home page)
- *   loader — loops (small, centered loading screens)
- *   transition — plays once each time it mounts (page transition curtain)
- *
- * `uid` must be unique per instance on the page (gradient/clip ids).
+ * Restored 28 nov 2026 (Jair) for the Winter curtain. `uid` must be unique per
+ * instance on the page (gradient / clip ids).
  */
-export function SignatureMark({
-  uid,
-  variant,
-  className = "",
-  title,
-}: {
-  uid: string;
-  variant: "hero" | "nav" | "loader" | "transition";
-  className?: string;
-  title?: string;
-}) {
+export function SignatureMark({ uid, className = "" }: { uid: string; className?: string }) {
   return (
     <svg
       viewBox={ISOTIPO_VIEWBOX}
-      className={`sig sig-${variant} overflow-visible ${className}`}
-      role={title ? "img" : undefined}
-      aria-label={title}
-      aria-hidden={title ? undefined : true}
+      className={`sig overflow-visible ${className}`}
+      aria-hidden
       shapeRendering="geometricPrecision"
     >
       <defs>
@@ -62,12 +46,41 @@ export function SignatureMark({
   );
 }
 
-/** Small centered signature used as the loading screen for sections/routes. */
+/**
+ * The signing isotipo that only plays while it is on screen (Winter curtain):
+ * it starts signing the moment the curtain rises into view and rests off-screen.
+ */
+export function SigningMark({ uid, className = "" }: { uid: string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) el.setAttribute("data-playing", "");
+        else el.removeAttribute("data-playing");
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <span ref={ref} className={`sig-live block ${className}`}>
+      <SignatureMark uid={uid} className="block h-auto w-full" />
+    </span>
+  );
+}
+
+/**
+ * Loading state: a single hairline that draws and undraws, like a pen
+ * hesitating on paper.
+ */
 export function SignatureLoader({ className = "", label = "Loading" }: { className?: string; label?: string }) {
   return (
-    <div role="status" aria-live="polite" className={`flex flex-col items-center gap-5 ${className}`}>
-      <SignatureMark uid="loader" variant="loader" className="h-12 w-auto text-bronze md:h-14" />
-      <span className="sig-loader-label label text-[9.5px] text-muted">{label}</span>
-    </div>
+    <span role="status" className={`inline-flex flex-col items-center gap-4 ${className}`}>
+      <span aria-hidden className="loader-line" />
+      <span className="sr-only">{label}</span>
+    </span>
   );
 }

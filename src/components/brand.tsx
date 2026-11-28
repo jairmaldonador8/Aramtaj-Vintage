@@ -8,7 +8,8 @@ import { ISOTIPO_PATHS, ISOTIPO_VIEWBOX } from "@/components/brand-paths";
  */
 
 const LOGO_RATIO = 1947.97 / 565.03;
-export const ISOTIPO_RATIO = 2713.5 / 2561;
+const [, , ISO_W, ISO_H] = ISOTIPO_VIEWBOX.split(" ").map(Number);
+export const ISOTIPO_RATIO = ISO_W / ISO_H;
 
 export function IsotipoMark({ className, title }: { className?: string; title?: string }) {
   return (

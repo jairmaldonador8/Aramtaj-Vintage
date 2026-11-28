@@ -1,0 +1,18 @@
+/* Aram Taj · brand palette · Edition 01 · VANTA Creative Lab */
+:root {
+  --cream: #F2EDE2; /* Primary · Page grounds, website background, paper */
+  --onyx: #100D0B; /* Primary · Dark grounds, the logo’s home, footer */
+  --arena: #DAC293; /* Primary · The signature gold: logo and accents on dark */
+  --rouge: #8C0F24; /* Accent · Campaigns, SOLD / RESERVED, Christmas */
+  --ink: #1C1814; /* Primary · Text on light grounds, buttons */
+  --marfil: #EFE6D6; /* Secondary · Text and logo on dark or rouge */
+  --bronze: #7A5C24; /* Secondary · Eyebrows, numbers, italic accents on light */
+  --cognac: #9A5B2E; /* Accent · Warm grounds, leather, autumn */
+  --sand: #E9E1D2; /* Neutral · Secondary bands, image placeholders */
+  --line: #D6CBB9; /* Neutral · Hairlines and dividers only */
+  --muted: #6B6156; /* Neutral · Captions and secondary text */
+
+  --font-logo: "Bodoni Moda", serif;      /* logo only */
+  --font-serif: "Cormorant Garamond", serif; /* titles, piece names; never < 20px */
+  --font-sans: "Jost", sans-serif;           /* UI, body, eyebrows, prices */
+}

@@ -1118,3 +1118,4 @@ html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · ab
   .hero__lede{bottom:calc(var(--vh)*.125 - 20px)}
   .hero__actions{bottom:calc(10px + env(safe-area-inset-bottom))}
 }
+.cat .ph img:not(.ring-img){max-width:none}   /* la foto de cada carta sobra 6% por lado: nunca deja franja vacía al moverse */

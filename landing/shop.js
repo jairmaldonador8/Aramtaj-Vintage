@@ -28,9 +28,19 @@ function renderFilters() {
     </button>`).join('');
 }
 
+// En "All", primero las piezas de New Arrivals, en el orden del carrusel de la portada (img/na-01, na-02…)
+const naRank = p => {
+  const m = /(?:^|\/)na-(\d+)\./.exec(p.img || '');
+  return m ? +m[1] : (String(p.id || '').startsWith('na-') ? 99 : null);
+};
+const withNewFirst = list => {
+  const na = list.filter(p => naRank(p) !== null).sort((a, b) => naRank(a) - naRank(b));
+  return na.concat(list.filter(p => naRank(p) === null));
+};
+
 function renderGrid() {
   const t = T[lang];
-  const list = current === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === current);
+  const list = current === 'all' ? withNewFirst(PRODUCTS) : PRODUCTS.filter(p => p.cat === current);
   const cat = CATS.find(c => c.id === current);
   titleEl.innerHTML = current === 'all' ? t.all : `<em>${cat[lang]}</em>`;
   countEl.textContent = t.pieces(list.length);

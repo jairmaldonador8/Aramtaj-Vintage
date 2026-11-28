@@ -7,7 +7,7 @@
 (() => {
   const CODE = 'BIJOUX10';            // confirmado por Jair (2026-11-28): 10% en la primera pieza
   const WA = 'https://wa.me/447734884545';
-  const DELAY = 1800, SNOOZE_DAYS = 7;
+  const DELAY = 1800, SNOOZE_DAYS = 3;
   const K = { joined: 'at_circle_joined', dismissed: 'at_circle_dismissed_at', session: 'at_circle_shown' };
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
   const set = (s, k, v) => { try { s.setItem(k, v); } catch (e) {} };
@@ -144,5 +144,6 @@
   const snoozed = Number.isFinite(dismissedAt) && Date.now() - dismissedAt < SNOOZE_DAYS * 864e5;
   if (joined() || snoozed || get(sessionStorage, K.session) === '1') return;
   const start = () => setTimeout(() => { if (!document.querySelector('.bag.is-open, .menu.is-open')) open('welcome_popup'); }, DELAY);
-  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+  // sale ~2 s después de que la página está lista, sin esperar a que terminen de bajar el video y todas las fotos
+  if (document.readyState !== 'loading') start(); else addEventListener('DOMContentLoaded', start, { once: true });
 })();

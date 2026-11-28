@@ -641,7 +641,7 @@ def ledger_repo():
 def gh_ledger_read():
     repo = ledger_repo()
     if not repo:
-        raise LookupError('Accounts are not set up online yet: add LEDGER_REPO (a private GitHub repo) in Vercel')
+        raise LookupError('Sales are not set up online yet: add LEDGER_REPO (a private GitHub repo) in Vercel')
     try:
         r = _gh('GET', f'/repos/{repo}/contents/ledger.json')
     except ValueError as e:
@@ -654,9 +654,9 @@ def gh_ledger_read():
 def gh_ledger_write(data):
     repo = ledger_repo()
     if not repo:
-        raise LookupError('Accounts are not set up online yet: add LEDGER_REPO (a private GitHub repo) in Vercel')
+        raise LookupError('Sales are not set up online yet: add LEDGER_REPO (a private GitHub repo) in Vercel')
     _, sha = gh_ledger_read()
-    body = {'message': 'Accounts: update', 'content': base64.b64encode(json.dumps(clean_ledger(data), ensure_ascii=False, indent=1).encode('utf-8')).decode()}
+    body = {'message': 'Sales: update', 'content': base64.b64encode(json.dumps(clean_ledger(data), ensure_ascii=False, indent=1).encode('utf-8')).decode()}
     if sha:
         body['sha'] = sha
     _gh('PUT', f'/repos/{repo}/contents/ledger.json', body)

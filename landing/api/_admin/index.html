@@ -280,7 +280,7 @@ button.dark{background:#1c1814;color:#f6f3ef;border-radius:99px;padding:10px 18p
     </header>
     <nav class="mainnav" id="mainnav" aria-label="Sections">
       <button data-m="site" aria-pressed="true">Edit website</button>
-      <button data-m="Accounts" aria-pressed="false">Accounts</button>
+      <button data-m="Accounts" aria-pressed="false">Sales</button>
       <button data-m="Subscribers" aria-pressed="false">Subscribers</button>
     </nav>
     <nav class="tabs" id="tabs" role="tablist"></nav>
@@ -833,16 +833,16 @@ async function loadLedger() {
   try {
     const r = await fetch('/api/ledger');
     const j = await r.json();
-    if (!r.ok) { ledgerErr = j.error || 'Accounts unavailable'; ledger = { entries: [] }; return; }
+    if (!r.ok) { ledgerErr = j.error || 'Sales unavailable'; ledger = { entries: [] }; return; }
     ledger = j;
-  } catch (e) { ledgerErr = 'Accounts unavailable'; }
+  } catch (e) { ledgerErr = 'Sales unavailable'; }
 }
-async function saveLedger(msg = 'Accounts saved ✓') {
+async function saveLedger(msg = 'Sales saved ✓') {
   if (ledgerErr) return status(ledgerErr, 'err');
   try {
     const r = await fetch('/api/ledger', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ledger) });
     const j = await r.json();
-    if (!r.ok) throw new Error(j.error || 'Could not save the accounts');
+    if (!r.ok) throw new Error(j.error || 'Could not save the sales');
     status(msg + (dirty ? ' · remember to Save changes for the site' : ''), 'ok');
   } catch (e) { status(e.message, 'err'); }
 }
@@ -852,13 +852,13 @@ function askSale(it, already = false) {   // already = la pieza ya se guardó co
   d.className = 'sale-dlg';
   d.innerHTML = `<form method="dialog">
     <h3>Sold: <em>${esc(it.en || 'piece')}</em></h3>
-    <p class="hint">Saved only in your private accounts — never shown on the site.</p>
+    <p class="hint">Saved only in your private Sales — never shown on the site.</p>
     <label>Sale price <span class="price"><b>US$</b><input type="text" name="price" inputmode="decimal" value="${prev ? prev.price : (it.price ?? '')}"></span></label>
     <label>What the piece cost you <span class="price"><b>US$</b><input type="text" name="cost" inputmode="decimal" value="${prev ? prev.cost || '' : ''}" placeholder="0"></span></label>
     <label>Delivery cost <span class="price"><b>US$</b><input type="text" name="delivery" inputmode="decimal" value="${prev ? prev.delivery || '' : ''}" placeholder="0"></span></label>
     <label>Date <input name="date" type="date" value="${prev ? prev.date : today()}"></label>
     <label>Note <input type="text" name="note" value="${esc(prev ? prev.note : '')}" placeholder="Buyer, city… (optional)"></label>
-    <div class="sale-dlg__btns"><button value="skip" type="submit" class="ghost">Sold, skip accounts</button><button value="ok" type="submit" class="dark">Mark as sold</button></div>
+    <div class="sale-dlg__btns"><button value="skip" type="submit" class="ghost">Sold, skip Sales</button><button value="ok" type="submit" class="dark">Mark as sold</button></div>
   </form>`;
   document.body.appendChild(d);
   d.addEventListener('close', async () => {
@@ -875,7 +875,7 @@ function askSale(it, already = false) {   // already = la pieza ya se guardó co
       const e = prev || { id: 's' + Date.now().toString(36), pieceId: it.id };
       Object.assign(e, { name: it.en, img: it.img, price: num(vals.price), cost: num(vals.cost), delivery: num(vals.delivery), date: vals.date || today(), note: (vals.note || '').trim() });
       if (!prev) ledger.entries.push(e);
-      await saveLedger('Sale added to Accounts ✓');
+      await saveLedger('Sale added to Sales ✓');
     }
     if (!already) await saveSite('“' + (it.en || 'Piece') + '” marked as sold ✓');
   });
@@ -884,7 +884,7 @@ function askSale(it, already = false) {   // already = la pieza ya se guardó co
 }
 async function unsell(it) {
   const i = ledger.entries.findIndex(e => e.pieceId === it.id);
-  if (i >= 0 && confirm(`Remove the sale of "${it.en}" from your accounts too?`)) { ledger.entries.splice(i, 1); await saveLedger('Sale removed ✓'); }
+  if (i >= 0 && confirm(`Remove the sale of "${it.en}" from Sales too?`)) { ledger.entries.splice(i, 1); await saveLedger('Sale removed ✓'); }
   await saveSite('“' + (it.en || 'Piece') + '” is available again ✓');
 }
 function inPeriod(e) {
@@ -936,7 +936,7 @@ function renderAccounts(p) {
       clearTimeout(t); t = setTimeout(() => { saveLedger(); renderAccounts(p); }, 200);
     }));
     row.querySelector('[data-del]').onclick = () => {
-      if (!confirm(`Remove the sale of "${e.name}" from your accounts?`)) return;
+      if (!confirm(`Remove the sale of "${e.name}" from Sales?`)) return;
       ledger.entries = ledger.entries.filter(x => x !== e); saveLedger('Sale removed ✓'); renderAccounts(p);
     };
   });

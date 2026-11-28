@@ -55,3 +55,32 @@
   }, { threshold: 0.45 });
   io.observe(mark);
 })();
+
+/* Enlaces a secciones de esta misma página (#why, #about-me, #top…): salto directo, sin recorrer el hero.
+   El scroll suave atravesaba la animación larga de la portada y se veía raro. Un fundido corto suaviza el salto. */
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const topOf = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href*="#"]');
+    if (!a || a.target === '_blank') return;
+    let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
+    if (u.origin !== location.origin || u.pathname.replace(/\/index\.html$/, '/') !== location.pathname.replace(/\/index\.html$/, '/')) return;
+    const id = decodeURIComponent(u.hash.slice(1));
+    if (!id) return;
+    const target = id === 'top' ? null : document.getElementById(id);
+    if (id !== 'top' && !target) return;
+    e.preventDefault();
+    const y = target ? Math.max(0, topOf(target) - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0)) : 0;
+    const go = () => {
+      window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+      try { history.pushState(null, '', '#' + id); } catch (x) {}
+      if (!reduce) { root.classList.remove('jump-fade'); void root.offsetWidth; root.classList.add('jump-fade'); }
+    };
+    // si el menú lateral estaba abierto, se cierra primero (libera el bloqueo de scroll) y luego salta
+    requestAnimationFrame(go);
+  });
+  root.addEventListener('animationend', e => { if (e.animationName === 'jump-fade') root.classList.remove('jump-fade'); });
+})();

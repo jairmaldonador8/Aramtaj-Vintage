@@ -146,6 +146,7 @@ function heroFrame() {
   clip.style.setProperty('--cb', `${k * T[1]}%`);
   clip.style.setProperty('--cl', `${k * T[2]}%`);
   clip.style.setProperty('--cr', `${k * T[3]}%`);
+  clip.style.setProperty('--crad', `${k * 14}px`);   // esquinas redondeadas al convertirse en la carta "Rings"
   const g = range(p, .82, .94);
   stage.style.background = g > 0 ? `color-mix(in srgb, #f2ecea ${(1 - g) * 100}%, #f6f3ef)` : '';
   trioHead.style.opacity = g;

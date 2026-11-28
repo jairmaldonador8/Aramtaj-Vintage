@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- HERO ---------- */
 .hero{height:640vh;position:relative}
 .hero__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f2ecea}
-.hero__clip{position:absolute;inset:0;overflow:hidden;clip-path:inset(var(--ct,0%) var(--cr,0%) var(--cb,0%) var(--cl,0%));will-change:clip-path}
+.hero__clip{position:absolute;inset:0;overflow:hidden;clip-path:inset(var(--ct,0%) var(--cr,0%) var(--cb,0%) var(--cl,0%) round var(--crad,0px));will-change:clip-path}
 .hero__img{position:absolute;left:0;top:0;width:2000px;height:1328px;max-width:none;display:block}
 .hero__img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%);mask-composite:intersect}
 .sparkle{display:block;position:absolute;left:0;top:0;width:200px;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;mix-blend-mode:screen;
@@ -1217,3 +1217,12 @@ html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · ab
   .cu-body{grid-template-areas:"vid ." "vid head" "vid text" "vid .";grid-template-rows:1fr auto auto 1.15fr}
   .cu-titles{margin-bottom:4vh}
 }
+
+/* Saltos a secciones: directos (sin scroll suave por el hero) con un fundido corto */
+html{scroll-behavior:auto}
+html.jump-fade{animation:jump-fade .5s ease both}
+@keyframes jump-fade{from{opacity:.25}to{opacity:1}}
+
+/* Cartas de categoría con esquinas suavemente redondeadas */
+.cat::before{border-radius:14px}
+.cat .ph{border-radius:14px;clip-path:inset(var(--rv,0%) 0 0 0 round 14px)}

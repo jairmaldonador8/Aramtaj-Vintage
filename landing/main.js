@@ -393,3 +393,33 @@ new IntersectionObserver(([e]) => {
   tex.dataset.visible = e.isIntersecting ? '1' : '';
   if (e.isIntersecting && !reduce) tex.play().catch(() => {}); else tex.pause();
 }, { threshold: .15 }).observe(tex.parentElement);
+
+/* New Arrivals: al pasar por una pieza su foto entra con cortinilla; si nadie toca, rotan solas */
+(() => {
+  const rows = [...document.querySelectorAll('.na-row')];
+  const imgs = [...document.querySelectorAll('.na-img')];
+  const countB = document.querySelector('.na-count b');
+  if (!rows.length) return;
+  let cur = 0, hover = false, visible = false, timer = null;
+  function show(i) {
+    if (i === cur) return;
+    imgs.forEach(im => im.classList.remove('out'));
+    imgs[cur].classList.remove('on');
+    imgs[cur].classList.add('out');
+    imgs[i].classList.add('on');
+    rows.forEach((r, k) => r.classList.toggle('on', k === i));
+    countB.textContent = String(i + 1).padStart(2, '0');
+    cur = i;
+  }
+  rows.forEach((r, i) => {
+    r.addEventListener('mouseenter', () => { hover = true; show(i); });
+    r.addEventListener('focus', () => show(i));
+  });
+  document.querySelector('.na-list').addEventListener('mouseleave', () => { hover = false; });
+  const tick = () => { if (!hover && visible && innerWidth > 800) show((cur + 1) % rows.length); };
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    clearInterval(timer);
+    if (visible && !reduce) timer = setInterval(tick, 3200);
+  }, { threshold: .3 }).observe(document.querySelector('.na-body'));
+})();

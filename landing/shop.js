@@ -14,15 +14,43 @@ const countEl = document.querySelector('.cp-count');
 const titleEl = document.getElementById('cp-title');
 // La bolsa vive en bag.js (compartida por todas las páginas y guardada en el navegador)
 const bag = window.AramBag;
+// Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
+const thumbAttrs = src => `src="img/thumbs/${String(src).split('/').pop()}" onerror="this.onerror=null;this.src='${src}'"`;
 const keyOf = p => p.id || p.img + p.en;
 let lang = 'en';
 let current = new URLSearchParams(location.search).get('c') || 'all';
 if (!CATS.some(c => c.id === current)) current = 'all';
+// Firma (diseñador): ?d=Givenchy. Se combina con la categoría.
+const sigEl = document.getElementById('cp-sig');
+let sig = new URLSearchParams(location.search).get('d') || '';
+const bySig = p => !sig || p.designer === sig;
+if (sig && !PRODUCTS.some(p => p.designer === sig)) sig = '';
 
-const count = id => (id === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === id).length);
+const count = id => PRODUCTS.filter(p => (id === 'all' || p.cat === id) && bySig(p)).length;
+const syncUrl = () => {
+  const q = new URLSearchParams();
+  if (current !== 'all') q.set('c', current);
+  if (sig) q.set('d', sig);
+  history.replaceState(null, '', 'shop.html' + (q.toString() ? '?' + q : ''));
+};
+function renderSig() {
+  const m = {};
+  PRODUCTS.forEach(p => { if (p.designer && (current === 'all' || p.cat === current)) m[p.designer] = (m[p.designer] || 0) + 1; });
+  if (sig && !m[sig]) m[sig] = 0;
+  const names = Object.keys(m).sort((a, b) => m[b] - m[a] || a.localeCompare(b));
+  sigEl.innerHTML = `<option value="">${lang === 'es' ? 'Todas las firmas' : 'All designers'}</option>` +
+    names.map(n => `<option value="${n.replace(/"/g, '&quot;')}"${n === sig ? ' selected' : ''}>${n} (${m[n]})</option>`).join('');
+  sigEl.closest('.cp-sig').hidden = !names.length;
+}
+sigEl.addEventListener('change', () => {
+  sig = sigEl.value; syncUrl(); renderFilters();
+  gridEl.classList.add('out');
+  setTimeout(() => { gridEl.classList.remove('out'); renderGrid(); }, 220);
+});
 
 function renderFilters() {
-  filtersEl.innerHTML = CATS.filter(c => count(c.id)).map(c => `
+  renderSig();
+  filtersEl.innerHTML = CATS.filter(c => count(c.id) || c.id === current || c.id === 'all').map(c => `
     <button role="tab" aria-selected="${c.id === current}" data-c="${c.id}">
       ${c[lang]}<sup>${count(c.id)}</sup>
     </button>`).join('');
@@ -40,9 +68,9 @@ const withNewFirst = list => {
 
 function renderGrid() {
   const t = T[lang];
-  const list = current === 'all' ? withNewFirst(PRODUCTS) : PRODUCTS.filter(p => p.cat === current);
+  const list = (current === 'all' ? withNewFirst(PRODUCTS) : PRODUCTS.filter(p => p.cat === current)).filter(bySig);
   const cat = CATS.find(c => c.id === current);
-  titleEl.innerHTML = current === 'all' ? t.all : `<em>${cat[lang]}</em>`;
+  titleEl.innerHTML = sig ? `<em>${sig}</em>${current === 'all' ? '' : ' · ' + cat[lang]}` : (current === 'all' ? t.all : `<em>${cat[lang]}</em>`);
   countEl.textContent = t.pieces(list.length);
   document.title = `${current === 'all' ? (lang === 'es' ? 'Colección' : 'Collection') : cat[lang]} · Aram Taj`;
 
@@ -56,7 +84,7 @@ function renderGrid() {
     return `
     <article class="cp-item" style="--d:${i * 70}ms">
       <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}">
-        <div class="ph"><img src="${p.img}" alt="${p[lang]}" loading="lazy"></div>
+        <div class="ph"><img ${thumbAttrs(p.img)} alt="${p[lang]}" loading="lazy" decoding="async"></div>
         <div class="cp-item__cap">
           <h3>${p[lang]}</h3><span>${p.price ? 'US$ ' + p.price : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
         </div>
@@ -71,7 +99,7 @@ filtersEl.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b || b.dataset.c === current) return;
   current = b.dataset.c;
-  history.replaceState(null, '', current === 'all' ? 'shop.html' : `shop.html?c=${current}`);
+  syncUrl();
   renderFilters();
   gridEl.classList.add('out');
   setTimeout(() => { gridEl.classList.remove('out'); renderGrid(); }, 220);

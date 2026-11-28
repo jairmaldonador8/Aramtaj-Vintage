@@ -5,6 +5,8 @@
   const KEY = 'at_bag';
   const WA = 'https://wa.me/447734884545'; // WhatsApp de Aram (+44 7734 884545)
   const listeners = new Set();
+// Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
+  const thumbAttrs = src => `src="img/thumbs/${String(src).split('/').pop()}" onerror="this.onerror=null;this.src='${src}'"`;
 
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   let items = read();
@@ -65,7 +67,7 @@
     }
     body.innerHTML = `<ul class="bag__list">${items.map(i => `
       <li class="bag__item">
-        <img src="${i.img}" alt="" loading="lazy">
+        <img ${thumbAttrs(i.img)} alt="" loading="lazy">
         <div><p class="bag__name">${name(i)}</p><p class="bag__price">${i.price ? money(i.price) : t.onReq}</p></div>
         <button class="bag__rm" data-rm="${encodeURIComponent(i.id)}" aria-label="${t.remove}: ${name(i)}"><i></i><i></i></button>
       </li>`).join('')}</ul>`;

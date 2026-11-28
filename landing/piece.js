@@ -6,6 +6,8 @@
   const keyOf = p => p.id || p.img + p.en;
   const p = PRODUCTS.find(x => keyOf(x) === id);
   const bag = window.AramBag;
+// Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
+  const thumbAttrs = src => `src="img/thumbs/${String(src).split('/').pop()}" onerror="this.onerror=null;this.src='${src}'"`;
   const $ = s => document.getElementById(s);
   let lang = 'en';
 
@@ -46,12 +48,40 @@
     }, { passive: true });
   }
 
+  // SEO y vista previa al compartir (WhatsApp, Instagram, Google): título, descripción, foto y datos de producto
+  function meta(attr, key, val) {
+    let m = document.head.querySelector(`meta[${attr}="${key}"]`);
+    if (!m) { m = document.createElement('meta'); m.setAttribute(attr, key); document.head.appendChild(m); }
+    m.setAttribute('content', val);
+  }
+  function seo(name, desc) {
+    const abs = u => new URL(u, location.href).href;
+    const d = (desc || `${name}. Signed vintage jewelry, one of one, handpicked across Europe.`).slice(0, 160);
+    meta('name', 'description', d);
+    meta('property', 'og:title', `${name} · Aram Taj`);
+    meta('property', 'og:description', d);
+    meta('property', 'og:image', abs(imgs[0]));
+    meta('property', 'og:type', 'product');
+    meta('name', 'twitter:card', 'summary_large_image');
+    let ld = document.getElementById('pc-ld');
+    if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'pc-ld'; document.head.appendChild(ld); }
+    const status = p.saleStatus === 'sold' ? 'SoldOut' : p.saleStatus === 'reserved' ? 'LimitedAvailability' : 'InStock';
+    const data = { '@context': 'https://schema.org', '@type': 'Product', name: p.en, image: imgs.map(abs), description: p.desc || p.den || undefined, sku: keyOf(p),
+      category: cat.en, itemCondition: 'https://schema.org/UsedCondition' };
+    if (p.designer) data.brand = { '@type': 'Brand', name: p.designer };
+    if (p.price) data.offers = { '@type': 'Offer', price: p.price, priceCurrency: 'USD', availability: 'https://schema.org/' + status, url: location.href };
+    ld.textContent = JSON.stringify(data);
+  }
+
   function renderInfo() {
     const t = T[lang], es = lang === 'es';
     const name = es ? p.es : p.en, catName = cat[lang];
     document.title = `${name} · Aram Taj`;
     $('pc-cat').textContent = catName; $('pc-cat').href = `shop.html?c=${p.cat}`;
-    $('pc-sig').textContent = [p.designer || '', p.decade || ''].filter(Boolean).join(' · ') || catName;
+    $('pc-sig').innerHTML = p.designer
+      ? `<a href="shop.html?d=${encodeURIComponent(p.designer)}">${esc(p.designer)}</a>${p.decade ? ' · ' + esc(p.decade) : ''}`
+      : esc(p.decade || catName);
+    seo(name, es ? (p.desc_es || p.des) : (p.desc || p.den));
     $('pc-name').textContent = name;
     $('pc-price').textContent = p.price ? money(p.price) : t.onReq;
     const inBag = bag && bag.has(keyOf(p));
@@ -82,18 +112,46 @@
     $('pc-more-title').innerHTML = t.more(catName);
     $('pc-grid').innerHTML = more.map(x => `
       <article class="cp-item in"><a class="cp-link" href="piece.html?id=${encodeURIComponent(keyOf(x))}">
-        <div class="ph"><img src="${x.img}" alt="${esc(es ? x.es : x.en)}" loading="lazy"></div>
+        <div class="ph"><img ${thumbAttrs(x.img)} alt="${esc(es ? x.es : x.en)}" loading="lazy" decoding="async"></div>
         <div class="cp-item__cap"><h3>${esc(es ? x.es : x.en)}</h3><span>${x.price ? money(x.price) : t.onReq}</span></div>
       </a></article>`).join('');
+  }
+
+  // Celular: barra fija con precio + bolsa + WhatsApp cuando los botones principales salen de la vista
+  const bar = document.createElement('div');
+  bar.className = 'pc-bar';
+  bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = `<div class="pc-bar__info"><b></b><span></span></div>
+    <button class="pc-bar__add" type="button"></button>
+    <a class="pc-bar__wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Z"/></svg><span></span></a>`;
+  document.body.appendChild(bar);
+  const syncBar = () => {
+    const t = T[lang], inBag = bag && bag.has(keyOf(p));
+    bar.querySelector('b').textContent = lang === 'es' ? p.es : p.en;
+    bar.querySelector('.pc-bar__info span').textContent = p.price ? money(p.price) : t.onReq;
+    const add = bar.querySelector('.pc-bar__add');
+    add.textContent = inBag ? '✓' : '+';
+    add.setAttribute('aria-label', inBag ? t.added : t.add);
+    add.classList.toggle('done', !!inBag);
+    bar.querySelector('.pc-bar__wa').href = $('pc-wa').href;
+    bar.querySelector('.pc-bar__wa span').textContent = 'WhatsApp';
+  };
+  bar.querySelector('.pc-bar__add').addEventListener('click', () => $('pc-add').click());
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      const show = !e.isIntersecting && e.boundingClientRect.top < 0;
+      bar.classList.toggle('on', show);
+      bar.setAttribute('aria-hidden', String(!show));
+    }).observe(document.querySelector('.pc-actions'));
   }
 
   $('pc-add').addEventListener('click', () => {
     if (!bag) return;
     const added = bag.toggle({ id: keyOf(p), img: p.img, en: p.en, es: p.es, price: p.price, cat: p.cat });
-    renderInfo();
+    renderInfo(); syncBar();
     if (added) { const b = document.querySelector('.bag-btn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
   });
-  if (bag) bag.subscribe(renderInfo);
+  if (bag) bag.subscribe(() => { renderInfo(); syncBar(); });
 
   // Idioma: mismo sistema que el resto del sitio (data-es) + volver a dibujar la ficha
   function applyLang(l) {
@@ -113,7 +171,7 @@
     });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
     try { localStorage.setItem('lang', l); } catch (e) {}
-    renderGallery(); renderInfo();
+    renderGallery(); renderInfo(); syncBar();
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.l)));
   let saved = 'en';

@@ -880,3 +880,36 @@ a,button{-webkit-tap-highlight-color:transparent}
   .tag,.pill{font-size:12.5px}
   .hero__lede{font-size:clamp(24px,1.25vw,34px)}
 }
+
+/* ---------- Ficha en celular: barra fija con precio, bolsa y WhatsApp ---------- */
+.pc-bar{display:none}
+@media (max-width:900px){
+  .pc-bar{display:flex;align-items:center;gap:10px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;
+    padding:8px 8px 8px 16px;border-radius:99px;background:rgba(246,243,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--line);box-shadow:0 10px 30px rgba(28,24,20,.12);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .pc-bar.on{transform:none}
+  .pc-bar__info{flex:1;min-width:0;display:grid;line-height:1.25}
+  .pc-bar__info b{font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pc-bar__info span{font-size:12px;color:var(--mute)}
+  .pc-bar__add{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--ink);font-size:18px;line-height:1;color:var(--ink);background:none}
+  .pc-bar__add.done{background:var(--ink);color:var(--bg)}
+  .pc-bar__wa{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--bg);
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .pc-bar__wa svg{width:15px;height:15px;fill:currentColor}
+  .page-piece .foot{padding-bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){.pc-bar{transition:none}}
+
+/* ---------- Tienda: filtro por firma ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cp-sig{position:relative;flex:none;margin-left:auto;margin-right:18px}
+.cp-sig[hidden]{display:none}
+.cp-sig select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);
+  font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:11px 34px 11px 16px;cursor:pointer;max-width:240px}
+.cp-sig::after{content:"";position:absolute;right:15px;top:50%;width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.cp-sig select:hover,.cp-sig select:focus-visible{border-color:var(--ink);outline:none}
+@media (max-width:800px){
+  .cp-bar{flex-wrap:wrap}
+  .cp-sig{order:3;margin:10px 0 0 20px}
+}
+.pc-sig a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}.pc-sig a:hover{text-decoration-color:currentColor}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aram Taj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/manos-hd.webp" fetchpriority="high">
+<link rel="icon" href="img/aramtaj-isotipo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=57">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="logo" href="#top" aria-label="Aram Taj, home" data-es-attr="aria-label:Aram Taj, inicio"><img src="img/aramtaj-isotipo.svg" alt="Aram Taj"></a>
+  <div class="nav__r">
+    <a href="shop.html" data-es="Colección">Collection</a>
+    <a href="#nosotros" data-es="Nosotros">About</a>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><span>/</span><button data-l="es" aria-pressed="false">ES</button></div>
+    <button class="burger" aria-label="Menu" data-es-attr="aria-label:Menú"><i></i><i></i></button>
+    <a class="tag" href="#coleccion"><span data-es="[ Bolsa">[ Bag</span><span class="bag-n"></span> ]</a>
+  </div>
+</nav>
+
+<!-- HERO: secuencia del vídeo controlada por el scroll -->
+<section class="hero" id="top">
+  <div class="hero__stage">
+    <div class="hero__clip">
+      <img class="hero__img" src="img/manos-hd.webp" alt="Hand wearing vintage gold rings with coloured stones" data-es-attr="alt:Mano con anillos vintage de oro y piedras de color" fetchpriority="high" decoding="async">
+        <span class="sparkle" aria-hidden="true"></span>
+    </div>
+
+    <!-- estado final: categorías -->
+    <div class="trio">
+      <div class="trio__head"><span class="tag" data-es="[ Categorías ]">[ Categories ]</span><h2 data-es="Compra por &lt;em&gt;categoría&lt;/em&gt;">Shop by <em>category</em></h2></div>
+      <ol class="toc">
+        <li><button data-i="0"><small>01</small><span data-es="Anillos">Rings</span><i></i></button></li>
+        <li><button data-i="1"><small>02</small><span data-es="Collares">Necklaces</span><i></i></button></li>
+        <li><button data-i="2"><small>03</small><span data-es="Aretes">Earrings</span><i></i></button></li>
+        <li><button data-i="3"><small>04</small><span data-es="Pulseras">Bracelets</span><i></i></button></li>
+        <li><button data-i="4"><small>05</small><span data-es="Broches">Brooches</span><i></i></button></li>
+        <li><button data-i="5"><small>06</small><span data-es="Hogar">Home</span><i></i></button></li>
+      </ol>
+      <div class="deck" tabindex="0" aria-label="Categories: drag the cards" data-es-attr="aria-label:Categorías: arrastra las cartas">
+        <a class="cat cat--rings" href="shop.html?c=rings" draggable="false" data-i="0"><div class="ph"><img class="ring-img" src="img/manos-hd.webp" alt="Rings"></div><div class="cat__cap"><div><small>01</small><strong data-es="Anillos">Rings</strong></div><span data-es="Descubrir">Discover</span></div></a>
+        <a class="cat" href="shop.html?c=necklaces" draggable="false" data-i="1"><div class="ph"><img src="img/cat-necklaces.jpg" alt="Necklaces" style="object-position:50% 55%"></div><div class="cat__cap"><div><small>02</small><strong data-es="Collares">Necklaces</strong></div><span data-es="Descubrir">Discover</span></div></a>
+        <a class="cat" href="shop.html?c=earrings" draggable="false" data-i="2"><div class="ph"><img src="img/cat-earrings.jpg" alt="Earrings" style="object-position:50% 50%"></div><div class="cat__cap"><div><small>03</small><strong data-es="Aretes">Earrings</strong></div><span data-es="Descubrir">Discover</span></div></a>
+        <a class="cat" href="shop.html?c=bracelets" draggable="false" data-i="3"><div class="ph"><img src="img/cat-bracelets.jpg" alt="Bracelets" style="object-position:55% 50%"></div><div class="cat__cap"><div><small>04</small><strong data-es="Pulseras">Bracelets</strong></div><span data-es="Descubrir">Discover</span></div></a>
+        <a class="cat" href="shop.html?c=brooches" draggable="false" data-i="4"><div class="ph ph--soon"><img src="img/aramtaj-isotipo.svg" alt=""></div><div class="cat__cap"><div><small>05</small><strong data-es="Broches">Brooches</strong></div><span data-es="Descubrir">Discover</span></div></a>
+        <a class="cat" href="shop.html?c=home" draggable="false" data-i="5"><div class="ph ph--soon"><img src="img/aramtaj-isotipo.svg" alt=""></div><div class="cat__cap"><div><small>06</small><strong data-es="Hogar">Home</strong></div><span data-es="Descubrir">Discover</span></div></a>
+      </div>
+      <div class="car">
+        <span class="car__count"><span class="car__num"><b>01</b></span><i></i>06</span>
+        <button class="car__btn car__prev" aria-label="Previous" data-es-attr="aria-label:Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="car__btn car__next" aria-label="Next" data-es-attr="aria-label:Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <span class="car__hint" data-es="Desliza las cartas">Swipe the cards</span>
+      </div>
+      <span class="car__bar"><i></i></span>
+    </div>
+
+    <p class="hero__eyebrow tag" data-es="[ Colección 01 · Vintage ]">[ Collection 01 · Vintage ]</p>
+    <h1 class="hero__title"><span><img src="img/aramtaj-wordmark.svg" alt="Aram Taj"></span></h1>
+
+    <p class="hero__lede" data-es="Para las mujeres que coleccionan recuerdos,&lt;br&gt;no solo joyas.">For the women who collect memories,<br>not just jewellery.</p>
+
+    <div class="hero__caption">
+      <span class="tag" data-es="[ La piedra ]">[ The stone ]</span>
+      <strong data-es="Anillo Sierra">Sierra Ring</strong>
+      <small data-es="Rubí oval, 2.4 ct · plata 950">Oval ruby, 2.4 ct · 950 silver</small>
+    </div>
+
+    <div class="hero__actions">
+      <a class="pill hero__cta" href="#coleccion"><span data-es="Conocer">Discover</span> <i>+</i></a>
+      <!-- WhatsApp: cambia el número en href (formato internacional sin + ni espacios, ej. https://wa.me/34600000000) -->
+      <a class="hero__wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-es-attr="aria-label:Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg></a>
+    </div>
+    <div class="hero__hint"><span class="tag" data-es="[ Desplázate despacio ]">[ Scroll slowly ]</span><span class="hero__line"><b></b></span></div>
+    <p class="hero__meta"><span data-es="Seleccionadas a mano en Europa" style="color:inherit">Handpicked across Europe</span></p>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="about" id="nosotros">
+  <p class="about__eyebrow" data-es="Joyería vintage firmada y curada · Seleccionada a mano por Europa">Curated signed vintage jewellery · Handpicked across Europe</p>
+  <h2 class="about__text" data-words data-es="Hay piezas demasiado especiales como para encontrarlas dos veces.">Some pieces are simply too special to come across twice.</h2>
+  <ul class="facts">
+    <li data-es="Pieza única">One of one</li>
+    <li data-es="Piezas firmadas">Signed pieces</li>
+    <li data-es="Años 60 – 90">1960s – 1990s</li>
+    <li data-es="Curadas en Europa">Curated in Europe</li>
+  </ul>
+</section>
+
+<!-- COLECCIÓN -->
+<section class="shop" id="coleccion">
+  <header class="shop__head">
+    <div><span class="tag" data-es="[ Recién llegado ]">[ Just in ]</span><h2 class="big shop__title" data-es="Nuevas &lt;em&gt;llegadas&lt;/em&gt;">New <em>Arrivals</em></h2></div>
+    <p data-es="Las últimas piezas firmadas en sumarse a la colección. Una de cada una: cuando se van, se van.">The latest signed pieces to join the collection. One of each — once they're gone, they're gone.</p>
+    <span class="tag tag--plain" data-es="04 piezas">04 pieces</span>
+  </header>
+  <div class="shop__grid shop__grid--new">
+    <article class="item n1" data-speed="0"><div class="ph"><img src="img/new-01.jpg" alt="Turquoise Cabochon Necklace" loading="lazy"><button class="add">Add <i>+</i></button></div><h3><b data-es="Collar con cabujón turquesa">Turquoise Cabochon Necklace</b> <span data-es="Precio a consultar">Price on request</span></h3><p data-es="Cadena barbada dorada">Gold curb chain</p></article>
+    <article class="item n2" data-speed="0.1"><div class="ph"><img src="img/new-02.jpg" alt="Gold Bangle Stack" loading="lazy"><button class="add">Add <i>+</i></button></div><h3><b data-es="Set de brazaletes dorados">Gold Bangle Stack</b> <span data-es="Precio a consultar">Price on request</span></h3><p data-es="Estriados, con piedras y pavé">Fluted, jewelled & pavé</p></article>
+    <article class="item n3" data-speed="0.04"><div class="ph"><img src="img/new-03.jpg" alt="Mesh V Necklace" loading="lazy"><button class="add">Add <i>+</i></button></div><h3><b data-es="Collar malla en V">Mesh V Necklace</b> <span data-es="Precio a consultar">Price on request</span></h3><p data-es="Malla dorada con pavé">Gold mesh with pavé slides</p></article>
+    <article class="item n4" data-speed="0.14"><div class="ph"><img src="img/new-04.jpg" alt="Enamel Clip Earrings" loading="lazy"><button class="add">Add <i>+</i></button></div><h3><b data-es="Aretes de clip esmaltados">Enamel Clip Earrings</b> <span data-es="Precio a consultar">Price on request</span></h3><p data-es="Esmalte blanco, piedra verde">White enamel, green stone</p></article>
+  </div>
+</section>
+
+<!-- HECHO A MANO -->
+<section class="craft" id="about-me">
+  <div class="craft__intro">
+    <span class="tag craft__tag">[ Aram Taj ]</span>
+    <h2 class="big big--md" data-es="Sobre &lt;em&gt;mí&lt;/em&gt;">About <em>me</em></h2>
+    <p data-es="Soy diseñadora de interiores persa-británica y vivo en México, con una profunda pasión por la joyería vintage. Con los años, no pude resistirme a sumar piezas hermosas a mi colección. Una a una, fue creciendo.">I’m a Persian-British interior designer living in Mexico, with a deep passion for vintage jewelry. Over the years, I found myself unable to resist adding beautiful pieces to my collection. One by one, they kept growing.</p>
+    <p data-es="Desde niña abría el joyero de mi abuela y me probaba todo frente al espejo. Desde entonces me obsesionan las perlas y el oro vintage: siempre me han parecido magia.">Since I was a child, I’d open my grandma’s jewelry box and try everything on in front of the mirror. I’ve been obsessed with vintage pearls and gold ever since — they’ve always felt like magic to me.</p>
+    <a class="pill pill--dark" href="curate.html"><span data-es="Cómo selecciono">How I curate</span> <i>+</i></a>
+  </div>
+  <div class="craft__tex"><video muted playsinline loop preload="metadata" poster="video/portada-v.jpg" aria-label="Aram Taj jewellery worn by a model" data-es-attr="aria-label:Joyas Aram Taj puestas en una modelo"></video></div>
+</section>
+
+<!-- TALLER -->
+<section class="workshop">
+  <span class="tag" data-es="[ Taller ]">[ Workshop ]</span>
+  <h2 class="big big--md" data-es="Tres etapas,&lt;br&gt;&lt;em&gt;un solo banco.&lt;/em&gt;">Three stages,<br><em>one bench.</em></h2>
+  <div class="workshop__img"><img src="img/taller.jpg" alt="Silversmith soldering a silver ring" data-es-attr="alt:Orfebre soldando un aro de plata"></div>
+  <ol class="steps">
+    <li class="reveal"><small>01</small><h3 data-es="Fundición">Casting</h3><p data-es="La plata se funde a 962 °C y ahí mismo se vuelve hilo y lámina.">Silver is melted at 962 °C and turned into wire and sheet right there.</p></li>
+    <li class="reveal"><small>02</small><h3 data-es="Engaste">Setting</h3><p data-es="La piedra entra en el aro y las garras se cierran una a una.">The stone goes into the ring and the prongs close one by one.</p></li>
+    <li class="reveal"><small>03</small><h3 data-es="Pulido">Polishing</h3><p data-es="Lija, fieltro y paño. Sale cepillada, nunca a espejo.">Sandpaper, felt and cloth. Brushed, never mirror-polished.</p></li>
+  </ol>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot__cols">
+    <div><h5 data-es="Taller">Workshop</h5><p>Taxco, Guerrero<br><span data-es="Visitas los viernes, con cita">Visits on Fridays, by appointment</span></p></div>
+    <div><h5 data-es="Atención">Customer care</h5><p><a href="#">WhatsApp</a><br><a href="#" data-es="Cambios y ajustes">Exchanges &amp; resizing</a></p></div>
+    <div><h5 data-es="Síguenos">Follow us</h5><p><a href="#">Instagram</a><br><a href="#">Pinterest</a></p></div>
+    <div class="foot__news">
+      <h5>Newsletter</h5><p data-es="Nuevas piezas por correo. 10% en tu primera pieza.">New arrivals by email. 10% off your first piece.</p>
+      <form class="news" onsubmit="event.preventDefault();this.classList.add('ok');this.querySelector('input').value='';">
+        <input type="email" placeholder="Your email" required aria-label="Your email" data-es-attr="placeholder:Tu correo|aria-label:Tu correo">
+        <button><i>+</i> <span data-es="Suscribirme">Subscribe</span></button>
+      </form>
+    </div>
+  </div>
+  <div class="foot__legal"><p data-es="© 2026 Aram Taj. Todos los derechos reservados.">© 2026 Aram Taj. All rights reserved.</p><a class="tag" href="#top" data-es="[ Volver arriba ]">[ Back to top ]</a></div>
+  <div class="wordmark"><img src="img/aramtaj-isotipo.svg" alt="Aram Taj"></div>
+</footer>
+
+<script src="main.js?v=49"></script>
+</body>
+</html>

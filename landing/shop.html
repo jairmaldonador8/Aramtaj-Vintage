@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection · Aram Taj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/aramtaj-isotipo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=57">
+</head>
+<body class="page-shop">
+
+<!-- NAV -->
+<nav class="nav nav--solid">
+  <a class="logo" href="index.html" aria-label="Aram Taj, home" data-es-attr="aria-label:Aram Taj, inicio"><img src="img/aramtaj-isotipo.svg" alt="Aram Taj"></a>
+  <div class="nav__r">
+    <a href="shop.html" data-es="Colección">Collection</a>
+    <a href="index.html#about-me" data-es="Sobre mí">About</a>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><span>/</span><button data-l="es" aria-pressed="false">ES</button></div>
+    <a class="tag" href="#"><span data-es="[ Bolsa">[ Bag</span><span class="bag-n"></span> ]</a>
+  </div>
+</nav>
+
+<main class="cat-page" id="top">
+  <header class="cp-head">
+    <a class="cp-back tag" href="index.html" data-es="← Inicio">← Home</a>
+    <span class="tag cp-tag" data-es="[ La colección ]">[ The collection ]</span>
+    <h1 class="cp-title" id="cp-title">All <em>pieces</em></h1>
+    <p class="cp-lede" data-es="Joyería vintage firmada, seleccionada a mano en Europa. Una de cada una.">Signed vintage jewellery, handpicked across Europe. One of each.</p>
+  </header>
+
+  <div class="cp-bar">
+    <div class="cp-filters" role="tablist" aria-label="Categories" data-es-attr="aria-label:Categorías"></div>
+    <span class="cp-count tag"></span>
+  </div>
+
+  <section class="cp-grid" aria-live="polite"></section>
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot__cols">
+    <div><h5 data-es="Taller">Workshop</h5><p>Taxco, Guerrero<br><span data-es="Visitas los viernes, con cita">Visits on Fridays, by appointment</span></p></div>
+    <div><h5 data-es="Atención">Customer care</h5><p><a href="#">WhatsApp</a><br><a href="#" data-es="Cambios y ajustes">Exchanges &amp; resizing</a></p></div>
+    <div><h5 data-es="Síguenos">Follow us</h5><p><a href="#">Instagram</a><br><a href="#">Pinterest</a></p></div>
+    <div class="foot__news">
+      <h5>Newsletter</h5><p data-es="Nuevas piezas por correo. 10% en tu primera pieza.">New arrivals by email. 10% off your first piece.</p>
+      <form class="news" onsubmit="event.preventDefault();this.classList.add('ok');this.querySelector('input').value='';">
+        <input type="email" placeholder="Your email" required aria-label="Your email" data-es-attr="placeholder:Tu correo|aria-label:Tu correo">
+        <button><i>+</i> <span data-es="Suscribirme">Subscribe</span></button>
+      </form>
+    </div>
+  </div>
+  <div class="foot__legal"><p data-es="© 2026 Aram Taj. Todos los derechos reservados.">© 2026 Aram Taj. All rights reserved.</p><a class="tag" href="#top" data-es="[ Volver arriba ]">[ Back to top ]</a></div>
+  <div class="wordmark in"><img src="img/aramtaj-isotipo.svg" alt="Aram Taj"></div>
+</footer>
+
+<script src="shop.js?v=57"></script>
+</body>
+</html>

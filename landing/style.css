@@ -1086,3 +1086,19 @@ html.wa-locked a[href*="wa.me/"]:not([data-wa-free]){opacity:.42;cursor:not-allo
   .toc{bottom:calc(var(--vh)*.075)}
   .car__bar{bottom:calc(var(--vh)*.045)}
 }
+
+/* ---------- Celular: portada menos amontonada y scroll más natural en iPhone ---------- */
+@media (max-width:800px){
+  .hero{height:400vh}                                   /* animación más corta: menos dedo para llegar a las categorías */
+  .hero__count{flex-direction:row;display:flex;align-items:baseline;gap:12px;top:calc(var(--vh)*.115 + 22px)}
+  .hero__count-t{font-size:9.5px}
+  .hero__count-n{gap:2px}
+  .hero__count-n b{font-size:17px}
+  .hero__count-n i{font-size:9px;letter-spacing:.08em;margin-right:7px;text-transform:lowercase}
+}
+@supports (height:100dvh){
+  @media (max-width:800px){
+    :root{--vh:100dvh}                                  /* la portada sigue el alto real cuando Safari muestra/oculta sus barras */
+    .hero__stage{height:100dvh}
+  }
+}

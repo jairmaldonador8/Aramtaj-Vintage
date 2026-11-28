@@ -55,7 +55,9 @@
     }
     if (!box) return;
     const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
-    const L = es() ? { t: 'Lanzamiento · 1 de diciembre', d: 'días', h: 'h', m: 'min', s: 's' } : { t: 'Launching · December 1', d: 'days', h: 'hrs', m: 'min', s: 'sec' };
+    const narrow = matchMedia('(max-width:800px)').matches;   // celular: un solo renglón, unidades cortas
+    const L = es() ? { t: narrow ? 'Lanzamiento · 1 dic' : 'Lanzamiento · 1 de diciembre', d: narrow ? 'd' : 'días', h: 'h', m: narrow ? 'm' : 'min', s: 's' }
+                   : { t: narrow ? 'Launch · Dec 1' : 'Launching · December 1', d: narrow ? 'd' : 'days', h: narrow ? 'h' : 'hrs', m: narrow ? 'm' : 'min', s: narrow ? 's' : 'sec' };
     box.innerHTML = `<span class="hero__count-t">${L.t}</span>
       <span class="hero__count-n"><b>${pad(d)}</b><i>${L.d}</i><b>${pad(h)}</b><i>${L.h}</i><b>${pad(m)}</b><i>${L.m}</i><b>${pad(sec)}</b><i>${L.s}</i></span>`;
     box.setAttribute('aria-label', es() ? `Faltan ${d} días y ${h} horas para el lanzamiento` : `${d} days and ${h} hours until launch`);

@@ -98,7 +98,7 @@ LABELS = {
 for k in range(1, 5):
     LABELS[f'why.{k}.title'] = ('Why Aram Taj', f'Point {k} · title')
     LABELS[f'why.{k}.text'] = ('Why Aram Taj', f'Point {k} · text')
-IMG_LABELS = {f'cat.{c}': c.capitalize() for c in CATS}
+IMG_LABELS = {f'cat.{c}': ('Objects' if c == 'home' else c.capitalize()) for c in CATS}
 
 VOID = {'img', 'br', 'hr', 'input', 'meta', 'link', 'source'}
 

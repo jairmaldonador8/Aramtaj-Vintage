@@ -8,7 +8,7 @@ const CATS = [
   { id: 'earrings', en: 'Earrings', es: 'Aretes' },
   { id: 'bracelets', en: 'Bracelets', es: 'Pulseras' },
   { id: 'brooches', en: 'Brooches', es: 'Broches' },
-  { id: 'home', en: 'Home', es: 'Hogar' },
+  { id: 'home', en: 'Objects', es: 'Objetos' },
 ];
 
 // Catálogo: cambia o añade piezas aquí (img, categoría, nombres, descripción y precio)

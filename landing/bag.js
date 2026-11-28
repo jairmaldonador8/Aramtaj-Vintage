@@ -68,7 +68,7 @@
     loading = true;   // páginas sin catálogo (inicio, políticas): se carga al abrir la bolsa
     const cur = document.querySelector('script[src*="catalog.js"]');
     const s = document.createElement('script');
-    s.src = cur ? cur.getAttribute('src') : '/catalog.js?v=11';
+    s.src = cur ? cur.getAttribute('src') : '/catalog.js?v=12';
     s.onload = () => { sync(); then && then(); };
     document.head.appendChild(s);
   }

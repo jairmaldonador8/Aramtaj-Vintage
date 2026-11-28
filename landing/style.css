@@ -1329,3 +1329,7 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
   .hero__count{gap:5px;top:calc(var(--vh)*.1 + 26px)}
   .hero__count-n b{font-size:28px}
 }
+
+/* iPhone: cuando Safari esconde su barra al hacer scroll, la pantalla crece y bajo la portada (alto fijo) asoma una franja.
+   El fondo de la sección es el mismo que el de la portada, así no se nota el corte. */
+.hero{background:#f2ecea}

@@ -149,6 +149,7 @@ function heroFrame() {
   clip.style.setProperty('--crad', `${k * 14}px`);   // esquinas redondeadas al convertirse en la carta "Rings"
   const g = range(p, .82, .94);
   stage.style.background = g > 0 ? `color-mix(in srgb, #f2ecea ${(1 - g) * 100}%, #f6f3ef)` : '';
+  hero.style.background = stage.style.background;   // iPhone: al esconderse la barra de Safari queda una franja bajo la portada; que sea del mismo color
   trioHead.style.opacity = g;
   trio.classList.toggle('on', g > .5);
   car.style.opacity = bar.style.opacity = range(p, .88, .98);

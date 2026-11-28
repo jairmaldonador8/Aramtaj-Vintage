@@ -763,7 +763,7 @@ function renderCatalog(p) {
     ? [x.it.en, x.it.es, x.it.designer, x.it.den, x.it.id, x.it.decade].some(v => norm(v).includes(q))
     : x.it.cat === curCat);
   const scrollTop = p.scrollTop;
-  p.innerHTML = `<p class="hint">Find a piece, tap <b>Details</b> to edit everything about it, or mark it <b>Sold</b> — that saves by itself. Price empty = "Price on request".</p>
+  p.innerHTML = `<p class="hint">Tap a piece to edit everything about it. <b>Price</b> and <b>Sold</b> save by themselves. Price empty = “Price on request”.</p>
     <button class="add primary" id="newPiece"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add a new piece</button>
     <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="q" placeholder="Search by name or designer…" value="${esc(query)}" autocomplete="off" aria-label="Search pieces"></div>
     ${q ? `<p class="found">${list.length} ${list.length === 1 ? 'piece' : 'pieces'} found in all categories</p>` : `<div class="chips">${data.cats.filter(c => count(c) || c === curCat).map(c => `<button aria-pressed="${c === curCat}" data-c="${c}">${CAT_ES[c]}<sup>${count(c)}</sup></button>`).join('')}</div>`}
@@ -796,7 +796,8 @@ function renderCatalog(p) {
   p.querySelectorAll('.item').forEach(el => {
     const idx = +el.dataset.idx, it = all[idx];
     const pr = el.querySelector('[data-f="price"]');
-    pr.addEventListener('input', () => { it.price = pr.value.trim(); pr.classList.add('changed'); markDirty(); });
+    pr.addEventListener('input', () => { it.price = pr.value.trim(); pr.classList.add('changed'); markDirty(); queuePriceSave(it, 1400); });
+    pr.addEventListener('change', () => queuePriceSave(it, 0));   // al salir del campo se guarda de inmediato
     el.querySelectorAll('[data-act="edit"]').forEach(b => b.onclick = () => editPiece(it));
     el.querySelector('[data-act="status"]').onclick = () => {
       if (it.saleStatus === 'sold') { it.saleStatus = 'available'; renderCatalog(p); unsell(it); }
@@ -1117,6 +1118,35 @@ async function unsell(it) {
   await saveSite('“' + (it.en || 'Piece') + '” is available again ✓');
 }
 // Editar una venta del recibo (precio, costo, envío, fecha, nota) o quitarla
+// El precio de la lista se guarda solo (como Sold): poco después de dejar de escribir, sin recargar la lista,
+// para no perder lo que se esté escribiendo en otra pieza mientras tanto.
+let priceTimer = 0, priceSaving = false, priceAgain = null;
+function queuePriceSave(it, wait) {
+  clearTimeout(priceTimer);
+  status('Price changed — saving…', 'pub');
+  priceTimer = setTimeout(() => quietSave('Price of “' + (it.en || 'piece') + '” saved ✓'), wait);
+}
+async function quietSave(msg) {
+  if (priceSaving) { priceAgain = msg; return; }
+  const bad = data.catalog.find(x => x.price !== '' && x.price != null && !isFinite(parseFloat(String(x.price).replace(/[$,\s]/g, ''))));
+  if (bad) return status('Price of “' + bad.en + '” must be a number (or empty for “On request”)', 'err');
+  const snap = JSON.stringify(data);
+  if (snap === original) return status(msg, 'ok');
+  priceSaving = true;
+  try {
+    const r = await fetch('/api/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: snap });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Could not save the price');
+    original = snap; markDirty();
+    document.querySelectorAll('.pc-ctrl input.changed').forEach(i => { if (!dirty) i.classList.remove('changed'); });
+    if (j.online && j.commit) watchLive(j.commit, msg);
+    else status(msg, 'ok');
+  } catch (err) { status(err.message, 'err'); }
+  finally {
+    priceSaving = false;
+    if (priceAgain) { const m = priceAgain; priceAgain = null; quietSave(m); }
+  }
+}
 function editSale(e, p) {
   if (!e) return;
   const d = document.createElement('dialog');

@@ -57,7 +57,7 @@ function camera(z) {
   if (tall) {
     s0 = W / 1640;                       // de las uñas a la muñeca, a todo el ancho
     c0 = { x: (98 + 1738) / 2 / IW, y: .5 };
-    fy0 = .41;                           // mano en el centro óptico, logotipo debajo
+    fy0 = .455;                          // mano un poco más abajo, cerca del logotipo
     s1 = cover * 1.5;
   } else {
     s0 = Math.min(W / IW, H / IH) * .76; // mano completa y algo más pequeña: deja el pie libre al logotipo

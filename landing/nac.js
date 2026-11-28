@@ -89,19 +89,47 @@
     if (i !== pos) { e.preventDefault(); go(i); }
   }));
 
-  // Arrastre / swipe
-  let x0 = null;
-  root.addEventListener('pointerdown', e => { x0 = e.clientX; dragged = false; });
-  root.addEventListener('pointermove', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 8) dragged = true; });
-  const end = e => {
-    if (x0 === null) return;
-    const dx = e.clientX - x0;
-    x0 = null;
-    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+  // Arrastre / swipe: la tira sigue al dedo (o al mouse) y al soltar pasa a la vecina o regresa.
+  // Se usan eventos táctiles en el celular (más fiables en iOS) y pointer con mouse.
+  let drag = null;
+  const startDrag = (x, y) => {
+    if (busy) return;
+    drag = { x0: x, y0: y, dx: 0, axis: null, base: offsetFor(pos) };
+    dragged = false;
+  };
+  const moveDrag = (x, y, ev) => {
+    if (!drag) return;
+    const dx = x - drag.x0, dy = y - drag.y0;
+    if (!drag.axis) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (drag.axis === 'x') { root.classList.remove('is-ready'); root.classList.add('is-dragging'); }
+    }
+    if (drag.axis !== 'x') return;
+    if (ev && ev.cancelable) ev.preventDefault();   // que la página no se mueva de lado
+    dragged = true;
+    drag.dx = dx;
+    track.style.transform = `translate3d(${drag.base + dx}px,0,0)`;
+  };
+  const endDrag = () => {
+    if (!drag) return;
+    const { dx, axis } = drag;
+    drag = null;
+    root.classList.remove('is-dragging');
+    if (axis !== 'x') return;
+    void track.offsetWidth;
+    root.classList.add('is-ready');
+    const limit = Math.min(60, root.clientWidth * .12);
+    if (dx < -limit) next(); else if (dx > limit) prev(); else paint();
     setTimeout(() => { dragged = false; }, 0);
   };
-  root.addEventListener('pointerup', end);
-  root.addEventListener('pointercancel', () => { x0 = null; dragged = false; });
+  root.addEventListener('touchstart', e => startDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  root.addEventListener('touchmove', e => moveDrag(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
+  root.addEventListener('touchend', endDrag);
+  root.addEventListener('touchcancel', endDrag);
+  root.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { startDrag(e.clientX, e.clientY); } });
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') moveDrag(e.clientX, e.clientY, e); });
+  addEventListener('pointerup', e => { if (e.pointerType === 'mouse') endDrag(); });
 
   // Teclado: con foco dentro o, sin foco, mientras el carrusel está en pantalla
   root.addEventListener('keydown', e => {

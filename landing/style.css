@@ -671,3 +671,24 @@ a,button{-webkit-tap-highlight-color:transparent}
 .hero__wa.pill:hover{background:var(--ink);border-color:var(--ink)}
 .hero__wa.pill:hover i{transform:none;background:#25d366}
 .hero__wa.pill:hover i svg{fill:#fff}
+
+/* Móvil: el bloque del título sube un poco para quedar cerca de la mano */
+@media (max-width:800px){
+  .hero__title{bottom:calc(var(--vh)*.24)}
+  .hero__lede{bottom:calc(var(--vh)*.158)}
+  .hero__actions{bottom:calc(var(--vh)*.068 + env(safe-area-inset-bottom))}
+}
+
+/* Banner "Some pieces…": centrado óptico.
+   El tracking agrega espacio tras la última letra de cada línea; se compensa a la izquierda. */
+.about__eyebrow i{font-style:normal}
+.about__eyebrow,.facts li{padding-left:.26em}
+.facts li{padding-left:calc(.22em + 0px)}
+@media (max-width:800px){
+  .about__eyebrow{padding-left:.22em}
+  .about__eyebrow span{display:block}
+  .about__eyebrow i{display:none}
+  .facts li{padding-left:calc(8px + .18em);padding-right:8px}
+}
+.nac.is-dragging{cursor:grabbing}
+.nac.is-dragging .nac-label{transition:none}

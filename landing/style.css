@@ -932,3 +932,36 @@ a,button{-webkit-tap-highlight-color:transparent}
   .pc-specs dd{font-size:15.5px}
   .pc-trust span{font-size:14.5px}
 }
+/* Celular: el video de About me llega directo a "Why Aram Taj", sin franja crema entre los dos */
+@media (max-width:800px){ .craft{padding-bottom:0} }
+/* Celular: el título del banner en líneas de largo parejo (se ve centrado, no en pirámide invertida) */
+@media (max-width:800px){ .about__text{text-wrap:balance;margin-left:auto;margin-right:auto} .about__eyebrow{text-wrap:balance} }
+/* Las palabras del banner como texto normal: Safari centra igual que Chrome (sin espacio colgando al final de la línea) */
+.about__text .w{display:inline}
+
+/* ---------- Celular: fila con las 6 categorías debajo de las cartas (mismo índice que escritorio: gira la pila) ---------- */
+@media (max-width:800px){
+  .toc{display:flex;justify-content:space-between;align-items:baseline;left:22px;right:22px;width:auto;
+    top:auto;bottom:calc(var(--vh)*.075 - 4px);gap:0;padding:0;margin:0;z-index:6}
+  .car{display:none}
+  .toc li{display:flex;align-items:baseline}
+  .toc li + li::before{content:"·";color:var(--line);margin:0 2px;font-size:13px}
+  .toc button,.toc li:last-child button{display:inline;width:auto;padding:6px 2px;border:0;font-size:clamp(13px,3.7vw,15px);line-height:1;color:var(--mute);white-space:nowrap}
+  .toc button small,.toc button i{display:none}
+  .toc button.on{padding-left:2px;color:var(--ink);font-style:italic;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--gold-text)}
+}
+
+/* ---------- Pieza vendida: pill de vidrio al centro de la foto; negro al pasar el mouse ---------- */
+.sold-pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;
+  padding:11px 26px;border-radius:99px;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);
+  box-shadow:0 8px 24px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 2px rgba(0,0,0,.25);
+  transition:background .35s,border-color .35s,color .35s}
+.cp-item:hover .sold-pill{background:#100d0b;border-color:#100d0b;text-shadow:none}
+.sold-pill--lg{position:absolute;font-size:12px;padding:13px 32px}
+.pc-gallery{position:relative}
+.pc-slide{position:relative}
+.pc-slide:hover .sold-pill{background:#100d0b;border-color:#100d0b;text-shadow:none}
+.pc-add.is-sold{opacity:.55;cursor:not-allowed;justify-content:center;padding:13px 22px}
+@media (prefers-reduced-motion:reduce){.sold-pill{transition:none}}

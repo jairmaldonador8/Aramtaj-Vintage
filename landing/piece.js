@@ -7,17 +7,17 @@
   const p = PRODUCTS.find(x => keyOf(x) === id);
   const bag = window.AramBag;
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
-  const thumbAttrs = src => `src="img/thumbs/${String(src).split('/').pop()}" onerror="this.onerror=null;this.src='${src}'"`;
+  const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=2" onerror="this.onerror=null;this.src='${src}'"`;
   const $ = s => document.getElementById(s);
   let lang = 'en';
 
   const T = {
-    en: { add: 'Add to bag', added: 'In your bag', ask: 'Ask on WhatsApp', onReq: 'Price on request',
+    en: { soldBtn: 'Sold', soldPill: 'Sold', add: 'Add to bag', added: 'In your bag', ask: 'Ask on WhatsApp', onReq: 'Price on request',
           note: 'One of one. No online checkout yet: we confirm availability and shipping on WhatsApp.',
           designer: 'Designer', decade: 'Decade', origin: 'Origin', materials: 'Materials', condition: 'Condition', measurements: 'Measurements', clasp: 'Clasp', earring: 'Earrings',
           clip: 'Clip-on', pierced: 'Pierced', unsigned: 'Unsigned', more: c => `More <em>${c}</em>`, photo: (i, n) => `Photo ${i} of ${n}`,
           msg: (n, ref, price) => `Hi Aram, I'm interested in this piece:\n\n${n}${price ? ` — ${price}` : ''}\nRef. ${ref}\n${location.href}\n\nIs it still available?` },
-    es: { add: 'Agregar a la bolsa', added: 'En tu bolsa', ask: 'Preguntar por WhatsApp', onReq: 'Precio a consultar',
+    es: { soldBtn: 'Vendido', soldPill: 'Vendido', add: 'Agregar a la bolsa', added: 'En tu bolsa', ask: 'Preguntar por WhatsApp', onReq: 'Precio a consultar',
           note: 'Pieza única. Por ahora no hay pago en línea: confirmamos disponibilidad y envío por WhatsApp.',
           designer: 'Firma', decade: 'Década', origin: 'Origen', materials: 'Materiales', condition: 'Estado', measurements: 'Medidas', clasp: 'Cierre', earring: 'Aretes',
           clip: 'De clip', pierced: 'Para oreja perforada', unsigned: 'Sin firma', more: c => `Más <em>${c.toLowerCase()}</em>`, photo: (i, n) => `Foto ${i} de ${n}`,
@@ -31,13 +31,15 @@
     document.title = 'Aram Taj';
     return;
   }
-  const imgs = (p.images && p.images.length ? p.images : [p.img]);
+  const imgs0 = (p.images && p.images.length ? p.images : [p.img]);
+  const fi = +new URLSearchParams(location.search).get('f') || 0;   // tarjeta de una foto concreta: esa va primero
+  const imgs = fi > 0 && fi < imgs0.length ? [imgs0[fi], ...imgs0.filter((_, k) => k !== fi)] : imgs0;
   const cat = CATS.find(c => c.id === p.cat) || CATS[0];
 
   function renderGallery() {
     const t = T[lang], name = lang === 'es' ? p.es : p.en;
     $('pc-gallery').innerHTML = `<div class="pc-slides" tabindex="0" aria-label="${esc(name)}">${imgs.map((src, i) => `
-      <figure class="pc-slide"><img src="${src}" alt="${esc(name)}${imgs.length > 1 ? ' — ' + t.photo(i + 1, imgs.length) : ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></figure>`).join('')}</div>
+      <figure class="pc-slide">${p.saleStatus === 'sold' ? `<span class="sold-pill sold-pill--lg">${t.soldPill}</span>` : ''}<img src="${src}" alt="${esc(name)}${imgs.length > 1 ? ' — ' + t.photo(i + 1, imgs.length) : ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></figure>`).join('')}</div>
       ${imgs.length > 1 ? `<div class="pc-dots">${imgs.map((_, i) => `<button type="button" aria-label="${t.photo(i + 1, imgs.length)}" data-i="${i}" ${i ? '' : 'aria-current="true"'}></button>`).join('')}</div>` : ''}`;
     const slides = $('pc-gallery').querySelector('.pc-slides');
     const dots = [...$('pc-gallery').querySelectorAll('.pc-dots button')];
@@ -85,8 +87,11 @@
     $('pc-name').textContent = name;
     $('pc-price').textContent = p.price ? money(p.price) : t.onReq;
     const inBag = bag && bag.has(keyOf(p));
-    $('pc-add').innerHTML = `${inBag ? t.added : t.add} <i>${inBag ? '✓' : '+'}</i>`;
-    $('pc-add').classList.toggle('done', !!inBag);
+    const sold = p.saleStatus === 'sold';
+    $('pc-add').innerHTML = sold ? t.soldBtn : `${inBag ? t.added : t.add} <i>${inBag ? '✓' : '+'}</i>`;
+    $('pc-add').classList.toggle('done', !!inBag && !sold);
+    $('pc-add').disabled = sold;
+    $('pc-add').classList.toggle('is-sold', sold);
     $('pc-wa').innerHTML = `${t.ask} <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Z"/></svg></i>`;
     $('pc-wa').href = `${WA}?text=${encodeURIComponent(t.msg(p.en, keyOf(p), p.price ? money(p.price) : ''))}`;
     $('pc-note').textContent = t.note;
@@ -133,6 +138,7 @@
     add.textContent = inBag ? '✓' : '+';
     add.setAttribute('aria-label', inBag ? t.added : t.add);
     add.classList.toggle('done', !!inBag);
+    add.hidden = p.saleStatus === 'sold';
     bar.querySelector('.pc-bar__wa').href = $('pc-wa').href;
     bar.querySelector('.pc-bar__wa span').textContent = 'WhatsApp';
   };
@@ -146,7 +152,7 @@
   }
 
   $('pc-add').addEventListener('click', () => {
-    if (!bag) return;
+    if (!bag || p.saleStatus === 'sold') return;
     const added = bag.toggle({ id: keyOf(p), img: p.img, en: p.en, es: p.es, price: p.price, cat: p.cat });
     renderInfo(); syncBar();
     if (added) { const b = document.querySelector('.bag-btn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }

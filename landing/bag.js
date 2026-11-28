@@ -6,7 +6,7 @@
   const WA = 'https://wa.me/447734884545'; // WhatsApp de Aram (+44 7734 884545)
   const listeners = new Set();
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
-  const thumbAttrs = src => `src="img/thumbs/${String(src).split('/').pop()}" onerror="this.onerror=null;this.src='${src}'"`;
+  const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=2" onerror="this.onerror=null;this.src='${src}'"`;
 
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   let items = read();

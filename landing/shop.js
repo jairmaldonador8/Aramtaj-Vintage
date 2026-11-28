@@ -15,7 +15,7 @@ const titleEl = document.getElementById('cp-title');
 // La bolsa vive en bag.js (compartida por todas las páginas y guardada en el navegador)
 const bag = window.AramBag;
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
-const thumbAttrs = src => `src="img/thumbs/${String(src).split('/').pop()}" onerror="this.onerror=null;this.src='${src}'"`;
+const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=2" onerror="this.onerror=null;this.src='${src}'"`;
 const keyOf = p => p.id || p.img + p.en;
 let lang = 'en';
 let current = new URLSearchParams(location.search).get('c') || 'all';
@@ -79,17 +79,20 @@ function renderGrid() {
       <a class="pill" href="https://wa.me/447734884545" target="_blank" rel="noopener">WhatsApp <i>+</i></a></div>`;
     return;
   }
-  gridEl.innerHTML = list.map((p, i) => {
+  // Piezas con "cardsIn": en esa categoría se muestran con una tarjeta por foto (misma pieza, mismo precio y bolsa)
+  const cards = list.flatMap(p => (current !== 'all' && (p.cardsIn || []).includes(current))
+    ? (p.images || [p.img]).map((im, n) => ({ ...p, img: im, _n: n })) : [p]);
+  gridEl.innerHTML = cards.map((p, i) => {
     const key = keyOf(p), done = bag.has(key);
     return `
-    <article class="cp-item" style="--d:${i * 70}ms">
-      <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}">
-        <div class="ph"><img ${thumbAttrs(p.img)} alt="${p[lang]}" loading="lazy" decoding="async"></div>
+    <article class="cp-item" style="--d:${Math.min(i, 12) * 70}ms">
+      <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}${p._n ? '&f=' + p._n : ''}">
+        <div class="ph"><img ${thumbAttrs(p.img)} alt="${p[lang]}" loading="lazy" decoding="async">${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
         <div class="cp-item__cap">
           <h3>${p[lang]}</h3><span>${p.price ? 'US$ ' + p.price : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
         </div>
       </a>
-      <button class="add${done ? ' done' : ''}" data-k="${key}" aria-label="${(done ? t.added : t.add) + ': ' + p[lang]}">${done ? t.added : t.add} <i>${done ? '✓' : '+'}</i></button>
+${p.saleStatus === 'sold' ? '' : `      <button class="add${done ? ' done' : ''}" data-k="${key}" aria-label="${(done ? t.added : t.add) + ': ' + p[lang]}">${done ? t.added : t.add} <i>${done ? '✓' : '+'}</i></button>`}
     </article>`;
   }).join('');
   requestAnimationFrame(() => gridEl.querySelectorAll('.cp-item').forEach(el => el.classList.add('in')));

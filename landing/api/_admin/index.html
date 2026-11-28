@@ -62,7 +62,8 @@ textarea.changed,input.changed,select.changed{border-color:var(--gold);backgroun
 .price{position:relative}
 .price input{padding-left:44px}
 .price b{position:absolute;left:12px;top:10px;font-size:12px;font-weight:600;color:var(--mute)}
-.cat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.status-sel.is-sold{background:#1c1814;color:#f6f3ef;border-color:#1c1814}
 .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
 .imgcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px}
 .imgcard .thumb{width:100%;aspect-ratio:3/4}
@@ -108,6 +109,7 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#fff;box-sh
   .item .row{gap:6px}
   .icon{width:34px;height:34px}
   .cat-row{grid-template-columns:1fr 1fr;gap:8px}
+  .cat-row .status-sel{grid-column:1 / -1}
   .imgs{grid-template-columns:1fr 1fr;gap:10px}
   .add{padding:18px 12px;font-size:14px}
   .bar{flex-wrap:wrap;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
@@ -299,7 +301,7 @@ function renderCatalog(p) {
   const count = c => all.filter(x => x.cat === c).length;
   const list = all.map((it, idx) => ({ it, idx })).filter(x => x.it.cat === curCat);
   const scrollTop = p.scrollTop;
-  p.innerHTML = `<p class="hint">The pieces shown in each shop category. Change the photo, name, description, price (empty = "Price on request") or move a piece to another category. Saving updates the shop.</p>
+  p.innerHTML = `<p class="hint">The pieces shown in each shop category. Change the photo, name, description, price (empty = "Price on request"), move a piece to another category or mark it as Sold. Saving updates the shop.</p>
     <div class="chips">${data.cats.map(c => `<button aria-pressed="${c === curCat}" data-c="${c}">${CAT_ES[c]}<sup>${count(c)}</sup></button>`).join('')}</div>
     <div class="na">${list.map(({ it, idx }, k) => `
       <div class="item" data-idx="${idx}">
@@ -321,6 +323,10 @@ function renderCatalog(p) {
           <div class="cat-row">
             <div class="price"><b>US$</b><input type="text" inputmode="decimal" data-f="price" value="${it.price ?? ''}" placeholder="On request"></div>
             <select data-f="cat" aria-label="Category">${data.cats.map(c => `<option value="${c}" ${c === it.cat ? 'selected' : ''}>${CAT_ES[c]}</option>`).join('')}</select>
+            <select data-f="saleStatus" aria-label="Status" class="status-sel${it.saleStatus === 'sold' ? ' is-sold' : ''}">
+              <option value="available" ${it.saleStatus !== 'sold' ? 'selected' : ''}>Available</option>
+              <option value="sold" ${it.saleStatus === 'sold' ? 'selected' : ''}>Sold</option>
+            </select>
           </div>
         </div>
       </div>`).join('') || '<p class="hint">This category has no pieces yet.</p>'}
@@ -336,6 +342,7 @@ function renderCatalog(p) {
         it[inp.dataset.f] = inp.dataset.f === 'price' ? inp.value.trim() : inp.value;
         inp.classList.add('changed'); markDirty();
         if (inp.dataset.f === 'cat') renderCatalog(p);
+        if (inp.dataset.f === 'saleStatus') inp.classList.toggle('is-sold', inp.value === 'sold');
       });
     });
     wireItem(el, it);

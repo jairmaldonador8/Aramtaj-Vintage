@@ -76,8 +76,11 @@ function camera(z) {
   const w = IW * s, h = IH * s;
   let left = W / 2 - cx * w, top = H * fy - cy * h;
   // si sobra ancho, la mano se apoya a la derecha (el brazo sale por el borde) y deja aire al título
-  if (w >= W) left = clamp(left, W - w, 0); else left = tall ? lerp(W / 2 - c0.x * w, (W - w) / 2, cz) : lerp(W - w, (W - w) / 2, cz);
-  if (h >= H) top = clamp(top, H - h, 0);
+  if (w < W) left = tall ? lerp(W / 2 - c0.x * w, (W - w) / 2, cz) : lerp(W - w, (W - w) / 2, cz);
+  // límites continuos: cuando la foto es más chica que la pantalla queda dentro; cuando es más grande, cubre.
+  // Justo al cruzar el tamaño de la pantalla los dos límites coinciden, así que no hay brinco.
+  left = Math.min(Math.max(left, Math.min(0, W - w)), Math.max(0, W - w));
+  top = Math.min(Math.max(top, Math.min(0, H - h)), Math.max(0, H - h));
   return { s, left, top, w, h };
 }
 

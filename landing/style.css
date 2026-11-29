@@ -1345,3 +1345,13 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
   .hero__title{bottom:max(calc(var(--vh)*.215),calc(var(--lede-b) + 2.5*var(--lede-fs) + 16*var(--u)))}
 }
 @media (min-width:1800px){.hero{--lede-fs:clamp(24px,1.25vw,34px)}}
+
+/* Portada: la foto de la mano se acerca como capa (transform: translate + scale desde la esquina) */
+.hero__img{transform-origin:0 0;backface-visibility:hidden}
+
+/* Celular: más aire entre la pila de cartas y la fila de categorías */
+@media (max-width:800px){
+  .deck{top:calc(var(--vh)*.5 - min(calc(var(--vh)*.6),calc((100vw - 70px)*1.12))/2 - .5vh)}
+  .toc{bottom:calc(var(--vh)*.05)}
+  .car__bar{bottom:calc(var(--vh)*.025)}
+}

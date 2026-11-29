@@ -81,14 +81,20 @@ function camera(z) {
   return { s, left, top, w, h };
 }
 
-let hp = null;   // progreso suavizado de la portada (celular): la mano sigue al dedo con inercia, sin brincos
+// Progreso suavizado de la portada: la mano sigue al scroll con inercia (celular y computadora), sin brincos.
+// Con la rueda del mouse cada giro saltaba ~100px de golpe; ahora la cámara llega ahí deslizándose.
+// El suavizado se mide en tiempo (no en cuadros), así se siente igual a 60 o a 120 Hz.
+let hp = null, hpT = 0, hpIdle = true;
 function heroFrame() {
   const r = hero.getBoundingClientRect();
   let p = clamp(-r.top / (r.height - innerHeight));
-  if (tall && !reduce) {
-    if (hp === null || Math.abs(p - hp) > .25) hp = p;
-    hp += (p - hp) * .2;
-    if (Math.abs(p - hp) > .0005) { if (!ticking) { ticking = true; requestAnimationFrame(tick); } } else hp = p;
+  if (!reduce) {
+    const now = performance.now(), dt = hpIdle ? 16 : Math.min(48, now - hpT);
+    hpT = now;
+    if (hp === null || Math.abs(p - hp) > .25) hp = p;               // saltos grandes (enlaces a secciones): directo
+    else hp += (p - hp) * (1 - Math.exp(-dt / (tall ? 80 : 130)));
+    if (Math.abs(p - hp) > .0003) { hpIdle = false; if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
+    else { hp = p; hpIdle = true; }
     p = hp;
   }
   line.style.setProperty('--p', range(p, 0, .5));
@@ -116,8 +122,9 @@ function heroFrame() {
   clip.style.visibility = landed ? 'hidden' : '';
   ringImg.style.visibility = landed ? 'visible' : 'hidden';
   if (!landed) deckReset();
-  Object.assign(heroImg.style, { width: cam.w + 'px', height: cam.h + 'px', transform: `translate(${cam.left}px, ${cam.top}px)` });
-  heroImg.style.filter = tall ? '' : `blur(${Math.sin(Math.PI * range(p, .3, .5)) * 3.5}px)`;   // en celular, sin desenfoque: se veía como foto borrosa
+  // la foto se mueve y se acerca como una capa (transform), sin recalcular su tamaño en cada cuadro
+  heroImg.style.transform = `translate3d(${cam.left}px, ${cam.top}px, 0) scale(${cam.s})`;
+  heroImg.style.filter = '';   // sin desenfoque de movimiento: se veía como foto fuera de foco
   const rx = cam.left + RUBY.x * cam.w, ry = cam.top + RUBY.y * cam.h;
 
   // 2. el título se desenfoca y se va
@@ -154,7 +161,8 @@ function heroFrame() {
   trio.classList.toggle('on', g > .5);
   car.style.opacity = bar.style.opacity = range(p, .88, .98);
   toc.style.opacity = range(p, .84, .95);
-  ringsCard.style.setProperty('--paper', g);
+  // el papel de la tarjeta Rings aparece cuando la foto ya llegó (antes quedaba encima de la foto como un velo lechoso)
+  ringsCard.style.setProperty('--paper', landed ? range(p, .9, .95) : 0);
   // entrada de las cartas de detrás: cortinilla de abajo arriba y la foto que se asienta
   cats.slice(1).forEach((el, i) => {
     const gi = ease(range(p, .9 + i * .014, .96 + i * .008));

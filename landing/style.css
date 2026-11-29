@@ -1335,3 +1335,13 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 .hero{background:#f2ecea}
 /* Celular: el video de About me llega justo hasta la sección beige de Why (sin franja clara en medio) */
 @media (max-width:800px){.craft{padding-bottom:0}}
+
+/* Escritorio con pantalla baja (laptops 1280–1536 × 600–700): el logotipo ARAM TAJ y la frase
+   ya no se enciman. Botones (31u de alto) → frase (2 renglones) → logotipo, siempre con aire;
+   en pantallas altas se queda la posición de siempre (vh). */
+@media (min-width:801px){
+  .hero{--lede-fs:clamp(18px,1.6vw,24px);--lede-b:max(calc(var(--vh)*.125),calc(var(--vh)*.055 + 45*var(--u)))}
+  .hero__lede{font-size:var(--lede-fs);bottom:var(--lede-b)}
+  .hero__title{bottom:max(calc(var(--vh)*.215),calc(var(--lede-b) + 2.5*var(--lede-fs) + 16*var(--u)))}
+}
+@media (min-width:1800px){.hero{--lede-fs:clamp(24px,1.25vw,34px)}}

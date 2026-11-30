@@ -53,8 +53,9 @@ const bar = document.querySelector('.car__bar');
 const IW = 2000, IH = 1328;
 const RUBY = { x: 873 / IW, y: 536 / IH };
 let tall = false;
+const coarse = matchMedia('(pointer: coarse)').matches;   // pantalla táctil (celular/tablet, también en horizontal)
 function layoutMedia() {
-  tall = innerWidth / innerHeight < 0.8;
+  tall = matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)').matches;   // mismo corte que el CSS: diseño de celular (también tablet en vertical)
   craftVideoSrc();
   document.documentElement.classList.toggle('is-tall', tall);
   tick();
@@ -108,7 +109,7 @@ function heroFrame() {
     const now = performance.now(), dt = hpIdle ? 16 : Math.min(48, now - hpT);
     hpT = now;
     if (hp === null || Math.abs(p - hp) > .25) hp = p;               // saltos grandes (enlaces a secciones): directo
-    else hp += (p - hp) * (1 - Math.exp(-dt / (tall ? 28 : 130)));   // celular: sigue al dedo más de cerca
+    else hp += (p - hp) * (1 - Math.exp(-dt / (tall || coarse ? 28 : 130)));   // celular: sigue al dedo más de cerca
     if (Math.abs(p - hp) > .0003) { hpIdle = false; if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
     else { hp = p; hpIdle = true; }
     p = hp;
@@ -152,7 +153,7 @@ function heroFrame() {
   titleSpans.forEach((s, i) => {
     const t = range(p, .005 + i * .025, .07 + i * .03);
     s.style.opacity = 1 - t;
-    s.style.filter = tall ? '' : `blur(${t * 12}px)`;   // celular: solo se desvanece (el desenfoque pesa mucho en iPhone)
+    s.style.filter = tall || coarse ? '' : `blur(${t * 12}px)`;   // celular: solo se desvanece (el desenfoque pesa mucho en iPhone)
   });
   cta.style.opacity = meta.style.opacity = eyebrow.style.opacity = lede.style.opacity = 1 - range(p, .005, .05);
   const cnt = document.querySelector('.hero__count'); if (cnt) cnt.style.opacity = eyebrow.style.opacity;
@@ -161,7 +162,7 @@ function heroFrame() {
   // 4. ficha y destello
   const cap = range(p, .55, .6) - range(p, .7, .74);
   caption.style.opacity = cap;
-  caption.style.filter = tall ? '' : `blur(${(1 - cap) * 6}px)`;   // celular: solo fundido, nítida
+  caption.style.filter = tall || coarse ? '' : `blur(${(1 - cap) * 6}px)`;   // celular: solo fundido, nítida
   const s = range(p, .58, .63) - range(p, .63, .69);
   sparkle.style.opacity = s;
   sparkle.style.visibility = s > 0 ? '' : 'hidden';   // fuera de su momento no se compone (usa mezcla de color)
@@ -188,14 +189,16 @@ function heroFrame() {
   // entrada de las cartas de detrás: cortinilla de abajo arriba y la foto que se asienta
   // las cartas de detrás se reparten solas: en cuanto la mano llega a la carta Rings, se abren en abanico
   // con su propia animación (rápida y escalonada), sin depender de cuánto se siga bajando. Al subir, se juntan.
-  const dealNow = !!(deckUsed || p >= .92 || (dealt && p >= .88));   // siempre sí/no (con null el primer cuadro no escondía las cartas)   // margen para que no parpadee justo en el límite
+  const dealNow = !!(deckUsed || landed);   // atado al momento exacto en que la mano ya es la carta Rings (antes de eso, la carta Rings es transparente y se verían las de atrás)   // siempre sí/no (con null el primer cuadro no escondía las cartas)   // margen para que no parpadee justo en el límite
   if (dealNow !== dealt) {
     const first = dealt === null;   // primer cuadro (al cargar o recargar): sin animación, para que no se vean ni un instante
     dealt = dealNow;
     if (first) cats.slice(1).forEach(el => { el.style.transition = 'none'; });
     cats.slice(1).forEach((el, i) => {
       el.classList.remove('dealing');
-      el.style.transitionDelay = dealt ? `${80 + i * 70}ms` : `${(4 - i) * 30}ms`;
+      // al bajar: se reparten con su animación; al subir: desaparecen en el mismo cuadro en que la carta Rings vuelve a ser la mano
+      el.style.transition = dealt ? '' : 'none';
+      el.style.transitionDelay = dealt ? `${i * 55}ms` : '';
       el.style.opacity = dealt ? 1 : 0;
       el.style.setProperty('--rv', '0%');
       if (!deckUsed && dealPose) el.style.transform = dealPose(dealt ? i + 1 : 0);
@@ -204,7 +207,7 @@ function heroFrame() {
     });
     if (first) { void document.body.offsetHeight; cats.slice(1).forEach(el => { el.style.transition = ''; }); }
     clearTimeout(dealTimer);
-    dealTimer = setTimeout(() => cats.forEach(el => { el.style.transitionDelay = ''; }), 1300);   // después, sin retraso (al deslizar responde al instante)
+    dealTimer = setTimeout(() => cats.forEach(el => { el.style.transitionDelay = ''; }), 800);   // después, sin retraso (al deslizar responde al instante)
   }
   cats.forEach((el, i) => {
     const ci = ease(range(p, .86 + i * .01, .91 + i * .008));
@@ -227,7 +230,7 @@ function aboutFrame() {
   const p = clamp((VH - r.top) / (r.height + VH));
   floats.forEach(f => {
     const sp = parseFloat(f.dataset.speed);
-    f.style.transform = `translateY(${(p - .5) * sp * VH * (innerWidth < 800 ? .35 : 1)}px) rotate(${(p - .5) * sp * 30}deg)`;
+    f.style.transform = `translateY(${(p - .5) * sp * VH * (matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)').matches ? .35 : 1)}px) rotate(${(p - .5) * sp * 30}deg)`;
   });
   const shown = Math.round(range(p, .18, .48) * words.length);
   // las palabras aparecen una vez y se quedan (al subir ya no se vuelven a esconder: eso movía docenas de desenfoques a la vez)
@@ -277,7 +280,7 @@ function parallaxFrame() {
   }
   // posición de cada carta según su profundidad en la pila: abanico suave hacia la derecha
   function pose(d) {
-    const m = innerWidth < 800 ? .55 : 1;
+    const m = matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)').matches ? .55 : 1;
     return `translate3d(${d * 22 * m}px, ${d * 6 * m}px, 0) rotate(${d * 2.4}deg) scale(${1 - d * .045})`;
   }
   dealPose = pose;

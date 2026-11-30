@@ -70,7 +70,7 @@
         <button class="circle__later" type="button" data-close>${t.later}</button>`;
     }
     dlg.innerHTML = `<div class="circle__card">
-      <div class="circle__ph"><picture><source media="(max-width:800px)" srcset="img/circle-m.jpg?v=2"><img src="img/circle.jpg?v=4" alt="" decoding="async"></picture></div>
+      <div class="circle__ph"><picture><source media="(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)" srcset="img/circle-m.jpg?v=2"><img src="img/circle.jpg?v=4" alt="" decoding="async"></picture></div>
       <div class="circle__body">${head}${body}</div></div>`;
   }
 

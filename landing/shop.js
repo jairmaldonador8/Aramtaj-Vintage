@@ -171,7 +171,7 @@ filtersEl.querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'cen
 function placeAdds() {
   gridEl.querySelectorAll('.cp-item').forEach(it => {
     const ph = it.querySelector('.ph'), b = it.querySelector('.add');
-    if (ph && b) b.style.top = Math.max(8, ph.offsetHeight - b.offsetHeight - (innerWidth <= 800 ? 10 : 14)) + 'px';
+    if (ph && b) b.style.top = Math.max(8, ph.offsetHeight - b.offsetHeight - (matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)').matches ? 10 : 14)) + 'px';
   });
 }
 addEventListener('resize', () => requestAnimationFrame(placeAdds));

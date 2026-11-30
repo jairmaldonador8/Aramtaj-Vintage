@@ -1482,3 +1482,21 @@ html.lb-open{overflow:hidden}
 .pc-lb__prev svg,.pc-lb__next svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
 .pc-lb__x:hover,.pc-lb__prev:hover,.pc-lb__next:hover{background:rgba(246,243,239,.16)}
 @media (max-width:800px){.pc-lb__prev,.pc-lb__next{display:none}.pc-lb__slide{padding-left:0;padding-right:0}}
+
+/* Menú lateral (celular): todo cabe en la pantalla sin desplazarse, aunque Safari muestre sus barras */
+@media (max-width:800px){
+  .menu__top{margin-bottom:clamp(14px,3svh,40px)}
+  .menu__top .logo img{height:30px}
+  .menu__label{margin-bottom:6px}
+  .menu__cats a{padding:clamp(7px,1.25svh,11px) 0}
+  .menu__cats,.menu__links{margin-bottom:clamp(14px,3svh,40px)}
+  .menu__links a{font-size:clamp(22px,4svh,36px);line-height:1.08;padding:1px 0}
+  .menu__foot{padding-top:12px}
+}
+@media (max-width:800px) and (max-height:620px){
+  .menu__top{margin-bottom:10px}
+  .menu__cats a{padding:6px 0;font-size:14px}
+  .menu__cats,.menu__links{margin-bottom:12px}
+  .menu__links a{font-size:20px;line-height:1.05}
+  .menu__foot{padding-top:10px}
+}

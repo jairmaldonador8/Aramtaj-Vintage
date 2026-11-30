@@ -589,7 +589,8 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   .bar .undo{flex:1;justify-content:center;margin:0}
 }
 #logout{white-space:nowrap}
-@media (max-width:700px){#history.hist-btn{width:38px;height:38px;min-width:0;padding:0;justify-content:center;gap:0;flex:none}#history .hist-l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.hist-btn svg{width:17px;height:17px;display:block}}
+@media (max-width:700px){#history.hist-btn{width:auto;height:auto;min-width:0;padding:8px 4px;gap:0;flex:none;background:none;border-color:transparent;box-shadow:none;font-size:11px;letter-spacing:.16em}#history.hist-btn svg{display:none}#history.hist-btn:hover{background:none;color:var(--ink)}}
+@media (max-width:400px){.top{gap:8px}.top .top-word{height:14px}.top h1 span{font-size:9px;padding:2px 7px}#history.hist-btn{letter-spacing:.12em;padding:8px 2px}#logout{padding:9px 13px;font-size:10.5px;letter-spacing:.12em}}
 .rc-cats{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;row-gap:2px}
 .rc-cats{column-gap:18px;font-size:14px;row-gap:4px}
 </style>

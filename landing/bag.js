@@ -34,11 +34,11 @@
   const T = () => es()
     ? { title: 'Tu <em>bolsa</em>', empty: 'Tu bolsa está vacía', emptySub: 'Cada pieza es única: agrégala antes de que se vaya.', shop: 'Ver la colección', remove: 'Quitar',
         onReq: 'Precio a consultar', sold: 'Vendida · ya no está disponible', subtotal: 'Subtotal', plusReq: n => ` + ${n} a consultar`, note: 'Precios en pesos al tipo de cambio del día. Por ahora no hay pago en línea: confirmamos disponibilidad y envío por WhatsApp.',
-        cta: 'Pedir por WhatsApp', clear: 'Vaciar bolsa', close: 'Cerrar bolsa', pieces: n => `${n} ${n === 1 ? 'pieza' : 'piezas'}`,
+        cta: 'Pedir por WhatsApp', pay: 'Pagar ahora', soon: 'Pronto', payMsg: 'El pago en línea abre muy pronto. Por ahora, pide tus piezas por WhatsApp: Aram confirma disponibilidad y envío.', clear: 'Vaciar bolsa', close: 'Cerrar bolsa', pieces: n => `${n} ${n === 1 ? 'pieza' : 'piezas'}`,
         msg: list => `Hola Aram, me interesan estas piezas:\n\n${list}\n\n¿Siguen disponibles? ¿Cuánto sería el envío?` }
     : { title: 'Your <em>bag</em>', empty: 'Your bag is empty', emptySub: 'Every piece is one of one — add it before it’s gone.', shop: 'Shop the collection', remove: 'Remove',
         onReq: 'Price on request', sold: 'Sold · no longer available', subtotal: 'Subtotal', plusReq: n => ` + ${n} on request`, note: 'No online checkout yet: we confirm availability and shipping on WhatsApp.',
-        cta: 'Request on WhatsApp', clear: 'Clear bag', close: 'Close bag', pieces: n => `${n} ${n === 1 ? 'piece' : 'pieces'}`,
+        cta: 'Request on WhatsApp', pay: 'Pay now', soon: 'Soon', payMsg: 'Online payment opens very soon. For now, request your pieces on WhatsApp: Aram confirms availability and shipping.', clear: 'Clear bag', close: 'Close bag', pieces: n => `${n} ${n === 1 ? 'piece' : 'pieces'}`,
         msg: list => `Hi Aram, I'd love these pieces:\n\n${list}\n\nAre they still available? How much would shipping be?` };
   const name = i => (es() ? i.es : i.en) || i.en;
   // Firma en su propia línea (como en la tienda): el nombre no la repite
@@ -137,6 +137,8 @@
     const list = live.map(i => `• ${i.en}${i.price ? ` — ${money(i.price)}${es() && window.AramFX && AramFX.rate ? ` (${AramFX.usd(i.price)})` : ''}` : ''}${/^[\w-]+$/.test(i.id || '') ? `\n  ${location.origin}/p/${i.id}${es() ? '?l=es' : ''}` : ''}`).join('\n') + (circle ? `\n\n${es() ? 'Código del Círculo' : 'Circle code'}: ${circle}` : '');
     foot.innerHTML = `<p class="bag__sub"><span>${t.subtotal}</span><b>${priced.length ? (window.AramFX ? AramFX.total(priced.map(i => i.price), es()) : money(sum)) : '—'}${req && priced.length ? `<small>${t.plusReq(req)}</small>` : (req ? `<small>${t.onReq}</small>` : '')}</b></p>
       <p class="bag__note">${t.note}</p>
+      <button type="button" class="pill bag__pay" aria-describedby="bag-pay-msg" aria-expanded="false">${t.pay} <span class="bag__soon">${t.soon}</span></button>
+      <p class="bag__paymsg" id="bag-pay-msg" hidden>${t.payMsg}</p>
       <a class="pill pill--dark bag__cta" href="${WA}?text=${encodeURIComponent(t.msg(list))}" target="_blank" rel="noopener">${t.cta} <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Z"/></svg></i></a>
       <button class="bag__clear">${t.clear}</button>`;
   }
@@ -179,6 +181,8 @@
     const rm = e.target.closest('[data-rm]');
     if (rm) return Bag.remove(decodeURIComponent(rm.dataset.rm));
     if (e.target.closest('.bag__clear')) return Bag.clear();
+    const pay = e.target.closest('.bag__pay');
+    if (pay) { const m = panel.querySelector('.bag__paymsg'); m.hidden = false; pay.setAttribute('aria-expanded', 'true'); m.classList.remove('is-in'); void m.offsetWidth; m.classList.add('is-in'); }
   });
   document.addEventListener('keydown', e => {
     if (root.hidden) return;

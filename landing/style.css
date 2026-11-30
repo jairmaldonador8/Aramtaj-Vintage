@@ -1582,3 +1582,15 @@ html.lb-open{overflow:hidden}
 /* Colección: pieza ya en la bolsa = botón oscuro (antes letra clara sobre fondo claro) */
 .page-shop .cp-item .add.done{background:var(--ink);color:var(--bg)}
 .page-shop .cp-item .add.done i{background:var(--bg);color:var(--ink)}
+
+/* Bolsa: "Pay now" (el pago en línea llega pronto; al tocarlo explica que por ahora es por WhatsApp) */
+.bag__pay{justify-content:space-between;width:100%;padding:9px 9px 9px 22px;font-size:11px;background:none;color:var(--ink);cursor:pointer;font-family:inherit}
+.bag__pay:hover{background:rgba(26,24,22,.04)}
+.bag__soon{min-height:0;height:var(--soon-h,22px);display:inline-flex;align-items:center;padding:0 12px;border-radius:99px;border:1px solid var(--gold-text);color:var(--gold-text);font-size:9px;letter-spacing:.16em}
+.bag__paymsg{margin:-2px 4px 2px;font-size:12.5px;line-height:1.55;color:var(--ink)}
+.bag__paymsg.is-in{animation:bagPayIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes bagPayIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bag__paymsg.is-in{animation:none}}
+/* Pieza sin descripción ni detalles: en pantallas bajas sí hay lugar para "One of one / Shipped with care" */
+.pc-specs[hidden] ~ .pc-trust{display:grid !important}
+.pc-trust span,.bag__note,.bag__paymsg,.pc-note{text-wrap:pretty}

@@ -175,12 +175,20 @@ function splitTitle(p, es) {
     const desc = es ? (p.desc_es || p.des) : (p.desc || p.den);
     $('pc-desc').textContent = desc || '';
     $('pc-desc').hidden = !desc;
+    // Medidas más limpias al mostrarlas (no cambia lo que se guarda): "(1 in; 1 in)" → "(1 × 1 in)", "; " → " · ",
+    // y sin cortes de renglón entre el número y su unidad ni dentro de fracciones como "1 1/2"
+    const tidyMeasure = v => !v ? v : String(v)
+      .replace(/\(([^;()×]+?) in; ([^;()×]+?) in\)/g, '($1 × $2 in)')
+      .replace(/; (?![^()]*\))/g, ' · ')
+      .replace(/(\d) (\d+\/\d+)/g, '$1\u00a0$2')
+      .replace(/([\d¼½¾]) (cm|in)\b/g, '$1\u00a0$2')
+      .replace(/(\d) × (\d)/g, '$1\u00a0×\u00a0$2');
     const rows = [
       [t.designer, p.designer || (p.id && p.id.startsWith('vb-') ? t.unsigned : '')],
       [t.decade, p.decade],
       [t.materials, es ? (p.materials_es || p.materials) : p.materials],
       [t.condition, es ? (p.condition_es || p.condition) : p.condition],
-      [t.measurements, es ? (p.measurements_es || p.measurements) : p.measurements],
+      [t.measurements, tidyMeasure(es ? (p.measurements_es || p.measurements) : p.measurements)],
       [t.clasp, p.clasp],
       [t.earring, p.earring ? (t[p.earring] || p.earring) : ''],
       [t.origin, es ? (p.origin_es || p.origin) : p.origin],
@@ -189,7 +197,10 @@ function splitTitle(p, es) {
     $('pc-specs').hidden = !rows.length;
 
     // Más de la misma categoría
-    const more = PRODUCTS.filter(x => x.cat === p.cat && keyOf(x) !== keyOf(p)).slice(0, 4);
+    // las que siguen a esta en la colección (dando la vuelta), primero las disponibles: cada pieza sugiere otras distintas
+    const same = PRODUCTS.filter(x => x.cat === p.cat), at = same.findIndex(x => keyOf(x) === keyOf(p));
+    const ring = same.slice(at + 1).concat(same.slice(0, Math.max(at, 0))).filter(x => keyOf(x) !== keyOf(p));
+    const more = ring.filter(x => x.saleStatus !== 'sold').concat(ring.filter(x => x.saleStatus === 'sold')).slice(0, 4);
     $('pc-more').hidden = !more.length;
     $('pc-more-title').innerHTML = t.more(catName);
     $('pc-grid').innerHTML = more.map(x => `

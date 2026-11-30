@@ -1456,3 +1456,8 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 
 /* Cartas de categoría: mientras se reparten siguen al scroll directo (sin la transición de 0.9 s) */
 .cat.dealing{transition:none}
+
+/* Ficha de pieza (celular): la foto deja ver el nombre y el precio sin tener que bajar */
+@media (max-width:800px){
+  .pc-slide img{max-height:calc(100svh - 300px - env(safe-area-inset-top));object-fit:cover}
+}

@@ -237,15 +237,16 @@ const wsImg = document.querySelector('.workshop__img');
 
 function aboutFrame() {
   const r = about.getBoundingClientRect();
-  if (r.bottom < -50 || r.top > VH + 50) return;   // fuera de pantalla: no se calcula nada
+  if (r.top > VH + 50) { for (const w of words) if (w.classList.contains('on')) w.classList.remove('on'); return; }   // aún abajo: frase desenfocada para la próxima vez
+  if (r.bottom < -50) return;   // ya pasó: no se calcula nada
   const p = clamp((VH - r.top) / (r.height + VH));
   floats.forEach(f => {
     const sp = parseFloat(f.dataset.speed);
     f.style.transform = `translateY(${(p - .5) * sp * VH * (matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)').matches ? .35 : 1)}px) rotate(${(p - .5) * sp * 30}deg)`;
   });
   const shown = Math.round(range(p, .18, .48) * words.length);
-  // las palabras aparecen una vez y se quedan (al subir ya no se vuelven a esconder: eso movía docenas de desenfoques a la vez)
-  for (let i = 0; i < shown; i++) if (!words[i].classList.contains('on')) words[i].classList.add('on');
+  // las palabras se revelan al bajar y se vuelven a desenfocar al subir (solo se toca la que cambia)
+  for (let i = 0; i < words.length; i++) { const on = i < shown; if (words[i].classList.contains('on') !== on) words[i].classList.toggle('on', on); }
 }
 
 function parallaxFrame() {

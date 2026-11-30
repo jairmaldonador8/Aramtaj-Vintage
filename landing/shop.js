@@ -15,7 +15,7 @@ const titleEl = document.getElementById('cp-title');
 // La bolsa vive en bag.js (compartida por todas las páginas y guardada en el navegador)
 const bag = window.AramBag;
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
-const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=7" onerror="this.onerror=null;this.src='${src}'"`;
+const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=8" onerror="this.onerror=null;this.src='${src}'"`;
 const keyOf = p => p.id || p.img + p.en;
 // Encuadre elegido en el admin ("x y zoom"): con encuadre se usa la foto original (la miniatura ya viene recortada)
 const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
@@ -98,7 +98,7 @@ function renderGrid() {
     return `
     <article class="cp-item" style="--d:${Math.min(i, 12) * 70}ms">
       <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}${p._n ? '&f=' + p._n : ''}">
-        <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
+        <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${(alt => alt ? `<img class="ph-alt" ${cardImg(alt, p.frames && p.frames[alt])} alt="" aria-hidden="true" loading="lazy" decoding="async">` : '')(p._n === undefined && (p.images || []).find(x => x !== p.img))}${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
         <div class="cp-item__cap">
           ${(st => `<h3>${st.title}</h3>${st.brand ? `<span class="cp-item__sig">${st.brand}</span>` : ''}`)(splitTitle(p, lang === 'es'))}<span>${p.price ? AramFX.price(p.price, lang === 'es') : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
         </div>
@@ -165,7 +165,13 @@ applyLang(saved);
 addEventListener('aram:fx', () => { if (lang === 'es') renderGrid(); });   // llegó el tipo de cambio del día
 
 // el filtro activo queda visible en la barra deslizable del celular
-filtersEl.querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+(() => {   // sin dejar pedazos de otro filtro cortados en la orilla: se ve completo el filtro anterior y el activo
+  const on = filtersEl.querySelector('[aria-selected="true"]'); if (!on) return;
+  const box = filtersEl.getBoundingClientRect(), r = on.getBoundingClientRect();
+  if (r.left >= box.left && r.right <= box.right) return;
+  const prev = on.previousElementSibling;
+  filtersEl.scrollLeft += ((prev || on).getBoundingClientRect().left - box.left) - 14;
+})();
 
 // "Add to bag" en la esquina inferior derecha de la foto (la tarjeta incluye el nombre debajo, por eso se mide la foto)
 function placeAdds() {

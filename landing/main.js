@@ -111,8 +111,8 @@ function heroFrame() {
     else { hp = p; hpIdle = true; }
     p = hp;
   }
-  // celular: la animación termina al 85% del recorrido y las categorías se quedan quietas el último tramo (así un scroll rápido no se las salta)
-  if (tall) p = clamp(p / .85);
+  // la animación termina antes del final (85% celular, 90% computadora) y las categorías se quedan quietas el último tramo
+  p = clamp(p / (tall ? .85 : .9));
   line.style.setProperty('--p', range(p, 0, .5));
   nav.classList.toggle('hide', scrollY > 30);
 
@@ -185,8 +185,9 @@ function heroFrame() {
   ringsCard.style.setProperty('--paper', landed ? range(p, .9, .95) : 0);
   // entrada de las cartas de detrás: cortinilla de abajo arriba y la foto que se asienta
   cats.slice(1).forEach((el, i) => {
-    const gi = deckUsed ? 1 : ease(range(p, .88 + i * .01, .925 + i * .006));   // todas terminan antes del 95% del recorrido: ninguna se queda a medias
-    el.style.opacity = gi > 0 ? 1 : 0;
+    // entrada suave y escalonada: cada carta se descubre en un tramo largo (antes era muy corto y se sentía brusco)
+    const g0 = deckUsed ? 1 : range(p, .9 + i * .016, .955 + i * .009), gi = g0 * g0 * (3 - 2 * g0);   // empiezan cuando la mano ya llegó
+    el.style.opacity = Math.min(1, g0 * 2.2);   // fundido, no aparece de golpe
     el.style.setProperty('--rv', `${(1 - gi) * 100}%`);
     const im = el.querySelector('.ph img');
     if (im) im.style.setProperty('--es', 1.22 - .22 * gi);

@@ -39,6 +39,7 @@ const ringImg = document.querySelector('.ring-img');
 // Las fotos de las cartas de categorías se decodifican apenas abre la página: al llegar a la pila ya están listas
 addEventListener('load', () => document.querySelectorAll('.cat img').forEach(i => { if (i.decode) i.decode().catch(() => {}); }), { once: true });
 let deckReset = () => {};
+let deckUsed = false;   // ya movieron las cartas: todas se muestran completas
 const car = document.querySelector('.car');
 const bar = document.querySelector('.car__bar');
 
@@ -170,14 +171,14 @@ function heroFrame() {
   ringsCard.style.setProperty('--paper', landed ? range(p, .9, .95) : 0);
   // entrada de las cartas de detrás: cortinilla de abajo arriba y la foto que se asienta
   cats.slice(1).forEach((el, i) => {
-    const gi = ease(range(p, .9 + i * .014, .96 + i * .008));
+    const gi = deckUsed ? 1 : ease(range(p, .88 + i * .01, .925 + i * .006));   // todas terminan antes del 95% del recorrido: ninguna se queda a medias
     el.style.opacity = gi > 0 ? 1 : 0;
     el.style.setProperty('--rv', `${(1 - gi) * 100}%`);
     const im = el.querySelector('.ph img');
     if (im) im.style.setProperty('--es', 1.22 - .22 * gi);
   });
   cats.forEach((el, i) => {
-    const ci = ease(range(p, .86 + i * .015, .93 + i * .012));
+    const ci = ease(range(p, .86 + i * .01, .91 + i * .008));
     const cap = el.querySelector('.cat__cap');
     cap.style.opacity = ci;
     cap.style.setProperty('--cy', `${(1 - ci) * 18}px`);
@@ -246,6 +247,8 @@ function parallaxFrame() {
     return `translate3d(${d * 22 * m}px, ${d * 6 * m}px, 0) rotate(${d * 2.4}deg) scale(${1 - d * .045})`;
   }
   function layout() {
+    deckUsed = order.some((v, i) => v !== i);
+    if (deckUsed) cats.forEach(el => { el.style.opacity = 1; el.style.setProperty('--rv', '0%'); const im = el.querySelector('.ph img'); if (im) im.style.setProperty('--es', 1); });
     order.forEach((ci, d) => {
       const el = cats[ci];
       el.style.zIndex = 20 - d;

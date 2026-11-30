@@ -150,8 +150,9 @@ function heroFrame() {
 
   // Secuencia (nov 30): zoom corto → destello en el rubí → el video se abre desde el destello y cubre la pantalla
   // con ARAM TAJ al centro → se funde y quedan las categorías sobre el dorado.
-  // 1. zoom pequeño hacia el anillo
-  const z = ease(range(p, 0, .16)) * .2;
+  // Versión corta (nov 30, Jair): la mano pasa directo al video, sin pausas.
+  // 1. zoom pequeño hacia el anillo mientras el video ya se abre
+  const z = ease(range(p, 0, .3)) * .15;
   const cam = camera(z);
   const sc = Math.max(rr.width / IW, rr.height / IH) * (tall ? 1.35 : 1.8);   // encuadre del rubí dentro de la carta Rings
   const rk = `${Math.round(IW * sc)}|${Math.round(IH * sc)}|${Math.round(rr.width / 2 - RUBY.x * IW * sc)}|${Math.round(rr.height / 2 - RUBY.y * IH * sc)}`;
@@ -174,14 +175,11 @@ function heroFrame() {
   hint.style.opacity = 1 - range(p, .03, .08);
   caption.style.opacity = 0;
 
-  // 3. destello en el rubí
-  const s = range(p, .1, .16) - range(p, .22, .28);
-  sparkle.style.opacity = s;
-  sparkle.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%) scale(${(.3 + s * 1.1) * cam.s * 1.6}) rotate(${p * 160}deg)`;
+  sparkle.style.opacity = 0;
 
   // 4. el video se abre en círculo desde el destello hasta cubrir todo
-  const fo = range(p, .62, .72);                                   // 6. salida del video
-  const fpl = range(p, .2, .46), fp = fpl < .5 ? 4 * fpl ** 3 : 1 - Math.pow(-2 * fpl + 2, 3) / 2;
+  const fo = range(p, .6, .7);                                   // 6. salida del video
+  const fpl = range(p, .03, .32), fp = fpl < .5 ? 4 * fpl ** 3 : 1 - Math.pow(-2 * fpl + 2, 3) / 2;
   const R = Math.hypot(Math.max(rx, SW - rx), Math.max(ry, SH - ry)) + 2;
   const filmOn = fp > 0 && fo < 1;
   film.style.visibility = filmOn ? 'visible' : 'hidden';
@@ -190,14 +188,14 @@ function heroFrame() {
     film.style.opacity = 1 - fo;
     filmV.style.transform = `scale(${1.22 - .22 * ease(fpl) + fo * .06})`;
     // 5. ARAM TAJ al centro, sube y se enfoca
-    const lo = range(p, .38, .5);
+    const lo = range(p, .24, .38);
     filmLogo.style.opacity = lo;
     filmLogo.style.transform = `translate(-50%,-50%) translateY(${(1 - ease(lo)) * 26}px)`;
     filmLogo.style.filter = `brightness(0) invert(1)${tall || coarse ? '' : ` blur(${(1 - lo) * 10}px)`}`;
   }
   filmPlay(filmOn);
   const covered = fp >= 1 && fo < 1;   // la mano está tapada: no se pinta
-  const landed = p >= .68;
+  const landed = p >= .66;
   if (landed !== wasLanded) {
     wasLanded = landed;
     clip.style.pointerEvents = landed ? 'none' : '';

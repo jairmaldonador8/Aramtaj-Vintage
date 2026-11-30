@@ -1642,8 +1642,10 @@ body.home{--bg:#dac293;--mute:#54493c;--line:#c3aa7a;--gold-text:#5c4a2c;backgro
 body.home ::selection{background:#100d0b;color:#dac293}
 body.home .why__list p{color:#4a3f33}
 /* portada más corta: basta un poco de scroll */
-.hero{height:420vh}
-@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){ .hero{height:340vh} }
+.hero{height:300vh}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){ .hero{height:260vh} }
+/* la mano (recortada, sin su fondo claro) sobre el mismo dorado desde el inicio */
+body.home .hero,body.home .hero__stage{background:var(--gold-bg)}
 .hero__film{position:absolute;inset:0;z-index:1;visibility:hidden;overflow:hidden;background:#100d0b;pointer-events:none;will-change:clip-path,opacity}
 .hero__film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.22);will-change:transform}
 .hero__film-shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(13,11,10,.42) 0,rgba(13,11,10,.18) 55%,rgba(13,11,10,.5) 100%)}

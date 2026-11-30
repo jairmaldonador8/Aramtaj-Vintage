@@ -166,3 +166,10 @@ function placeAdds() {
   });
 }
 addEventListener('resize', () => requestAnimationFrame(placeAdds));
+
+// Filtros de categoría (celular): quita el desvanecido cuando ya se llegó al final
+(() => {
+  const f = document.querySelector('.cp-filters'); if (!f) return;
+  const upd = () => f.classList.toggle('at-end', f.scrollLeft + f.clientWidth >= f.scrollWidth - 4);
+  f.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); setTimeout(upd, 300);
+})();

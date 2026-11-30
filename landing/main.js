@@ -44,8 +44,7 @@ const ringImg = document.querySelector('.ring-img');
 addEventListener('load', () => document.querySelectorAll('.cat img').forEach(i => { if (i.decode) i.decode().catch(() => {}); }), { once: true });
 let deckReset = () => {};
 let deckUsed = false;
-let dealPose = null;
-let dealt = false, dealTimer = 0;   // las cartas de detrás ya se repartieron   // pose de cada carta en el abanico (la define el bloque de las cartas)   // ya movieron las cartas: todas se muestran completas
+let dealPose = null;   // pose de cada carta en el abanico (la define el bloque de las cartas)   // ya movieron las cartas: todas se muestran completas
 const car = document.querySelector('.car');
 const bar = document.querySelector('.car__bar');
 
@@ -186,23 +185,18 @@ function heroFrame() {
   // el papel de la tarjeta Rings aparece cuando la foto ya llegó (antes quedaba encima de la foto como un velo lechoso)
   ringsCard.style.setProperty('--paper', landed ? range(p, .9, .95) : 0);
   // entrada de las cartas de detrás: cortinilla de abajo arriba y la foto que se asienta
-  // las cartas de detrás se reparten solas: en cuanto la mano llega a la carta Rings, se abren en abanico
-  // con su propia animación (rápida y escalonada), sin depender de cuánto se siga bajando. Al subir, se juntan.
-  const dealNow = deckUsed || p >= .92 || (dealt && p >= .88);   // margen para que no parpadee justo en el límite
-  if (dealNow !== dealt) {
-    dealt = dealNow;
-    cats.slice(1).forEach((el, i) => {
-      el.classList.remove('dealing');
-      el.style.transitionDelay = dealt ? `${80 + i * 70}ms` : `${(4 - i) * 30}ms`;
-      el.style.opacity = dealt ? 1 : 0;
-      el.style.setProperty('--rv', '0%');
-      if (!deckUsed && dealPose) el.style.transform = dealPose(dealt ? i + 1 : 0);
-      const im = el.querySelector('.ph img');
-      if (im) im.style.setProperty('--es', dealt ? 1 : 1.08);
-    });
-    clearTimeout(dealTimer);
-    dealTimer = setTimeout(() => cats.forEach(el => { el.style.transitionDelay = ''; }), 1300);   // después, sin retraso (al deslizar responde al instante)
-  }
+  // las cartas de detrás se reparten: salen de atrás de la carta Rings y se abren en abanico una por una
+  cats.slice(1).forEach((el, i) => {
+    const g0 = deckUsed ? 1 : range(p, .9 + i * .014, .955 + i * .009), gi = g0 * g0 * (3 - 2 * g0);
+    el.style.opacity = Math.min(1, g0 * 3);
+    el.style.setProperty('--rv', '0%');
+    if (!deckUsed && dealPose) {
+      el.classList.toggle('dealing', gi < 1);
+      el.style.transform = dealPose((i + 1) * gi);
+    }
+    const im = el.querySelector('.ph img');
+    if (im) im.style.setProperty('--es', 1.08 - .08 * gi);
+  });
   cats.forEach((el, i) => {
     const ci = ease(range(p, .86 + i * .01, .91 + i * .008));
     const cap = el.querySelector('.cat__cap');
@@ -284,8 +278,7 @@ function parallaxFrame() {
     order.forEach((ci, d) => {
       const el = cats[ci];
       el.style.zIndex = 20 - d;
-      el.style.transitionDelay = '';   // al deslizar las cartas, sin el retraso del reparto
-      el.style.transform = deckUsed || dealt || !d ? pose(d) : pose(0);   // antes del reparto, las de detrás esperan juntas
+      el.style.transform = pose(d);
       el.style.filter = d ? `brightness(${1 - d * .035})` : '';
       el.style.pointerEvents = d ? 'none' : '';
       el.setAttribute('tabindex', d ? '-1' : '0');

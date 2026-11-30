@@ -1362,3 +1362,8 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 .burger{width:calc(31*var(--u));height:calc(18*var(--u))}
 .burger i{height:1.6px}
 @media (max-width:800px){.burger{width:29px;height:17px}}
+
+/* Menú lateral: orillas del lado derecho un poco redondas */
+.menu__panel{border-radius:0 18px 18px 0;box-shadow:none}
+/* Bolsa: orillas del lado izquierdo un poco redondas */
+.bag__panel{border-radius:18px 0 0 18px;box-shadow:none;overflow:hidden}

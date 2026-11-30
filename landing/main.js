@@ -40,12 +40,17 @@ const deck = document.querySelector('.deck');
 const toc = document.querySelector('.toc');
 const ringsCard = document.querySelector('.cat--rings');
 const ringImg = document.querySelector('.ring-img');
+// que el navegador tenga listas (decodificadas) las fotos que aparecen de golpe: sin tirón al llegar a las cartas
+const predecode = () => document.querySelectorAll('.deck img').forEach(im => { if (im.decode) im.decode().catch(() => {}); });
+if ('requestIdleCallback' in window) requestIdleCallback(predecode, { timeout: 2500 }); else setTimeout(predecode, 1500);
+document.documentElement.classList.toggle('is-touch', matchMedia('(pointer: coarse)').matches);
 // Las fotos de las cartas de categorías se decodifican apenas abre la página: al llegar a la pila ya están listas
 addEventListener('load', () => document.querySelectorAll('.cat img').forEach(i => { if (i.decode) i.decode().catch(() => {}); }), { once: true });
 let deckReset = () => {};
 let deckUsed = false;
 let dealPose = null;
-let dealt = null, dealTimer = 0;   // las cartas de detrás ya se repartieron   // pose de cada carta en el abanico (la define el bloque de las cartas)   // ya movieron las cartas: todas se muestran completas
+let dealt = null, dealTimer = 0;
+let wasLanded = null;   // la mano ya es la carta Rings (para cambiar fotos solo en ese momento)   // las cartas de detrás ya se repartieron   // pose de cada carta en el abanico (la define el bloque de las cartas)   // ya movieron las cartas: todas se muestran completas
 const car = document.querySelector('.car');
 const bar = document.querySelector('.car__bar');
 
@@ -141,8 +146,12 @@ function heroFrame() {
   }
   // al terminar, la foto pasa a vivir dentro de la carta (y ya se puede arrastrar)
   const landed = k >= .999;
-  clip.style.visibility = landed ? 'hidden' : '';
-  ringImg.style.visibility = landed ? 'visible' : 'hidden';
+  if (landed !== wasLanded) {   // solo al cambiar; con opacidad (no visibility) las fotos ya están dibujadas y el cambio no da tirón
+    wasLanded = landed;
+    clip.style.opacity = landed ? '0' : '';
+    clip.style.pointerEvents = landed ? 'none' : '';
+    ringImg.style.opacity = landed ? '1' : '0';
+  }
   if (!landed) deckReset();
   // la foto se mueve y se acerca como una capa (transform), sin recalcular su tamaño en cada cuadro
   heroImg.style.transform = `translate3d(${cam.left}px, ${cam.top}px, 0) scale(${cam.s})`;
@@ -165,7 +174,7 @@ function heroFrame() {
   caption.style.filter = tall || coarse ? '' : `blur(${(1 - cap) * 6}px)`;   // celular: solo fundido, nítida
   const s = range(p, .58, .63) - range(p, .63, .69);
   sparkle.style.opacity = s;
-  sparkle.style.visibility = s > 0 ? '' : 'hidden';   // fuera de su momento no se compone (usa mezcla de color)
+
   sparkle.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%) scale(${(.3 + s * .9) * cam.s * 1.6}) rotate(${p * 120}deg)`;
 
   // 5. se encoge hacia la columna central y aparecen los otros dos anillos
@@ -187,7 +196,7 @@ function heroFrame() {
   toc.style.opacity = landed ? 1 : range(p, .84, .95);
   // el papel de la tarjeta Rings aparece cuando la foto ya llegó (antes quedaba encima de la foto como un velo lechoso)
   if (hero.classList.contains('is-landed') !== landed) hero.classList.toggle('is-landed', landed);
-  ringsCard.style.setProperty('--paper', landed ? 1 : 0);
+  ringsCard.style.setProperty('--paper', landed ? 1 : .001);
   // entrada de las cartas de detrás: cortinilla de abajo arriba y la foto que se asienta
   // las cartas de detrás se reparten solas: en cuanto la mano llega a la carta Rings, se abren en abanico
   // con su propia animación (rápida y escalonada), sin depender de cuánto se siga bajando. Al subir, se juntan.
@@ -201,7 +210,7 @@ function heroFrame() {
       // al bajar: se reparten con su animación; al subir: desaparecen en el mismo cuadro en que la carta Rings vuelve a ser la mano
       el.style.transition = dealt ? '' : 'none';
       el.style.transitionDelay = dealt ? `${i * 40}ms` : '';
-      el.style.opacity = dealt ? 1 : 0;
+      el.style.opacity = dealt ? 1 : .001;   // casi 0: invisible pero ya pintada
       el.style.setProperty('--rv', '0%');
       if (!deckUsed && dealPose) el.style.transform = dealPose(dealt ? i + 1 : 0);
       const im = el.querySelector('.ph img');
@@ -212,7 +221,7 @@ function heroFrame() {
     dealTimer = setTimeout(() => cats.forEach(el => { el.style.transitionDelay = ''; }), 800);   // después, sin retraso (al deslizar responde al instante)
   }
   cats.forEach((el, i) => {
-    const ci = landed ? 1 : 0;   // las etiquetas solo existen en las cartas (sobre la mano no se ven)
+    const ci = landed ? 1 : .001;   // casi 0: ya pintada (la etiqueta lleva desenfoque de fondo, costoso la primera vez)   // las etiquetas solo existen en las cartas (sobre la mano no se ven)
     const cap = el.querySelector('.cat__cap');
     cap.style.opacity = ci;
     cap.style.setProperty('--cy', `${(1 - ci) * 18}px`);

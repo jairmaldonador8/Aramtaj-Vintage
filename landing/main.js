@@ -111,6 +111,8 @@ function heroFrame() {
     else { hp = p; hpIdle = true; }
     p = hp;
   }
+  // celular: la animación termina al 85% del recorrido y las categorías se quedan quietas el último tramo (así un scroll rápido no se las salta)
+  if (tall) p = clamp(p / .85);
   line.style.setProperty('--p', range(p, 0, .5));
   nav.classList.toggle('hide', scrollY > 30);
 

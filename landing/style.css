@@ -1442,11 +1442,7 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
   .stat{filter:none}
 }
 
-/* Celular: se siente como en la computadora. Portada más corta y una parada en las categorías:
-   aunque el scroll sea rápido, el iPhone se detiene cuando las cartas ya están armadas. */
-.hero__snap{display:none}
+/* Celular: portada más corta (sin "imán" de scroll: en iPhone cambiaba cómo se siente toda la página) */
 @media (max-width:800px){
-  .hero{height:320vh}
-  html{scroll-snap-type:y proximity}
-  .hero__snap{display:block;position:absolute;left:0;right:0;bottom:0;height:100svh;pointer-events:none;scroll-snap-align:end;scroll-snap-stop:always}
+  .hero{height:360vh}
 }

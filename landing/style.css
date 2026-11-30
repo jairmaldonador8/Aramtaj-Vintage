@@ -1461,3 +1461,24 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 @media (max-width:800px){
   .pc-slide img{max-height:calc(100svh - 300px - env(safe-area-inset-top));object-fit:cover}
 }
+
+/* Visor de fotos de la ficha: la foto completa, sin recorte */
+.pc-slide{cursor:zoom-in}
+html.lb-open{overflow:hidden}
+.pc-lb{position:fixed;inset:0;z-index:200;background:rgba(16,13,11,.985);opacity:0;transition:opacity .25s ease}
+.pc-lb.is-open{opacity:1}
+.pc-lb[hidden]{display:none}
+.pc-lb__track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.pc-lb__track::-webkit-scrollbar{display:none}
+.pc-lb__slide{flex:0 0 100%;height:100%;margin:0;display:grid;place-items:center;scroll-snap-align:center;padding:calc(64px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.pc-lb__slide img{max-width:100%;max-height:calc(100svh - 92px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:auto;height:auto;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.pc-lb__top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0 22px;pointer-events:none}
+.pc-lb__count{font:600 11px/1 var(--sans);letter-spacing:.2em;color:rgba(246,243,239,.75)}
+.pc-lb__x{pointer-events:auto;position:relative;width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,243,239,.35);background:rgba(246,243,239,.06);color:#f6f3ef}
+.pc-lb__x i{position:absolute;left:50%;top:50%;width:18px;height:1.4px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.pc-lb__x i+i{transform:translate(-50%,-50%) rotate(-45deg)}
+.pc-lb__prev,.pc-lb__next{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(246,243,239,.35);background:rgba(246,243,239,.06);display:grid;place-items:center;color:#f6f3ef}
+.pc-lb__prev{left:24px}.pc-lb__next{right:24px}
+.pc-lb__prev svg,.pc-lb__next svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+.pc-lb__x:hover,.pc-lb__prev:hover,.pc-lb__next:hover{background:rgba(246,243,239,.16)}
+@media (max-width:800px){.pc-lb__prev,.pc-lb__next{display:none}.pc-lb__slide{padding-left:0;padding-right:0}}

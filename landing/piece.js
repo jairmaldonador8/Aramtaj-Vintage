@@ -67,6 +67,61 @@ function splitTitle(p, es) {
     }, { passive: true });
   }
 
+  // Visor de fotos: al tocar una foto se abre completa (sin recorte), a pantalla completa.
+  // Celular: se desliza con el dedo entre fotos. Computadora: flechas y teclado. Cierra con ✕, Esc o "atrás".
+  let lb = null;
+  function openViewer(start) {
+    const t = T[lang], name = lang === 'es' ? p.es : p.en;
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.className = 'pc-lb';
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      document.body.appendChild(lb);
+      lb.addEventListener('click', e => {
+        if (e.target.closest('.pc-lb__x')) return closeViewer();
+        if (e.target.closest('.pc-lb__prev')) return go(-1);
+        if (e.target.closest('.pc-lb__next')) return go(1);
+      });
+      addEventListener('keydown', e => {
+        if (!lb || lb.hidden) return;
+        if (e.key === 'Escape') closeViewer();
+        if (e.key === 'ArrowRight') go(1);
+        if (e.key === 'ArrowLeft') go(-1);
+      });
+      addEventListener('popstate', () => { if (lb && !lb.hidden) closeViewer(true); });
+    }
+    lb.setAttribute('aria-label', name);
+    lb.innerHTML = `<div class="pc-lb__track">${imgs.map((src, i) => `<figure class="pc-lb__slide"><img src="${src}" alt="${esc(name)}${imgs.length > 1 ? ' — ' + t.photo(i + 1, imgs.length) : ''}" decoding="async"></figure>`).join('')}</div>
+      <div class="pc-lb__top"><span class="pc-lb__count"></span><button type="button" class="pc-lb__x" aria-label="${lang === 'es' ? 'Cerrar' : 'Close'}"><i></i><i></i></button></div>
+      ${imgs.length > 1 ? `<button type="button" class="pc-lb__prev" aria-label="${lang === 'es' ? 'Foto anterior' : 'Previous photo'}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pc-lb__next" aria-label="${lang === 'es' ? 'Foto siguiente' : 'Next photo'}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>` : ''}`;
+    const track = lb.querySelector('.pc-lb__track'), count = lb.querySelector('.pc-lb__count');
+    const upd = () => { const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); count.textContent = imgs.length > 1 ? `${i + 1} / ${imgs.length}` : ''; };
+    track.addEventListener('scroll', upd, { passive: true });
+    lb.hidden = false;
+    document.documentElement.classList.add('lb-open');
+    requestAnimationFrame(() => { track.scrollLeft = start * track.clientWidth; upd(); lb.classList.add('is-open'); lb.querySelector('.pc-lb__x').focus({ preventScroll: true }); });
+    try { history.pushState({ lb: 1 }, ''); } catch (e) {}
+  }
+  function go(d) {
+    const track = lb.querySelector('.pc-lb__track');
+    const i = Math.round(track.scrollLeft / track.clientWidth) + d;
+    if (i < 0 || i >= imgs.length) return;
+    track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+  }
+  function closeViewer(fromBack) {
+    if (!lb || lb.hidden) return;
+    lb.classList.remove('is-open');
+    document.documentElement.classList.remove('lb-open');
+    setTimeout(() => { lb.hidden = true; lb.innerHTML = ''; }, 250);
+    if (!fromBack) try { if (history.state && history.state.lb) history.back(); } catch (e) {}
+  }
+  document.getElementById('pc-gallery').addEventListener('click', e => {
+    const fig = e.target.closest('.pc-slide');
+    if (!fig) return;
+    openViewer([...fig.parentElement.children].indexOf(fig));
+  });
+
   // SEO y vista previa al compartir (WhatsApp, Instagram, Google): título, descripción, foto y datos de producto
   function meta(attr, key, val) {
     let m = document.head.querySelector(`meta[${attr}="${key}"]`);

@@ -160,6 +160,7 @@ function heroFrame() {
   caption.style.filter = tall ? '' : `blur(${(1 - cap) * 6}px)`;   // celular: solo fundido, nítida
   const s = range(p, .58, .63) - range(p, .63, .69);
   sparkle.style.opacity = s;
+  sparkle.style.visibility = s > 0 ? '' : 'hidden';   // fuera de su momento no se compone (usa mezcla de color)
   sparkle.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%) scale(${(.3 + s * .9) * cam.s * 1.6}) rotate(${p * 120}deg)`;
 
   // 5. se encoge hacia la columna central y aparecen los otros dos anillos
@@ -212,7 +213,8 @@ function aboutFrame() {
     f.style.transform = `translateY(${(p - .5) * sp * VH * (innerWidth < 800 ? .35 : 1)}px) rotate(${(p - .5) * sp * 30}deg)`;
   });
   const shown = Math.round(range(p, .18, .48) * words.length);
-  words.forEach((w, i) => w.classList.toggle('on', i < shown));
+  // las palabras aparecen una vez y se quedan (al subir ya no se vuelven a esconder: eso movía docenas de desenfoques a la vez)
+  for (let i = 0; i < shown; i++) if (!words[i].classList.contains('on')) words[i].classList.add('on');
 }
 
 function parallaxFrame() {

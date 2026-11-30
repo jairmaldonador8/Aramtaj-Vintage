@@ -1,3 +1,17 @@
+// Título sin la firma (la firma va en su propia línea): "Kenneth Jay Lane Green Enamel…" → firma "Kenneth Jay Lane", título "Green Enamel…"
+function splitTitle(p, es) {
+  const name = (es ? p.es : p.en) || p.en || '';
+  const brand = p.designer ? ((p.es || '').includes(' — ') && p.es.startsWith(p.designer) ? p.es.split(' — ')[0] : p.designer) : '';
+  let title = name;
+  if (brand) {
+    if (es && name.startsWith(brand + ' — ')) title = name.slice(brand.length + 3);
+    else if (name.startsWith(brand + ' ')) title = name.slice(brand.length + 1);
+    title = title.replace(/^[,:—–-]\s*/, '');
+    title = title.length < 4 ? name : title.charAt(0).toUpperCase() + title.slice(1);
+  }
+  return { brand, title };
+}
+
 /* Ficha de cada pieza: piece.html?id=vb-r001 — fotos, firma, década, medidas, estado, bolsa y WhatsApp.
    Las piezas vienen de catalog.js (PRODUCTS / CATS). */
 (() => {
@@ -83,16 +97,7 @@
     const name = es ? p.es : p.en, catName = cat[lang];
     document.title = `${name} · Aram Taj`;
     $('pc-cat').textContent = catName; $('pc-cat').href = `shop.html?c=${p.cat}`;
-    // La firma ya aparece arriba del título: el título no la repite ("Kenneth Jay Lane Green Enamel…" → "Green Enamel…")
-    const brand = p.designer ? ((p.es || '').includes(' — ') && p.es.startsWith(p.designer) ? p.es.split(' — ')[0] : p.designer) : '';
-    let shown = name;
-    if (brand) {
-      if (es && name.startsWith(brand + ' — ')) shown = name.slice(brand.length + 3);
-      else if (name.startsWith(brand + ' ')) shown = name.slice(brand.length + 1);
-      shown = shown.replace(/^[,:—–-]\s*/, '');
-      if (shown.length < 4) shown = name;
-      else shown = shown.charAt(0).toUpperCase() + shown.slice(1);
-    }
+    const { brand, title: shown } = splitTitle(p, es);   // la firma va arriba del título; el título no la repite
     $('pc-sig').innerHTML = p.designer
       ? `<a href="shop.html?d=${encodeURIComponent(p.designer)}">${esc(brand)}</a>${p.decade ? ' · ' + esc(p.decade) : ''}`
       : esc(p.decade || catName);
@@ -133,7 +138,7 @@
     $('pc-grid').innerHTML = more.map(x => `
       <article class="cp-item in"><a class="cp-link" href="piece.html?id=${encodeURIComponent(keyOf(x))}">
         <div class="ph"><img ${cardImg(x.img, x.frames && x.frames[x.img])} alt="${esc(es ? x.es : x.en)}" loading="lazy" decoding="async"></div>
-        <div class="cp-item__cap"><h3>${esc(es ? x.es : x.en)}</h3><span>${x.price ? money(x.price) : t.onReq}</span></div>
+        <div class="cp-item__cap">${(st => `<h3>${esc(st.title)}</h3>${st.brand ? `<span class="cp-item__sig">${esc(st.brand)}</span>` : ''}`)(splitTitle(x, es))}<span>${x.price ? money(x.price) : t.onReq}</span></div>
       </a></article>`).join('');
   }
 

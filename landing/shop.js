@@ -59,6 +59,20 @@ function renderFilters() {
     </button>`).join('');
 }
 
+// Título sin la firma (la firma va en su propia línea): "Kenneth Jay Lane Green Enamel…" → firma "Kenneth Jay Lane", título "Green Enamel…"
+function splitTitle(p, es) {
+  const name = (es ? p.es : p.en) || p.en || '';
+  const brand = p.designer ? ((p.es || '').includes(' — ') && p.es.startsWith(p.designer) ? p.es.split(' — ')[0] : p.designer) : '';
+  let title = name;
+  if (brand) {
+    if (es && name.startsWith(brand + ' — ')) title = name.slice(brand.length + 3);
+    else if (name.startsWith(brand + ' ')) title = name.slice(brand.length + 1);
+    title = title.replace(/^[,:—–-]\s*/, '');
+    title = title.length < 4 ? name : title.charAt(0).toUpperCase() + title.slice(1);
+  }
+  return { brand, title };
+}
+
 // En "All", primero las piezas de New Arrivals, en el orden del carrusel de la portada (img/na-01, na-02…)
 const naRank = p => {
   const m = /(?:^|\/)na-(\d+)\./.exec(p.img || '');
@@ -92,7 +106,7 @@ function renderGrid() {
       <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}${p._n ? '&f=' + p._n : ''}">
         <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
         <div class="cp-item__cap">
-          <h3>${p[lang]}</h3><span>${p.price ? 'US$ ' + p.price : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
+          ${(st => `<h3>${st.title}</h3>${st.brand ? `<span class="cp-item__sig">${st.brand}</span>` : ''}`)(splitTitle(p, lang === 'es'))}<span>${p.price ? 'US$ ' + p.price : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
         </div>
       </a>
 ${p.saleStatus === 'sold' ? '' : `      <button class="add${done ? ' done' : ''}" data-k="${key}" aria-label="${(done ? t.added : t.add) + ': ' + p[lang]}">${done ? t.added : t.add} <i>${done ? '✓' : '+'}</i></button>`}

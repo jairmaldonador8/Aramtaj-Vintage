@@ -15,7 +15,7 @@ const titleEl = document.getElementById('cp-title');
 // La bolsa vive en bag.js (compartida por todas las páginas y guardada en el navegador)
 const bag = window.AramBag;
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
-const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=6" onerror="this.onerror=null;this.src='${src}'"`;
+const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=8" onerror="this.onerror=null;this.src='${src}'"`;
 const keyOf = p => p.id || p.img + p.en;
 // Encuadre elegido en el admin ("x y zoom"): con encuadre se usa la foto original (la miniatura ya viene recortada)
 const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
@@ -59,15 +59,23 @@ function renderFilters() {
     </button>`).join('');
 }
 
-// En "All", primero las piezas de New Arrivals, en el orden del carrusel de la portada (img/na-01, na-02…)
-const naRank = p => {
-  const m = /(?:^|\/)na-(\d+)\./.exec(p.img || '');
-  return m ? +m[1] : (String(p.id || '').startsWith('na-') ? 99 : null);
-};
-const withNewFirst = list => {
-  const na = list.filter(p => naRank(p) !== null).sort((a, b) => naRank(a) - naRank(b));
-  return na.concat(list.filter(p => naRank(p) === null));
-};
+// Título sin la firma (la firma va en su propia línea): "Kenneth Jay Lane Green Enamel…" → firma "Kenneth Jay Lane", título "Green Enamel…"
+function splitTitle(p, es) {
+  const name = (es ? p.es : p.en) || p.en || '';
+  const brand = p.designer ? ((p.es || '').includes(' — ') && p.es.startsWith(p.designer) ? p.es.split(' — ')[0] : p.designer) : '';
+  let title = name;
+  if (brand) {
+    if (es && name.startsWith(brand + ' — ')) title = name.slice(brand.length + 3);
+    else if (name.startsWith(brand + ' ')) title = name.slice(brand.length + 1);
+    title = title.replace(/^[,:—–-]\s*/, '');
+    title = title.length < 4 ? name : title.charAt(0).toUpperCase() + title.slice(1);
+  }
+  return { brand, title };
+}
+
+// En "All": orden por estilo de foto (order.js), las parecidas juntas. Piezas que no estén en la lista (nuevas) van primero.
+const styleRank = p => { const o = window.AramOrder || []; const i = o.indexOf(p.id); return i < 0 ? -1 : i; };
+const withNewFirst = list => list.slice().sort((a, b) => styleRank(a) - styleRank(b));
 
 function renderGrid() {
   const t = T[lang];
@@ -90,12 +98,12 @@ function renderGrid() {
     return `
     <article class="cp-item" style="--d:${Math.min(i, 12) * 70}ms">
       <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}${p._n ? '&f=' + p._n : ''}">
-        <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
+        <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${(alt => alt ? `<img class="ph-alt" ${cardImg(alt, p.frames && p.frames[alt])} alt="" aria-hidden="true" loading="lazy" decoding="async">` : '')(p._n === undefined && (p.images || []).find(x => x !== p.img))}${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
         <div class="cp-item__cap">
-          <h3>${p[lang]}</h3><span>${p.price ? 'US$ ' + p.price : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
+          ${(st => `<h3>${st.title}</h3>${st.brand ? `<span class="cp-item__sig">${st.brand}</span>` : ''}`)(splitTitle(p, lang === 'es'))}<span>${p.price ? AramFX.price(p.price, lang === 'es') : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
         </div>
       </a>
-${p.saleStatus === 'sold' ? '' : `      <button class="add${done ? ' done' : ''}" data-k="${key}" aria-label="${(done ? t.added : t.add) + ': ' + p[lang]}">${done ? t.added : t.add} <i>${done ? '✓' : '+'}</i></button>`}
+${p.saleStatus === 'sold' ? '' : `      <button class="add${done ? ' done' : ''}" data-k="${key}" aria-label="${(done ? t.added : t.add) + ': ' + p[lang]}">${done ? t.added : t.add} <i>${done ? '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3.1 6.5-7.2"/></svg>' : '+'}</i></button>`}
     </article>`;
   }).join('');
   requestAnimationFrame(() => gridEl.querySelectorAll('.cp-item').forEach(el => el.classList.add('in')));
@@ -120,13 +128,13 @@ gridEl.addEventListener('click', e => {
   if (!p) return;
   const done = bag.toggle({ id: k, img: p.img, fr: (p.frames && p.frames[p.img]) || null, en: p.en, es: p.es, price: p.price, cat: p.cat });
   b.classList.toggle('done', done);
-  b.innerHTML = `${done ? T[lang].added : T[lang].add} <i>${done ? '✓' : '+'}</i>`;
+  b.innerHTML = `${done ? T[lang].added : T[lang].add} <i>${done ? '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3.1 6.5-7.2"/></svg>' : '+'}</i>`;
   if (done) { const btn = document.querySelector('.bag-btn'); btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump'); }
 });
 // Si se quita una pieza desde el panel de la bolsa, la tarjeta vuelve a "Add"
 bag.subscribe(() => gridEl.querySelectorAll('.add').forEach(b => {
   const done = bag.has(b.dataset.k);
-  if (b.classList.contains('done') !== done) { b.classList.toggle('done', done); b.innerHTML = `${done ? T[lang].added : T[lang].add} <i>${done ? '✓' : '+'}</i>`; }
+  if (b.classList.contains('done') !== done) { b.classList.toggle('done', done); b.innerHTML = `${done ? T[lang].added : T[lang].add} <i>${done ? '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3.1 6.5-7.2"/></svg>' : '+'}</i>`; }
 }));
 
 /* idioma: mismo sistema que la portada (data-es), comparte la elección guardada */
@@ -154,15 +162,29 @@ document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click
 let saved = 'en';
 try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
 applyLang(saved);
+addEventListener('aram:fx', () => { if (lang === 'es') renderGrid(); });   // llegó el tipo de cambio del día
 
 // el filtro activo queda visible en la barra deslizable del celular
-filtersEl.querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+(() => {   // sin dejar pedazos de otro filtro cortados en la orilla: se ve completo el filtro anterior y el activo
+  const on = filtersEl.querySelector('[aria-selected="true"]'); if (!on) return;
+  const box = filtersEl.getBoundingClientRect(), r = on.getBoundingClientRect();
+  if (r.left >= box.left && r.right <= box.right) return;
+  const prev = on.previousElementSibling;
+  filtersEl.scrollLeft += ((prev || on).getBoundingClientRect().left - box.left) - 14;
+})();
 
 // "Add to bag" en la esquina inferior derecha de la foto (la tarjeta incluye el nombre debajo, por eso se mide la foto)
 function placeAdds() {
   gridEl.querySelectorAll('.cp-item').forEach(it => {
     const ph = it.querySelector('.ph'), b = it.querySelector('.add');
-    if (ph && b) b.style.top = Math.max(8, ph.offsetHeight - b.offsetHeight - (innerWidth <= 800 ? 10 : 14)) + 'px';
+    if (ph && b) b.style.top = Math.max(8, ph.offsetHeight - b.offsetHeight - (matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)').matches ? 10 : 14)) + 'px';
   });
 }
 addEventListener('resize', () => requestAnimationFrame(placeAdds));
+
+// Filtros de categoría (celular): quita el desvanecido cuando ya se llegó al final
+(() => {
+  const f = document.querySelector('.cp-filters'); if (!f) return;
+  const upd = () => f.classList.toggle('at-end', f.scrollLeft + f.clientWidth >= f.scrollWidth - 4);
+  f.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); setTimeout(upd, 300);
+})();

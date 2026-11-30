@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero__clip{position:absolute;inset:0;overflow:hidden;clip-path:inset(var(--ct,0%) var(--cr,0%) var(--cb,0%) var(--cl,0%) round var(--crad,0px));will-change:clip-path}
 .hero__img{position:absolute;left:0;top:0;width:2000px;height:1328px;max-width:none;display:block}
 .hero__img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%);mask-composite:intersect}
-.sparkle{display:block;position:absolute;left:0;top:0;width:200px;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;mix-blend-mode:screen;
+.sparkle{display:block;position:absolute;left:0;top:0;width:200px;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;will-change:transform,opacity;
   background:
    radial-gradient(circle,#fff 0 3%,rgba(255,255,255,.85) 6%,rgba(255,255,255,0) 16%),
    linear-gradient(90deg,transparent 8%,rgba(255,255,255,.95) 50%,transparent 92%) center/100% 1.6% no-repeat,
@@ -108,7 +108,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cat--rings .ph{background:none}
 .cat .ph img{position:absolute;top:0;left:-6%;width:112%;height:100%;object-fit:cover;pointer-events:none;transform:translateX(var(--px,0px)) scale(var(--es,1));transition:transform .9s cubic-bezier(.2,.85,.2,1)}
 .cat.held .ph img{transition:none}
-.cat .ph .ring-img{left:0;width:auto;height:auto;max-width:none;object-fit:fill;visibility:hidden;transform:none;transition:none}
+.cat .ph .ring-img{left:0;width:auto;height:auto;max-width:none;object-fit:fill;opacity:0;transform:none;transition:none}
 .ph--soon{display:grid;place-items:center;background:linear-gradient(180deg,#efe9e2,#e6ddd2)!important}
 .ph--soon img{position:static!important;width:30%!important;height:auto!important;opacity:.16;transform:none!important}
 .cat__cap{display:flex;align-items:flex-end;justify-content:space-between;padding:calc(14*var(--u)) calc(4*var(--u)) calc(16*var(--u));opacity:0;transform:translateY(var(--cy,0px))}
@@ -233,7 +233,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .steps .reveal:nth-child(2){transition-delay:.12s}
 .steps .reveal:nth-child(3){transition-delay:.24s}
 
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   :root{--u:calc(100vw / 390);--pad:20px;--title:44px}
   body{font-size:14px}
   /* nav */
@@ -385,7 +385,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cp-empty p{margin:12px 0 28px;font-size:14px;color:var(--mute2)}
 .page-shop .foot{border-top:1px solid var(--line)}
 .page-shop .foot p{color:#6b665e}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .nav--solid{padding-bottom:14px}
   .cp-head{padding:5vh 0 3vh}
   .cp-back{margin-bottom:4vh}
@@ -426,7 +426,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cu-cta .pill i{width:28px;height:28px}
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--d,0ms),transform 1.2s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
 .rv.in{opacity:1;transform:none}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .cu-head{padding:5vh 0 4vh}
   .cu-body{grid-template-columns:1fr;gap:5vh;padding-bottom:8vh}
   .cu-img{position:relative;top:auto;margin:0 -20px}
@@ -481,7 +481,7 @@ html.menu-open{overflow:hidden}
 .why__list .reveal:nth-child(2){transition-delay:.08s}
 .why__list .reveal:nth-child(3){transition-delay:.16s}
 .why__list .reveal:nth-child(4){transition-delay:.24s}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .why{padding:9vh 20px 7vh}
   .why__list{margin-top:5vh}
   .why__list li{grid-template-columns:40px 1fr}
@@ -499,7 +499,7 @@ p{text-wrap:pretty}
 ::placeholder{color:var(--mute);opacity:1}
 .tag{font-size:10.5px}
 .news button,.pill{font-size:10.5px}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .tag,.hero__eyebrow,.lang,.nav__r .tag,.shop__head .tag,.craft__tag,.foot__legal .tag{font-size:10.5px}
   .hero__lede{line-height:1.35}
   .pill{font-size:10.5px}
@@ -535,7 +535,7 @@ p{text-wrap:pretty}
 }
 .about__eyebrow,.facts li{color:var(--mute)}
 .facts,.facts li{border-color:var(--line)}
-@media (max-width:800px){.facts li:nth-child(n+3){border-top-color:var(--line)}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.facts li:nth-child(n+3){border-top-color:var(--line)}}
 .why{border-top:0}
 .why__list p{color:#4a3f33}
 .about ::selection,.why ::selection{background:#100d0b;color:#dac293}
@@ -563,7 +563,7 @@ p{text-wrap:pretty}
 .foot__policies{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:11px;color:var(--mute);margin-right:auto}
 .foot__policies a{transition:color .3s}
 .foot__policies a:hover{color:var(--ink)}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .lg-body{grid-template-columns:1fr;gap:0;padding-top:0}
   .lg-toc{position:static;padding-top:3vh}
   .lg-toc ol{display:flex;gap:8px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
@@ -580,7 +580,7 @@ p{text-wrap:pretty}
 .about__text{margin-top:2.6vh;font-size:clamp(34px,3.6vw,56px);line-height:1.08;max-width:22em}
 .facts{margin-top:5vh;width:min(1100px,100%)}
 .facts li{height:64px;font-size:11.5px}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .about{padding:7vh 20px 5vh}
   .about__eyebrow{font-size:10.5px}
   .about__text{margin-top:2.4vh;font-size:clamp(28px,8vw,36px);max-width:none}
@@ -613,7 +613,7 @@ p{text-wrap:pretty}
 .nac-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);transition:border-color .3s,background .3s}
 .nac-btn svg{width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:1.4}
 .nac-btn:hover{border-color:var(--ink)}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .nac{--h:clamp(420px,62vh,560px);--strip:9vw;--open:74vw;margin:4vh -20px 0}
   .nac-label{padding:11px 18px;font-size:10px;letter-spacing:.14em}
   .nac-dots button{width:24px}
@@ -622,7 +622,7 @@ p{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.nac.is-ready .nac-track,.nac.is-ready .nac-slide,.nac-slide img{transition:none}}
 
 /* ---------- Portada: ajustes de composición ---------- */
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .hero__meta{display:none}
 }
 
@@ -645,7 +645,7 @@ p{text-wrap:pretty}
 /* ---------- Móvil: acabado ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button{-webkit-tap-highlight-color:transparent}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   /* Footer: marca a todo el ancho, enlaces en dos columnas, boletín a todo el ancho */
   .foot{padding:9vh 20px 0}
   .foot__cols{grid-template-columns:1fr 1fr;gap:36px 20px}
@@ -659,7 +659,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   .foot__policies a{padding:9px 0;border-bottom:1px solid var(--line)}
   .wordmark{padding:6vh 0 calc(5vh + env(safe-area-inset-bottom))}
 }
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .nav{padding-top:calc(18px + env(safe-area-inset-top));padding-left:calc(22px + env(safe-area-inset-left));padding-right:calc(22px + env(safe-area-inset-right))}
   .menu__panel{padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 }
@@ -672,7 +672,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .hero__wa.pill:hover i svg{fill:#fff}
 
 /* Móvil: el bloque del título sube un poco para quedar cerca de la mano */
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .hero__title{bottom:calc(var(--vh)*.24)}
   .hero__lede{bottom:calc(var(--vh)*.158)}
   .hero__actions{bottom:calc(var(--vh)*.068 + env(safe-area-inset-bottom))}
@@ -683,7 +683,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .about__eyebrow i{font-style:normal}
 .about__eyebrow,.facts li{padding-left:.26em}
 .facts li{padding-left:calc(.22em + 0px)}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .about__eyebrow{padding-left:.22em}
   .about__eyebrow span{display:block}
   .about__eyebrow i{display:none}
@@ -702,12 +702,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .why__list h3{font-size:clamp(22px,1.9vw,28px);line-height:1.1}
 .why__list p{font-size:13.5px;line-height:1.6;margin-top:8px;max-width:22em}
 .why__list li:hover h3{transform:none}
-@media (max-width:1000px) and (min-width:801px){
+@media (max-width:1000px) and (min-width:801px) and (min-aspect-ratio:801/1000){
   .why__list{grid-template-columns:repeat(2,1fr)}
   .why__list li:nth-child(3){padding-left:0;border-left:0}
   .why__list li:nth-child(n+3){border-top:1px solid var(--line);margin-top:22px}
 }
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .why{padding:7vh 20px 6vh}
   .why__list{margin-top:4vh;display:block}
   .why__list li{display:grid;grid-template-columns:34px 1fr;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -755,7 +755,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .bag__emptyt{font-family:var(--serif);font-size:28px;color:var(--ink)}
 .bag__empty .pill{margin-top:14px}
 @media (prefers-reduced-motion:reduce){.bag__scrim,.bag__panel{transition:none}.bag-btn.bump{animation:none}}
-@media (max-width:800px){.bag__top{padding:calc(18px + env(safe-area-inset-top)) 20px 16px}.bag__body{padding:0 20px}.bag__foot{padding-left:20px;padding-right:20px}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.bag__top{padding:calc(18px + env(safe-area-inset-top)) 20px 16px}.bag__body{padding:0 20px}.bag__foot{padding-left:20px;padding-right:20px}}
 .bag__cta{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bag__cta i{background:var(--bg);color:var(--ink)}
 .bag__cta:hover{background:#2c2925}
@@ -766,7 +766,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cp-grid{grid-template-columns:repeat(2,1fr);gap:2px;margin:0 calc(-1 * var(--pad));padding-bottom:12vh}
 @media (min-width:900px){.cp-grid{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1200px){.cp-grid{grid-template-columns:repeat(4,1fr)}}
-@media (min-width:900px){
+@media (min-width:900px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
   /* que foto + nombre + precio quepan en la pantalla junto con el header y los filtros */
   .cp-item .ph{aspect-ratio:4/5;max-height:calc(100svh - 54*var(--u) - 190px)}
   .cp-item__cap{padding:14px 14px 30px}
@@ -780,7 +780,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cp-item__cap h3{font-family:var(--sans);font-style:normal;font-weight:400;font-size:17px;line-height:1.35;letter-spacing:0}
 .cp-item__cap span{display:block;margin-top:4px;font-size:15px;font-weight:400;letter-spacing:0;color:var(--mute2,var(--mute))}
 .cp-item__cap p{display:none}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .cp-grid{grid-template-columns:1fr 1fr;gap:2px;margin:0 -20px}
   .cp-item__cap{padding:10px 10px 24px}
   .cp-item__cap h3{font-size:13.5px;line-height:1.35}
@@ -788,7 +788,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 /* La barra de filtros también va a sangre, para que las fotos no se asomen por los lados */
 .cp-bar{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding-left:var(--pad);padding-right:var(--pad)}
-@media (max-width:800px){.cp-bar{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.cp-bar{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}}
 
 /* ---------- Tarjetas de la tienda: toda la tarjeta lleva a la ficha; "+" agrega a la bolsa ---------- */
 .cp-item{position:relative}
@@ -833,7 +833,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pc-grid{padding-bottom:0}
 @media (min-width:1200px){.pc-grid{grid-template-columns:repeat(4,1fr)}}
 .pc-missing{display:grid;justify-items:start;gap:18px;padding:12vh 0}
-@media (max-width:900px){
+@media (max-width:900px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .pc-main{grid-template-columns:1fr;gap:26px}
   .pc-gallery{margin:0 -20px}
   .pc-slides{grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
@@ -871,7 +871,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cat__cap small,.toc small{font-size:clamp(10.5px,calc(8*var(--u)),12px)}
 .cp-filters button sup{font-size:10px}
 .pc-grid{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
-@media (max-width:900px){.pc-grid{margin-left:-20px;margin-right:-20px}}
+@media (max-width:900px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.pc-grid{margin-left:-20px;margin-right:-20px}}
 .hero__caption small{font-size:clamp(10.5px,calc(8*var(--u)),13px)}
 .hero__meta{font-size:clamp(10.5px,calc(9.5*var(--u)),16px)}
 .hero__meta span{font-size:inherit}
@@ -883,7 +883,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 /* ---------- Ficha en celular: barra fija con precio, bolsa y WhatsApp ---------- */
 .pc-bar{display:none}
-@media (max-width:900px){
+@media (max-width:900px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .pc-bar{display:flex;align-items:center;gap:10px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;
     padding:8px 8px 8px 16px;border-radius:99px;background:rgba(246,243,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
     border:1px solid var(--line);box-shadow:0 10px 30px rgba(28,24,20,.12);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -908,15 +908,15 @@ a,button{-webkit-tap-highlight-color:transparent}
   font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:11px 34px 11px 16px;cursor:pointer;max-width:240px}
 .cp-sig::after{content:"";position:absolute;right:15px;top:50%;width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .cp-sig select:hover,.cp-sig select:focus-visible{border-color:var(--ink);outline:none}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .cp-bar{flex-wrap:wrap}
-  .cp-sig{order:3;margin:10px 0 0 20px}
+  .cp-sig{order:3;margin:10px 0 0 0}
 }
 .pc-sig a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}.pc-sig a:hover{text-decoration-color:currentColor}
 
 /* ---------- Ficha: promesa de marca (mismos textos que "Why Aram Taj") ---------- */
 .pc-trust{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
-.pc-trust li{display:grid;gap:3px;padding-left:18px;position:relative}
+.pc-trust li{display:grid;gap:3px;align-content:start;padding-left:18px;position:relative}
 .pc-trust li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--gold-text)}
 .pc-trust b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.1}
 .pc-trust span{font-size:13.5px;line-height:1.5;color:var(--mute)}
@@ -933,14 +933,14 @@ a,button{-webkit-tap-highlight-color:transparent}
   .pc-trust span{font-size:14.5px}
 }
 /* Celular: el video de About me llega directo a "Why Aram Taj", sin franja crema entre los dos */
-@media (max-width:800px){ .craft{padding-bottom:0} }
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){ .craft{padding-bottom:0} }
 /* Celular: el título del banner en líneas de largo parejo (se ve centrado, no en pirámide invertida) */
-@media (max-width:800px){ .about__text{text-wrap:balance;margin-left:auto;margin-right:auto} .about__eyebrow{text-wrap:balance} }
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){ .about__text{text-wrap:balance;margin-left:auto;margin-right:auto} .about__eyebrow{text-wrap:balance} }
 /* Las palabras del banner como texto normal: Safari centra igual que Chrome (sin espacio colgando al final de la línea) */
 .about__text .w{display:inline}
 
 /* ---------- Celular: fila con las 6 categorías debajo de las cartas (mismo índice que escritorio: gira la pila) ---------- */
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .toc{display:flex;justify-content:space-between;align-items:baseline;left:22px;right:22px;width:auto;
     top:auto;bottom:calc(var(--vh)*.075 - 4px);gap:0;padding:0;margin:0;z-index:6}
   .car{display:none}
@@ -968,7 +968,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 /* ---------- Footer: ícono de Instagram (solo celular, debajo de "Back to top") ---------- */
 .foot__ig{display:none}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .foot__ig{display:inline-grid;place-items:center;width:38px;height:38px;margin-top:2px;border:1px solid var(--line);border-radius:50%;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
   .foot__ig svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
   .foot__ig svg .dot{fill:currentColor;stroke:none}
@@ -976,7 +976,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 
 /* ---------- Escritorio: "Collection 01 · Vintage" debajo del isotipo y el menú (como en celular) ---------- */
-@media (min-width:801px){
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
   .hero__eyebrow{display:block;position:absolute;left:calc(34*var(--u));top:calc(54*var(--u) + 3vh);bottom:auto;
     margin:0;color:var(--gold-text);font-size:clamp(10.5px,calc(8.5*var(--u)),13px);letter-spacing:.22em;z-index:3}
 }
@@ -1022,7 +1022,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .circle__code span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,230,214,.6)}
 .circle__code b{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:.12em;color:#dac293;flex:1}
 .circle__copy{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#efe6d6;border-bottom:1px solid rgba(239,230,214,.4);padding:3px 0}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .circle{width:calc(100vw - 24px)}
   .circle__card{grid-template-columns:1fr;min-height:0;max-height:calc(100dvh - 24px);overflow:auto}
   .circle__ph{height:clamp(170px,30vh,260px)}
@@ -1050,7 +1050,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .hero__count-n b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1;color:var(--ink);letter-spacing:-.01em}
 .hero__count-n i{font-style:normal;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-right:10px}
 .hero__count-n i:last-child{margin-right:0}
-@media (min-width:801px){
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
   .hero__count{left:calc(34*var(--u));top:calc(54*var(--u) + 3vh + 26px)}
   .hero__count-t{font-size:clamp(10.5px,calc(8*var(--u)),12px)}
   .hero__count-n b{font-size:clamp(28px,calc(26*var(--u)),44px)}
@@ -1063,7 +1063,7 @@ html.wa-locked a[href*="wa.me/"]:not([data-wa-free]){opacity:.42;cursor:not-allo
 .launch-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.launch-toast,.hero__count{transition:none;animation:none}}
 /* Celular con pantalla baja (iPhone SE, Safari con barras): portada más compacta para que nada se encime */
-@media (max-width:800px) and (max-height:620px){
+@media (max-width:800px) and (max-height:620px) and (max-aspect-ratio:13/10){
   .hero__eyebrow{top:calc(var(--vh)*.1)}
   .hero__count{top:calc(var(--vh)*.1 + 22px);gap:3px}
   .hero__count-n b{font-size:22px}
@@ -1074,7 +1074,7 @@ html.wa-locked a[href*="wa.me/"]:not([data-wa-free]){opacity:.42;cursor:not-allo
 }
 
 /* ---------- Celular (iPhone real): portada y categorías con más aire ---------- */
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .hero__count-n b{font-size:24px}
   .hero__count{gap:4px}
   .hero__title img{width:88%}
@@ -1088,7 +1088,7 @@ html.wa-locked a[href*="wa.me/"]:not([data-wa-free]){opacity:.42;cursor:not-allo
 }
 
 /* ---------- Celular: portada menos amontonada y scroll más natural en iPhone ---------- */
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .hero{height:480vh}                                   /* ni muy larga ni brusca: el acercamiento se siente fluido */
   .hero__count{flex-direction:row;display:flex;align-items:baseline;gap:12px;top:calc(var(--vh)*.115 + 22px)}
   .hero__count-t{font-size:9.5px}
@@ -1102,25 +1102,25 @@ html.wa-locked .foot a[href*="wa.me/"]{opacity:1;cursor:default;font-size:0}
 html.wa-locked .foot a[href*="wa.me/"]::after{content:"WhatsApp · opens Dec 1";font-size:11px;color:var(--mute);line-height:inherit}
 html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · abre el 1 dic"}
 @media (min-width:1600px){html.wa-locked .foot a[href*="wa.me/"]::after{font-size:15px}}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .hero__caption{background:rgba(250,248,245,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 16px 12px 12px}
   .tag--plain[data-edit="na.count"]{display:none}
 }
 .menu__panel:focus{outline:none}
 /* Celular: título, frase y botones más abajo; los botones quedan cerca (~20px) de la barra de Safari */
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .hero__title{bottom:calc(var(--vh)*.235 - 34px)}
   .hero__lede{bottom:calc(var(--vh)*.152 - 34px)}
   .hero__actions{bottom:calc(14px + env(safe-area-inset-bottom))}
 }
-@media (max-width:800px) and (max-height:620px){
+@media (max-width:800px) and (max-height:620px) and (max-aspect-ratio:13/10){
   .hero__title{bottom:calc(var(--vh)*.215 - 20px)}
   .hero__lede{bottom:calc(var(--vh)*.125 - 20px)}
   .hero__actions{bottom:calc(10px + env(safe-area-inset-bottom))}
 }
 .cat .ph img:not(.ring-img){max-width:none}   /* la foto de cada carta sobra 6% por lado: nunca deja franja vacía al moverse */
 /* Escritorio: ícono de Instagram junto a "Back to top" */
-@media (min-width:801px){
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
   .foot__ig{display:inline-grid;place-items:center;width:38px;height:38px;margin-left:-14px;border:1px solid var(--line);border-radius:50%;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
   .foot__ig svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
   .foot__ig svg .dot{fill:currentColor;stroke:none}
@@ -1131,7 +1131,7 @@ html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · ab
 /* Footer: foto de brazaletes. Fondo blanco + multiply = el blanco se vuelve exactamente el beige del footer (sin recuadro en ningún monitor) */
 .foot__art{margin:-4vh auto 5vh;max-width:min(980px,100%);isolation:auto}
 .foot__art img{display:block;width:100%;height:auto;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 89%,rgba(0,0,0,.72) 93%,rgba(0,0,0,.32) 97%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 89%,rgba(0,0,0,.72) 93%,rgba(0,0,0,.32) 97%,transparent 100%)}
-@media (max-width:800px){.foot__art{margin:-6vh -6px 4vh}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.foot__art{margin:-6vh -6px 4vh}}
 
 /* Cartas de categoría minimalistas: foto a sangre (sin marco blanco) y nombre en píldora marfil */
 .cat,.cat:is(*){padding:0}
@@ -1142,7 +1142,7 @@ html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · ab
 .cat__cap strong{display:block;font-family:var(--sans);font-style:normal;font-weight:600;font-size:clamp(10.5px,calc(9*var(--u)),13px);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);line-height:1.2;white-space:nowrap}
 .cat:hover .cat__cap>div{background:#100d0b}
 .cat:hover .cat__cap strong{color:#f6f3ef}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .cat{padding:0}
   .cat__cap{bottom:16px}
   .cat__cap>div{padding:11px 22px}
@@ -1152,31 +1152,31 @@ html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · ab
 /* Inicio: el brazalete arranca justo donde termina la banda arena, sin espacio; conserva el desvanecido suave arriba */
 .why + .foot{padding-top:0}
 .why + .foot .foot__art{margin-top:0}
-@media (max-width:800px){.why + .foot{padding-top:0}.why + .foot .foot__art{margin-top:0}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.why + .foot{padding-top:0}.why + .foot .foot__art{margin-top:0}}
 
 /* Tienda: encabezado más compacto y la frase en un solo renglón (en escritorio) */
 .cp-head{padding:5vh 0 3vh}
 .cp-back{margin-bottom:3vh}
 .cp-lede{margin-top:12px;max-width:none}
-@media (min-width:801px){.cp-lede{white-space:nowrap}}
-@media (max-width:800px){.cp-head{padding:4vh 0 2.5vh}.cp-back{margin-bottom:3vh}}
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){.cp-lede{white-space:nowrap}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.cp-head{padding:4vh 0 2.5vh}.cp-back{margin-bottom:3vh}}
 
 /* Footer más compacto */
 .foot{padding-top:7vh}
 .foot__legal{margin-top:5vh}
 .foot__art{margin-bottom:3vh}
 .wordmark{padding:5vh 0 4.5vh}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .foot{padding-top:6vh}
   .foot__cols{gap:26px}
   .foot__legal{margin-top:4vh}
   .wordmark{padding:4.5vh 0 calc(4vh + env(safe-area-inset-bottom))}
 }
 .why + .foot{padding-top:0}
-@media (max-width:800px){html.wa-locked .foot a[href*="wa.me/"]::after{font-size:13px}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html.wa-locked .foot a[href*="wa.me/"]::after{font-size:13px}}
 
 /* Footer móvil, acomodo final: políticas 2×2, "Back to top" + Instagram en una fila, © al final */
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .foot__cols{gap:28px 20px}
   .foot h5{margin-bottom:8px}
   .foot__legal{display:grid;grid-template-columns:1fr auto;grid-template-areas:"pol pol" "top ig" "copy copy";align-items:center;gap:0;margin-top:34px;padding-top:6px}
@@ -1190,30 +1190,30 @@ html.wa-locked[lang="es"] .foot a[href*="wa.me/"]::after{content:"WhatsApp · ab
 /* About me: menos aire arriba (después del carrusel) y abajo (antes de "Why Aram Taj") */
 .shop{padding-bottom:4vh}
 .craft{padding:5vh var(--pad) 6vh}
-@media (max-width:800px){.shop{padding-bottom:2vh}.craft{padding:3vh 20px 4vh}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.shop{padding-bottom:2vh}.craft{padding:3vh 20px 4vh}}
 
 /* How I curate: el video siempre cabe completo en la pantalla */
-@media (min-width:801px){
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
   .cu-video{height:calc(100svh - (54*var(--u) + 40px) - 5vh - 70px);width:auto;max-width:100%;justify-self:start}
 }
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .cu-video{max-height:74svh;aspect-ratio:auto;height:min(74svh,calc((100vw) * 14 / 9))}
 }
 
 /* How I curate: título a la derecha, alineado con el inicio del video; descripción debajo */
 .cu-titles{display:flex;flex-direction:column;align-items:flex-start}
 .cu-titles .cp-tag{margin-bottom:14px}
-@media (min-width:801px){
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
   .cu-head{padding:4vh 0 3vh}
   .cu-body{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"vid head" "vid text";grid-template-rows:auto 1fr;gap:0 6vw;align-items:start}
   .cu-video{grid-area:vid}
   .cu-titles{grid-area:head;margin-bottom:5vh}
   .cu-text{grid-area:text;padding-top:0;max-width:36em}
 }
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .cu-titles{order:-1}
 }
-@media (min-width:801px){
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
   .cu-body{grid-template-areas:"vid ." "vid head" "vid text" "vid .";grid-template-rows:1fr auto auto 1.15fr}
   .cu-titles{margin-bottom:4vh}
 }
@@ -1228,44 +1228,44 @@ html.jump-fade{animation:jump-fade .5s ease both}
 .cat .ph{border-radius:14px;clip-path:inset(var(--rv,0%) 0 0 0 round 14px)}
 
 /* Videos (How I curate y About me) con esquinas suavemente redondeadas en escritorio */
-@media (min-width:801px){
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
   .cu-video,.craft__tex{border-radius:14px;overflow:hidden;isolation:isolate}
   .cu-video video,.craft__tex video{border-radius:inherit}
 }
 .deck:focus:not(:focus-visible){outline:none}
 
 /* Banda arena de la frase: mismo alto que la banda "Why Aram Taj" */
-@media (min-width:801px){
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
   .about{padding:9vh var(--pad) 9vh}
   .about__text{margin-top:calc(3.4vh + 22px);font-size:clamp(38px,4.3vw,66px)}
   .about .facts{margin-top:calc(6vh + 30px)}
 }
-@media (min-width:801px){.about__eyebrow{max-width:none;white-space:nowrap}.about{padding-top:calc(9vh + 9px);padding-bottom:calc(9vh + 9px)}}
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){.about__eyebrow{max-width:none;white-space:nowrap}.about{padding-top:calc(9vh + 9px);padding-bottom:calc(9vh + 9px)}}
 
 /* Tienda: botón "Add to bag" más grande, abajo a la derecha de la foto */
 .page-shop .cp-item .add{top:auto;bottom:auto;right:14px;opacity:1;transform:none;padding:7px 7px 7px 18px;gap:12px;font-size:11.5px;letter-spacing:.14em;font-weight:600;background:rgba(246,243,239,.94);box-shadow:0 6px 18px -10px rgba(40,28,14,.4);transition:background .3s,color .3s}
 .page-shop .cp-item .add i{width:28px;height:28px;font-size:15px}
 .page-shop .cp-item .add:hover{background:var(--ink);color:var(--bg)}
 .page-shop .cp-item .add:hover i{background:var(--bg);color:var(--ink)}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .page-shop .cp-item .add{right:10px;width:auto;height:auto;padding:5px 5px 5px 12px;gap:8px;font-size:9.5px;letter-spacing:.12em;justify-content:flex-start}
   .page-shop .cp-item .add i{width:24px;height:24px;font-size:13px}
 }
 
 /* Cartas de categoría más cuadradas (proporción ~1:1.1 en cualquier pantalla) */
 .deck{width:calc(390*var(--u));height:min(calc(var(--vh)*.74),calc(390*var(--u)*1.1))}
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .deck{width:calc(100vw - 70px);height:min(calc(var(--vh)*.6),calc((100vw - 70px)*1.12))}
 }
-@media (max-width:800px){.deck{top:calc(var(--vh)*.5 - min(calc(var(--vh)*.6),calc((100vw - 70px)*1.12))/2 + 2vh)}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.deck{top:calc(var(--vh)*.5 - min(calc(var(--vh)*.6),calc((100vw - 70px)*1.12))/2 + 2vh)}}
 
 /* New Arrivals: cada foto con esquinas redondeadas (y un poco más de aire entre ellas para que se note) */
 .nac{--gap:6px}
 .nac-slide{border-radius:14px;isolation:isolate}
-@media (max-width:800px){.nac{--gap:5px}.nac-slide{border-radius:12px}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.nac{--gap:5px}.nac-slide{border-radius:12px}}
 
 /* Cuenta regresiva en escritorio: más grande y más separada de "Collection 01 · Vintage" */
-@media (min-width:801px){
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
   .hero__count{top:calc(54*var(--u) + 3vh + 52px);gap:10px}
   .hero__count-n{gap:6px}
   .hero__count-n b{font-size:clamp(40px,calc(40*var(--u)),66px)}
@@ -1274,9 +1274,8 @@ html.jump-fade{animation:jump-fade .5s ease both}
 
 /* Después del lanzamiento (sin cuenta regresiva): "Collection 01 · Vintage" ocupa la altura de "Launching · December 1" */
 html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
-@media (min-width:801px){html.launched .hero__eyebrow{translate:0 52px}}
-@media (max-width:800px){html.launched .hero__eyebrow{translate:0 26px}}
-@media (max-width:800px) and (max-height:620px){html.launched .hero__eyebrow{translate:0 35px}}
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){html.launched .hero__eyebrow{translate:0 52px}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html.launched .hero__eyebrow{translate:none}}   /* celular: "Collection 01 · Vintage" se queda donde está al quitar la cuenta regresiva */
 
 /* Instagram del footer: al pasar/tocar, círculo negro con la cámara en blanco
    (".foot a:hover" pintaba el ícono del mismo negro que el fondo) */
@@ -1285,7 +1284,7 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 .foot .foot__ig:hover svg .dot,.foot .foot__ig:active svg .dot,.foot .foot__ig:focus-visible svg .dot{fill:#f6f3ef}
 
 /* "Handpicked across Europe" un poco más grande en escritorio */
-@media (min-width:801px){.hero__meta{font-size:clamp(14px,calc(12.5*var(--u)),20px);letter-spacing:.01em}}
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){.hero__meta{font-size:clamp(14px,calc(12.5*var(--u)),20px);letter-spacing:.01em}}
 
 /* Página 404 */
 .nf{min-height:calc(100svh - 54*var(--u) - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10vh var(--pad) 12vh}
@@ -1294,7 +1293,7 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 .nf-cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .nf-cta .pill{font-size:11px;padding:8px 8px 8px 20px}
 .nf-cta .pill i{width:28px;height:28px;font-style:normal}
-@media (max-width:800px){.nf{padding:8vh 20px 10vh;min-height:70svh}.nf-text{font-size:15px}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.nf{padding:8vh 20px 10vh;min-height:70svh}.nf-text{font-size:15px}}
 
 /* Botón principal relleno (404, How I curate) */
 .pill--dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -1318,14 +1317,14 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 .bag__ph img{display:block;width:100%;height:100%}
 
 /* Cuenta regresiva en celular: más grande y en dos líneas (como en escritorio), separada de "Collection 01 · Vintage" */
-@media (max-width:800px){
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
   .hero__count{display:grid;gap:7px;top:calc(var(--vh)*.115 + 30px)}
   .hero__count-t{font-size:10px}
   .hero__count-n{gap:3px}
   .hero__count-n b{font-size:34px}
   .hero__count-n i{font-size:10px;letter-spacing:.1em;margin-right:12px;text-transform:uppercase}
 }
-@media (max-width:800px) and (max-height:620px){
+@media (max-width:800px) and (max-height:620px) and (max-aspect-ratio:13/10){
   .hero__count{gap:5px;top:calc(var(--vh)*.1 + 26px)}
   .hero__count-n b{font-size:28px}
 }
@@ -1334,14 +1333,275 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
    El fondo de la sección es el mismo que el de la portada, así no se nota el corte. */
 .hero{background:#f2ecea}
 /* Celular: el video de About me llega justo hasta la sección beige de Why (sin franja clara en medio) */
-@media (max-width:800px){.craft{padding-bottom:0}}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.craft{padding-bottom:0}}
 
 /* Escritorio con pantalla baja (laptops 1280–1536 × 600–700): el logotipo ARAM TAJ y la frase
    ya no se enciman. Botones (31u de alto) → frase (2 renglones) → logotipo, siempre con aire;
    en pantallas altas se queda la posición de siempre (vh). */
-@media (min-width:801px){
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
   .hero{--lede-fs:clamp(18px,1.6vw,24px);--lede-b:max(calc(var(--vh)*.125),calc(var(--vh)*.055 + 45*var(--u)))}
   .hero__lede{font-size:var(--lede-fs);bottom:var(--lede-b)}
   .hero__title{bottom:max(calc(var(--vh)*.215),calc(var(--lede-b) + 2.5*var(--lede-fs) + 16*var(--u)))}
 }
 @media (min-width:1800px){.hero{--lede-fs:clamp(24px,1.25vw,34px)}}
+
+/* Portada: la foto de la mano se acerca como capa (transform: translate + scale desde la esquina) */
+.hero__img{transform-origin:0 0;backface-visibility:hidden}
+
+/* Celular: más aire entre la pila de cartas y la fila de categorías */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .deck{top:calc(var(--vh)*.5 - min(calc(var(--vh)*.6),calc((100vw - 70px)*1.12))/2 - .5vh)}
+  .toc{bottom:calc(var(--vh)*.05)}
+  .car__bar{bottom:calc(var(--vh)*.025)}
+}
+
+/* Popup en computadora: el oscurecido empieza más a la derecha, así el collar se ve completo y centrado */
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){.circle__ph::after{background:linear-gradient(90deg,rgba(13,11,10,0) 74%,#0d0b0a 100%)}}
+
+/* Menú (hamburguesa) más grande, en proporción al isotipo */
+.burger{width:calc(31*var(--u));height:calc(18*var(--u))}
+.burger i{height:1.6px}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.burger{width:29px;height:17px}}
+
+/* Menú lateral: orillas del lado derecho un poco redondas */
+.menu__panel{border-radius:0 18px 18px 0;box-shadow:none}
+/* Bolsa: orillas del lado izquierdo un poco redondas */
+.bag__panel{border-radius:18px 0 0 18px;box-shadow:none;overflow:hidden}
+
+/* Tienda (celular): los filtros de categoría se desvanecen a la derecha para indicar que hay más al deslizar */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .cp-filters{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);padding-right:28px}
+  .cp-filters.at-end{-webkit-mask-image:none;mask-image:none}
+}
+
+/* Ficha de pieza: los nombres largos bajan un poco de tamaño para que no pesen */
+.pc-name.is-long{font-size:clamp(30px,2.7vw,42px);line-height:1.08}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.pc-name.is-long{font-size:28px}}
+
+/* Ficha de pieza (computadora): foto e información caben completas en la pantalla; las fotos siguen pasando al hacer scroll */
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
+  .pc{--pc-top:calc(54*var(--u) + 66px)}
+  .pc-crumbs{padding:14px 0 12px}
+  /* la foto nunca deja a la información con menos de 320px (ventanas angostas y altas no cortan el texto) */
+  .pc{--pc-img:min(60vw,calc((100vh - var(--pc-top) - 20px) * .82),calc(100vw - var(--pad) - 320px - clamp(28px,5vw,80px) - 16px))}
+  .pc-main{grid-template-columns:var(--pc-img) minmax(320px,560px);justify-content:start}
+  .pc-slide img{height:min(calc(100vh - var(--pc-top) - 20px),calc(var(--pc-img) / .8));max-height:none;object-fit:cover}
+  .pc-specs div{align-content:start}
+  .pc-sticky{top:var(--pc-top);max-height:calc(100vh - var(--pc-top) - 20px);overflow:auto;scrollbar-width:none;padding-top:0;display:flex;flex-direction:column}
+  .pc-sticky::-webkit-scrollbar{display:none}
+  .pc-name{font-size:clamp(28px,min(2.7vw,4.6vh),44px);margin-top:8px}
+  .pc-name.is-long{font-size:clamp(26px,min(2.3vw,4vh),38px)}
+  .pc-price{margin-top:8px;font-size:16px}
+  .pc-actions{grid-template-columns:1fr 1fr;gap:8px;margin-top:min(22px,2.4vh)}
+  .pc-actions .pill{padding:8px 8px 8px 16px;font-size:10.5px;letter-spacing:.14em}
+  .pc-actions .pill i{width:28px;height:28px}
+  .pc-note{margin-top:10px;font-size:12px;line-height:1.5}
+  .pc-desc{margin-top:min(20px,2.2vh);font-size:14.5px;line-height:1.6}
+  .pc-specs{margin-top:min(20px,2.2vh);display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+  .pc-specs div{grid-template-columns:1fr;gap:2px;padding:min(9px,1vh) 0}
+  .pc-specs dt{font-size:10px;padding-top:0}
+  .pc-specs dd{font-size:13.5px;line-height:1.4}
+  .pc-trust{margin-top:min(20px,2.2vh);grid-template-columns:1fr 1fr;gap:16px}
+  .pc-trust b{font-size:17px}
+  .pc-trust span{font-size:12.5px;line-height:1.45}
+}
+@media (min-width:801px) and (min-aspect-ratio:801/1000) and (max-height:820px), (min-width:1101px) and (max-height:820px), (min-aspect-ratio:1301/1000) and (max-height:820px){ .pc-trust{display:none} }
+
+/* Bolsa vacía: isotipo con la misma firma animada y el mismo color del footer */
+.bag__empty .bag__sig{padding:0 0 12px}
+.bag__empty .bag__sig .sig{width:58px;color:#100d0b}
+
+/* Footer (computadora): letra más grande y legible; el celular se queda igual */
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
+  .foot h5{font-size:clamp(13px,1vw,16px);margin-bottom:14px}
+  .foot p,.foot a,.foot li{font-size:clamp(14px,1.05vw,17px);line-height:1.85}
+  html.wa-locked .foot a[href*="wa.me/"]::after{font-size:clamp(14px,1.05vw,17px)}
+  .news{max-width:400px;padding:5px 5px 5px 20px;margin-top:20px}
+  .news input{font-size:clamp(14px,1.05vw,16px)}
+  .news button{font-size:11px;padding:11px 20px 11px 14px}
+  .foot__legal,.foot__legal p,.foot__legal a,.foot__legal .tag{font-size:13px}
+}
+
+/* Bolsa: la firma va en su propia línea, con el mismo estilo que el precio */
+.bag__sig{margin-top:6px;font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.bag__sig + .bag__price{margin-top:2px}
+
+/* Celular: más aire entre logotipo, frase y botones (título y frase un poco más arriba, botones un poco más abajo) */
+@media (max-width:800px) and (min-height:621px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .hero__title{bottom:calc(var(--vh)*.235 - 20px)}
+  .hero__lede{bottom:calc(var(--vh)*.152 - 26px)}
+  .hero__actions{bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+
+/* Celular: la portada es más corta (menos scroll para llegar a las categorías) */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){ .hero{height:400vh} }
+
+/* Celular: sin desenfoques caros durante el scroll */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .hero__caption{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(250,248,245,.97)}
+  .hero__title span{will-change:opacity}
+  .stat{filter:none}
+}
+
+/* Celular: portada más corta (sin "imán" de scroll: en iPhone cambiaba cómo se siente toda la página) */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .hero{height:360vh}
+}
+
+/* Computadora: más aire entre ARAM TAJ, la frase y los botones (como en el celular) */
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
+  .hero{--lede-b:max(calc(var(--vh)*.14),calc(var(--vh)*.045 + 58*var(--u)))}
+  .hero__title{bottom:max(calc(var(--vh)*.245),calc(var(--lede-b) + 2.5*var(--lede-fs) + 34*var(--u)))}
+  .hero__actions{bottom:calc(var(--vh)*.045)}
+}
+
+/* Cartas de categoría: mientras se reparten siguen al scroll directo (sin la transición de 0.9 s) */
+.cat.dealing{transition:none}
+
+/* Ficha de pieza (celular): la foto deja ver el nombre y el precio sin tener que bajar */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .pc-slide img{max-height:calc(100svh - 300px - env(safe-area-inset-top));object-fit:cover}
+}
+
+/* Visor de fotos de la ficha: la foto completa, sin recorte */
+.pc-slide{cursor:zoom-in}
+html.lb-open{overflow:hidden}
+.pc-lb{position:fixed;inset:0;z-index:200;background:rgba(16,13,11,.985);opacity:0;transition:opacity .25s ease}
+.pc-lb.is-open{opacity:1}
+.pc-lb[hidden]{display:none}
+.pc-lb__track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.pc-lb__track::-webkit-scrollbar{display:none}
+.pc-lb__slide{flex:0 0 100%;height:100%;margin:0;display:grid;place-items:center;scroll-snap-align:center;padding:calc(64px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.pc-lb__slide img{max-width:100%;max-height:calc(100svh - 92px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:auto;height:auto;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.pc-lb__top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0 22px;pointer-events:none}
+.pc-lb__count{font:600 11px/1 var(--sans);letter-spacing:.2em;color:rgba(246,243,239,.75)}
+.pc-lb__x{pointer-events:auto;position:relative;width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,243,239,.35);background:rgba(246,243,239,.06);color:#f6f3ef}
+.pc-lb__x i{position:absolute;left:50%;top:50%;width:18px;height:1.4px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.pc-lb__x i+i{transform:translate(-50%,-50%) rotate(-45deg)}
+.pc-lb__prev,.pc-lb__next{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(246,243,239,.35);background:rgba(246,243,239,.06);display:grid;place-items:center;color:#f6f3ef}
+.pc-lb__prev{left:24px}.pc-lb__next{right:24px}
+.pc-lb__prev svg,.pc-lb__next svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+.pc-lb__x:hover,.pc-lb__prev:hover,.pc-lb__next:hover{background:rgba(246,243,239,.16)}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.pc-lb__prev,.pc-lb__next{display:none}.pc-lb__slide{padding-left:0;padding-right:0}}
+
+/* Menú lateral (celular): todo cabe en la pantalla sin desplazarse, aunque Safari muestre sus barras */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .menu__top{margin-bottom:clamp(14px,3svh,40px)}
+  .menu__top .logo img{height:30px}
+  .menu__label{margin-bottom:6px}
+  .menu__cats a{padding:clamp(7px,1.25svh,11px) 0}
+  .menu__cats,.menu__links{margin-bottom:clamp(14px,3svh,40px)}
+  .menu__links a{font-size:clamp(22px,4svh,36px);line-height:1.08;padding:1px 0}
+  .menu__foot{padding-top:12px}
+}
+@media (max-width:800px) and (max-height:620px) and (max-aspect-ratio:13/10){
+  .menu__top{margin-bottom:10px}
+  .menu__cats a{padding:6px 0;font-size:14px}
+  .menu__cats,.menu__links{margin-bottom:12px}
+  .menu__links a{font-size:20px;line-height:1.05}
+  .menu__foot{padding-top:10px}
+}
+
+/* Computadora: aire medido entre botones → frase → ARAM TAJ (crece con la altura de la pantalla) */
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
+  .hero{--btn-b:calc(var(--vh)*.035);--lede-b:calc(var(--btn-b) + 31.6*var(--u) + max(46px,var(--vh)*.08))}
+  .hero__actions{bottom:var(--btn-b)}
+  .hero__lede{bottom:var(--lede-b)}
+  .hero__title{bottom:calc(var(--lede-b) + 2.6*var(--lede-fs) + max(26px,var(--vh)*.04))}
+}
+
+/* Computadora: título, frase y botones un 12% más grandes y el conjunto más arriba (mismo aire entre ellos) */
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
+  .hero{--btn-b:calc(var(--vh)*.085);--lede-fs:clamp(20px,1.8vw,27px);--lede-b:calc(var(--btn-b) + 35.4*var(--u) + max(50px,var(--vh)*.085))}
+  .hero__title img{width:calc(370*var(--u))}
+  .hero__title{bottom:calc(var(--lede-b) + 2.6*var(--lede-fs) + max(28px,var(--vh)*.042))}
+  .hero__cta{font-size:calc(9.5*var(--u));padding:calc(5.6*var(--u)) calc(5.6*var(--u)) calc(5.6*var(--u)) calc(15.7*var(--u));gap:calc(24.6*var(--u))}
+  .hero__cta i{width:calc(22.4*var(--u));height:calc(22.4*var(--u));font-size:calc(15.7*var(--u))}
+}
+@media (min-width:1800px){.hero{--lede-fs:clamp(27px,1.4vw,38px)}}
+
+/* Cartas de categoría: el reparto en abanico es una animación propia (rápida, escalonada, con un leve rebote) */
+.cat{transition:transform .56s cubic-bezier(.22,1,.36,1),opacity .26s ease-out}
+/* lo que acompaña a las cartas aparece junto con ellas, con una transición corta (solo opacidad y movimiento: fluido en iPhone) */
+/* (solo al aparecer; al subir, desaparecen en el acto para no quedar encima de la mano) */
+.is-landed .cat::before{transition:opacity .35s ease-out}
+.is-landed .cat__cap{transition:opacity .4s ease-out .12s,transform .5s cubic-bezier(.22,1,.36,1) .12s}
+.is-landed .toc,.is-landed .car,.is-landed .car__bar{transition:opacity .4s ease-out}
+
+/* How I curate (compu): video y texto centrados juntos en la pantalla, como la cita de abajo (antes quedaban cargados a la izquierda) */
+@media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
+  .cu-body{grid-template-columns:auto minmax(0,34em);justify-content:center;gap:0 clamp(48px,6vw,110px)}
+}
+
+/* Al cargar, antes de que corra el código, las cartas de detrás ya están escondidas (no se asoman en la portada) */
+.cat:not(.cat--rings){opacity:.001}   /* casi 0: invisible, pero ya pintadas (sombras incluidas) para que al aparecer no haya tirón */
+
+/* Tablet en vertical (iPad): usa el diseño de celular, pero el menú, la cuenta regresiva, la frase y los botones
+   se agrandan para que guarden la proporción con el título y la foto (en celular no cambia nada) */
+@media (min-width:700px) and (max-width:1100px) and (max-aspect-ratio:4/5){
+  .nav__l,.nav__r,.hero__eyebrow,.hero__count,.hero__actions,.car{zoom:1.4}
+  .hero__lede{font-size:26px}
+}
+
+/* Pantallas bajas en horizontal (celular acostado): mismo diseño de computadora, compactado para que nada se encime */
+@media (min-aspect-ratio:1301/1000) and (max-height:520px){
+  .hero{--btn-b:max(12px,calc(var(--vh)*.05));--lede-fs:clamp(14px,4.2vh,18px);--lede-b:calc(var(--btn-b) + 32px + max(14px,var(--vh)*.05))}
+  .hero__cta{font-size:9px;padding:4px 4px 4px 12px;gap:14px}
+  .hero__cta i{width:22px;height:22px;font-size:14px}
+  .hero__title img{width:min(calc(300*var(--u)),58vh * 3.2)}
+  .hero__title{bottom:calc(var(--lede-b) + 2.6*var(--lede-fs) + max(10px,var(--vh)*.03))}
+  .hero__count{top:calc(54*var(--u) + 40px);gap:2px}
+  .hero__count-t{font-size:9px}
+  .hero__count-n b{font-size:clamp(18px,7vh,26px)}
+  .hero__meta{display:none}
+  /* categorías: lista más apretada, sin flechas (las cartas se deslizan y la lista se toca) */
+  .trio__head{top:calc(var(--vh)*.08)}
+  .trio__head h2{font-size:min(var(--title),10vh)}
+  .toc{top:calc(var(--vh)*.18 + 44px)}
+  .toc button{padding:min(calc(9*var(--u)),1.4vh) 0;font-size:min(calc(22*var(--u)),5.2vh)}
+  .car{display:none}
+}
+
+/* Diseño de celular en pantallas casi cuadradas (ventanas, tablets divididas): el título no crece más que la altura permite */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .hero__title img{max-width:calc(var(--vh)*.62)}
+}
+
+/* Colección (computadora con mouse): al pasar sobre una pieza se ve su segunda foto con un fundido,
+   y el botón de bolsa aparece solo entonces (la cuadrícula queda limpia, como en una boutique) */
+.cp-item .ph-alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover) and (pointer:fine){
+  .cp-item:hover .ph-alt{opacity:1}
+  .page-shop .cp-item .add{opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1),background .3s,color .3s}
+  .page-shop .cp-item:hover .add,.page-shop .cp-item .add:focus-visible,.page-shop .cp-item .add.done{opacity:1;transform:none}
+}
+@media (hover:none),(pointer:coarse){.cp-item .ph-alt{display:none}}
+
+/* Palomita dibujada (el carácter ✓ se ve chueco en el iPhone) */
+.ck{width:58%;height:58%;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* Colección: pieza ya en la bolsa = botón oscuro (antes letra clara sobre fondo claro) */
+.page-shop .cp-item .add.done{background:var(--ink);color:var(--bg)}
+.page-shop .cp-item .add.done i{background:var(--bg);color:var(--ink)}
+
+/* Bolsa: "Pay now" (el pago en línea llega pronto; al tocarlo explica que por ahora es por WhatsApp) */
+.bag__pay{justify-content:space-between;width:100%;padding:9px 9px 9px 22px;font-size:11px;background:none;color:var(--ink);cursor:pointer;font-family:inherit}
+.bag__pay:hover{background:rgba(26,24,22,.04)}
+.bag__soon{min-height:0;height:var(--soon-h,22px);display:inline-flex;align-items:center;padding:0 12px;border-radius:99px;border:1px solid var(--gold-text);color:var(--gold-text);font-size:9px;letter-spacing:.16em}
+.bag__paymsg{margin:-2px 4px 2px;font-size:12.5px;line-height:1.55;color:var(--ink)}
+.bag__paymsg.is-in{animation:bagPayIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes bagPayIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bag__paymsg.is-in{animation:none}}
+/* Pieza sin descripción ni detalles: en pantallas bajas sí hay lugar para "One of one / Shipped with care" */
+.pc-specs[hidden] ~ .pc-trust{display:grid !important}
+.pc-trust span,.bag__note,.bag__paymsg,.pc-note{text-wrap:pretty}
+
+/* Categorías más ágiles: la carta sale disparada (rápida al inicio, sin arranque lento), la pila se acomoda antes
+   y el número cambia al instante */
+.cat.fly{transition:transform .34s cubic-bezier(.2,.6,.35,1)}
+.cat{transition:transform .46s cubic-bezier(.22,1,.36,1),opacity .26s ease-out}
+.car__num b{transition:transform .3s cubic-bezier(.3,.7,.3,1)}
+.cat .ph img{transition:transform .46s cubic-bezier(.22,1,.36,1)}
+.cat.held .ph img{transition:none}
+/* Con las categorías en pantalla, los textos y botones de la portada (ya invisibles) no deben quedarse con el clic:
+   tapaban "Rings" y "Brooches" en la lista y, en celular, la parte de abajo */
+.hero.is-landed :is(.hero__eyebrow,.hero__count,.hero__title,.hero__title *,.hero__lede,.hero__caption,.hero__caption *,.hero__actions,.hero__actions *,.hero__hint,.hero__meta){pointer-events:none}

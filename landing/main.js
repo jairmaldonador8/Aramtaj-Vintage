@@ -14,6 +14,10 @@ splitWords();
 
 const hero = document.querySelector('.hero');
 const stage = document.querySelector('.hero__stage');
+// Alto de pantalla estable (100svh): no cambia cuando la barra de Safari aparece o se esconde al hacer scroll
+let VH = stage.clientHeight || innerHeight;
+// Tamaño de la portada guardado (se mide solo al cambiar el tamaño de la pantalla, no en cada cuadro)
+let SW = stage.clientWidth, SH = stage.clientHeight;
 const clip = document.querySelector('.hero__clip');
 const heroImg = document.querySelector('.hero__img');
 
@@ -36,9 +40,17 @@ const deck = document.querySelector('.deck');
 const toc = document.querySelector('.toc');
 const ringsCard = document.querySelector('.cat--rings');
 const ringImg = document.querySelector('.ring-img');
+// que el navegador tenga listas (decodificadas) las fotos que aparecen de golpe: sin tirón al llegar a las cartas
+const predecode = () => document.querySelectorAll('.deck img').forEach(im => { if (im.decode) im.decode().catch(() => {}); });
+if ('requestIdleCallback' in window) requestIdleCallback(predecode, { timeout: 2500 }); else setTimeout(predecode, 1500);
+document.documentElement.classList.toggle('is-touch', matchMedia('(pointer: coarse)').matches);
 // Las fotos de las cartas de categorías se decodifican apenas abre la página: al llegar a la pila ya están listas
 addEventListener('load', () => document.querySelectorAll('.cat img').forEach(i => { if (i.decode) i.decode().catch(() => {}); }), { once: true });
 let deckReset = () => {};
+let deckUsed = false;
+let dealPose = null;
+let dealt = null, dealTimer = 0;
+let wasLanded = null;   // la mano ya es la carta Rings (para cambiar fotos solo en ese momento)   // las cartas de detrás ya se repartieron   // pose de cada carta en el abanico (la define el bloque de las cartas)   // ya movieron las cartas: todas se muestran completas
 const car = document.querySelector('.car');
 const bar = document.querySelector('.car__bar');
 
@@ -46,14 +58,15 @@ const bar = document.querySelector('.car__bar');
 const IW = 2000, IH = 1328;
 const RUBY = { x: 873 / IW, y: 536 / IH };
 let tall = false;
+const coarse = matchMedia('(pointer: coarse)').matches;   // pantalla táctil (celular/tablet, también en horizontal)
 function layoutMedia() {
-  tall = innerWidth / innerHeight < 0.8;
+  tall = matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)').matches;   // mismo corte que el CSS: diseño de celular (también tablet en vertical)
   craftVideoSrc();
   document.documentElement.classList.toggle('is-tall', tall);
   tick();
 }
 function camera(z) {
-  const W = stage.clientWidth, H = stage.clientHeight;
+  const W = SW, H = SH;
   const cover = Math.max(W / IW, H / IH);
   let s0, s1, c0, fy0;
   if (tall) {
@@ -67,30 +80,53 @@ function camera(z) {
   } else {
     s0 = Math.min(W / IW, H / IH) * .76; // mano completa y algo más pequeña: deja el pie libre al logotipo
     c0 = { x: .5, y: .5 };
-    fy0 = .045 + .5 * IH * s0 / H;       // la foto arranca justo bajo el menú
+    fy0 = .095 + .5 * IH * s0 / H;       // computadora: la mano un poco más abajo (antes .045, pegada al menú)
     s1 = cover * 2.1;
   }
   const s = Math.exp(lerp(Math.log(s0), Math.log(s1), z));
-  const cz = z * z * (3 - 2 * z);
-  const cx = lerp(c0.x, RUBY.x, cz), cy = lerp(c0.y, RUBY.y, cz), fy = lerp(fy0, .5, cz);
+  // Una sola toma continua: la cámara se acerca directo al rubí y el rubí se queda en su lugar de la pantalla.
+  // (Antes el encuadre cambiaba de regla a medio camino y la mano subía, bajaba o iba y regresaba.)
+  const w0 = IW * s0, h0 = IH * s0;
+  // encuadre inicial: celular centrado en la mano; computadora apoyada a la derecha (el brazo sale por el borde)
+  const l0 = w0 >= W ? clamp(W / 2 - c0.x * w0, W - w0, 0) : tall ? W / 2 - c0.x * w0 : W - w0 + W * .1;   // computadora: un poco a la derecha para que la mano no toque ARAM TAJ
+  const rx0 = l0 + RUBY.x * w0, ry0 = H * fy0 - c0.y * h0 + RUBY.y * h0;
   const w = IW * s, h = IH * s;
-  let left = W / 2 - cx * w, top = H * fy - cy * h;
-  // si sobra ancho, la mano se apoya a la derecha (el brazo sale por el borde) y deja aire al título
-  if (w >= W) left = clamp(left, W - w, 0); else left = tall ? lerp(W / 2 - c0.x * w, (W - w) / 2, cz) : lerp(W - w, (W - w) / 2, cz);
-  if (h >= H) top = clamp(top, H - h, 0);
+  let left = rx0 - RUBY.x * w, top = ry0 - RUBY.y * h;
+  if (tall) {   // celular: límites continuos (dentro mientras es chica, cubriendo cuando es grande), sin brincos
+    left = Math.min(Math.max(left, Math.min(0, W - w)), Math.max(0, W - w));
+    top = Math.min(Math.max(top, Math.min(0, H - h)), Math.max(0, H - h));
+  }
   return { s, left, top, w, h };
 }
 
-let hp = null;   // progreso suavizado de la portada (celular): la mano sigue al dedo con inercia, sin brincos
+// Progreso suavizado de la portada: la mano sigue al scroll con inercia (celular y computadora), sin brincos.
+// Con la rueda del mouse cada giro saltaba ~100px de golpe; ahora la cámara llega ahí deslizándose.
+// El suavizado se mide en tiempo (no en cuadros), así se siente igual a 60 o a 120 Hz.
+let hp = null, hpT = 0, hpIdle = true;
+// Rueda de mouse (saltos de ~100px) = más inercia; touchpad (ya viene suave) = casi pegado al dedo, si no se siente "flotado"
+let wheelT = -1e9;
+addEventListener('wheel', e => {
+  const w = e.wheelDeltaY;
+  if (e.deltaMode === 1 || (w && Math.abs(w) >= 120 && w % 120 === 0)) wheelT = performance.now();
+}, { passive: true });
+let ringKey = '', bgKey = '', heroBottom = Infinity;
 function heroFrame() {
+  // primero se mide todo (una sola vez por cuadro); después se mueve. Medir entre cambios obligaba al iPhone a recalcular la página varias veces por cuadro.
   const r = hero.getBoundingClientRect();
-  let p = clamp(-r.top / (r.height - innerHeight));
-  if (tall && !reduce) {
-    if (hp === null || Math.abs(p - hp) > .25) hp = p;
-    hp += (p - hp) * .2;
-    if (Math.abs(p - hp) > .0005) { if (!ticking) { ticking = true; requestAnimationFrame(tick); } } else hp = p;
+  const sr = stage.getBoundingClientRect(), rr = ringsPh.getBoundingClientRect();
+  heroBottom = r.bottom;
+  let p = clamp(-r.top / (r.height - VH));
+  if (!reduce) {
+    const now = performance.now(), dt = hpIdle ? 16 : Math.min(48, now - hpT);
+    hpT = now;
+    if (hp === null || Math.abs(p - hp) > .25) hp = p;               // saltos grandes (enlaces a secciones): directo
+    else hp += (p - hp) * (1 - Math.exp(-dt / (tall || coarse ? 28 : now - wheelT < 700 ? 110 : 40)));   // celular y touchpad: sigue al dedo de cerca
+    if (Math.abs(p - hp) > .0003) { hpIdle = false; if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
+    else { hp = p; hpIdle = true; }
     p = hp;
   }
+  // la animación termina antes del final (85% celular, 90% computadora) y las categorías se quedan quietas el último tramo
+  p = clamp(p / (tall ? .85 : .9));
   line.style.setProperty('--p', range(p, 0, .5));
   nav.classList.toggle('hide', scrollY > 30);
 
@@ -98,12 +134,15 @@ function heroFrame() {
   const z = ease(range(p, 0, .5)) * .35 + range(p, 0, .5) * .65;
   const cam = camera(z);
   // 5a. al encogerse hacia la tarjeta "Rings", el rubí viaja con el recorte y queda centrado en ella
-  const k = ease(range(p, .76, .9));
-  const sr = stage.getBoundingClientRect(), rr = ringsPh.getBoundingClientRect();
+  const k0 = range(p, .76, .9), k = k0 * k0 * (3 - 2 * k0);   // arranca y termina suave (antes arrancaba de golpe)
   // encuadre final dentro de la carta Rings: el rubí centrado, con zoom de joyería
   const sc = Math.max(rr.width / IW, rr.height / IH) * (tall ? 1.35 : 1.8);   // celular: menos zoom = más nitidez
-  Object.assign(ringImg.style, { width: IW * sc + 'px', height: IH * sc + 'px',
-    left: rr.width / 2 - RUBY.x * IW * sc + 'px', top: rr.height / 2 - RUBY.y * IH * sc + 'px' });
+  const rk = `${Math.round(IW * sc)}|${Math.round(IH * sc)}|${Math.round(rr.width / 2 - RUBY.x * IW * sc)}|${Math.round(rr.height / 2 - RUBY.y * IH * sc)}`;
+  if (rk !== ringKey) {   // solo si cambió (antes se reescribía en cada cuadro y obligaba a recalcular)
+    ringKey = rk;
+    const [w, h, l, t] = rk.split('|');
+    Object.assign(ringImg.style, { width: w + 'px', height: h + 'px', left: l + 'px', top: t + 'px' });
+  }
   if (k > 0) {
     const s2 = Math.exp(lerp(Math.log(cam.s), Math.log(sc), k));
     const px = lerp(cam.left + RUBY.x * cam.w, rr.left - sr.left + rr.width / 2, k);
@@ -113,18 +152,23 @@ function heroFrame() {
   }
   // al terminar, la foto pasa a vivir dentro de la carta (y ya se puede arrastrar)
   const landed = k >= .999;
-  clip.style.visibility = landed ? 'hidden' : '';
-  ringImg.style.visibility = landed ? 'visible' : 'hidden';
+  if (landed !== wasLanded) {   // solo al cambiar; con opacidad (no visibility) las fotos ya están dibujadas y el cambio no da tirón
+    wasLanded = landed;
+    clip.style.opacity = landed ? '0' : '';
+    clip.style.pointerEvents = landed ? 'none' : '';
+    ringImg.style.opacity = landed ? '1' : '0';
+  }
   if (!landed) deckReset();
-  Object.assign(heroImg.style, { width: cam.w + 'px', height: cam.h + 'px', transform: `translate(${cam.left}px, ${cam.top}px)` });
-  heroImg.style.filter = tall ? '' : `blur(${Math.sin(Math.PI * range(p, .3, .5)) * 3.5}px)`;   // en celular, sin desenfoque: se veía como foto borrosa
+  // la foto se mueve y se acerca como una capa (transform), sin recalcular su tamaño en cada cuadro
+  heroImg.style.transform = `translate3d(${cam.left}px, ${cam.top}px, 0) scale(${cam.s})`;
+  heroImg.style.filter = '';   // sin desenfoque de movimiento: se veía como foto fuera de foco
   const rx = cam.left + RUBY.x * cam.w, ry = cam.top + RUBY.y * cam.h;
 
   // 2. el título se desenfoca y se va
   titleSpans.forEach((s, i) => {
     const t = range(p, .005 + i * .025, .07 + i * .03);
     s.style.opacity = 1 - t;
-    s.style.filter = `blur(${t * 12}px)`;
+    s.style.filter = tall || coarse ? '' : `blur(${t * 12}px)`;   // celular: solo se desvanece (el desenfoque pesa mucho en iPhone)
   });
   cta.style.opacity = meta.style.opacity = eyebrow.style.opacity = lede.style.opacity = 1 - range(p, .005, .05);
   const cnt = document.querySelector('.hero__count'); if (cnt) cnt.style.opacity = eyebrow.style.opacity;
@@ -133,9 +177,10 @@ function heroFrame() {
   // 4. ficha y destello
   const cap = range(p, .55, .6) - range(p, .7, .74);
   caption.style.opacity = cap;
-  caption.style.filter = tall ? '' : `blur(${(1 - cap) * 6}px)`;   // celular: solo fundido, nítida
+  caption.style.filter = tall || coarse ? '' : `blur(${(1 - cap) * 6}px)`;   // celular: solo fundido, nítida
   const s = range(p, .58, .63) - range(p, .63, .69);
   sparkle.style.opacity = s;
+
   sparkle.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%) scale(${(.3 + s * .9) * cam.s * 1.6}) rotate(${p * 120}deg)`;
 
   // 5. se encoge hacia la columna central y aparecen los otros dos anillos
@@ -148,23 +193,41 @@ function heroFrame() {
   clip.style.setProperty('--cr', `${k * T[3]}%`);
   clip.style.setProperty('--crad', `${k * 14}px`);   // esquinas redondeadas al convertirse en la carta "Rings"
   const g = range(p, .82, .94);
-  stage.style.background = g > 0 ? `color-mix(in srgb, #f2ecea ${(1 - g) * 100}%, #f6f3ef)` : '';
-  hero.style.background = stage.style.background;   // iPhone: al esconderse la barra de Safari queda una franja bajo la portada; que sea del mismo color
+  const bg = g > 0 ? `color-mix(in srgb, #f2ecea ${Math.round((1 - g) * 50) * 2}%, #f6f3ef)` : '';
+  if (bg !== bgKey) { bgKey = bg; stage.style.background = bg; hero.style.background = bg; }   // solo al cambiar: repintar todo el fondo en cada cuadro pesa   // iPhone: al esconderse la barra de Safari queda una franja bajo la portada; que sea del mismo color
   trioHead.style.opacity = g;
   trio.classList.toggle('on', g > .5);
-  car.style.opacity = bar.style.opacity = range(p, .88, .98);
-  toc.style.opacity = range(p, .84, .95);
-  ringsCard.style.setProperty('--paper', g);
+  // al llegar la mano a Rings, toda la interfaz de categorías aparece junta con su propia animación (no hay que seguir bajando)
+  car.style.opacity = bar.style.opacity = landed ? 1 : range(p, .88, .98);
+  toc.style.opacity = landed ? 1 : range(p, .84, .95);
+  // el papel de la tarjeta Rings aparece cuando la foto ya llegó (antes quedaba encima de la foto como un velo lechoso)
+  if (hero.classList.contains('is-landed') !== landed) hero.classList.toggle('is-landed', landed);
+  ringsCard.style.setProperty('--paper', landed ? 1 : .001);
   // entrada de las cartas de detrás: cortinilla de abajo arriba y la foto que se asienta
-  cats.slice(1).forEach((el, i) => {
-    const gi = ease(range(p, .9 + i * .014, .96 + i * .008));
-    el.style.opacity = gi > 0 ? 1 : 0;
-    el.style.setProperty('--rv', `${(1 - gi) * 100}%`);
-    const im = el.querySelector('.ph img');
-    if (im) im.style.setProperty('--es', 1.22 - .22 * gi);
-  });
+  // las cartas de detrás se reparten solas: en cuanto la mano llega a la carta Rings, se abren en abanico
+  // con su propia animación (rápida y escalonada), sin depender de cuánto se siga bajando. Al subir, se juntan.
+  const dealNow = !!(deckUsed || landed);   // atado al momento exacto en que la mano ya es la carta Rings (antes de eso, la carta Rings es transparente y se verían las de atrás)   // siempre sí/no (con null el primer cuadro no escondía las cartas)   // margen para que no parpadee justo en el límite
+  if (dealNow !== dealt) {
+    const first = dealt === null;   // primer cuadro (al cargar o recargar): sin animación, para que no se vean ni un instante
+    dealt = dealNow;
+    if (first) cats.slice(1).forEach(el => { el.style.transition = 'none'; });
+    cats.slice(1).forEach((el, i) => {
+      el.classList.remove('dealing');
+      // al bajar: se reparten con su animación; al subir: desaparecen en el mismo cuadro en que la carta Rings vuelve a ser la mano
+      el.style.transition = dealt ? '' : 'none';
+      el.style.transitionDelay = dealt ? `${i * 40}ms` : '';
+      el.style.opacity = dealt ? 1 : .001;   // casi 0: invisible pero ya pintada
+      el.style.setProperty('--rv', '0%');
+      if (!deckUsed && dealPose) el.style.transform = dealPose(dealt ? i + 1 : 0);
+      const im = el.querySelector('.ph img');
+      if (im) im.style.setProperty('--es', dealt ? 1 : 1.08);
+    });
+    if (first) { void document.body.offsetHeight; cats.slice(1).forEach(el => { el.style.transition = ''; }); }
+    clearTimeout(dealTimer);
+    dealTimer = setTimeout(() => cats.forEach(el => { el.style.transitionDelay = ''; }), 800);   // después, sin retraso (al deslizar responde al instante)
+  }
   cats.forEach((el, i) => {
-    const ci = ease(range(p, .86 + i * .015, .93 + i * .012));
+    const ci = landed ? 1 : .001;   // casi 0: ya pintada (la etiqueta lleva desenfoque de fondo, costoso la primera vez)   // las etiquetas solo existen en las cartas (sobre la mano no se ven)
     const cap = el.querySelector('.cat__cap');
     cap.style.opacity = ci;
     cap.style.setProperty('--cy', `${(1 - ci) * 18}px`);
@@ -180,26 +243,32 @@ const wsImg = document.querySelector('.workshop__img');
 
 function aboutFrame() {
   const r = about.getBoundingClientRect();
-  const p = clamp((innerHeight - r.top) / (r.height + innerHeight));
+  if (r.top > VH + 50) { for (const w of words) if (w.classList.contains('on')) w.classList.remove('on'); return; }   // aún abajo: frase desenfocada para la próxima vez
+  if (r.bottom < -50) return;   // ya pasó: no se calcula nada
+  const p = clamp((VH - r.top) / (r.height + VH));
   floats.forEach(f => {
     const sp = parseFloat(f.dataset.speed);
-    f.style.transform = `translateY(${(p - .5) * sp * innerHeight * (innerWidth < 800 ? .35 : 1)}px) rotate(${(p - .5) * sp * 30}deg)`;
+    f.style.transform = `translateY(${(p - .5) * sp * VH * (matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)').matches ? .35 : 1)}px) rotate(${(p - .5) * sp * 30}deg)`;
   });
   const shown = Math.round(range(p, .18, .48) * words.length);
-  words.forEach((w, i) => w.classList.toggle('on', i < shown));
+  // las palabras se revelan al bajar y se vuelven a desenfocar al subir (solo se toca la que cambia)
+  for (let i = 0; i < words.length; i++) { const on = i < shown; if (words[i].classList.contains('on') !== on) words[i].classList.toggle('on', on); }
 }
 
 function parallaxFrame() {
-  items.forEach(it => {
-    const r = it.getBoundingClientRect();
-    const d = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+  // primero se mide todo, después se mueve (medir y mover alternado obliga al iPhone a recalcular la página varias veces por cuadro)
+  const ir = [...items].map(it => it.getBoundingClientRect());
+  const tr = tex.parentElement.getBoundingClientRect();
+  const wr = wsImg ? wsImg.getBoundingClientRect() : null;
+  const near = b => b.bottom > -100 && b.top < VH + 100;
+  items.forEach((it, i) => {
+    if (!near(ir[i])) return;
+    const d = (ir[i].top + ir[i].height / 2 - VH / 2) / VH;
     it.style.transform = `translateY(${d * parseFloat(it.dataset.speed) * -220}px)`;
   });
-  const tr = tex.parentElement.getBoundingClientRect();
-  tex.style.transform = `translateY(${-range(innerHeight - tr.top, 0, innerHeight + tr.height) * 7}%)`;
-  if (wsImg) {
-    const wr = wsImg.getBoundingClientRect();
-    const wp = range(innerHeight - wr.top, 0, innerHeight * .9);
+  if (near(tr)) tex.style.transform = `translateY(${-range(VH - tr.top, 0, VH + tr.height) * 7}%)`;
+  if (wr && near(wr)) {
+    const wp = range(VH - wr.top, 0, VH * .9);
     wsImg.style.setProperty('--wi', `${(1 - ease(wp)) * 10}%`);
     wsImg.firstElementChild.style.transform = `translateY(${-wp * 12}%)`;
   }
@@ -212,6 +281,7 @@ function parallaxFrame() {
   const prev = car.querySelector('.car__prev'), next = car.querySelector('.car__next');
   const tocBtns = [...toc.querySelectorAll('button')];
   let order = cats.map((_, i) => i), shown = 0;
+  const tallMQ = matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)');
 
   function setCount(i) {
     if (i === shown) return;
@@ -225,18 +295,22 @@ function parallaxFrame() {
       num.offsetHeight;
       num.style.transition = '';
       num.style.transform = 'translateY(0)';
-    }, 260);
+    }, 150);
   }
   // posición de cada carta según su profundidad en la pila: abanico suave hacia la derecha
   function pose(d) {
-    const m = innerWidth < 800 ? .55 : 1;
+    const m = tallMQ.matches ? .55 : 1;
     return `translate3d(${d * 22 * m}px, ${d * 6 * m}px, 0) rotate(${d * 2.4}deg) scale(${1 - d * .045})`;
   }
+  dealPose = pose;
   function layout() {
+    deckUsed = order.some((v, i) => v !== i);
+    if (deckUsed) cats.forEach(el => { el.style.opacity = 1; el.style.setProperty('--rv', '0%'); const im = el.querySelector('.ph img'); if (im) im.style.setProperty('--es', 1); });
     order.forEach((ci, d) => {
       const el = cats[ci];
       el.style.zIndex = 20 - d;
-      el.style.transform = pose(d);
+      el.style.transitionDelay = '';   // al deslizar las cartas, sin el retraso del reparto
+      el.style.transform = deckUsed || dealt || !d ? pose(d) : pose(0);   // antes del reparto, las de detrás esperan juntas
       el.style.filter = d ? `brightness(${1 - d * .035})` : '';
       el.style.pointerEvents = d ? 'none' : '';
       el.setAttribute('tabindex', d ? '-1' : '0');
@@ -261,7 +335,7 @@ function parallaxFrame() {
       el.classList.remove('fly');
       order.push(order.shift());
       layout();
-    }, 330);
+    }, 230);
   }
   // trae la última carta de vuelta desde la izquierda
   function bringBack() {
@@ -278,7 +352,16 @@ function parallaxFrame() {
 
   next.addEventListener('click', () => fling(-1));
   prev.addEventListener('click', bringBack);
-  tocBtns.forEach((b, i) => b.addEventListener('click', () => rotateTo(i)));
+  // Lista de categorías: con mouse, al pasar encima la carta se adelanta y un clic entra directo a la colección;
+  // en pantalla táctil, el primer toque muestra la carta y el segundo entra
+  const fineMQ = matchMedia('(hover: hover) and (pointer: fine)');
+  tocBtns.forEach((b, i) => {
+    b.addEventListener('pointerenter', () => { if (fineMQ.matches && order[0] !== i) rotateTo(i); });
+    b.addEventListener('click', () => {
+      if (order[0] === i || fineMQ.matches) { location.href = cats[i].getAttribute('href'); return; }
+      rotateTo(i);
+    });
+  });
   deck.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); fling(-1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); bringBack(); }
@@ -309,12 +392,12 @@ function parallaxFrame() {
   addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.axis && Math.hypot(dx, dy) > 6) drag.axis = Math.abs(dx) > Math.abs(dy) * .8 ? 'x' : 'y';
+    if (!drag.axis && Math.hypot(dx, dy) > 12) drag.axis   // un clic con un temblor de pocos px sigue siendo clic = Math.abs(dx) > Math.abs(dy) * .8 ? 'x' : 'y';
     if (drag.axis !== 'x') return;
     moved = true;
     drag.el.classList.add('held');
     drag.el.style.transform = `translate3d(${dx}px, ${dy * .3}px, 0) rotate(${dx * .045}deg)`;
-    const im = drag.el.querySelector('.ph img:not(.ring-img)');
+    const im = drag.im || (drag.im = drag.el.querySelector('.ph img:not(.ring-img)'));
     if (im) im.style.setProperty('--px', `${-dx * .06}px`);
     // las de detrás se acercan un poco, como si la pila respirara
     const t = Math.min(Math.abs(dx) / drag.el.offsetWidth, 1);
@@ -342,10 +425,16 @@ let ticking = false;
 function tick() {
   ticking = false;   // antes de dibujar: así la inercia de la portada puede pedir el siguiente cuadro (si no, se quedaba a medias al dejar de mover el dedo)
   heroFrame();
-  if (!reduce) { aboutFrame(); parallaxFrame(); }
+  // mientras la portada llena la pantalla, las secciones de abajo ni se miden (no se ven)
+  if (!reduce && heroBottom < VH + 120) { aboutFrame(); parallaxFrame(); }
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
-addEventListener('resize', () => { layoutMedia(); tick(); });
+let lastW = innerWidth;
+addEventListener('resize', () => {
+  VH = stage.clientHeight || innerHeight; SW = stage.clientWidth; SH = stage.clientHeight;
+  if (innerWidth !== lastW) { lastW = innerWidth; layoutMedia(); }   // la barra de Safari solo cambia el alto: no se rehace nada
+  if (!ticking) { ticking = true; requestAnimationFrame(tick); }
+});
 layoutMedia();
 tick();
 if (reduce) words.forEach(w => w.classList.add('on'));
@@ -375,7 +464,7 @@ document.querySelectorAll('.reveal, .stat, .about, .facts, .wordmark').forEach(e
 document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
   b.classList.toggle('done');
   b.firstChild.textContent = addLabel(b.classList.contains('done'));
-  b.querySelector('i').textContent = b.classList.contains('done') ? '✓' : '+';
+  b.querySelector('i').innerHTML = b.classList.contains('done') ? '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3.1 6.5-7.2"/></svg>' : '+';
 }));
 
 /* idioma: inglés por defecto, español opcional (se recuerda la elección) */
@@ -425,3 +514,22 @@ new IntersectionObserver(([e]) => {
   if (e.isIntersecting && !reduce) tex.play().catch(() => {}); else tex.pause();
 }, { threshold: .15 }).observe(tex.parentElement);
 
+
+// La colección se precarga en cuanto la portada está lista: al tocar una categoría la página abre al instante.
+// Chrome: la prepara completa al pasar el mouse o tocar (speculation rules). Safari: baja sus archivos con anticipación.
+(() => {
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    const s = document.createElement('script');
+    s.type = 'speculationrules';
+    s.textContent = JSON.stringify({ prerender: [{ where: { href_matches: '/shop.html*' }, eagerness: 'moderate' }] });
+    document.head.appendChild(s);
+  }
+  const go = () => fetch('shop.html').then(r => r.ok ? r.text() : '').then(html => {
+    const urls = ['shop.html', ...[...html.matchAll(/<(?:script[^>]+src|link[^>]+rel="stylesheet"[^>]+href)="([^"]+)"/g)].map(m => m[1])];
+    urls.filter(u => !/^https?:/.test(u)).forEach(u => {
+      const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l);
+    });
+  }).catch(() => {});
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 1200));
+  addEventListener('load', () => idle(go, { timeout: 4000 }), { once: true });
+})();

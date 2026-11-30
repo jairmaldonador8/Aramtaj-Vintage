@@ -1373,3 +1373,7 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
   .cp-filters{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);padding-right:28px}
   .cp-filters.at-end{-webkit-mask-image:none;mask-image:none}
 }
+
+/* Ficha de pieza: los nombres largos bajan un poco de tamaño para que no pesen */
+.pc-name.is-long{font-size:clamp(30px,2.7vw,42px);line-height:1.08}
+@media (max-width:800px){.pc-name.is-long{font-size:28px}}

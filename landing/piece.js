@@ -83,11 +83,22 @@
     const name = es ? p.es : p.en, catName = cat[lang];
     document.title = `${name} · Aram Taj`;
     $('pc-cat').textContent = catName; $('pc-cat').href = `shop.html?c=${p.cat}`;
+    // La firma ya aparece arriba del título: el título no la repite ("Kenneth Jay Lane Green Enamel…" → "Green Enamel…")
+    const brand = p.designer ? ((p.es || '').includes(' — ') && p.es.startsWith(p.designer) ? p.es.split(' — ')[0] : p.designer) : '';
+    let shown = name;
+    if (brand) {
+      if (es && name.startsWith(brand + ' — ')) shown = name.slice(brand.length + 3);
+      else if (name.startsWith(brand + ' ')) shown = name.slice(brand.length + 1);
+      shown = shown.replace(/^[,:—–-]\s*/, '');
+      if (shown.length < 4) shown = name;
+      else shown = shown.charAt(0).toUpperCase() + shown.slice(1);
+    }
     $('pc-sig').innerHTML = p.designer
-      ? `<a href="shop.html?d=${encodeURIComponent(p.designer)}">${esc(p.designer)}</a>${p.decade ? ' · ' + esc(p.decade) : ''}`
+      ? `<a href="shop.html?d=${encodeURIComponent(p.designer)}">${esc(brand)}</a>${p.decade ? ' · ' + esc(p.decade) : ''}`
       : esc(p.decade || catName);
     seo(name, es ? (p.desc_es || p.des) : (p.desc || p.den));
-    $('pc-name').textContent = name;
+    $('pc-name').textContent = shown;
+    $('pc-name').classList.toggle('is-long', shown.length > 38);   // nombres largos: un poco más chicos para que no pesen
     $('pc-price').textContent = p.price ? money(p.price) : t.onReq;
     const inBag = bag && bag.has(keyOf(p));
     const sold = p.saleStatus === 'sold';

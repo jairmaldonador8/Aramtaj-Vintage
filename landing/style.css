@@ -1605,3 +1605,19 @@ html.lb-open{overflow:hidden}
 /* Con las categorías en pantalla, los textos y botones de la portada (ya invisibles) no deben quedarse con el clic:
    tapaban "Rings" y "Brooches" en la lista y, en celular, la parte de abajo */
 .hero.is-landed :is(.hero__eyebrow,.hero__count,.hero__title,.hero__title *,.hero__lede,.hero__caption,.hero__caption *,.hero__actions,.hero__actions *,.hero__hint,.hero__meta){pointer-events:none}
+/* Computadora: al pasar el mouse por la lista de categorías, la carta elegida llega al frente en un instante */
+.deck.quick .cat{transition:transform .22s cubic-bezier(.25,.8,.3,1),opacity .2s ease-out}
+.deck.quick .cat .ph img{transition:transform .22s cubic-bezier(.25,.8,.3,1)}
+.deck.quick ~ * .car__num b,.car__num b{transition-duration:.22s}
+/* La categoría marcada en la lista responde al instante al mouse */
+@media (hover:hover) and (pointer:fine){
+  .toc button{transition:color .2s,padding .28s cubic-bezier(.25,.8,.3,1)}
+  .toc button i{transition-duration:.28s}
+}
+
+/* Colección: las piezas aparecen rápido y suave (antes casi 2 s en total al cambiar de categoría) */
+.cp-item{transform:translateY(12px);transition:opacity .42s ease-out var(--d,0ms),transform .55s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.cp-item.in{opacity:1;transform:none}
+.cp-grid.swap .cp-item{transform:translateY(8px);transition-duration:.3s,.4s}
+.cp-grid.swap .cp-item.in{transform:none}
+@media (prefers-reduced-motion:reduce){.cp-item,.cp-grid.swap .cp-item{transition:none;transform:none;opacity:1}}

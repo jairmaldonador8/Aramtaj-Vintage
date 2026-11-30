@@ -96,7 +96,7 @@ function renderGrid() {
   gridEl.innerHTML = cards.map((p, i) => {
     const key = keyOf(p), done = bag.has(key);
     return `
-    <article class="cp-item" style="--d:${Math.min(i, 12) * 70}ms">
+    <article class="cp-item" style="--d:${Math.min(i, 8) * 35}ms">
       <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}${p._n ? '&f=' + p._n : ''}">
         <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${(alt => alt ? `<img class="ph-alt" ${cardImg(alt, p.frames && p.frames[alt])} alt="" aria-hidden="true" loading="lazy" decoding="async">` : '')(p._n === undefined && (p.images || []).find(x => x !== p.img))}${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
         <div class="cp-item__cap">
@@ -116,9 +116,27 @@ filtersEl.addEventListener('click', e => {
   current = b.dataset.c;
   syncUrl();
   renderFilters();
-  gridEl.classList.add('out');
-  setTimeout(() => { gridEl.classList.remove('out'); renderGrid(); }, 220);
+  // cambio al instante (antes: 0.22 s de espera + casi 2 s de entrada escalonada)
+  gridEl.classList.add('swap');
+  renderGrid();
+  // si estabas más abajo, la nueva categoría empieza desde arriba de la cuadrícula
+  const top = gridEl.getBoundingClientRect().top, bar = document.querySelector('.cp-bar, .cp-filters');
+  const off = (bar ? bar.getBoundingClientRect().bottom : 120) + 8;
+  if (top < off) scrollTo({ top: scrollY + top - off, behavior: 'instant' });
 });
+
+// Las primeras fotos de una categoría se bajan desde que el mouse pasa por el filtro (o el dedo lo toca):
+// al hacer clic ya están listas
+const warmed = new Set();
+function warm(c) {
+  if (!c || warmed.has(c)) return;
+  warmed.add(c);
+  const list = c === 'all' ? withNewFirst(PRODUCTS) : PRODUCTS.filter(p => p.cat === c);
+  list.slice(0, 8).forEach(p => { const im = new Image(); im.decoding = 'async'; im.src = `img/thumbs/${String(p.img).split('/').pop()}?v=8`; });
+}
+['pointerover', 'touchstart', 'focusin'].forEach(ev => filtersEl.addEventListener(ev, e => {
+  const b = e.target.closest && e.target.closest('button[data-c]'); if (b) warm(b.dataset.c);
+}, { passive: true, capture: true }));
 
 gridEl.addEventListener('click', e => {
   const b = e.target.closest('.add');

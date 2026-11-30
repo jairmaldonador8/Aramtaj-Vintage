@@ -1692,3 +1692,6 @@ body.home .nav .logo img{filter:brightness(0) invert(1)}
 body.home .nav .burger i{background:#f6f3ef}
 body.home .nav__r,body.home .nav__r button{color:#f6f3ef}
 .hero__actions .pill{white-space:nowrap}
+/* portada: solo el video con ARAM TAJ (sin frase ni botones); las categorías entran en círculo sobre el dorado */
+.hero__lede,.hero__actions,.hero__hint,.hero__meta{display:none !important}
+.trio{background:var(--gold-bg);visibility:hidden;will-change:clip-path}

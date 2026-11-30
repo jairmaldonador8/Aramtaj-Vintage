@@ -155,27 +155,23 @@ function heroFrame() {
     const [w, h, l, t] = rk.split('|');
     Object.assign(ringImg.style, { width: w + 'px', height: h + 'px', left: l + 'px', top: t + 'px' });
   }
-  // la frase, los botones y la pista se van con el primer movimiento; el logotipo un poco después
-  const tf = 1 - range(p, .01, .2);
-  cta.style.opacity = lede.style.opacity = hint.style.opacity = meta.style.opacity = tf;
-  cta.style.pointerEvents = tf < .5 ? 'none' : '';
-  const fo = range(p, .12, .58);                                     // salida del video
-  const filmOn = fo < 1;
+  // Al bajar, las categorías (sobre el dorado) se abren en un círculo desde la carta Rings y cubren el video,
+  // como antes el video se abría desde el anillo.
+  const cpl = range(p, .06, .6), cp = cpl < .5 ? 4 * cpl ** 3 : 1 - Math.pow(-2 * cpl + 2, 3) / 2;
+  const cx = rr.left - sr.left + rr.width / 2, cy = rr.top - sr.top + rr.height / 2;
+  const R = Math.hypot(Math.max(cx, SW - cx), Math.max(cy, SH - cy)) + 2;
+  trio.style.visibility = cp > 0 ? 'visible' : 'hidden';
+  trio.style.clipPath = cp >= 1 ? 'none' : `circle(${(cp * R).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+  const filmOn = cp < 1;
   film.style.visibility = filmOn ? 'visible' : 'hidden';
-  if (filmOn) {
-    film.style.opacity = 1 - ease(fo);
-    filmV.style.transform = `scale(${1 + fo * .08})`;
-    const lo = 1 - range(p, .08, .4);
-    filmLogo.style.opacity = lo;
-    filmLogo.style.transform = `translate(-50%,-50%) translateY(${(1 - lo) * -30}px)`;
-  }
+  if (filmOn) filmV.style.transform = `scale(${1 + cp * .1})`;
   filmPlay(filmOn);
-  const landed = p >= .38;
+  const landed = cp > 0;
   if (landed !== wasLanded) { wasLanded = landed; ringImg.style.opacity = landed ? '1' : '0'; }
   if (!landed) deckReset();
-  const g = range(p, .26, .4);
+  const g = 1;
   trioHead.style.opacity = g;
-  trio.classList.toggle('on', landed);
+  trio.classList.toggle('on', cp >= .98);
   // al llegar la mano a Rings, toda la interfaz de categorías aparece junta con su propia animación (no hay que seguir bajando)
   car.style.opacity = bar.style.opacity = landed ? 1 : 0;
   toc.style.opacity = landed ? 1 : 0;

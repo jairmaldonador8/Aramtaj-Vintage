@@ -1629,3 +1629,8 @@ html.lb-open{overflow:hidden}
 .pc-back:hover{gap:12px}
 .pc-crumbs__sep{width:1px;height:12px;background:var(--line);margin:0 4px}
 .cp-item.now{transition:none}
+
+/* La palomita nunca gira (el giro de 90° es solo para el "+"), y en pantallas táctiles el ícono no gira al tocar:
+   el iPhone dejaba el botón "como con el mouse encima" y la palomita quedaba volteada */
+.pill.done i,.pill:hover i:has(.ck){transform:none}
+@media (hover:none){.pill:hover i{transform:none}}

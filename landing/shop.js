@@ -106,7 +106,7 @@ function renderGrid() {
       <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}${p._n ? '&f=' + p._n : ''}">
         <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
         <div class="cp-item__cap">
-          ${(st => `<h3>${st.title}</h3>${st.brand ? `<span class="cp-item__sig">${st.brand}</span>` : ''}`)(splitTitle(p, lang === 'es'))}<span>${p.price ? 'US$ ' + p.price : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
+          ${(st => `<h3>${st.title}</h3>${st.brand ? `<span class="cp-item__sig">${st.brand}</span>` : ''}`)(splitTitle(p, lang === 'es'))}<span>${p.price ? AramFX.price(p.price, lang === 'es') : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
         </div>
       </a>
 ${p.saleStatus === 'sold' ? '' : `      <button class="add${done ? ' done' : ''}" data-k="${key}" aria-label="${(done ? t.added : t.add) + ': ' + p[lang]}">${done ? t.added : t.add} <i>${done ? '✓' : '+'}</i></button>`}
@@ -168,6 +168,7 @@ document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click
 let saved = 'en';
 try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
 applyLang(saved);
+addEventListener('aram:fx', () => { if (lang === 'es') renderGrid(); });   // llegó el tipo de cambio del día
 
 // el filtro activo queda visible en la barra deslizable del celular
 filtersEl.querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' });

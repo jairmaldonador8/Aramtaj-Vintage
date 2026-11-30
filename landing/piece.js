@@ -35,12 +35,12 @@ function splitTitle(p, es) {
           clip: 'Clip-on', pierced: 'Pierced', unsigned: 'Unsigned', more: c => `More <em>${c}</em>`, photo: (i, n) => `Photo ${i} of ${n}`,
           msg: (n, ref, price) => `Hi Aram, I'm interested in this piece:\n\n${n}${price ? ` — ${price}` : ''}\nRef. ${ref}\n${location.href}\n\nIs it still available?` },
     es: { soldBtn: 'Vendido', soldPill: 'Vendido', add: 'Agregar a la bolsa', added: 'En tu bolsa', ask: 'Preguntar por WhatsApp', onReq: 'Precio a consultar',
-          note: 'Pieza única. Por ahora no hay pago en línea: confirmamos disponibilidad y envío por WhatsApp.',
+          note: 'Pieza única. Precio en pesos al tipo de cambio del día. Por ahora no hay pago en línea: confirmamos disponibilidad y envío por WhatsApp.',
           designer: 'Firma', decade: 'Década', origin: 'Origen', materials: 'Materiales', condition: 'Estado', measurements: 'Medidas', clasp: 'Cierre', earring: 'Aretes',
           clip: 'De clip', pierced: 'Para oreja perforada', unsigned: 'Sin firma', more: c => `Más <em>${c.toLowerCase()}</em>`, photo: (i, n) => `Foto ${i} de ${n}`,
           msg: (n, ref, price) => `Hola Aram, me interesa esta pieza:\n\n${n}${price ? ` — ${price}` : ''}\nRef. ${ref}\n${location.href}\n\n¿Sigue disponible?` },
   };
-  const money = n => 'US$ ' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const money = n => AramFX.price(n, lang === 'es');
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   if (!p) {
@@ -113,7 +113,7 @@ function splitTitle(p, es) {
     $('pc-add').classList.toggle('is-sold', sold);
     $('pc-wa').innerHTML = `${t.ask} <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Z"/></svg></i>`;
     const circle = window.AramCircle && window.AramCircle.code();
-    $('pc-wa').href = `${WA}?text=${encodeURIComponent(t.msg(p.en, keyOf(p), p.price ? money(p.price) : '') + (circle ? `\n\n${es ? 'Código del Círculo' : 'Circle code'}: ${circle}` : ''))}`;
+    $('pc-wa').href = `${WA}?text=${encodeURIComponent(t.msg(p.en, keyOf(p), p.price ? (lang === 'es' && AramFX.rate ? `${money(p.price)} (${AramFX.usd(p.price)})` : money(p.price)) : '') + (circle ? `\n\n${es ? 'Código del Círculo' : 'Circle code'}: ${circle}` : ''))}`;
     $('pc-note').textContent = t.note;
     const desc = es ? (p.desc_es || p.des) : (p.desc || p.den);
     $('pc-desc').textContent = desc || '';
@@ -178,6 +178,7 @@ function splitTitle(p, es) {
     if (added) { const b = document.querySelector('.bag-btn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
   });
   if (bag) bag.subscribe(() => { renderInfo(); syncBar(); });
+  addEventListener('aram:fx', () => { if (lang === 'es') { renderInfo(); syncBar(); } });   // llegó el tipo de cambio del día
 
   // Idioma: mismo sistema que el resto del sitio (data-es) + volver a dibujar la ficha
   function applyLang(l) {

@@ -1419,3 +1419,7 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
   .news button{font-size:11px;padding:11px 20px 11px 14px}
   .foot__legal,.foot__legal p,.foot__legal a,.foot__legal .tag{font-size:13px}
 }
+
+/* Bolsa: la firma va en su propia línea, con el mismo estilo que el precio */
+.bag__sig{margin-top:6px;font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.bag__sig + .bag__price{margin-top:2px}

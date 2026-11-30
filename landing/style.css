@@ -1430,3 +1430,6 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
   .hero__lede{bottom:calc(var(--vh)*.152 - 26px)}
   .hero__actions{bottom:calc(8px + env(safe-area-inset-bottom))}
 }
+
+/* Celular: la portada es más corta (menos scroll para llegar a las categorías) */
+@media (max-width:800px){ .hero{height:400vh} }

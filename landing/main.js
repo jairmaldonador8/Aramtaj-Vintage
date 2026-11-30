@@ -16,6 +16,8 @@ const hero = document.querySelector('.hero');
 const stage = document.querySelector('.hero__stage');
 // Alto de pantalla estable (100svh): no cambia cuando la barra de Safari aparece o se esconde al hacer scroll
 let VH = stage.clientHeight || innerHeight;
+// Tamaño de la portada guardado (se mide solo al cambiar el tamaño de la pantalla, no en cada cuadro)
+let SW = stage.clientWidth, SH = stage.clientHeight;
 const clip = document.querySelector('.hero__clip');
 const heroImg = document.querySelector('.hero__img');
 
@@ -56,7 +58,7 @@ function layoutMedia() {
   tick();
 }
 function camera(z) {
-  const W = stage.clientWidth, H = stage.clientHeight;
+  const W = SW, H = SH;
   const cover = Math.max(W / IW, H / IH);
   let s0, s1, c0, fy0;
   if (tall) {
@@ -93,14 +95,18 @@ function camera(z) {
 // Con la rueda del mouse cada giro saltaba ~100px de golpe; ahora la cámara llega ahí deslizándose.
 // El suavizado se mide en tiempo (no en cuadros), así se siente igual a 60 o a 120 Hz.
 let hp = null, hpT = 0, hpIdle = true;
+let ringKey = '', bgKey = '', heroBottom = Infinity;
 function heroFrame() {
+  // primero se mide todo (una sola vez por cuadro); después se mueve. Medir entre cambios obligaba al iPhone a recalcular la página varias veces por cuadro.
   const r = hero.getBoundingClientRect();
+  const sr = stage.getBoundingClientRect(), rr = ringsPh.getBoundingClientRect();
+  heroBottom = r.bottom;
   let p = clamp(-r.top / (r.height - VH));
   if (!reduce) {
     const now = performance.now(), dt = hpIdle ? 16 : Math.min(48, now - hpT);
     hpT = now;
     if (hp === null || Math.abs(p - hp) > .25) hp = p;               // saltos grandes (enlaces a secciones): directo
-    else hp += (p - hp) * (1 - Math.exp(-dt / (tall ? 80 : 130)));
+    else hp += (p - hp) * (1 - Math.exp(-dt / (tall ? 55 : 130)));   // celular: sigue al dedo más de cerca
     if (Math.abs(p - hp) > .0003) { hpIdle = false; if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
     else { hp = p; hpIdle = true; }
     p = hp;
@@ -112,12 +118,15 @@ function heroFrame() {
   const z = ease(range(p, 0, .5)) * .35 + range(p, 0, .5) * .65;
   const cam = camera(z);
   // 5a. al encogerse hacia la tarjeta "Rings", el rubí viaja con el recorte y queda centrado en ella
-  const k = ease(range(p, .76, .9));
-  const sr = stage.getBoundingClientRect(), rr = ringsPh.getBoundingClientRect();
+  const k0 = range(p, .76, .9), k = k0 * k0 * (3 - 2 * k0);   // arranca y termina suave (antes arrancaba de golpe)
   // encuadre final dentro de la carta Rings: el rubí centrado, con zoom de joyería
   const sc = Math.max(rr.width / IW, rr.height / IH) * (tall ? 1.35 : 1.8);   // celular: menos zoom = más nitidez
-  Object.assign(ringImg.style, { width: IW * sc + 'px', height: IH * sc + 'px',
-    left: rr.width / 2 - RUBY.x * IW * sc + 'px', top: rr.height / 2 - RUBY.y * IH * sc + 'px' });
+  const rk = `${Math.round(IW * sc)}|${Math.round(IH * sc)}|${Math.round(rr.width / 2 - RUBY.x * IW * sc)}|${Math.round(rr.height / 2 - RUBY.y * IH * sc)}`;
+  if (rk !== ringKey) {   // solo si cambió (antes se reescribía en cada cuadro y obligaba a recalcular)
+    ringKey = rk;
+    const [w, h, l, t] = rk.split('|');
+    Object.assign(ringImg.style, { width: w + 'px', height: h + 'px', left: l + 'px', top: t + 'px' });
+  }
   if (k > 0) {
     const s2 = Math.exp(lerp(Math.log(cam.s), Math.log(sc), k));
     const px = lerp(cam.left + RUBY.x * cam.w, rr.left - sr.left + rr.width / 2, k);
@@ -139,7 +148,7 @@ function heroFrame() {
   titleSpans.forEach((s, i) => {
     const t = range(p, .005 + i * .025, .07 + i * .03);
     s.style.opacity = 1 - t;
-    s.style.filter = `blur(${t * 12}px)`;
+    s.style.filter = tall ? '' : `blur(${t * 12}px)`;   // celular: solo se desvanece (el desenfoque pesa mucho en iPhone)
   });
   cta.style.opacity = meta.style.opacity = eyebrow.style.opacity = lede.style.opacity = 1 - range(p, .005, .05);
   const cnt = document.querySelector('.hero__count'); if (cnt) cnt.style.opacity = eyebrow.style.opacity;
@@ -163,8 +172,8 @@ function heroFrame() {
   clip.style.setProperty('--cr', `${k * T[3]}%`);
   clip.style.setProperty('--crad', `${k * 14}px`);   // esquinas redondeadas al convertirse en la carta "Rings"
   const g = range(p, .82, .94);
-  stage.style.background = g > 0 ? `color-mix(in srgb, #f2ecea ${(1 - g) * 100}%, #f6f3ef)` : '';
-  hero.style.background = stage.style.background;   // iPhone: al esconderse la barra de Safari queda una franja bajo la portada; que sea del mismo color
+  const bg = g > 0 ? `color-mix(in srgb, #f2ecea ${Math.round((1 - g) * 50) * 2}%, #f6f3ef)` : '';
+  if (bg !== bgKey) { bgKey = bg; stage.style.background = bg; hero.style.background = bg; }   // solo al cambiar: repintar todo el fondo en cada cuadro pesa   // iPhone: al esconderse la barra de Safari queda una franja bajo la portada; que sea del mismo color
   trioHead.style.opacity = g;
   trio.classList.toggle('on', g > .5);
   car.style.opacity = bar.style.opacity = range(p, .88, .98);
@@ -364,12 +373,13 @@ let ticking = false;
 function tick() {
   ticking = false;   // antes de dibujar: así la inercia de la portada puede pedir el siguiente cuadro (si no, se quedaba a medias al dejar de mover el dedo)
   heroFrame();
-  if (!reduce) { aboutFrame(); parallaxFrame(); }
+  // mientras la portada llena la pantalla, las secciones de abajo ni se miden (no se ven)
+  if (!reduce && heroBottom < VH + 120) { aboutFrame(); parallaxFrame(); }
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
 let lastW = innerWidth;
 addEventListener('resize', () => {
-  VH = stage.clientHeight || innerHeight;
+  VH = stage.clientHeight || innerHeight; SW = stage.clientWidth; SH = stage.clientHeight;
   if (innerWidth !== lastW) { lastW = innerWidth; layoutMedia(); }   // la barra de Safari solo cambia el alto: no se rehace nada
   if (!ticking) { ticking = true; requestAnimationFrame(tick); }
 });

@@ -1522,7 +1522,12 @@ html.lb-open{overflow:hidden}
 @media (min-width:1800px){.hero{--lede-fs:clamp(27px,1.4vw,38px)}}
 
 /* Cartas de categoría: el reparto en abanico es una animación propia (rápida, escalonada, con un leve rebote) */
-.cat{transition:transform .68s cubic-bezier(.16,1,.3,1),filter .68s,opacity .32s cubic-bezier(.25,.1,.25,1)}
+.cat{transition:transform .56s cubic-bezier(.22,1,.36,1),opacity .26s ease-out}
+/* lo que acompaña a las cartas aparece junto con ellas, con una transición corta (solo opacidad y movimiento: fluido en iPhone) */
+/* (solo al aparecer; al subir, desaparecen en el acto para no quedar encima de la mano) */
+.is-landed .cat::before{transition:opacity .35s ease-out}
+.is-landed .cat__cap{transition:opacity .4s ease-out .12s,transform .5s cubic-bezier(.22,1,.36,1) .12s}
+.is-landed .toc,.is-landed .car,.is-landed .car__bar{transition:opacity .4s ease-out}
 
 /* How I curate (compu): video y texto centrados juntos en la pantalla, como la cita de abajo (antes quedaban cargados a la izquierda) */
 @media (min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){

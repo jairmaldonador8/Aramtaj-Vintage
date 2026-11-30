@@ -182,10 +182,12 @@ function heroFrame() {
   if (bg !== bgKey) { bgKey = bg; stage.style.background = bg; hero.style.background = bg; }   // solo al cambiar: repintar todo el fondo en cada cuadro pesa   // iPhone: al esconderse la barra de Safari queda una franja bajo la portada; que sea del mismo color
   trioHead.style.opacity = g;
   trio.classList.toggle('on', g > .5);
-  car.style.opacity = bar.style.opacity = range(p, .88, .98);
-  toc.style.opacity = range(p, .84, .95);
+  // al llegar la mano a Rings, toda la interfaz de categorías aparece junta con su propia animación (no hay que seguir bajando)
+  car.style.opacity = bar.style.opacity = landed ? 1 : range(p, .88, .98);
+  toc.style.opacity = landed ? 1 : range(p, .84, .95);
   // el papel de la tarjeta Rings aparece cuando la foto ya llegó (antes quedaba encima de la foto como un velo lechoso)
-  ringsCard.style.setProperty('--paper', landed ? range(p, .9, .95) : 0);
+  if (hero.classList.contains('is-landed') !== landed) hero.classList.toggle('is-landed', landed);
+  ringsCard.style.setProperty('--paper', landed ? 1 : 0);
   // entrada de las cartas de detrás: cortinilla de abajo arriba y la foto que se asienta
   // las cartas de detrás se reparten solas: en cuanto la mano llega a la carta Rings, se abren en abanico
   // con su propia animación (rápida y escalonada), sin depender de cuánto se siga bajando. Al subir, se juntan.
@@ -198,7 +200,7 @@ function heroFrame() {
       el.classList.remove('dealing');
       // al bajar: se reparten con su animación; al subir: desaparecen en el mismo cuadro en que la carta Rings vuelve a ser la mano
       el.style.transition = dealt ? '' : 'none';
-      el.style.transitionDelay = dealt ? `${i * 55}ms` : '';
+      el.style.transitionDelay = dealt ? `${i * 40}ms` : '';
       el.style.opacity = dealt ? 1 : 0;
       el.style.setProperty('--rv', '0%');
       if (!deckUsed && dealPose) el.style.transform = dealPose(dealt ? i + 1 : 0);
@@ -210,7 +212,7 @@ function heroFrame() {
     dealTimer = setTimeout(() => cats.forEach(el => { el.style.transitionDelay = ''; }), 800);   // después, sin retraso (al deslizar responde al instante)
   }
   cats.forEach((el, i) => {
-    const ci = ease(range(p, .86 + i * .01, .91 + i * .008));
+    const ci = landed ? 1 : 0;   // las etiquetas solo existen en las cartas (sobre la mano no se ven)
     const cap = el.querySelector('.cat__cap');
     cap.style.opacity = ci;
     cap.style.setProperty('--cy', `${(1 - ci) * 18}px`);

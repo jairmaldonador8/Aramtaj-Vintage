@@ -25,6 +25,21 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if self.path.startswith('/p/'):   # ficha con vista previa para compartir, igual que en Vercel (/p/<id>)
+            sys.path.insert(0, os.path.join(ROOT, 'api'))
+            import p as preview
+            from urllib.parse import urlparse, parse_qs
+            u = urlparse(self.path)
+            code, hdrs, body = preview.render(f'http://{self.headers.get("Host")}', u.path[3:].strip('/'),
+                                              (parse_qs(u.query).get('l') or [''])[0] == 'es')
+            self.send_response(code)
+            for k, v in hdrs.items():
+                if k != 'Cache-Control':
+                    self.send_header(k, v)
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         super().do_GET()
 
     def end_headers(self):

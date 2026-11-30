@@ -1508,3 +1508,6 @@ html.lb-open{overflow:hidden}
   .hero__lede{bottom:var(--lede-b)}
   .hero__title{bottom:calc(var(--lede-b) + 2.6*var(--lede-fs) + max(26px,var(--vh)*.04))}
 }
+
+/* Cartas de categoría: el reparto en abanico es una animación propia (rápida, escalonada, con un leve rebote) */
+.cat{transition:transform .75s cubic-bezier(.22,1.15,.36,1),filter .75s,opacity .45s ease}

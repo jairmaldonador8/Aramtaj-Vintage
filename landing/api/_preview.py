@@ -1,4 +1,4 @@
-"""GET /p/<id> → la ficha de la pieza con su propia vista previa (foto, nombre y precio) para WhatsApp, Instagram, etc.
+"""/p/<id> (lo atiende api/version.py: el plan de Vercel permite 12 funciones) → la ficha de la pieza con su propia vista previa (foto, nombre y precio) para WhatsApp, Instagram, etc.
 
 Los que arman la vista previa (WhatsApp, iMessage, Facebook) no ejecutan JavaScript: leen las etiquetas del <head>.
 piece.html es una sola página para todas las piezas, así que aquí se sirve la misma página con esas etiquetas
@@ -13,7 +13,6 @@ import urllib.request
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _http import Base  # noqa: E402
 
 
 def _get(url):
@@ -74,18 +73,3 @@ def render(base, pid, es=False):
     page = page.replace('<base href="/">', '<base href="/">\n' + fix, 1)
     return 200, {'Content-Type': 'text/html; charset=utf-8',
                  'Cache-Control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400'}, page.encode('utf-8')
-
-
-class handler(Base):
-    def do_GET(self):
-        q = parse_qs(urlparse(self.path).query)
-        host = self.headers.get('x-forwarded-host') or self.headers.get('Host') or 'aramtaj-vintage-two.vercel.app'
-        code, hdrs, body = render(f'https://{host}', (q.get('id') or [''])[0], (q.get('l') or [''])[0] == 'es')
-        self.send_response(code)
-        for k, v in hdrs.items():
-            self.send_header(k, v)
-        if code != 200:
-            self.send_header('Cache-Control', 'no-store')
-        self.send_header('Content-Length', str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)

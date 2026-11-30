@@ -12,7 +12,7 @@
     },
     {
       "source": "/p/:id",
-      "destination": "/api/p?id=:id"
+      "destination": "/api/version?p=:id"
     }
   ],
   "functions": {

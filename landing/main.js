@@ -103,6 +103,12 @@ function camera(z) {
 // Con la rueda del mouse cada giro saltaba ~100px de golpe; ahora la cámara llega ahí deslizándose.
 // El suavizado se mide en tiempo (no en cuadros), así se siente igual a 60 o a 120 Hz.
 let hp = null, hpT = 0, hpIdle = true;
+// Rueda de mouse (saltos de ~100px) = más inercia; touchpad (ya viene suave) = casi pegado al dedo, si no se siente "flotado"
+let wheelT = -1e9;
+addEventListener('wheel', e => {
+  const w = e.wheelDeltaY;
+  if (e.deltaMode === 1 || (w && Math.abs(w) >= 120 && w % 120 === 0)) wheelT = performance.now();
+}, { passive: true });
 let ringKey = '', bgKey = '', heroBottom = Infinity;
 function heroFrame() {
   // primero se mide todo (una sola vez por cuadro); después se mueve. Medir entre cambios obligaba al iPhone a recalcular la página varias veces por cuadro.
@@ -114,7 +120,7 @@ function heroFrame() {
     const now = performance.now(), dt = hpIdle ? 16 : Math.min(48, now - hpT);
     hpT = now;
     if (hp === null || Math.abs(p - hp) > .25) hp = p;               // saltos grandes (enlaces a secciones): directo
-    else hp += (p - hp) * (1 - Math.exp(-dt / (tall || coarse ? 28 : 130)));   // celular: sigue al dedo más de cerca
+    else hp += (p - hp) * (1 - Math.exp(-dt / (tall || coarse ? 28 : now - wheelT < 700 ? 110 : 40)));   // celular y touchpad: sigue al dedo de cerca
     if (Math.abs(p - hp) > .0003) { hpIdle = false; if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
     else { hp = p; hpIdle = true; }
     p = hp;
@@ -275,6 +281,7 @@ function parallaxFrame() {
   const prev = car.querySelector('.car__prev'), next = car.querySelector('.car__next');
   const tocBtns = [...toc.querySelectorAll('button')];
   let order = cats.map((_, i) => i), shown = 0;
+  const tallMQ = matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)');
 
   function setCount(i) {
     if (i === shown) return;
@@ -288,11 +295,11 @@ function parallaxFrame() {
       num.offsetHeight;
       num.style.transition = '';
       num.style.transform = 'translateY(0)';
-    }, 260);
+    }, 150);
   }
   // posición de cada carta según su profundidad en la pila: abanico suave hacia la derecha
   function pose(d) {
-    const m = matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)').matches ? .55 : 1;
+    const m = tallMQ.matches ? .55 : 1;
     return `translate3d(${d * 22 * m}px, ${d * 6 * m}px, 0) rotate(${d * 2.4}deg) scale(${1 - d * .045})`;
   }
   dealPose = pose;
@@ -328,7 +335,7 @@ function parallaxFrame() {
       el.classList.remove('fly');
       order.push(order.shift());
       layout();
-    }, 330);
+    }, 230);
   }
   // trae la última carta de vuelta desde la izquierda
   function bringBack() {
@@ -345,7 +352,16 @@ function parallaxFrame() {
 
   next.addEventListener('click', () => fling(-1));
   prev.addEventListener('click', bringBack);
-  tocBtns.forEach((b, i) => b.addEventListener('click', () => rotateTo(i)));
+  // Lista de categorías: con mouse, al pasar encima la carta se adelanta y un clic entra directo a la colección;
+  // en pantalla táctil, el primer toque muestra la carta y el segundo entra
+  const fineMQ = matchMedia('(hover: hover) and (pointer: fine)');
+  tocBtns.forEach((b, i) => {
+    b.addEventListener('pointerenter', () => { if (fineMQ.matches && order[0] !== i) rotateTo(i); });
+    b.addEventListener('click', () => {
+      if (order[0] === i || fineMQ.matches) { location.href = cats[i].getAttribute('href'); return; }
+      rotateTo(i);
+    });
+  });
   deck.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); fling(-1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); bringBack(); }
@@ -376,12 +392,12 @@ function parallaxFrame() {
   addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.axis && Math.hypot(dx, dy) > 6) drag.axis = Math.abs(dx) > Math.abs(dy) * .8 ? 'x' : 'y';
+    if (!drag.axis && Math.hypot(dx, dy) > 12) drag.axis   // un clic con un temblor de pocos px sigue siendo clic = Math.abs(dx) > Math.abs(dy) * .8 ? 'x' : 'y';
     if (drag.axis !== 'x') return;
     moved = true;
     drag.el.classList.add('held');
     drag.el.style.transform = `translate3d(${dx}px, ${dy * .3}px, 0) rotate(${dx * .045}deg)`;
-    const im = drag.el.querySelector('.ph img:not(.ring-img)');
+    const im = drag.im || (drag.im = drag.el.querySelector('.ph img:not(.ring-img)'));
     if (im) im.style.setProperty('--px', `${-dx * .06}px`);
     // las de detrás se acercan un poco, como si la pila respirara
     const t = Math.min(Math.abs(dx) / drag.el.offsetWidth, 1);
@@ -498,3 +514,22 @@ new IntersectionObserver(([e]) => {
   if (e.isIntersecting && !reduce) tex.play().catch(() => {}); else tex.pause();
 }, { threshold: .15 }).observe(tex.parentElement);
 
+
+// La colección se precarga en cuanto la portada está lista: al tocar una categoría la página abre al instante.
+// Chrome: la prepara completa al pasar el mouse o tocar (speculation rules). Safari: baja sus archivos con anticipación.
+(() => {
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    const s = document.createElement('script');
+    s.type = 'speculationrules';
+    s.textContent = JSON.stringify({ prerender: [{ where: { href_matches: '/shop.html*' }, eagerness: 'moderate' }] });
+    document.head.appendChild(s);
+  }
+  const go = () => fetch('shop.html').then(r => r.ok ? r.text() : '').then(html => {
+    const urls = ['shop.html', ...[...html.matchAll(/<(?:script[^>]+src|link[^>]+rel="stylesheet"[^>]+href)="([^"]+)"/g)].map(m => m[1])];
+    urls.filter(u => !/^https?:/.test(u)).forEach(u => {
+      const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l);
+    });
+  }).catch(() => {});
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 1200));
+  addEventListener('load', () => idle(go, { timeout: 4000 }), { once: true });
+})();

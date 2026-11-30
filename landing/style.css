@@ -1594,3 +1594,14 @@ html.lb-open{overflow:hidden}
 /* Pieza sin descripción ni detalles: en pantallas bajas sí hay lugar para "One of one / Shipped with care" */
 .pc-specs[hidden] ~ .pc-trust{display:grid !important}
 .pc-trust span,.bag__note,.bag__paymsg,.pc-note{text-wrap:pretty}
+
+/* Categorías más ágiles: la carta sale disparada (rápida al inicio, sin arranque lento), la pila se acomoda antes
+   y el número cambia al instante */
+.cat.fly{transition:transform .34s cubic-bezier(.2,.6,.35,1)}
+.cat{transition:transform .46s cubic-bezier(.22,1,.36,1),opacity .26s ease-out}
+.car__num b{transition:transform .3s cubic-bezier(.3,.7,.3,1)}
+.cat .ph img{transition:transform .46s cubic-bezier(.22,1,.36,1)}
+.cat.held .ph img{transition:none}
+/* Con las categorías en pantalla, los textos y botones de la portada (ya invisibles) no deben quedarse con el clic:
+   tapaban "Rings" y "Brooches" en la lista y, en celular, la parte de abajo */
+.hero.is-landed :is(.hero__eyebrow,.hero__count,.hero__title,.hero__title *,.hero__lede,.hero__caption,.hero__caption *,.hero__actions,.hero__actions *,.hero__hint,.hero__meta){pointer-events:none}

@@ -1629,33 +1629,3 @@ html.lb-open{overflow:hidden}
 .pc-back:hover{gap:12px}
 .pc-crumbs__sep{width:1px;height:12px;background:var(--line);margin:0 4px}
 .cp-item.now{transition:none}
-
-/* Computadora: entrada de cada sección (títulos, textos, carrusel, foto, pie) */
-.rise{opacity:0;transform:translate3d(0,30px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),transform 1.15s cubic-bezier(.2,.7,.2,1) var(--rd,0ms)}
-.rise.in{opacity:1;transform:none}
-.nac.rise,.craft__tex.rise,.foot__art.rise{transform:translate3d(0,48px,0);transition-duration:1.1s,1.4s}
-.nac.rise.in,.craft__tex.rise.in,.foot__art.rise.in{transform:none}
-@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
-
-/* ── Ritmo único de movimiento ──────────────────────────────────────────────
-   Una sola curva (sale rápido y se posa suave) y tiempos que encajan entre sí:
-   interacción 0.24 s · cartas y piezas 0.5–0.7 s · entradas de sección 0.9 s */
-:root{--ease-house:cubic-bezier(.22,1,.36,1);--t-quick:.24s;--t-base:.5s;--t-slow:.7s;--t-reveal:.9s}
-/* entradas de sección (computadora) */
-.rise{transform:translate3d(0,22px,0);transition:opacity var(--t-slow) var(--ease-house) var(--rd,0ms),transform var(--t-reveal) var(--ease-house) var(--rd,0ms)}
-.nac.rise,.craft__tex.rise,.foot__art.rise{transform:translate3d(0,32px,0);transition-duration:var(--t-reveal),1.05s}
-/* cartas de categorías */
-.cat{transition:transform var(--t-base) var(--ease-house),opacity .26s ease-out}
-.cat .ph img{transition:transform var(--t-base) var(--ease-house)}
-.cat.held,.cat.held .ph img{transition:none}
-.cat.fly{transition:transform .36s var(--ease-house)}
-.deck.quick .cat,.deck.quick .cat .ph img{transition:transform var(--t-quick) var(--ease-house)}
-.car__num b{transition:transform .3s var(--ease-house)}
-@media (hover:hover) and (pointer:fine){.toc button{transition:color var(--t-quick),padding var(--t-quick) var(--ease-house)}.toc button i{transition:transform var(--t-quick) var(--ease-house)}}
-/* piezas de la colección */
-.cp-item{transition:opacity var(--t-base) ease-out var(--d,0ms),transform var(--t-slow) var(--ease-house) var(--d,0ms)}
-.cp-grid.swap .cp-item{transition:opacity .32s ease-out var(--d,0ms),transform var(--t-base) var(--ease-house) var(--d,0ms)}
-.cp-item.now{transition:none}
-.cp-item .ph img{transition:transform 1.1s var(--ease-house)}
-.cp-item .ph-alt{transition:opacity var(--t-base) var(--ease-house),transform 1.1s var(--ease-house)}
-@media (prefers-reduced-motion:reduce){.rise,.cp-item,.cat{transition:none}}

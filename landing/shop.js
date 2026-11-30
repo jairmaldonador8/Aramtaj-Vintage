@@ -73,15 +73,9 @@ function splitTitle(p, es) {
   return { brand, title };
 }
 
-// En "All", primero las piezas de New Arrivals, en el orden del carrusel de la portada (img/na-01, na-02…)
-const naRank = p => {
-  const m = /(?:^|\/)na-(\d+)\./.exec(p.img || '');
-  return m ? +m[1] : (String(p.id || '').startsWith('na-') ? 99 : null);
-};
-const withNewFirst = list => {
-  const na = list.filter(p => naRank(p) !== null).sort((a, b) => naRank(a) - naRank(b));
-  return na.concat(list.filter(p => naRank(p) === null));
-};
+// En "All": orden por estilo de foto (order.js), las parecidas juntas. Piezas que no estén en la lista (nuevas) van primero.
+const styleRank = p => { const o = window.AramOrder || []; const i = o.indexOf(p.id); return i < 0 ? -1 : i; };
+const withNewFirst = list => list.slice().sort((a, b) => styleRank(a) - styleRank(b));
 
 function renderGrid() {
   const t = T[lang];

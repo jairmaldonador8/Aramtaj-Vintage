@@ -88,15 +88,29 @@
   document.body.appendChild(root);
   const panel = root.querySelector('.bag__panel'), body = root.querySelector('.bag__body'), foot = root.querySelector('.bag__foot');
 
+
+  // Bolsa vacía: el mismo isotipo con firma del footer (se traza, se rellena y le cruza un brillo)
+  function sigMark() {
+    const svg = document.querySelector('.wordmark .sig');
+    if (!svg) return '<img src="img/aramtaj-isotipo.svg" alt="">';
+    const html = svg.outerHTML.replace(/-foot\b/g, '-bag').replace(/role="img"[^>]*?aria-label="[^"]*"/, 'aria-hidden="true"');
+    return `<div class="wordmark bag__sig">${html}</div>`;
+  }
+  function signBag() {
+    const m = body.querySelector('.bag__sig'); if (!m) return;
+    m.classList.remove('is-signed'); void m.offsetWidth;
+    setTimeout(() => m.classList.add('is-signed'), 320);   // empieza cuando el panel ya entró
+  }
   function render() {
     const t = T();
     root.querySelector('.bag__title').innerHTML = t.title;
     root.querySelector('.bag__count').textContent = items.length ? t.pieces(items.length) : '';
     root.querySelector('.bag__x').setAttribute('aria-label', t.close);
     if (!items.length) {
-      body.innerHTML = `<div class="bag__empty"><img src="img/aramtaj-isotipo.svg" alt=""><p class="bag__emptyt">${t.empty}</p><p>${t.emptySub}</p>
+      body.innerHTML = `<div class="bag__empty">${sigMark()}<p class="bag__emptyt">${t.empty}</p><p>${t.emptySub}</p>
         <a class="pill pill--dark" href="shop.html">${t.shop} <i>+</i></a></div>`;
       foot.innerHTML = '';
+      if (!root.hidden) signBag();
       return;
     }
     body.innerHTML = `<ul class="bag__list">${items.map(i => `
@@ -131,6 +145,7 @@
     if (catalog()) sync();
     render();
     root.hidden = false;
+    signBag();
     ensureCatalog(() => { if (!root.hidden) render(); });
     requestAnimationFrame(() => root.classList.add('is-open'));
     document.documentElement.classList.add('menu-open');

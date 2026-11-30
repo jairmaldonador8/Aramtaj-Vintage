@@ -1404,3 +1404,18 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
   .pc-trust span{font-size:12.5px;line-height:1.45}
 }
 @media (min-width:801px) and (max-height:820px){ .pc-trust{display:none} }
+
+/* Bolsa vacía: isotipo con la misma firma animada y el mismo color del footer */
+.bag__empty .bag__sig{padding:0 0 12px}
+.bag__empty .bag__sig .sig{width:58px;color:#100d0b}
+
+/* Footer (computadora): letra más grande y legible; el celular se queda igual */
+@media (min-width:801px){
+  .foot h5{font-size:clamp(13px,1vw,16px);margin-bottom:14px}
+  .foot p,.foot a,.foot li{font-size:clamp(14px,1.05vw,17px);line-height:1.85}
+  html.wa-locked .foot a[href*="wa.me/"]::after{font-size:clamp(14px,1.05vw,17px)}
+  .news{max-width:400px;padding:5px 5px 5px 20px;margin-top:20px}
+  .news input{font-size:clamp(14px,1.05vw,16px)}
+  .news button{font-size:11px;padding:11px 20px 11px 14px}
+  .foot__legal,.foot__legal p,.foot__legal a,.foot__legal .tag{font-size:13px}
+}

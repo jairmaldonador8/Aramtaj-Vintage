@@ -37,7 +37,7 @@
   }, true);
 
   // Cuenta regresiva en la portada
-  const eyebrow = document.querySelector('.hero__eyebrow');
+  const eyebrow = null;   // cuenta regresiva quitada (nov 30, Jair)
   let box = null;
   if (eyebrow) {
     box = document.createElement('div');

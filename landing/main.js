@@ -67,7 +67,7 @@ function filmPlay(on) {
   filmWanted = on; filmV.dataset.on = on ? '1' : '';
   if (on) { filmSrc(); if (!reduce) filmV.play().catch(() => {}); } else filmV.pause();
 }
-addEventListener('load', () => setTimeout(filmSrc, 600), { once: true });
+filmSrc();
 const car = document.querySelector('.car');
 const bar = document.querySelector('.car__bar');
 
@@ -143,18 +143,11 @@ function heroFrame() {
     else { hp = p; hpIdle = true; }
     p = hp;
   }
-  // la animación termina antes del final (85% celular, 90% computadora) y las categorías se quedan quietas el último tramo
-  // la secuencia termina justo al final de la portada: las categorías llegan y ya se pueden usar (sin scroll muerto)
-  p = clamp(p * .72);
+  // Portada (nov 30, Jair): el video ya está a pantalla completa con ARAM TAJ al centro; al bajar se funde
+  // y llegan las categorías sobre el dorado, justo al final de la portada (sin scroll muerto).
+  p = clamp(p / .95);
   line.style.setProperty('--p', range(p, 0, .5));
   nav.classList.toggle('hide', scrollY > 30);
-
-  // Secuencia (nov 30): zoom corto → destello en el rubí → el video se abre desde el destello y cubre la pantalla
-  // con ARAM TAJ al centro → se funde y quedan las categorías sobre el dorado.
-  // Versión corta (nov 30, Jair): la mano pasa directo al video, sin pausas.
-  // 1. zoom pequeño hacia el anillo mientras el video ya se abre
-  const z = ease(range(p, 0, .3)) * .15;
-  const cam = camera(z);
   const sc = Math.max(rr.width / IW, rr.height / IH) * (tall ? 1.35 : 1.8);   // encuadre del rubí dentro de la carta Rings
   const rk = `${Math.round(IW * sc)}|${Math.round(IH * sc)}|${Math.round(rr.width / 2 - RUBY.x * IW * sc)}|${Math.round(rr.height / 2 - RUBY.y * IH * sc)}`;
   if (rk !== ringKey) {
@@ -162,56 +155,25 @@ function heroFrame() {
     const [w, h, l, t] = rk.split('|');
     Object.assign(ringImg.style, { width: w + 'px', height: h + 'px', left: l + 'px', top: t + 'px' });
   }
-  heroImg.style.transform = `translate3d(${cam.left}px, ${cam.top}px, 0) scale(${cam.s})`;
-  const rx = cam.left + RUBY.x * cam.w, ry = cam.top + RUBY.y * cam.h;
-
-  // 2. el título, la frase y los botones se van con el primer movimiento
-  titleSpans.forEach((s, i) => {
-    const t = range(p, .005 + i * .02, .06 + i * .02);
-    s.style.opacity = 1 - t;
-    s.style.filter = tall || coarse ? '' : `blur(${t * 12}px)`;
-  });
-  cta.style.opacity = meta.style.opacity = eyebrow.style.opacity = lede.style.opacity = 1 - range(p, .005, .05);
-  const cnt = document.querySelector('.hero__count'); if (cnt) cnt.style.opacity = eyebrow.style.opacity;
-  hint.style.opacity = 1 - range(p, .03, .08);
-  caption.style.opacity = 0;
-
-  sparkle.style.opacity = 0;
-
-  // 4. el video se abre en círculo desde el destello hasta cubrir todo
-  const fo = range(p, .6, .7);                                   // 6. salida del video
-  const fpl = range(p, .03, .32), fp = fpl < .5 ? 4 * fpl ** 3 : 1 - Math.pow(-2 * fpl + 2, 3) / 2;
-  const R = Math.hypot(Math.max(rx, SW - rx), Math.max(ry, SH - ry)) + 2;
-  const filmOn = fp > 0 && fo < 1;
+  // la frase, los botones y la pista se van con el primer movimiento; el logotipo un poco después
+  const tf = 1 - range(p, .01, .2);
+  cta.style.opacity = lede.style.opacity = hint.style.opacity = meta.style.opacity = tf;
+  cta.style.pointerEvents = tf < .5 ? 'none' : '';
+  const fo = range(p, .12, .58);                                     // salida del video
+  const filmOn = fo < 1;
   film.style.visibility = filmOn ? 'visible' : 'hidden';
   if (filmOn) {
-    film.style.clipPath = fp >= 1 ? 'none' : `circle(${(fp * R).toFixed(1)}px at ${rx.toFixed(1)}px ${ry.toFixed(1)}px)`;
-    film.style.opacity = 1 - fo;
-    filmV.style.transform = `scale(${1.22 - .22 * ease(fpl) + fo * .06})`;
-    // 5. ARAM TAJ al centro, sube y se enfoca
-    const lo = range(p, .24, .38);
+    film.style.opacity = 1 - ease(fo);
+    filmV.style.transform = `scale(${1 + fo * .08})`;
+    const lo = 1 - range(p, .08, .4);
     filmLogo.style.opacity = lo;
-    filmLogo.style.transform = `translate(-50%,-50%) translateY(${(1 - ease(lo)) * 26}px)`;
-    filmLogo.style.filter = `brightness(0) invert(1)${tall || coarse ? '' : ` blur(${(1 - lo) * 10}px)`}`;
+    filmLogo.style.transform = `translate(-50%,-50%) translateY(${(1 - lo) * -30}px)`;
   }
   filmPlay(filmOn);
-  const covered = fp >= 1 && fo < 1;   // la mano está tapada: no se pinta
-  const landed = p >= .66;
-  if (landed !== wasLanded) {
-    wasLanded = landed;
-    clip.style.pointerEvents = landed ? 'none' : '';
-    ringImg.style.opacity = landed ? '1' : '0';
-  }
-  clip.style.opacity = landed || covered ? '0' : '';
+  const landed = p >= .38;
+  if (landed !== wasLanded) { wasLanded = landed; ringImg.style.opacity = landed ? '1' : '0'; }
   if (!landed) deckReset();
-  clip.style.setProperty('--ct', '0%'); clip.style.setProperty('--cb', '0%');
-  clip.style.setProperty('--cl', '0%'); clip.style.setProperty('--cr', '0%');
-  clip.style.setProperty('--crad', '0px');
-
-  // fondo dorado en cuanto el video cubre la pantalla (debajo del video, no se ve el cambio)
-  const g = range(p, .6, .68);
-  const bg = fp >= 1 ? 'var(--gold-bg)' : '';
-  if (bg !== bgKey) { bgKey = bg; stage.style.background = bg; hero.style.background = bg; }
+  const g = range(p, .26, .4);
   trioHead.style.opacity = g;
   trio.classList.toggle('on', landed);
   // al llegar la mano a Rings, toda la interfaz de categorías aparece junta con su propia animación (no hay que seguir bajando)

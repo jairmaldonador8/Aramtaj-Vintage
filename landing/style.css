@@ -1377,3 +1377,30 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 /* Ficha de pieza: los nombres largos bajan un poco de tamaño para que no pesen */
 .pc-name.is-long{font-size:clamp(30px,2.7vw,42px);line-height:1.08}
 @media (max-width:800px){.pc-name.is-long{font-size:28px}}
+
+/* Ficha de pieza (computadora): foto e información caben completas en la pantalla; las fotos siguen pasando al hacer scroll */
+@media (min-width:801px){
+  .pc{--pc-top:calc(54*var(--u) + 66px)}
+  .pc-crumbs{padding:14px 0 12px}
+  .pc-main{grid-template-columns:min(60vw,calc((100vh - var(--pc-top) - 20px) * .82)) minmax(340px,560px);justify-content:start}
+  .pc-slide img{height:calc(100vh - var(--pc-top) - 20px);max-height:none;object-fit:cover}
+  .pc-specs div{align-content:start}
+  .pc-sticky{top:var(--pc-top);max-height:calc(100vh - var(--pc-top) - 20px);overflow:auto;scrollbar-width:none;padding-top:0;display:flex;flex-direction:column}
+  .pc-sticky::-webkit-scrollbar{display:none}
+  .pc-name{font-size:clamp(28px,min(2.7vw,4.6vh),44px);margin-top:8px}
+  .pc-name.is-long{font-size:clamp(26px,min(2.3vw,4vh),38px)}
+  .pc-price{margin-top:8px;font-size:16px}
+  .pc-actions{grid-template-columns:1fr 1fr;gap:8px;margin-top:min(22px,2.4vh)}
+  .pc-actions .pill{padding:8px 8px 8px 16px;font-size:10.5px;letter-spacing:.14em}
+  .pc-actions .pill i{width:28px;height:28px}
+  .pc-note{margin-top:10px;font-size:12px;line-height:1.5}
+  .pc-desc{margin-top:min(20px,2.2vh);font-size:14.5px;line-height:1.6}
+  .pc-specs{margin-top:min(20px,2.2vh);display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+  .pc-specs div{grid-template-columns:1fr;gap:2px;padding:min(9px,1vh) 0}
+  .pc-specs dt{font-size:10px;padding-top:0}
+  .pc-specs dd{font-size:13.5px;line-height:1.4}
+  .pc-trust{margin-top:min(20px,2.2vh);grid-template-columns:1fr 1fr;gap:16px}
+  .pc-trust b{font-size:17px}
+  .pc-trust span{font-size:12.5px;line-height:1.45}
+}
+@media (min-width:801px) and (max-height:820px){ .pc-trust{display:none} }

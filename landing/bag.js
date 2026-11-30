@@ -109,7 +109,7 @@
     const priced = live.filter(i => i.price), req = live.length - priced.length;
     const sum = priced.reduce((a, i) => a + Number(i.price), 0);
     const circle = window.AramCircle && window.AramCircle.code();
-    const list = live.map(i => `• ${i.en}${i.price ? ` — ${money(i.price)}` : ''}`).join('\n') + (circle ? `\n\n${es() ? 'Código del Círculo' : 'Circle code'}: ${circle}` : '');
+    const list = live.map(i => `• ${i.en}${i.price ? ` — ${money(i.price)}` : ''}${/^[\w-]+$/.test(i.id || '') ? `\n  ${location.origin}/piece.html?id=${i.id}` : ''}`).join('\n') + (circle ? `\n\n${es() ? 'Código del Círculo' : 'Circle code'}: ${circle}` : '');
     foot.innerHTML = `<p class="bag__sub"><span>${t.subtotal}</span><b>${priced.length ? money(sum) : '—'}${req && priced.length ? `<small>${t.plusReq(req)}</small>` : (req ? `<small>${t.onReq}</small>` : '')}</b></p>
       <p class="bag__note">${t.note}</p>
       <a class="pill pill--dark bag__cta" href="${WA}?text=${encodeURIComponent(t.msg(list))}" target="_blank" rel="noopener">${t.cta} <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Z"/></svg></i></a>

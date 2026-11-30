@@ -68,7 +68,7 @@ function camera(z) {
   } else {
     s0 = Math.min(W / IW, H / IH) * .76; // mano completa y algo más pequeña: deja el pie libre al logotipo
     c0 = { x: .5, y: .5 };
-    fy0 = .045 + .5 * IH * s0 / H;       // la foto arranca justo bajo el menú
+    fy0 = .095 + .5 * IH * s0 / H;       // computadora: la mano un poco más abajo (antes .045, pegada al menú)
     s1 = cover * 2.1;
   }
   const s = Math.exp(lerp(Math.log(s0), Math.log(s1), z));

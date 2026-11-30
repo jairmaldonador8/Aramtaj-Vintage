@@ -82,7 +82,7 @@ function camera(z) {
   // (Antes el encuadre cambiaba de regla a medio camino y la mano subía, bajaba o iba y regresaba.)
   const w0 = IW * s0, h0 = IH * s0;
   // encuadre inicial: celular centrado en la mano; computadora apoyada a la derecha (el brazo sale por el borde)
-  const l0 = w0 >= W ? clamp(W / 2 - c0.x * w0, W - w0, 0) : tall ? W / 2 - c0.x * w0 : W - w0 + W * .06;   // computadora: un poco a la derecha para que la mano no toque ARAM TAJ
+  const l0 = w0 >= W ? clamp(W / 2 - c0.x * w0, W - w0, 0) : tall ? W / 2 - c0.x * w0 : W - w0 + W * .1;   // computadora: un poco a la derecha para que la mano no toque ARAM TAJ
   const rx0 = l0 + RUBY.x * w0, ry0 = H * fy0 - c0.y * h0 + RUBY.y * h0;
   const w = IW * s, h = IH * s;
   let left = rx0 - RUBY.x * w, top = ry0 - RUBY.y * h;
@@ -190,7 +190,9 @@ function heroFrame() {
   // con su propia animación (rápida y escalonada), sin depender de cuánto se siga bajando. Al subir, se juntan.
   const dealNow = !!(deckUsed || p >= .92 || (dealt && p >= .88));   // siempre sí/no (con null el primer cuadro no escondía las cartas)   // margen para que no parpadee justo en el límite
   if (dealNow !== dealt) {
+    const first = dealt === null;   // primer cuadro (al cargar o recargar): sin animación, para que no se vean ni un instante
     dealt = dealNow;
+    if (first) cats.slice(1).forEach(el => { el.style.transition = 'none'; });
     cats.slice(1).forEach((el, i) => {
       el.classList.remove('dealing');
       el.style.transitionDelay = dealt ? `${80 + i * 70}ms` : `${(4 - i) * 30}ms`;
@@ -200,6 +202,7 @@ function heroFrame() {
       const im = el.querySelector('.ph img');
       if (im) im.style.setProperty('--es', dealt ? 1 : 1.08);
     });
+    if (first) { void document.body.offsetHeight; cats.slice(1).forEach(el => { el.style.transition = ''; }); }
     clearTimeout(dealTimer);
     dealTimer = setTimeout(() => cats.forEach(el => { el.style.transitionDelay = ''; }), 1300);   // después, sin retraso (al deslizar responde al instante)
   }

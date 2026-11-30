@@ -1509,5 +1509,23 @@ html.lb-open{overflow:hidden}
   .hero__title{bottom:calc(var(--lede-b) + 2.6*var(--lede-fs) + max(26px,var(--vh)*.04))}
 }
 
+/* Computadora: título, frase y botones un 12% más grandes y el conjunto más arriba (mismo aire entre ellos) */
+@media (min-width:801px){
+  .hero{--btn-b:calc(var(--vh)*.085);--lede-fs:clamp(20px,1.8vw,27px);--lede-b:calc(var(--btn-b) + 35.4*var(--u) + max(50px,var(--vh)*.085))}
+  .hero__title img{width:calc(370*var(--u))}
+  .hero__title{bottom:calc(var(--lede-b) + 2.6*var(--lede-fs) + max(28px,var(--vh)*.042))}
+  .hero__cta{font-size:calc(9.5*var(--u));padding:calc(5.6*var(--u)) calc(5.6*var(--u)) calc(5.6*var(--u)) calc(15.7*var(--u));gap:calc(24.6*var(--u))}
+  .hero__cta i{width:calc(22.4*var(--u));height:calc(22.4*var(--u));font-size:calc(15.7*var(--u))}
+}
+@media (min-width:1800px){.hero{--lede-fs:clamp(27px,1.4vw,38px)}}
+
 /* Cartas de categoría: el reparto en abanico es una animación propia (rápida, escalonada, con un leve rebote) */
 .cat{transition:transform .75s cubic-bezier(.22,1.15,.36,1),filter .75s,opacity .45s ease}
+
+/* How I curate (compu): video y texto centrados juntos en la pantalla, como la cita de abajo (antes quedaban cargados a la izquierda) */
+@media (min-width:801px){
+  .cu-body{grid-template-columns:auto minmax(0,34em);justify-content:center;gap:0 clamp(48px,6vw,110px)}
+}
+
+/* Al cargar, antes de que corra el código, las cartas de detrás ya están escondidas (no se asoman en la portada) */
+.cat:not(.cat--rings){opacity:0}

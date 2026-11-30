@@ -21,7 +21,7 @@ function splitTitle(p, es) {
   const p = PRODUCTS.find(x => keyOf(x) === id);
   const bag = window.AramBag;
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
-  const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=6" onerror="this.onerror=null;this.src='${src}'"`;
+  const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=7" onerror="this.onerror=null;this.src='${src}'"`;
   // Encuadre elegido en el admin ("x y zoom"): con encuadre se usa la foto original (la miniatura ya viene recortada)
   const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
   const cardImg = (src, f) => f ? `src="${src}" style="${frameCss(f)}"` : thumbAttrs(src);
@@ -53,10 +53,12 @@ function splitTitle(p, es) {
   const imgs = fi > 0 && fi < imgs0.length ? [imgs0[fi], ...imgs0.filter((_, k) => k !== fi)] : imgs0;
   const cat = CATS.find(c => c.id === p.cat) || CATS[0];
 
+  // encuadre: la joya al centro de la foto (dato calculado en focus.js; si no hay, al centro)
+  const focusOf = src => { const f = window.AramFocus && window.AramFocus[String(src).split('/').pop()]; return f ? ` style="object-position:${f}"` : ''; };
   function renderGallery() {
     const t = T[lang], name = lang === 'es' ? p.es : p.en;
     $('pc-gallery').innerHTML = `<div class="pc-slides" tabindex="0" aria-label="${esc(name)}">${imgs.map((src, i) => `
-      <figure class="pc-slide">${p.saleStatus === 'sold' ? `<span class="sold-pill sold-pill--lg">${t.soldPill}</span>` : ''}<img src="${src}" alt="${esc(name)}${imgs.length > 1 ? ' — ' + t.photo(i + 1, imgs.length) : ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></figure>`).join('')}</div>
+      <figure class="pc-slide">${p.saleStatus === 'sold' ? `<span class="sold-pill sold-pill--lg">${t.soldPill}</span>` : ''}<img src="${src}"${focusOf(src)} alt="${esc(name)}${imgs.length > 1 ? ' — ' + t.photo(i + 1, imgs.length) : ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></figure>`).join('')}</div>
       ${imgs.length > 1 ? `<div class="pc-dots">${imgs.map((_, i) => `<button type="button" aria-label="${t.photo(i + 1, imgs.length)}" data-i="${i}" ${i ? '' : 'aria-current="true"'}></button>`).join('')}</div>` : ''}`;
     const slides = $('pc-gallery').querySelector('.pc-slides');
     const dots = [...$('pc-gallery').querySelectorAll('.pc-dots button')];

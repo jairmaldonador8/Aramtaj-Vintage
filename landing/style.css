@@ -1506,5 +1506,5 @@ html.lb-open{overflow:hidden}
   .hero{--btn-b:calc(var(--vh)*.035);--lede-b:calc(var(--btn-b) + 31.6*var(--u) + max(46px,var(--vh)*.08))}
   .hero__actions{bottom:var(--btn-b)}
   .hero__lede{bottom:var(--lede-b)}
-  .hero__title{bottom:calc(var(--lede-b) + 2.6*var(--lede-fs) + max(60px,var(--vh)*.105))}
+  .hero__title{bottom:calc(var(--lede-b) + 2.6*var(--lede-fs) + max(26px,var(--vh)*.04))}
 }

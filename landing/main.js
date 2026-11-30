@@ -51,6 +51,23 @@ let deckUsed = false;
 let dealPose = null;
 let dealt = null, dealTimer = 0;
 let wasLanded = null;   // la mano ya es la carta Rings (para cambiar fotos solo en ese momento)   // las cartas de detrás ya se repartieron   // pose de cada carta en el abanico (la define el bloque de las cartas)   // ya movieron las cartas: todas se muestran completas
+const film = document.querySelector('.hero__film');
+const filmV = film.querySelector('video');
+const filmLogo = film.querySelector('.hero__film-logo');
+// el video de la portada se carga después de la página (no compite con la foto de la mano)
+function filmSrc() {
+  const src = SW / Math.max(1, SH) > 1.1 ? 'video/portada-h' : 'video/portada-v';
+  if (filmV.dataset.src === src) return;
+  filmV.dataset.src = src; filmV.poster = src + '.jpg'; filmV.src = src + '.mp4';
+  if (filmV.dataset.on) filmV.play().catch(() => {});
+}
+let filmWanted = false;
+function filmPlay(on) {
+  if (on === filmWanted) return;
+  filmWanted = on; filmV.dataset.on = on ? '1' : '';
+  if (on) { filmSrc(); if (!reduce) filmV.play().catch(() => {}); } else filmV.pause();
+}
+addEventListener('load', () => setTimeout(filmSrc, 600), { once: true });
 const car = document.querySelector('.car');
 const bar = document.querySelector('.car__bar');
 
@@ -62,6 +79,7 @@ const coarse = matchMedia('(pointer: coarse)').matches;   // pantalla táctil (c
 function layoutMedia() {
   tall = matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)').matches;   // mismo corte que el CSS: diseño de celular (también tablet en vertical)
   craftVideoSrc();
+  if (filmV.dataset.src) { filmV.dataset.src = ''; filmSrc(); }
   document.documentElement.classList.toggle('is-tall', tall);
   tick();
 }
@@ -130,76 +148,76 @@ function heroFrame() {
   line.style.setProperty('--p', range(p, 0, .5));
   nav.classList.toggle('hide', scrollY > 30);
 
-  // 1. zoom de la cámara hacia el anillo (0 → 0.5), con un leve desenfoque de movimiento
-  const z = ease(range(p, 0, .5)) * .35 + range(p, 0, .5) * .65;
+  // Secuencia (nov 30): zoom corto → destello en el rubí → el video se abre desde el destello y cubre la pantalla
+  // con ARAM TAJ al centro → se funde y quedan las categorías sobre el dorado.
+  // 1. zoom pequeño hacia el anillo
+  const z = ease(range(p, 0, .16)) * .2;
   const cam = camera(z);
-  // 5a. al encogerse hacia la tarjeta "Rings", el rubí viaja con el recorte y queda centrado en ella
-  const k0 = range(p, .76, .9), k = k0 * k0 * (3 - 2 * k0);   // arranca y termina suave (antes arrancaba de golpe)
-  // encuadre final dentro de la carta Rings: el rubí centrado, con zoom de joyería
-  const sc = Math.max(rr.width / IW, rr.height / IH) * (tall ? 1.35 : 1.8);   // celular: menos zoom = más nitidez
+  const sc = Math.max(rr.width / IW, rr.height / IH) * (tall ? 1.35 : 1.8);   // encuadre del rubí dentro de la carta Rings
   const rk = `${Math.round(IW * sc)}|${Math.round(IH * sc)}|${Math.round(rr.width / 2 - RUBY.x * IW * sc)}|${Math.round(rr.height / 2 - RUBY.y * IH * sc)}`;
-  if (rk !== ringKey) {   // solo si cambió (antes se reescribía en cada cuadro y obligaba a recalcular)
+  if (rk !== ringKey) {
     ringKey = rk;
     const [w, h, l, t] = rk.split('|');
     Object.assign(ringImg.style, { width: w + 'px', height: h + 'px', left: l + 'px', top: t + 'px' });
   }
-  if (k > 0) {
-    const s2 = Math.exp(lerp(Math.log(cam.s), Math.log(sc), k));
-    const px = lerp(cam.left + RUBY.x * cam.w, rr.left - sr.left + rr.width / 2, k);
-    const py = lerp(cam.top + RUBY.y * cam.h, rr.top - sr.top + rr.height / 2, k);
-    cam.s = s2; cam.w = IW * s2; cam.h = IH * s2;
-    cam.left = px - RUBY.x * cam.w; cam.top = py - RUBY.y * cam.h;
-  }
-  // al terminar, la foto pasa a vivir dentro de la carta (y ya se puede arrastrar)
-  const landed = k >= .999;
-  if (landed !== wasLanded) {   // solo al cambiar; con opacidad (no visibility) las fotos ya están dibujadas y el cambio no da tirón
-    wasLanded = landed;
-    clip.style.opacity = landed ? '0' : '';
-    clip.style.pointerEvents = landed ? 'none' : '';
-    ringImg.style.opacity = landed ? '1' : '0';
-  }
-  if (!landed) deckReset();
-  // la foto se mueve y se acerca como una capa (transform), sin recalcular su tamaño en cada cuadro
   heroImg.style.transform = `translate3d(${cam.left}px, ${cam.top}px, 0) scale(${cam.s})`;
-  heroImg.style.filter = '';   // sin desenfoque de movimiento: se veía como foto fuera de foco
   const rx = cam.left + RUBY.x * cam.w, ry = cam.top + RUBY.y * cam.h;
 
-  // 2. el título se desenfoca y se va
+  // 2. el título, la frase y los botones se van con el primer movimiento
   titleSpans.forEach((s, i) => {
-    const t = range(p, .005 + i * .025, .07 + i * .03);
+    const t = range(p, .005 + i * .02, .06 + i * .02);
     s.style.opacity = 1 - t;
-    s.style.filter = tall || coarse ? '' : `blur(${t * 12}px)`;   // celular: solo se desvanece (el desenfoque pesa mucho en iPhone)
+    s.style.filter = tall || coarse ? '' : `blur(${t * 12}px)`;
   });
   cta.style.opacity = meta.style.opacity = eyebrow.style.opacity = lede.style.opacity = 1 - range(p, .005, .05);
   const cnt = document.querySelector('.hero__count'); if (cnt) cnt.style.opacity = eyebrow.style.opacity;
-  hint.style.opacity = 1 - range(p, .07, .12);
+  hint.style.opacity = 1 - range(p, .03, .08);
+  caption.style.opacity = 0;
 
-  // 4. ficha y destello
-  const cap = range(p, .55, .6) - range(p, .7, .74);
-  caption.style.opacity = cap;
-  caption.style.filter = tall || coarse ? '' : `blur(${(1 - cap) * 6}px)`;   // celular: solo fundido, nítida
-  const s = range(p, .58, .63) - range(p, .63, .69);
+  // 3. destello en el rubí
+  const s = range(p, .1, .16) - range(p, .22, .28);
   sparkle.style.opacity = s;
+  sparkle.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%) scale(${(.3 + s * 1.1) * cam.s * 1.6}) rotate(${p * 160}deg)`;
 
-  sparkle.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%) scale(${(.3 + s * .9) * cam.s * 1.6}) rotate(${p * 120}deg)`;
+  // 4. el video se abre en círculo desde el destello hasta cubrir todo
+  const fo = range(p, .62, .72);                                   // 6. salida del video
+  const fpl = range(p, .2, .46), fp = fpl < .5 ? 4 * fpl ** 3 : 1 - Math.pow(-2 * fpl + 2, 3) / 2;
+  const R = Math.hypot(Math.max(rx, SW - rx), Math.max(ry, SH - ry)) + 2;
+  const filmOn = fp > 0 && fo < 1;
+  film.style.visibility = filmOn ? 'visible' : 'hidden';
+  if (filmOn) {
+    film.style.clipPath = fp >= 1 ? 'none' : `circle(${(fp * R).toFixed(1)}px at ${rx.toFixed(1)}px ${ry.toFixed(1)}px)`;
+    film.style.opacity = 1 - fo;
+    filmV.style.transform = `scale(${1.22 - .22 * ease(fpl) + fo * .06})`;
+    // 5. ARAM TAJ al centro, sube y se enfoca
+    const lo = range(p, .38, .5);
+    filmLogo.style.opacity = lo;
+    filmLogo.style.transform = `translate(-50%,-50%) translateY(${(1 - ease(lo)) * 26}px)`;
+    filmLogo.style.filter = `brightness(0) invert(1)${tall || coarse ? '' : ` blur(${(1 - lo) * 10}px)`}`;
+  }
+  filmPlay(filmOn);
+  const covered = fp >= 1 && fo < 1;   // la mano está tapada: no se pinta
+  const landed = p >= .68;
+  if (landed !== wasLanded) {
+    wasLanded = landed;
+    clip.style.pointerEvents = landed ? 'none' : '';
+    ringImg.style.opacity = landed ? '1' : '0';
+  }
+  clip.style.opacity = landed || covered ? '0' : '';
+  if (!landed) deckReset();
+  clip.style.setProperty('--ct', '0%'); clip.style.setProperty('--cb', '0%');
+  clip.style.setProperty('--cl', '0%'); clip.style.setProperty('--cr', '0%');
+  clip.style.setProperty('--crad', '0px');
 
-  // 5. se encoge hacia la columna central y aparecen los otros dos anillos
-  // destino: el hueco de la tarjeta "Rings"
-  const T = [(rr.top - sr.top) / sr.height * 100, (sr.bottom - rr.bottom) / sr.height * 100,
-             (rr.left - sr.left) / sr.width * 100, (sr.right - rr.right) / sr.width * 100];
-  clip.style.setProperty('--ct', `${k * T[0]}%`);
-  clip.style.setProperty('--cb', `${k * T[1]}%`);
-  clip.style.setProperty('--cl', `${k * T[2]}%`);
-  clip.style.setProperty('--cr', `${k * T[3]}%`);
-  clip.style.setProperty('--crad', `${k * 14}px`);   // esquinas redondeadas al convertirse en la carta "Rings"
-  const g = range(p, .82, .94);
-  const bg = g > 0 ? `color-mix(in srgb, #f2ecea ${Math.round((1 - g) * 50) * 2}%, #f6f3ef)` : '';
-  if (bg !== bgKey) { bgKey = bg; stage.style.background = bg; hero.style.background = bg; }   // solo al cambiar: repintar todo el fondo en cada cuadro pesa   // iPhone: al esconderse la barra de Safari queda una franja bajo la portada; que sea del mismo color
+  // fondo dorado en cuanto el video cubre la pantalla (debajo del video, no se ve el cambio)
+  const g = range(p, .64, .76);
+  const bg = fp >= 1 ? 'var(--gold-bg)' : '';
+  if (bg !== bgKey) { bgKey = bg; stage.style.background = bg; hero.style.background = bg; }
   trioHead.style.opacity = g;
   trio.classList.toggle('on', g > .5);
   // al llegar la mano a Rings, toda la interfaz de categorías aparece junta con su propia animación (no hay que seguir bajando)
-  car.style.opacity = bar.style.opacity = landed ? 1 : range(p, .88, .98);
-  toc.style.opacity = landed ? 1 : range(p, .84, .95);
+  car.style.opacity = bar.style.opacity = landed ? 1 : 0;
+  toc.style.opacity = landed ? 1 : 0;
   // el papel de la tarjeta Rings aparece cuando la foto ya llegó (antes quedaba encima de la foto como un velo lechoso)
   if (hero.classList.contains('is-landed') !== landed) hero.classList.toggle('is-landed', landed);
   ringsCard.style.setProperty('--paper', landed ? 1 : .001);

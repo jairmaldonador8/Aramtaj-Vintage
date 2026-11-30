@@ -104,7 +104,7 @@ function renderGrid() {
   gridEl.innerHTML = cards.map((p, i) => {
     const key = keyOf(p), done = bag.has(key);
     return `
-    <article class="cp-item" style="--d:${Math.min(i, 8) * 40}ms">
+    <article class="cp-item" style="--d:${Math.min(i, 8) * 35}ms">
       <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}${p._n ? '&f=' + p._n : ''}">
         <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${(alt => alt ? `<img class="ph-alt" ${cardImg(alt, p.frames && p.frames[alt])} alt="" aria-hidden="true" loading="lazy" decoding="async">` : '')(p._n === undefined && (p.images || []).find(x => x !== p.img))}${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
         <div class="cp-item__cap">

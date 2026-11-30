@@ -593,6 +593,12 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 @media (max-width:400px){.top{gap:8px}.top .top-word{height:14px}.top h1 span{font-size:9px;padding:2px 7px}#history.hist-btn{letter-spacing:.12em;padding:8px 2px}#logout{padding:9px 13px;font-size:10.5px;letter-spacing:.12em}}
 .rc-cats{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;row-gap:2px}
 .rc-cats{column-gap:18px;font-size:14px;row-gap:4px}
+
+/* Vista previa como lienzo */
+.frame{position:relative}
+.ptip{font-style:normal;text-transform:none;letter-spacing:0;font-size:12px;color:var(--gold-text);margin-left:4px}
+.ed-flash{animation:edFlash 1.4s ease-out}
+@keyframes edFlash{0%{box-shadow:0 0 0 0 rgba(168,138,90,.55);background:#fbf3e4}100%{box-shadow:0 0 0 14px rgba(168,138,90,0)}}
 </style>
 </head>
 <body>
@@ -619,7 +625,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   </section>
   <section class="preview">
     <div class="ptop">
-      <span>Preview</span>
+      <span>Preview <em class="ptip">· click any text or photo to edit it</em></span>
       <div class="seg" role="group" aria-label="Size">
         <button aria-pressed="true" data-v="desk">Desktop</button>
         <button aria-pressed="false" data-v="mobile">Mobile</button>
@@ -716,6 +722,7 @@ async function load() {
   await loadLedger();
   show(tab && (tabs.includes(tab) || tab === 'Accounts' || tab === 'Subscribers') ? tab : tabs[0]);
   markDirty();
+  if (typeof armPreview === 'function') { armPreview(); fitPreview(); }
 }
 
 // ---------- Traducción automática EN → ES ----------
@@ -795,11 +802,11 @@ function show(t) {
     grow(ta);
     ta.addEventListener('input', () => {
       const f = data.fields.find(x => x.key === ta.dataset.k);
-      f[ta.dataset.l] = ta.value; ta.classList.add('changed'); grow(ta); markDirty();
+      f[ta.dataset.l] = ta.value; ta.classList.add('changed'); grow(ta); markDirty(); livePreview(f);
       if (ta.dataset.l === 'es') { manualEs.add(f.key); ta.parentElement.classList.remove('auto'); return; }
       if (manualEs.has(f.key)) return;
       autoTranslate('f:' + f.key, ta.value, v => {
-        f.es = v;
+        f.es = v; livePreview(f);
         const es = p.querySelector(`textarea[data-k="${f.key}"][data-l="es"]`);
         if (es) { es.value = v; es.classList.add('changed'); es.parentElement.classList.add('auto'); grow(es); }
       });
@@ -1187,13 +1194,16 @@ $('#logout').onclick = async () => {
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   $('#frame').classList.toggle('mobile', b.dataset.v === 'mobile');
+  fitPreview();
 });
 addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); if (!$('#save').disabled) $('#save').click(); } });
 
 // Lleva la vista previa a la sección que se edita
 const ANCHOR = { 'Hero': 'top', 'Banner "Some pieces…"': 'nosotros', 'New Arrivals': 'coleccion', 'About me': 'about-me', 'Why Aram Taj': 'why', 'Shop by category': null };
+let stayPreview = false;   // el clic vino de la vista previa: no moverla
 function focusPreview(t) {
+  if (stayPreview) return;
   const id = ANCHOR[t];
   try {
     if (!/index\.html$/.test($('#pv').contentWindow.location.pathname)) { $('#pv').src = '/index.html'; return; }
@@ -1497,6 +1507,105 @@ async function renderSubs(p) {
 }
 
 load();
+
+// ---------- Vista previa como lienzo ----------
+// Computadora: el sitio se dibuja a tamaño real de laptop (1440 × 900) y se reduce para caber: se ve igual que en línea.
+const DESK_W = 1440, DESK_H = 900;
+function fitPreview() {
+  const fr = $('#frame'), pv = $('#pv');
+  if (!fr || !pv) return;
+  if (fr.classList.contains('mobile')) { pv.removeAttribute('style'); return; }
+  const pad = 18, bw = fr.clientWidth - pad * 2, bh = fr.clientHeight - pad * 2;
+  if (bw <= 0 || bh <= 0) return;
+  const sc = Math.min(1, bw / DESK_W, bh / DESK_H);
+  Object.assign(pv.style, { position: 'absolute', width: DESK_W + 'px', height: DESK_H + 'px', transformOrigin: '0 0', transform: `scale(${sc})`,
+    left: (fr.clientWidth - DESK_W * sc) / 2 + 'px', top: (fr.clientHeight - DESK_H * sc) / 2 + 'px', borderRadius: (12 / sc) + 'px', transition: 'none' });
+}
+addEventListener('resize', fitPreview);
+requestAnimationFrame(fitPreview);
+
+// Texto del panel → HTML del sitio (igual que al guardar: *palabra* = itálica, Enter = salto de línea)
+const escH = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function simpleToHtml(t, heading) {
+  let h = escH(String(t).trim());
+  if (heading) h = h.replace(/(^|[^\w-])([A-Za-zÀ-ÿ]+(?:-[A-Za-zÀ-ÿ]+)+)(?![\w-])/g, '$1<span class="nowrap">$2</span>');
+  return h.replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\r/g, '').replace(/\n/g, '<br>');
+}
+function simpleToEyebrow(t) {
+  const i = String(t).indexOf(' · '), a = i < 0 ? t : t.slice(0, i), b = i < 0 ? '' : t.slice(i + 3);
+  return `<span>${escH(a.trim())}</span>` + (b.trim() ? `<i> · </i><span>${escH(b.trim())}</span>` : '');
+}
+const pvDoc = () => { try { return $('#pv').contentDocument; } catch (e) { return null; } };
+// Lo que se escribe aparece en la vista previa al instante (antes de guardar)
+function livePreview(f) {
+  const d = pvDoc(); if (!d || f.type === 'marquee') return;
+  const conv = v => f.type === 'eyebrow2' ? simpleToEyebrow(v || '') : simpleToHtml(v || '', /\.title$/.test(f.key) || f.key === 'banner.text');
+  const en = conv(f.en), es = conv(f.es || f.en), isEs = (d.documentElement.lang || '').startsWith('es');
+  d.querySelectorAll(`[data-edit="${f.key}"]`).forEach(el => {
+    el.dataset.en = en; el.setAttribute('data-es', es);
+    el.innerHTML = isEs ? es : en;
+    el.classList.add('ed-live'); clearTimeout(el._edT); el._edT = setTimeout(() => el.classList.remove('ed-live'), 900);
+  });
+}
+// Clic en la vista previa → abre ese campo en el panel, listo para escribir
+function editFromPreview(key, isImg) {
+  stayPreview = true;
+  try {
+    if (isImg) {
+      show('Category photos');
+      const i = data.images.findIndex(im => im.key === key);
+      const card = $('#panel').querySelectorAll('.imgcard')[i];
+      if (card) { card.scrollIntoView({ block: 'center', behavior: 'smooth' }); flash(card); }
+      return;
+    }
+    const f = data.fields.find(x => x.key === key); if (!f) return;
+    show(f.section);
+    const d = pvDoc(), lang = d && (d.documentElement.lang || '').startsWith('es') ? 'es' : 'en';
+    const ta = $('#panel').querySelector(`textarea[data-k="${key}"][data-l="${lang}"]`);
+    if (ta) { ta.closest('.field').scrollIntoView({ block: 'center', behavior: 'smooth' }); flash(ta.closest('.field')); setTimeout(() => { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); }, 350); }
+  } finally { setTimeout(() => { stayPreview = false; }, 0); }
+}
+function flash(el) { el.classList.remove('ed-flash'); void el.offsetWidth; el.classList.add('ed-flash'); }
+// Prepara la página de la vista previa: marca lo editable al pasar el mouse y escucha los clics
+function armPreview() {
+  const d = pvDoc(); if (!d || !d.body || d.body.dataset.edArmed || !data) return;
+  d.body.dataset.edArmed = '1';
+  const st = d.createElement('style');
+  st.textContent = `.ed-hover{outline:2px dashed rgba(168,138,90,.95)!important;outline-offset:5px;border-radius:2px;cursor:text!important}
+    .ed-hover-img{outline:2px dashed rgba(168,138,90,.95)!important;outline-offset:-6px;cursor:pointer!important}
+    .ed-live{background:rgba(216,195,154,.28);transition:background .6s}
+    .ed-badge{position:fixed;z-index:2147483647;pointer-events:none;background:#1c1814;color:#f6f3ef;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:99px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+    .ed-badge.on{opacity:1;transform:none}`;
+  d.head.appendChild(st);
+  const keys = new Set(data.fields.filter(f => f.type !== 'marquee').map(f => f.key)), imgKeys = new Set(data.images.map(im => im.key));
+  const badge = d.createElement('div'); badge.className = 'ed-badge'; d.body.appendChild(badge);
+  const target = t => {
+    if (!t || !t.closest) return null;
+    const tx = t.closest('[data-edit]');
+    if (tx && keys.has(tx.dataset.edit)) return { el: tx, key: tx.dataset.edit, img: false };
+    const ph = t.closest('.cat .ph, [data-edit-img]');
+    const im = ph && (ph.matches('[data-edit-img]') ? ph : ph.querySelector('[data-edit-img]'));
+    if (im && imgKeys.has(im.dataset.editImg)) return { el: ph, key: im.dataset.editImg, img: true };
+    return null;
+  };
+  let cur = null;
+  d.addEventListener('mouseover', e => {
+    const t = target(e.target);
+    if (cur && (!t || t.el !== cur.el)) cur.el.classList.remove('ed-hover', 'ed-hover-img');
+    cur = t;
+    if (t) { t.el.classList.add(t.img ? 'ed-hover-img' : 'ed-hover'); badge.textContent = t.img ? 'Change photo' : 'Edit text'; badge.classList.add('on'); }
+    else badge.classList.remove('on');
+  });
+  d.addEventListener('mousemove', e => { if (cur) { badge.style.left = e.clientX + 14 + 'px'; badge.style.top = e.clientY + 16 + 'px'; } });
+  d.addEventListener('click', e => {
+    const t = target(e.target); if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    editFromPreview(t.key, t.img);
+  }, true);
+  // los textos ya cambiados (sin guardar) se ven en la vista previa aunque se recargue
+  data.fields.forEach(f => { if (original && JSON.stringify(JSON.parse(original).fields.find(x => x.key === f.key)) !== JSON.stringify(f)) livePreview(f); });
+}
+$('#pv').addEventListener('load', () => { armPreview(); fitPreview(); });
 </script>
 </body>
 </html>

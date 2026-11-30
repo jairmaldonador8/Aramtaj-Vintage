@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/manos-hd.webp" fetchpriority="high">
 <link rel="icon" href="img/aramtaj-isotipo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=245">
+<link rel="stylesheet" href="style.css?v=246">
 </head>
 <body>
 
@@ -82,8 +82,8 @@
 
     <!-- estado final: categorías -->
     <div class="trio">
-      <div class="trio__head"><span class="tag" data-es="Categorías">Categories</span><h2 data-es="Compra por &lt;em&gt;categoría&lt;/em&gt;">Shop by <em>category</em></h2></div>
-      <ol class="toc">
+      <div class="trio__head" data-move="cats.title"><span class="tag" data-es="Categorías">Categories</span><h2 data-es="Compra por &lt;em&gt;categoría&lt;/em&gt;">Shop by <em>category</em></h2></div>
+      <ol class="toc" data-move="cats.list">
         <li><button data-i="0"><small>01</small><span data-es="Anillos">Rings</span><i></i></button></li>
         <li><button data-i="1"><small>02</small><span data-es="Collares">Necklaces</span><i></i></button></li>
         <li><button data-i="2"><small>03</small><span data-es="Aretes">Earrings</span><i></i></button></li>
@@ -91,7 +91,7 @@
         <li><button data-i="4"><small>05</small><span data-es="Broches">Brooches</span><i></i></button></li>
         <li><button data-i="5"><small>06</small><span data-es="Objetos">Objects</span><i></i></button></li>
       </ol>
-      <div class="deck" tabindex="0" aria-label="Categories: drag the cards" data-es-attr="aria-label:Categorías: arrastra las cartas">
+      <div class="deck" tabindex="0" aria-label="Categories: drag the cards" data-es-attr="aria-label:Categorías: arrastra las cartas" data-move="cats.cards">
         <a class="cat cat--rings" href="shop.html?c=rings" draggable="false" data-i="0"><div class="ph"><img class="ring-img" src="img/manos-hd.webp" alt="Rings"></div><div class="cat__cap"><div><small>01</small><strong data-es="Anillos">Rings</strong></div><span data-es="Descubrir">Discover</span></div></a>
         <a class="cat" href="shop.html?c=necklaces" draggable="false" data-i="1"><div class="ph"><img data-edit-img="cat.necklaces" src="img/cat-necklaces.jpg" alt="Necklaces" style="object-position:50% 55%"></div><div class="cat__cap"><div><small>02</small><strong data-es="Collares">Necklaces</strong></div><span data-es="Descubrir">Discover</span></div></a>
         <a class="cat" href="shop.html?c=earrings" draggable="false" data-i="2"><div class="ph"><img data-edit-img="cat.earrings" src="img/cat-earrings.jpg" alt="Earrings" style="object-position:50% 50%"></div><div class="cat__cap"><div><small>03</small><strong data-es="Aretes">Earrings</strong></div><span data-es="Descubrir">Discover</span></div></a>
@@ -109,7 +109,7 @@
     </div>
 
     <p class="hero__eyebrow tag" data-edit="hero.eyebrow" data-es="Colección 01 · Vintage">Collection 01 · Vintage</p>
-    <h1 class="hero__title"><span><img src="img/aramtaj-wordmark.svg" alt="Aram Taj"></span></h1>
+    <h1 class="hero__title" data-move="hero.wordmark"><span><img src="img/aramtaj-wordmark.svg" alt="Aram Taj"></span></h1>
 
     <p class="hero__lede" data-edit="hero.lede" data-es="Para las mujeres que coleccionan recuerdos,&lt;br&gt;no solo joyas.">For the women who collect memories,<br>not just jewelry.</p>
 
@@ -119,7 +119,7 @@
       <small data-edit="hero.caption.type" data-es="Anillo de cóctel">Cocktail Ring</small>
     </div>
 
-    <div class="hero__actions">
+    <div class="hero__actions" data-move="hero.buttons">
       <a class="pill hero__cta" href="shop.html"><span data-es="Comprar">Shop now</span> <i>+</i></a>
       <!-- WhatsApp de Aram: +44 7734 884545 (en href va sin + ni espacios) -->
       <a class="pill hero__cta hero__wa" href="https://wa.me/447734884545" target="_blank" rel="noopener"><span data-es="WhatsApp">WhatsApp</span> <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg></i></a>
@@ -150,7 +150,7 @@
   </header>
   <div class="na">
     <div class="na-marquee" aria-hidden="true"><div class="na-track" data-edit="na.marquee" data-edit-type="marquee"><span data-es="Recién llegado · Pieza única · Vintage firmado · Años 60 – 90 · Curado en Europa · ">Just in · One of one · Signed vintage · 1960s – 1990s · Curated in Europe · </span><span data-es="Recién llegado · Pieza única · Vintage firmado · Años 60 – 90 · Curado en Europa · ">Just in · One of one · Signed vintage · 1960s – 1990s · Curated in Europe · </span><span data-es="Recién llegado · Pieza única · Vintage firmado · Años 60 – 90 · Curado en Europa · ">Just in · One of one · Signed vintage · 1960s – 1990s · Curated in Europe · </span><span data-es="Recién llegado · Pieza única · Vintage firmado · Años 60 – 90 · Curado en Europa · ">Just in · One of one · Signed vintage · 1960s – 1990s · Curated in Europe · </span></div></div>
-    <div class="nac" aria-roledescription="carousel" aria-label="New arrivals" data-es-attr="aria-label:Nuevas llegadas">
+    <div class="nac" data-move="na.carousel" aria-roledescription="carousel" aria-label="New arrivals" data-es-attr="aria-label:Nuevas llegadas">
       <ul class="nac-track">
       <li class="nac-slide" data-i="0">
         <img src="img/na-01.jpg" alt="Gold curb chain necklace with a turquoise cabochon, worn" data-es-attr="alt:Collar de cadena dorada con cabujón turquesa, puesto" loading="lazy" decoding="async" draggable="false">
@@ -206,9 +206,9 @@
     <h2 class="big big--md" data-edit="about.title" data-es="Sobre &lt;em&gt;mí&lt;/em&gt;">About <em>me</em></h2>
     <p data-edit="about.p1" data-es="Soy diseñadora de interiores persa-británica y vivo en México, con una profunda pasión por la joyería vintage. Con los años, no pude resistirme a sumar piezas hermosas a mi colección. Una a una, fue creciendo.">I’m a Persian-British interior designer living in Mexico, with a deep passion for vintage jewelry. Over the years, I found myself unable to resist adding beautiful pieces to my collection. One by one, they kept growing.</p>
     <p data-edit="about.p2" data-es="Desde niña abría el joyero de mi abuela y me probaba todo frente al espejo. Desde entonces me obsesionan las perlas y el oro vintage: siempre me han parecido magia.">Since I was a child, I’d open my grandma’s jewelry box and try everything on in front of the mirror. I’ve been obsessed with vintage pearls and gold ever since — they’ve always felt like magic to me.</p>
-    <a class="pill pill--dark" href="curate.html"><span data-es="Cómo selecciono">How I curate</span> <i>+</i></a>
+    <a class="pill pill--dark" data-move="about.button" href="curate.html"><span data-es="Cómo selecciono">How I curate</span> <i>+</i></a>
   </div>
-  <div class="craft__tex"><video muted playsinline loop preload="metadata" poster="video/portada-v.jpg" aria-label="Aram Taj jewelry worn by a model" data-es-attr="aria-label:Joyas Aram Taj puestas en una modelo"></video></div>
+  <div class="craft__tex" data-move="about.photo"><video muted playsinline loop preload="metadata" poster="video/portada-v.jpg" aria-label="Aram Taj jewelry worn by a model" data-es-attr="aria-label:Joyas Aram Taj puestas en una modelo"></video></div>
 </section>
 
 <!-- POR QUÉ ARAM TAJ -->
@@ -227,7 +227,7 @@
 
 <!-- FOOTER -->
 <footer class="foot" id="contacto">
-  <figure class="foot__art"><picture><source media="(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)" srcset="img/foot-bracelets-m.jpg?v=4"><img src="img/foot-bracelets.jpg?v=4" alt="Signed vintage gold bangles and a jewelled bracelet" data-es-attr="alt:Brazaletes dorados vintage firmados y una pulsera con cristales" width="1800" height="1200" loading="lazy" decoding="async"></picture></figure>
+  <figure class="foot__art" data-move="foot.photo"><picture><source media="(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)" srcset="img/foot-bracelets-m.jpg?v=4"><img src="img/foot-bracelets.jpg?v=4" alt="Signed vintage gold bangles and a jewelled bracelet" data-es-attr="alt:Brazaletes dorados vintage firmados y una pulsera con cristales" width="1800" height="1200" loading="lazy" decoding="async"></picture></figure>
   <div class="foot__cols">
     <div><h5>Aram Taj</h5><p data-es="Joyería vintage firmada, años 60 – 90.&lt;br&gt;Seleccionada a mano en Europa.">Signed vintage jewelry, 1960s – 1990s.<br>Handpicked across Europe.</p></div>
     <div><h5 data-es="Atención">Customer care</h5><p><a href="https://wa.me/447734884545" target="_blank" rel="noopener" data-es="Escríbenos por WhatsApp">Write to us on WhatsApp</a><br><a href="curate.html" data-es="Cómo selecciono">How I curate</a></p></div>

@@ -98,6 +98,12 @@ LABELS = {
 for k in range(1, 5):
     LABELS[f'why.{k}.title'] = ('Why Aram Taj', f'Point {k} · title')
     LABELS[f'why.{k}.text'] = ('Why Aram Taj', f'Point {k} · text')
+MOVE_LABELS = {
+    'hero.wordmark': 'ARAM TAJ wordmark', 'hero.buttons': 'Hero buttons',
+    'cats.title': 'Shop by category · title', 'cats.list': 'Shop by category · list', 'cats.cards': 'Shop by category · cards',
+    'na.carousel': 'New Arrivals carousel', 'about.photo': 'About me · photo', 'about.button': 'About me · button',
+    'foot.photo': 'Footer photo',
+}
 IMG_LABELS = {f'cat.{c}': ('Objects' if c == 'home' else c.capitalize()) for c in CATS}
 
 VOID = {'img', 'br', 'hr', 'input', 'meta', 'link', 'source'}
@@ -143,6 +149,7 @@ class Finder(HTMLParser):
             self.lines.append(m.end())
         self.found = {}      # key -> dict
         self.imgs = {}       # key -> dict
+        self.moves = {}      # bloques que se pueden mover (data-move): key -> dict
         self.open = []       # pila de (tag, key|None)
 
     def off(self):
@@ -155,6 +162,8 @@ class Finder(HTMLParser):
         end = start + len(self.get_starttag_text())
         if 'data-edit-img' in a:
             self.imgs[a['data-edit-img']] = {'start': start, 'end': end, 'attrs': a}
+        if 'data-move' in a:
+            self.moves[a['data-move']] = {'start': start, 'end': end, 'attrs': a}
         key = a.get('data-edit')
         if tag in VOID:
             return
@@ -198,6 +207,52 @@ def set_attr(tag_text, name, value):
         return pat.sub(lambda m: m.group(1) + esc + m.group(3), tag_text, count=1)
     return re.sub(r'(\s*/?>)$', f' {name}="{esc}"\\1', tag_text, count=1)
 
+
+
+# ---------- Posición y tamaño de textos (solo computadora) ----------
+# Se guardan en el style del elemento como --ed-x / --ed-y (en unidades del diseño, --u) y --ed-s (escala).
+# El CSS del sitio los aplica con translate/scale solo en computadora: no empujan nada alrededor y el celular los ignora.
+ED_VARS = ('--ed-x', '--ed-y', '--ed-s', '--ed-i')
+
+
+def pos_from_style(style):
+    if not style:
+        return None
+    out = {}
+    for k, name in (('x', '--ed-x'), ('y', '--ed-y'), ('s', '--ed-s')):
+        m = re.search(re.escape(name) + r'\s*:\s*(-?[\d.]+)', style)
+        if m:
+            out[k] = float(m.group(1))
+    if not out:
+        return None
+    return {'x': out.get('x', 0.0), 'y': out.get('y', 0.0), 's': out.get('s', 1.0), 'inline': bool(re.search(r'--ed-i\s*:\s*1', style))}
+
+
+def clean_pos(pos):
+    if not isinstance(pos, dict):
+        return None
+    def num(v, lo, hi, d):
+        try:
+            v = float(v)
+        except (TypeError, ValueError):
+            return d
+        return max(lo, min(hi, round(v, 2))) if v == v else d
+    x, y, sc = num(pos.get('x'), -600, 600, 0.0), num(pos.get('y'), -600, 600, 0.0), num(pos.get('s'), 0.4, 3, 1.0)
+    if abs(x) < 0.05 and abs(y) < 0.05 and abs(sc - 1) < 0.005:
+        return None
+    return {'x': x, 'y': y, 's': sc, 'inline': bool(pos.get('inline'))}
+
+
+def style_with_pos(style, pos):
+    parts = [p.strip() for p in (style or '').split(';') if p.strip()]
+    parts = [p for p in parts if p.split(':')[0].strip() not in ED_VARS]
+    pos = clean_pos(pos)
+    if pos:
+        fmt = lambda v: ('%.2f' % v).rstrip('0').rstrip('.')
+        parts += [f'--ed-x:{fmt(pos["x"])}', f'--ed-y:{fmt(pos["y"])}', f'--ed-s:{fmt(pos["s"])}']
+        if pos['inline']:
+            parts.append('--ed-i:1')
+    return ';'.join(parts)
 
 # ---------- Encuadre de fotos ("x y zoom": posición en % y acercamiento) ----------
 FRAME_PROPS = ('object-position', 'transform-origin', 'scale')
@@ -405,13 +460,14 @@ def read_content(src, js):
             es_v = html.unescape(sp.group(1)).strip().rstrip('·').strip()
         else:
             en_v, es_v = html_to_simple(inner), html_to_simple(es) if es is not None else ''
-        fields.append({'key': key, 'section': section, 'label': label, 'type': typ, 'en': en_v, 'es': es_v})
+        fields.append({'key': key, 'section': section, 'label': label, 'type': typ, 'en': en_v, 'es': es_v, 'pos': pos_from_style(el['attrs'].get('style'))})
     images = []
     for key, label in IMG_LABELS.items():
         im = f.imgs.get(key)
         if im:
             images.append({'key': key, 'label': label, 'src': im['attrs'].get('src', ''), 'frame': frame_from_style(im['attrs'].get('style'))})
-    return {'fields': fields, 'images': images, 'na': read_na(src, js), 'catalog': read_catalog(js), 'cats': CATS}
+    moves = [{'key': k, 'label': lbl, 'pos': pos_from_style(f.moves[k]['attrs'].get('style'))} for k, lbl in MOVE_LABELS.items() if k in f.moves]
+    return {'fields': fields, 'images': images, 'moves': moves, 'na': read_na(src, js), 'catalog': read_catalog(js), 'cats': CATS}
 
 
 def apply_content(src, js, data):
@@ -437,6 +493,14 @@ def apply_content(src, js, data):
             inner = simple_to_html(en, heading=el['tag'] in ('h1', 'h2', 'h3'))
             if es.strip() or 'data-es' in el['attrs']:
                 start_tag = set_attr(start_tag, 'data-es', simple_to_html(es or en))
+        if 'pos' in fld:
+            old_style = el['attrs'].get('style')
+            if clean_pos(fld.get('pos')) != clean_pos(pos_from_style(old_style)):
+                st = style_with_pos(old_style, fld.get('pos'))
+                if st:
+                    start_tag = set_attr(start_tag, 'style', st)
+                elif old_style is not None:
+                    start_tag = re.sub(r'\s+style="[^"]*"', '', start_tag, count=1)
         edits.append((el['start'], el['close'], start_tag + inner))
     for img in data.get('images', []):
         im = f.imgs.get(img['key'])
@@ -445,6 +509,17 @@ def apply_content(src, js, data):
             if 'frame' in img and clean_frame(img['frame']) != frame_from_style(im['attrs'].get('style')):
                 tag = set_attr(tag, 'style', style_with_frame(im['attrs'].get('style'), img['frame']))
             edits.append((im['start'], im['end'], tag))
+    for mv in data.get('moves', []) or []:
+        m = f.moves.get(mv.get('key'))
+        if not m or mv.get('key') not in MOVE_LABELS:
+            continue
+        old_style = m['attrs'].get('style')
+        if clean_pos(mv.get('pos')) == clean_pos(pos_from_style(old_style)):
+            continue
+        tag = src[m['start']:m['end']]
+        st = style_with_pos(old_style, mv.get('pos'))
+        tag = set_attr(tag, 'style', st) if st else re.sub(r'\s+style="[^"]*"', '', tag, count=1)
+        edits.append((m['start'], m['end'], tag))
     for s, e, rep in sorted(edits, key=lambda x: x[0], reverse=True):
         src = src[:s] + rep + src[e:]
     items = data.get('na')

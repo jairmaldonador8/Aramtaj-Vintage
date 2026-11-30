@@ -599,6 +599,10 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 .ptip{font-style:normal;text-transform:none;letter-spacing:0;font-size:12px;color:var(--gold-text);margin-left:4px}
 .ed-flash{animation:edFlash 1.4s ease-out}
 @keyframes edFlash{0%{box-shadow:0 0 0 0 rgba(168,138,90,.55);background:#fbf3e4}100%{box-shadow:0 0 0 14px rgba(168,138,90,0)}}
+
+.posrow{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:12.5px;color:var(--gold-text)}
+.posrow[hidden]{display:none}
+.posrow button{margin-left:auto}
 </style>
 </head>
 <body>
@@ -797,7 +801,9 @@ function show(t) {
           <div class="lang"><textarea rows="${rows(f.en)}" data-k="${f.key}" data-l="en">${esc(f.en)}</textarea><span>EN</span></div>
           <div class="lang"><textarea rows="${rows(f.es)}" data-k="${f.key}" data-l="es">${esc(f.es)}</textarea><span>ES</span></div>
         </div>
+        ${f.type === 'marquee' ? '' : `<div class="posrow" data-pk="${f.key}"${f.pos ? '' : ' hidden'}><span>Moved or resized on desktop</span><button type="button" class="ghost" data-reset="${f.key}">Reset position &amp; size</button></div>`}
       </div>`).join('');
+  p.querySelectorAll('[data-reset]').forEach(b => b.onclick = () => { const f = data.fields.find(x => x.key === b.dataset.reset); f.pos = null; applyPos(f); markDirty(); });
   p.querySelectorAll('textarea').forEach(ta => {
     grow(ta);
     ta.addEventListener('input', () => {
@@ -1575,9 +1581,16 @@ function armPreview() {
     .ed-hover-img{outline:2px dashed rgba(168,138,90,.95)!important;outline-offset:-6px;cursor:pointer!important}
     .ed-live{background:rgba(216,195,154,.28);transition:background .6s}
     .ed-badge{position:fixed;z-index:2147483647;pointer-events:none;background:#1c1814;color:#f6f3ef;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:99px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
-    .ed-badge.on{opacity:1;transform:none}`;
+    .ed-badge.on{opacity:1;transform:none}
+    .ed-box{position:fixed;z-index:2147483646;border:2px solid #a88a5a;border-radius:3px;cursor:move;touch-action:none;box-shadow:0 0 0 9999px rgba(28,24,20,0)}
+    .ed-box i{position:absolute;right:-9px;bottom:-9px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #a88a5a;cursor:nwse-resize;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+    .ed-box b{position:absolute;left:-2px;top:-30px;white-space:nowrap;background:#a88a5a;color:#fff;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;padding:6px 9px;border-radius:6px;pointer-events:none}
+    .ed-box.drag{background:rgba(168,138,90,.06)}
+    .ed-box u{position:absolute;right:-2px;top:-30px;text-decoration:none;background:#fff;color:#86693c;border:1px solid #a88a5a;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;padding:5px 9px;border-radius:6px;cursor:pointer}
+    .ed-box u:hover{background:#a88a5a;color:#fff}
+    html.ed-dragging,html.ed-dragging *{user-select:none!important;cursor:move!important}`;
   d.head.appendChild(st);
-  const keys = new Set(data.fields.filter(f => f.type !== 'marquee').map(f => f.key)), imgKeys = new Set(data.images.map(im => im.key));
+  const keys = new Set(data.fields.filter(f => f.type !== 'marquee').map(f => f.key)), imgKeys = new Set(data.images.map(im => im.key)), moveKeys = new Set((data.moves || []).map(m => m.key));
   const badge = d.createElement('div'); badge.className = 'ed-badge'; d.body.appendChild(badge);
   const target = t => {
     if (!t || !t.closest) return null;
@@ -1585,7 +1598,10 @@ function armPreview() {
     if (tx && keys.has(tx.dataset.edit)) return { el: tx, key: tx.dataset.edit, img: false };
     const ph = t.closest('.cat .ph, [data-edit-img]');
     const im = ph && (ph.matches('[data-edit-img]') ? ph : ph.querySelector('[data-edit-img]'));
-    if (im && imgKeys.has(im.dataset.editImg)) return { el: ph, key: im.dataset.editImg, img: true };
+    const mv = t.closest('[data-move]');
+    const move = mv && moveKeys.has(mv.dataset.move) ? { el: mv, key: mv.dataset.move } : null;
+    if (im && imgKeys.has(im.dataset.editImg)) return { el: ph, key: im.dataset.editImg, img: true, move };
+    if (move) return { el: mv, key: mv.dataset.move, img: false, move, only: true };
     return null;
   };
   let cur = null;
@@ -1593,19 +1609,99 @@ function armPreview() {
     const t = target(e.target);
     if (cur && (!t || t.el !== cur.el)) cur.el.classList.remove('ed-hover', 'ed-hover-img');
     cur = t;
-    if (t) { t.el.classList.add(t.img ? 'ed-hover-img' : 'ed-hover'); badge.textContent = t.img ? 'Change photo' : 'Edit text'; badge.classList.add('on'); }
+    if (t) { t.el.classList.add(t.img ? 'ed-hover-img' : 'ed-hover'); badge.textContent = t.img ? 'Change photo' : t.only ? 'Move · resize' : 'Edit text'; badge.classList.add('on'); }
     else badge.classList.remove('on');
   });
   d.addEventListener('mousemove', e => { if (cur) { badge.style.left = e.clientX + 14 + 'px'; badge.style.top = e.clientY + 16 + 'px'; } });
   d.addEventListener('click', e => {
-    const t = target(e.target); if (!t) return;
+    if (d.body.dataset.edDragged) { e.preventDefault(); e.stopPropagation(); delete d.body.dataset.edDragged; return; }
+    if (e.target.closest && e.target.closest('.ed-box')) { e.preventDefault(); e.stopPropagation(); return; }
+    const t = target(e.target);
+    if (!t) { selectText(null); return; }
     e.preventDefault(); e.stopPropagation();
+    if (t.only) { selectText(t.key, t.el); const m = posObj(t.key); status((m && m.label ? m.label : 'Block') + ' selected — drag to move, corner to resize'); return; }
+    if (t.img) selectText(t.move ? t.move.key : null, t.move ? t.move.el : null); else selectText(t.key, t.el);
     editFromPreview(t.key, t.img);
   }, true);
+  armDrag(d);
   // los textos ya cambiados (sin guardar) se ven en la vista previa aunque se recargue
   data.fields.forEach(f => { if (original && JSON.stringify(JSON.parse(original).fields.find(x => x.key === f.key)) !== JSON.stringify(f)) livePreview(f); });
 }
 $('#pv').addEventListener('load', () => { armPreview(); fitPreview(); });
+
+// ---------- Mover y cambiar el tamaño de títulos y textos (solo computadora) ----------
+// Se guarda como --ed-x/--ed-y (unidades del diseño, --u) y --ed-s (escala). En celular no se aplica.
+let sel = null;   // { key, el }
+const posObj = k => data.fields.find(x => x.key === k) || (data.moves || []).find(x => x.key === k);
+const pvWin = () => { try { return $('#pv').contentWindow; } catch (e) { return null; } };
+const uPx = w => w.innerWidth / 1056;
+function isDeskPreview() { return !$('#frame').classList.contains('mobile'); }
+function applyPos(f) {
+  const d = pvDoc(); if (d) d.querySelectorAll(`[data-edit="${f.key}"],[data-move="${f.key}"]`).forEach(el => {
+    const p = f.pos;
+    ['--ed-x', '--ed-y', '--ed-s', '--ed-i'].forEach(v => el.style.removeProperty(v));
+    if (p) { el.style.setProperty('--ed-x', p.x); el.style.setProperty('--ed-y', p.y); el.style.setProperty('--ed-s', p.s); if (p.inline) el.style.setProperty('--ed-i', 1); }
+  });
+  const row = document.querySelector(`.posrow[data-pk="${f.key}"]`); if (row) row.hidden = !f.pos;
+  placeBox();
+}
+function selectText(key, el) {
+  const d = pvDoc(); if (!d) return;
+  d.querySelectorAll('.ed-box').forEach(b => b.remove());
+  sel = null;
+  if (!key || !isDeskPreview()) return;
+  sel = { key, el };
+  const box = d.createElement('div'); box.className = 'ed-box';
+  const o = posObj(key);
+  box.innerHTML = `<b>${o && o.label ? escH(o.label) + ' · ' : ''}drag to move · corner to resize</b><u>Reset</u><i></i>`;
+  d.body.appendChild(box);
+  placeBox();
+}
+function placeBox() {
+  const d = pvDoc(), box = d && d.querySelector('.ed-box');
+  if (!box || !sel || !sel.el.isConnected) return;
+  const r = sel.el.getBoundingClientRect();
+  Object.assign(box.style, { left: r.left - 6 + 'px', top: r.top - 6 + 'px', width: r.width + 12 + 'px', height: r.height + 12 + 'px' });
+}
+function armDrag(d) {
+  const w = d.defaultView;
+  w.addEventListener('scroll', placeBox, { passive: true });
+  w.addEventListener('resize', placeBox);
+  let op = null;
+  d.addEventListener('pointerdown', e => {
+    const box = e.target.closest && e.target.closest('.ed-box');
+    if (!box || !sel) return;
+    e.preventDefault(); e.stopPropagation();
+    const f = posObj(sel.key); if (!f) return;
+    if (e.target.tagName === 'U') { f.pos = null; applyPos(f); markDirty(); status('Back to the original position and size'); return; }
+    const p = f.pos || { x: 0, y: 0, s: 1, inline: false };
+    if (!p.inline && w.getComputedStyle(sel.el).display === 'inline') p.inline = true;   // los textos cortos necesitan esto para poder moverse
+    op = { f, mode: e.target.tagName === 'I' ? 'size' : 'move', x0: e.clientX, y0: e.clientY, p0: { ...p }, w0: sel.el.getBoundingClientRect().width / p.s, id: e.pointerId, moved: false };
+    box.setPointerCapture(e.pointerId); box.classList.add('drag'); d.documentElement.classList.add('ed-dragging');
+  }, true);
+  d.addEventListener('pointermove', e => {
+    if (!op || e.pointerId !== op.id) return;
+    const dx = e.clientX - op.x0, dy = e.clientY - op.y0;
+    if (Math.hypot(dx, dy) > 2) op.moved = true;
+    const u = uPx(w), p = { ...op.p0 };
+    if (op.mode === 'move') { p.x = Math.round((op.p0.x + dx / u) * 10) / 10; p.y = Math.round((op.p0.y + dy / u) * 10) / 10; }
+    else { p.s = Math.max(.4, Math.min(3, Math.round((op.p0.s + dx / Math.max(40, op.w0)) * 100) / 100)); }
+    op.f.pos = p; applyPos(op.f);
+  }, true);
+  const end = e => {
+    if (!op || (e && e.pointerId !== op.id)) return;
+    const box = d.querySelector('.ed-box'); if (box) box.classList.remove('drag');
+    d.documentElement.classList.remove('ed-dragging');
+    if (op.moved) { d.body.dataset.edDragged = '1'; markDirty(); status(op.mode === 'move' ? 'Moved — save to publish' : 'Resized — save to publish'); }
+    op = null;
+  };
+  d.addEventListener('pointerup', end, true);
+  d.addEventListener('pointercancel', end, true);
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') selectText(null); });
+  // al recargar, los ajustes sin guardar se vuelven a ver
+  data.fields.concat(data.moves || []).forEach(f => { if (f.pos) applyPos(f); });
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => selectText(null)));
 </script>
 </body>
 </html>

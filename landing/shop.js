@@ -21,6 +21,14 @@ const keyOf = p => p.id || p.img + p.en;
 const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
 const cardImg = (src, f) => f ? `src="${src}" style="${frameCss(f)}"` : thumbAttrs(src);
 let lang = 'en';
+// Regresar desde una pieza: la colección vuelve a la misma categoría y al mismo lugar, sin repetir la animación
+const navType = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+const posKey = () => 'at_shop_y:' + location.search;
+let restoring = navType === 'back_forward';
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const savePos = () => { try { sessionStorage.setItem(posKey(), String(Math.round(scrollY))); } catch (e) {} };
+addEventListener('pagehide', savePos);
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href*="piece.html"]')) savePos(); }, true);
 let current = new URLSearchParams(location.search).get('c') || 'all';
 if (!CATS.some(c => c.id === current)) current = 'all';
 // Firma (diseñador): ?d=Givenchy. Se combina con la categoría.
@@ -96,7 +104,7 @@ function renderGrid() {
   gridEl.innerHTML = cards.map((p, i) => {
     const key = keyOf(p), done = bag.has(key);
     return `
-    <article class="cp-item" style="--d:${Math.min(i, 12) * 70}ms">
+    <article class="cp-item" style="--d:${Math.min(i, 8) * 40}ms">
       <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}${p._n ? '&f=' + p._n : ''}">
         <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${(alt => alt ? `<img class="ph-alt" ${cardImg(alt, p.frames && p.frames[alt])} alt="" aria-hidden="true" loading="lazy" decoding="async">` : '')(p._n === undefined && (p.images || []).find(x => x !== p.img))}${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
         <div class="cp-item__cap">
@@ -106,7 +114,8 @@ function renderGrid() {
 ${p.saleStatus === 'sold' ? '' : `      <button class="add${done ? ' done' : ''}" data-k="${key}" aria-label="${(done ? t.added : t.add) + ': ' + p[lang]}">${done ? t.added : t.add} <i>${done ? '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3.1 6.5-7.2"/></svg>' : '+'}</i></button>`}
     </article>`;
   }).join('');
-  requestAnimationFrame(() => gridEl.querySelectorAll('.cp-item').forEach(el => el.classList.add('in')));
+  if (restoring) gridEl.querySelectorAll('.cp-item').forEach(el => el.classList.add('in', 'now'));   // al regresar: ya están ahí, sin animación
+  else requestAnimationFrame(() => gridEl.querySelectorAll('.cp-item').forEach(el => el.classList.add('in')));
   placeAdds();
 }
 
@@ -116,9 +125,27 @@ filtersEl.addEventListener('click', e => {
   current = b.dataset.c;
   syncUrl();
   renderFilters();
-  gridEl.classList.add('out');
-  setTimeout(() => { gridEl.classList.remove('out'); renderGrid(); }, 220);
+  // cambio al instante (antes: 0.22 s de espera + casi 2 s de entrada escalonada)
+  gridEl.classList.add('swap');
+  renderGrid();
+  // si estabas más abajo, la nueva categoría empieza desde arriba de la cuadrícula
+  const top = gridEl.getBoundingClientRect().top, bar = document.querySelector('.cp-bar, .cp-filters');
+  const off = (bar ? bar.getBoundingClientRect().bottom : 120) + 8;
+  if (top < off) scrollTo({ top: scrollY + top - off, behavior: 'instant' });
 });
+
+// Las primeras fotos de una categoría se bajan desde que el mouse pasa por el filtro (o el dedo lo toca):
+// al hacer clic ya están listas
+const warmed = new Set();
+function warm(c) {
+  if (!c || warmed.has(c)) return;
+  warmed.add(c);
+  const list = c === 'all' ? withNewFirst(PRODUCTS) : PRODUCTS.filter(p => p.cat === c);
+  list.slice(0, 8).forEach(p => { const im = new Image(); im.decoding = 'async'; im.src = `img/thumbs/${String(p.img).split('/').pop()}?v=8`; });
+}
+['pointerover', 'touchstart', 'focusin'].forEach(ev => filtersEl.addEventListener(ev, e => {
+  const b = e.target.closest && e.target.closest('button[data-c]'); if (b) warm(b.dataset.c);
+}, { passive: true, capture: true }));
 
 gridEl.addEventListener('click', e => {
   const b = e.target.closest('.add');
@@ -162,6 +189,11 @@ document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click
 let saved = 'en';
 try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
 applyLang(saved);
+if (restoring) {
+  let y = 0; try { y = +sessionStorage.getItem(posKey()) || 0; } catch (e) {}
+  if (y) { scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); }
+  restoring = false;
+}
 addEventListener('aram:fx', () => { if (lang === 'es') renderGrid(); });   // llegó el tipo de cambio del día
 
 // el filtro activo queda visible en la barra deslizable del celular

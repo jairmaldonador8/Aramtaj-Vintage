@@ -154,6 +154,9 @@ function splitTitle(p, es) {
     const name = es ? p.es : p.en, catName = cat[lang];
     document.title = `${name} · Aram Taj`;
     $('pc-cat').textContent = catName; $('pc-cat').href = `shop.html?c=${p.cat}`;
+    // "Back": si llegaste desde la colección o la portada de este sitio, regresa exactamente a donde estabas
+    // (misma categoría y mismo lugar); si llegaste de fuera (WhatsApp, Instagram), abre la categoría de la pieza
+    $('pc-back').href = `shop.html?c=${p.cat}`;
     const { brand, title: shown } = splitTitle(p, es);   // la firma va arriba del título; el título no la repite
     $('pc-sig').innerHTML = p.designer
       ? `<a href="shop.html?d=${encodeURIComponent(p.designer)}">${esc(brand)}</a>${p.decade ? ' · ' + esc(p.decade) : ''}`
@@ -269,6 +272,10 @@ function splitTitle(p, es) {
     renderGallery(); renderInfo(); syncBar();
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.l)));
+  $('pc-back').addEventListener('click', e => {
+    let ref = null; try { ref = document.referrer ? new URL(document.referrer) : null; } catch (x) {}
+    if (ref && ref.origin === location.origin && history.length > 1 && !/\/piece\.html$/.test(ref.pathname)) { e.preventDefault(); history.back(); }
+  });
   let saved = 'en';
   try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
   applyLang(saved);

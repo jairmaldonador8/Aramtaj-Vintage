@@ -120,7 +120,7 @@ function heroFrame() {
     const now = performance.now(), dt = hpIdle ? 16 : Math.min(48, now - hpT);
     hpT = now;
     if (hp === null || Math.abs(p - hp) > .25) hp = p;               // saltos grandes (enlaces a secciones): directo
-    else hp += (p - hp) * (1 - Math.exp(-dt / (tall || coarse ? 28 : now - wheelT < 700 ? 110 : 40)));   // celular y touchpad: sigue al dedo de cerca
+    else hp += (p - hp) * (1 - Math.exp(-dt / (tall || coarse ? 28 : window.AramSmooth && AramSmooth.active ? 1 : now - wheelT < 700 ? 110 : 40)));   // celular y touchpad: sigue al dedo de cerca
     if (Math.abs(p - hp) > .0003) { hpIdle = false; if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
     else { hp = p; hpIdle = true; }
     p = hp;
@@ -283,12 +283,23 @@ function parallaxFrame() {
   let order = cats.map((_, i) => i), shown = 0;
   const tallMQ = matchMedia('(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)');
 
+  let numT;
   function setCount(i) {
     if (i === shown) return;
     const dir = (i - shown + cats.length) % cats.length <= cats.length / 2 ? 1 : -1;
     shown = i;
+    clearTimeout(numT);
+    // con el mouse sobre la lista los cambios son seguidos: el número cambia al instante (si no, se veía vacío a medio camino)
+    if (deck.classList.contains('quick')) {
+      num.style.transition = 'none';
+      num.textContent = String(i + 1).padStart(2, '0');
+      num.style.transform = 'translateY(0)';
+      num.offsetHeight;
+      num.style.transition = '';
+      return;
+    }
     num.style.transform = `translateY(${-110 * dir}%)`;
-    setTimeout(() => {
+    numT = setTimeout(() => {
       num.textContent = String(i + 1).padStart(2, '0');
       num.style.transition = 'none';
       num.style.transform = `translateY(${110 * dir}%)`;
@@ -355,8 +366,14 @@ function parallaxFrame() {
   // Lista de categorías: con mouse, al pasar encima la carta se adelanta y un clic entra directo a la colección;
   // en pantalla táctil, el primer toque muestra la carta y el segundo entra
   const fineMQ = matchMedia('(hover: hover) and (pointer: fine)');
+  let quickT;
   tocBtns.forEach((b, i) => {
-    b.addEventListener('pointerenter', () => { if (fineMQ.matches && order[0] !== i) rotateTo(i); });
+    b.addEventListener('pointerenter', () => {
+      if (!fineMQ.matches || order[0] === i) return;
+      // al recorrer la lista con el mouse, las cartas cambian rápido (no con la calma del arrastre)
+      deck.classList.add('quick'); clearTimeout(quickT); quickT = setTimeout(() => deck.classList.remove('quick'), 320);
+      rotateTo(i);
+    });
     b.addEventListener('click', () => {
       if (order[0] === i || fineMQ.matches) { location.href = cats[i].getAttribute('href'); return; }
       rotateTo(i);
@@ -392,7 +409,8 @@ function parallaxFrame() {
   addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.axis && Math.hypot(dx, dy) > 12) drag.axis   // un clic con un temblor de pocos px sigue siendo clic = Math.abs(dx) > Math.abs(dy) * .8 ? 'x' : 'y';
+    // un clic con un temblor de pocos px sigue siendo clic
+    if (!drag.axis && Math.hypot(dx, dy) > 12) drag.axis = Math.abs(dx) > Math.abs(dy) * .8 ? 'x' : 'y';
     if (drag.axis !== 'x') return;
     moved = true;
     drag.el.classList.add('held');
@@ -428,7 +446,12 @@ function tick() {
   // mientras la portada llena la pantalla, las secciones de abajo ni se miden (no se ven)
   if (!reduce && heroBottom < VH + 120) { aboutFrame(); parallaxFrame(); }
 }
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
+addEventListener('scroll', () => {
+  if (window.AramSmooth && AramSmooth.active) return;   // con el scroll suave de computadora ya se dibujó en el mismo cuadro
+  if (!ticking) { ticking = true; requestAnimationFrame(tick); }
+}, { passive: true });
+// scroll suave (computadora): la portada y las fotos con profundidad se mueven en el mismo cuadro que la página, sin desfase
+addEventListener('aram:scroll', () => tick());
 let lastW = innerWidth;
 addEventListener('resize', () => {
   VH = stage.clientHeight || innerHeight; SW = stage.clientWidth; SH = stage.clientHeight;

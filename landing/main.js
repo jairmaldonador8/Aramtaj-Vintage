@@ -106,7 +106,7 @@ function heroFrame() {
     const now = performance.now(), dt = hpIdle ? 16 : Math.min(48, now - hpT);
     hpT = now;
     if (hp === null || Math.abs(p - hp) > .25) hp = p;               // saltos grandes (enlaces a secciones): directo
-    else hp += (p - hp) * (1 - Math.exp(-dt / (tall ? 55 : 130)));   // celular: sigue al dedo más de cerca
+    else hp += (p - hp) * (1 - Math.exp(-dt / (tall ? 28 : 130)));   // celular: sigue al dedo más de cerca
     if (Math.abs(p - hp) > .0003) { hpIdle = false; if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
     else { hp = p; hpIdle = true; }
     p = hp;

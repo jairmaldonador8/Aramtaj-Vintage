@@ -1500,3 +1500,11 @@ html.lb-open{overflow:hidden}
   .menu__links a{font-size:20px;line-height:1.05}
   .menu__foot{padding-top:10px}
 }
+
+/* Computadora: aire medido entre botones → frase → ARAM TAJ (crece con la altura de la pantalla) */
+@media (min-width:801px){
+  .hero{--btn-b:calc(var(--vh)*.035);--lede-b:calc(var(--btn-b) + 31.6*var(--u) + max(30px,var(--vh)*.06))}
+  .hero__actions{bottom:var(--btn-b)}
+  .hero__lede{bottom:var(--lede-b)}
+  .hero__title{bottom:calc(var(--lede-b) + 2.6*var(--lede-fs) + max(40px,var(--vh)*.075))}
+}

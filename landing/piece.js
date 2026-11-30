@@ -164,7 +164,7 @@ function splitTitle(p, es) {
     $('pc-price').textContent = p.price ? money(p.price) : t.onReq;
     const inBag = bag && bag.has(keyOf(p));
     const sold = p.saleStatus === 'sold';
-    $('pc-add').innerHTML = sold ? t.soldBtn : `${inBag ? t.added : t.add} <i>${inBag ? '✓' : '+'}</i>`;
+    $('pc-add').innerHTML = sold ? t.soldBtn : `${inBag ? t.added : t.add} <i>${inBag ? '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3.1 6.5-7.2"/></svg>' : '+'}</i>`;
     $('pc-add').classList.toggle('done', !!inBag && !sold);
     $('pc-add').disabled = sold;
     $('pc-add').classList.toggle('is-sold', sold);
@@ -212,7 +212,7 @@ function splitTitle(p, es) {
     bar.querySelector('b').textContent = lang === 'es' ? p.es : p.en;
     bar.querySelector('.pc-bar__info span').textContent = p.price ? money(p.price) : t.onReq;
     const add = bar.querySelector('.pc-bar__add');
-    add.textContent = inBag ? '✓' : '+';
+    add.innerHTML = inBag ? '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3.1 6.5-7.2"/></svg>' : '+';
     add.setAttribute('aria-label', inBag ? t.added : t.add);
     add.classList.toggle('done', !!inBag);
     add.hidden = p.saleStatus === 'sold';

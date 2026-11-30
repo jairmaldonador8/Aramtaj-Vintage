@@ -103,7 +103,7 @@ function renderGrid() {
           ${(st => `<h3>${st.title}</h3>${st.brand ? `<span class="cp-item__sig">${st.brand}</span>` : ''}`)(splitTitle(p, lang === 'es'))}<span>${p.price ? AramFX.price(p.price, lang === 'es') : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
         </div>
       </a>
-${p.saleStatus === 'sold' ? '' : `      <button class="add${done ? ' done' : ''}" data-k="${key}" aria-label="${(done ? t.added : t.add) + ': ' + p[lang]}">${done ? t.added : t.add} <i>${done ? '✓' : '+'}</i></button>`}
+${p.saleStatus === 'sold' ? '' : `      <button class="add${done ? ' done' : ''}" data-k="${key}" aria-label="${(done ? t.added : t.add) + ': ' + p[lang]}">${done ? t.added : t.add} <i>${done ? '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3.1 6.5-7.2"/></svg>' : '+'}</i></button>`}
     </article>`;
   }).join('');
   requestAnimationFrame(() => gridEl.querySelectorAll('.cp-item').forEach(el => el.classList.add('in')));
@@ -128,13 +128,13 @@ gridEl.addEventListener('click', e => {
   if (!p) return;
   const done = bag.toggle({ id: k, img: p.img, fr: (p.frames && p.frames[p.img]) || null, en: p.en, es: p.es, price: p.price, cat: p.cat });
   b.classList.toggle('done', done);
-  b.innerHTML = `${done ? T[lang].added : T[lang].add} <i>${done ? '✓' : '+'}</i>`;
+  b.innerHTML = `${done ? T[lang].added : T[lang].add} <i>${done ? '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3.1 6.5-7.2"/></svg>' : '+'}</i>`;
   if (done) { const btn = document.querySelector('.bag-btn'); btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump'); }
 });
 // Si se quita una pieza desde el panel de la bolsa, la tarjeta vuelve a "Add"
 bag.subscribe(() => gridEl.querySelectorAll('.add').forEach(b => {
   const done = bag.has(b.dataset.k);
-  if (b.classList.contains('done') !== done) { b.classList.toggle('done', done); b.innerHTML = `${done ? T[lang].added : T[lang].add} <i>${done ? '✓' : '+'}</i>`; }
+  if (b.classList.contains('done') !== done) { b.classList.toggle('done', done); b.innerHTML = `${done ? T[lang].added : T[lang].add} <i>${done ? '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3.1 6.5-7.2"/></svg>' : '+'}</i>`; }
 }));
 
 /* idioma: mismo sistema que la portada (data-es), comparte la elección guardada */

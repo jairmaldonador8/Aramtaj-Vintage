@@ -916,7 +916,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 /* ---------- Ficha: promesa de marca (mismos textos que "Why Aram Taj") ---------- */
 .pc-trust{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
-.pc-trust li{display:grid;gap:3px;padding-left:18px;position:relative}
+.pc-trust li{display:grid;gap:3px;align-content:start;padding-left:18px;position:relative}
 .pc-trust li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--gold-text)}
 .pc-trust b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.1}
 .pc-trust span{font-size:13.5px;line-height:1.5;color:var(--mute)}
@@ -1576,3 +1576,9 @@ html.lb-open{overflow:hidden}
   .page-shop .cp-item:hover .add,.page-shop .cp-item .add:focus-visible,.page-shop .cp-item .add.done{opacity:1;transform:none}
 }
 @media (hover:none),(pointer:coarse){.cp-item .ph-alt{display:none}}
+
+/* Palomita dibujada (el carácter ✓ se ve chueco en el iPhone) */
+.ck{width:58%;height:58%;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* Colección: pieza ya en la bolsa = botón oscuro (antes letra clara sobre fondo claro) */
+.page-shop .cp-item .add.done{background:var(--ink);color:var(--bg)}
+.page-shop .cp-item .add.done i{background:var(--bg);color:var(--ink)}

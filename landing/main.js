@@ -448,7 +448,7 @@ document.querySelectorAll('.reveal, .stat, .about, .facts, .wordmark').forEach(e
 document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
   b.classList.toggle('done');
   b.firstChild.textContent = addLabel(b.classList.contains('done'));
-  b.querySelector('i').textContent = b.classList.contains('done') ? '✓' : '+';
+  b.querySelector('i').innerHTML = b.classList.contains('done') ? '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3.1 6.5-7.2"/></svg>' : '+';
 }));
 
 /* idioma: inglés por defecto, español opcional (se recuerda la elección) */

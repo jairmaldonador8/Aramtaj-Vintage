@@ -1275,8 +1275,7 @@ html.jump-fade{animation:jump-fade .5s ease both}
 /* Después del lanzamiento (sin cuenta regresiva): "Collection 01 · Vintage" ocupa la altura de "Launching · December 1" */
 html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 @media (min-width:801px){html.launched .hero__eyebrow{translate:0 52px}}
-@media (max-width:800px){html.launched .hero__eyebrow{translate:0 26px}}
-@media (max-width:800px) and (max-height:620px){html.launched .hero__eyebrow{translate:0 35px}}
+@media (max-width:800px){html.launched .hero__eyebrow{translate:none}}   /* celular: "Collection 01 · Vintage" se queda donde está al quitar la cuenta regresiva */
 
 /* Instagram del footer: al pasar/tocar, círculo negro con la cámara en blanco
    (".foot a:hover" pintaba el ícono del mismo negro que el fondo) */
@@ -1355,3 +1354,11 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
   .toc{bottom:calc(var(--vh)*.05)}
   .car__bar{bottom:calc(var(--vh)*.025)}
 }
+
+/* Popup en computadora: el oscurecido empieza más a la derecha, así el collar se ve completo y centrado */
+@media (min-width:801px){.circle__ph::after{background:linear-gradient(90deg,rgba(13,11,10,0) 74%,#0d0b0a 100%)}}
+
+/* Menú (hamburguesa) más grande, en proporción al isotipo */
+.burger{width:calc(31*var(--u));height:calc(18*var(--u))}
+.burger i{height:1.6px}
+@media (max-width:800px){.burger{width:29px;height:17px}}

@@ -1503,8 +1503,8 @@ html.lb-open{overflow:hidden}
 
 /* Computadora: aire medido entre botones → frase → ARAM TAJ (crece con la altura de la pantalla) */
 @media (min-width:801px){
-  .hero{--btn-b:calc(var(--vh)*.035);--lede-b:calc(var(--btn-b) + 31.6*var(--u) + max(30px,var(--vh)*.06))}
+  .hero{--btn-b:calc(var(--vh)*.035);--lede-b:calc(var(--btn-b) + 31.6*var(--u) + max(46px,var(--vh)*.08))}
   .hero__actions{bottom:var(--btn-b)}
   .hero__lede{bottom:var(--lede-b)}
-  .hero__title{bottom:calc(var(--lede-b) + 2.6*var(--lede-fs) + max(40px,var(--vh)*.075))}
+  .hero__title{bottom:calc(var(--lede-b) + 2.6*var(--lede-fs) + max(60px,var(--vh)*.105))}
 }

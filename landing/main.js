@@ -81,7 +81,7 @@ function camera(z) {
   // (Antes el encuadre cambiaba de regla a medio camino y la mano subía, bajaba o iba y regresaba.)
   const w0 = IW * s0, h0 = IH * s0;
   // encuadre inicial: celular centrado en la mano; computadora apoyada a la derecha (el brazo sale por el borde)
-  const l0 = w0 >= W ? clamp(W / 2 - c0.x * w0, W - w0, 0) : tall ? W / 2 - c0.x * w0 : W - w0;
+  const l0 = w0 >= W ? clamp(W / 2 - c0.x * w0, W - w0, 0) : tall ? W / 2 - c0.x * w0 : W - w0 + W * .06;   // computadora: un poco a la derecha para que la mano no toque ARAM TAJ
   const rx0 = l0 + RUBY.x * w0, ry0 = H * fy0 - c0.y * h0 + RUBY.y * h0;
   const w = IW * s, h = IH * s;
   let left = rx0 - RUBY.x * w, top = ry0 - RUBY.y * h;

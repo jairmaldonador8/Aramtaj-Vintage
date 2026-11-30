@@ -1453,3 +1453,6 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
   .hero__title{bottom:max(calc(var(--vh)*.245),calc(var(--lede-b) + 2.5*var(--lede-fs) + 34*var(--u)))}
   .hero__actions{bottom:calc(var(--vh)*.045)}
 }
+
+/* Cartas de categoría: mientras se reparten siguen al scroll directo (sin la transición de 0.9 s) */
+.cat.dealing{transition:none}

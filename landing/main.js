@@ -43,7 +43,8 @@ const ringImg = document.querySelector('.ring-img');
 // Las fotos de las cartas de categorías se decodifican apenas abre la página: al llegar a la pila ya están listas
 addEventListener('load', () => document.querySelectorAll('.cat img').forEach(i => { if (i.decode) i.decode().catch(() => {}); }), { once: true });
 let deckReset = () => {};
-let deckUsed = false;   // ya movieron las cartas: todas se muestran completas
+let deckUsed = false;
+let dealPose = null;   // pose de cada carta en el abanico (la define el bloque de las cartas)   // ya movieron las cartas: todas se muestran completas
 const car = document.querySelector('.car');
 const bar = document.querySelector('.car__bar');
 
@@ -184,13 +185,17 @@ function heroFrame() {
   // el papel de la tarjeta Rings aparece cuando la foto ya llegó (antes quedaba encima de la foto como un velo lechoso)
   ringsCard.style.setProperty('--paper', landed ? range(p, .9, .95) : 0);
   // entrada de las cartas de detrás: cortinilla de abajo arriba y la foto que se asienta
+  // las cartas de detrás se reparten: salen de atrás de la carta Rings y se abren en abanico una por una
   cats.slice(1).forEach((el, i) => {
-    // entrada suave y escalonada: cada carta se descubre en un tramo largo (antes era muy corto y se sentía brusco)
-    const g0 = deckUsed ? 1 : range(p, .9 + i * .016, .955 + i * .009), gi = g0 * g0 * (3 - 2 * g0);   // empiezan cuando la mano ya llegó
-    el.style.opacity = Math.min(1, g0 * 2.2);   // fundido, no aparece de golpe
-    el.style.setProperty('--rv', `${(1 - gi) * 100}%`);
+    const g0 = deckUsed ? 1 : range(p, .9 + i * .014, .955 + i * .009), gi = g0 * g0 * (3 - 2 * g0);
+    el.style.opacity = Math.min(1, g0 * 3);
+    el.style.setProperty('--rv', '0%');
+    if (!deckUsed && dealPose) {
+      el.classList.toggle('dealing', gi < 1);
+      el.style.transform = dealPose((i + 1) * gi);
+    }
     const im = el.querySelector('.ph img');
-    if (im) im.style.setProperty('--es', 1.22 - .22 * gi);
+    if (im) im.style.setProperty('--es', 1.08 - .08 * gi);
   });
   cats.forEach((el, i) => {
     const ci = ease(range(p, .86 + i * .01, .91 + i * .008));
@@ -266,6 +271,7 @@ function parallaxFrame() {
     const m = innerWidth < 800 ? .55 : 1;
     return `translate3d(${d * 22 * m}px, ${d * 6 * m}px, 0) rotate(${d * 2.4}deg) scale(${1 - d * .045})`;
   }
+  dealPose = pose;
   function layout() {
     deckUsed = order.some((v, i) => v !== i);
     if (deckUsed) cats.forEach(el => { el.style.opacity = 1; el.style.setProperty('--rv', '0%'); const im = el.querySelector('.ph img'); if (im) im.style.setProperty('--es', 1); });

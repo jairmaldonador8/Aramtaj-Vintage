@@ -1423,3 +1423,10 @@ html.launched .hero__eyebrow{translate:0 22px;transition:translate .6s ease}
 /* Bolsa: la firma va en su propia línea, con el mismo estilo que el precio */
 .bag__sig{margin-top:6px;font-size:12px;letter-spacing:.06em;color:var(--mute)}
 .bag__sig + .bag__price{margin-top:2px}
+
+/* Celular: más aire entre logotipo, frase y botones (título y frase un poco más arriba, botones un poco más abajo) */
+@media (max-width:800px) and (min-height:621px){
+  .hero__title{bottom:calc(var(--vh)*.235 - 20px)}
+  .hero__lede{bottom:calc(var(--vh)*.152 - 26px)}
+  .hero__actions{bottom:calc(8px + env(safe-area-inset-bottom))}
+}

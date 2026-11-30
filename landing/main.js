@@ -14,6 +14,8 @@ splitWords();
 
 const hero = document.querySelector('.hero');
 const stage = document.querySelector('.hero__stage');
+// Alto de pantalla estable (100svh): no cambia cuando la barra de Safari aparece o se esconde al hacer scroll
+let VH = stage.clientHeight || innerHeight;
 const clip = document.querySelector('.hero__clip');
 const heroImg = document.querySelector('.hero__img');
 
@@ -93,7 +95,7 @@ function camera(z) {
 let hp = null, hpT = 0, hpIdle = true;
 function heroFrame() {
   const r = hero.getBoundingClientRect();
-  let p = clamp(-r.top / (r.height - innerHeight));
+  let p = clamp(-r.top / (r.height - VH));
   if (!reduce) {
     const now = performance.now(), dt = hpIdle ? 16 : Math.min(48, now - hpT);
     hpT = now;
@@ -194,26 +196,30 @@ const wsImg = document.querySelector('.workshop__img');
 
 function aboutFrame() {
   const r = about.getBoundingClientRect();
-  const p = clamp((innerHeight - r.top) / (r.height + innerHeight));
+  if (r.bottom < -50 || r.top > VH + 50) return;   // fuera de pantalla: no se calcula nada
+  const p = clamp((VH - r.top) / (r.height + VH));
   floats.forEach(f => {
     const sp = parseFloat(f.dataset.speed);
-    f.style.transform = `translateY(${(p - .5) * sp * innerHeight * (innerWidth < 800 ? .35 : 1)}px) rotate(${(p - .5) * sp * 30}deg)`;
+    f.style.transform = `translateY(${(p - .5) * sp * VH * (innerWidth < 800 ? .35 : 1)}px) rotate(${(p - .5) * sp * 30}deg)`;
   });
   const shown = Math.round(range(p, .18, .48) * words.length);
   words.forEach((w, i) => w.classList.toggle('on', i < shown));
 }
 
 function parallaxFrame() {
-  items.forEach(it => {
-    const r = it.getBoundingClientRect();
-    const d = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+  // primero se mide todo, después se mueve (medir y mover alternado obliga al iPhone a recalcular la página varias veces por cuadro)
+  const ir = [...items].map(it => it.getBoundingClientRect());
+  const tr = tex.parentElement.getBoundingClientRect();
+  const wr = wsImg ? wsImg.getBoundingClientRect() : null;
+  const near = b => b.bottom > -100 && b.top < VH + 100;
+  items.forEach((it, i) => {
+    if (!near(ir[i])) return;
+    const d = (ir[i].top + ir[i].height / 2 - VH / 2) / VH;
     it.style.transform = `translateY(${d * parseFloat(it.dataset.speed) * -220}px)`;
   });
-  const tr = tex.parentElement.getBoundingClientRect();
-  tex.style.transform = `translateY(${-range(innerHeight - tr.top, 0, innerHeight + tr.height) * 7}%)`;
-  if (wsImg) {
-    const wr = wsImg.getBoundingClientRect();
-    const wp = range(innerHeight - wr.top, 0, innerHeight * .9);
+  if (near(tr)) tex.style.transform = `translateY(${-range(VH - tr.top, 0, VH + tr.height) * 7}%)`;
+  if (wr && near(wr)) {
+    const wp = range(VH - wr.top, 0, VH * .9);
     wsImg.style.setProperty('--wi', `${(1 - ease(wp)) * 10}%`);
     wsImg.firstElementChild.style.transform = `translateY(${-wp * 12}%)`;
   }
@@ -361,7 +367,12 @@ function tick() {
   if (!reduce) { aboutFrame(); parallaxFrame(); }
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
-addEventListener('resize', () => { layoutMedia(); tick(); });
+let lastW = innerWidth;
+addEventListener('resize', () => {
+  VH = stage.clientHeight || innerHeight;
+  if (innerWidth !== lastW) { lastW = innerWidth; layoutMedia(); }   // la barra de Safari solo cambia el alto: no se rehace nada
+  if (!ticking) { ticking = true; requestAnimationFrame(tick); }
+});
 layoutMedia();
 tick();
 if (reduce) words.forEach(w => w.classList.add('on'));

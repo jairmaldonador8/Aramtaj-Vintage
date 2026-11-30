@@ -1638,12 +1638,16 @@ html.lb-open{overflow:hidden}
 /* ---------- Portada nueva (30 nov 2026, Jair): zoom corto → destello → video con ARAM TAJ → categorías sobre dorado ---------- */
 :root{--gold-bg:#dac293}
 /* toda la home sobre el dorado arena de la marca (textos y filetes ajustados para seguir leyéndose) */
-body.home{--bg:#dac293;--mute:#54493c;--line:#c3aa7a;--gold-text:#5c4a2c;background:#dac293}
-body.home ::selection{background:#100d0b;color:#dac293}
-body.home .why__list p{color:#4a3f33}
+/* todo el sitio sobre el dorado (home, colección, ficha, políticas) */
+body{--bg:#dac293;--mute:#54493c;--line:#c3aa7a;--gold-text:#5c4a2c;background:#dac293}
+body ::selection{background:#100d0b;color:#dac293}
+.why__list p{color:#4a3f33}
+/* colección: 3 piezas por fila (celular: 2) */
+.cp-grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.cp-grid{grid-template-columns:1fr 1fr}}
 /* portada más corta: basta un poco de scroll */
-.hero{height:300vh}
-@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){ .hero{height:260vh} }
+.hero{height:230vh}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){ .hero{height:200vh} }
 /* la mano (recortada, sin su fondo claro) sobre el mismo dorado desde el inicio */
 body.home .hero,body.home .hero__stage{background:var(--gold-bg)}
 .hero__film{position:absolute;inset:0;z-index:1;visibility:hidden;overflow:hidden;background:#100d0b;pointer-events:none;will-change:clip-path,opacity}
@@ -1653,3 +1657,5 @@ body.home .hero,body.home .hero__stage{background:var(--gold-bg)}
 @media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){ .hero__film-logo{width:84vw} }
 .trio{z-index:2}
 .big em,.menu__links em{font-style:italic}
+/* barra superior de la colección, ficha y políticas: mismo dorado, translúcido */
+.nav--solid{background:rgba(218,194,147,.92)}

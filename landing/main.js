@@ -144,7 +144,8 @@ function heroFrame() {
     p = hp;
   }
   // la animación termina antes del final (85% celular, 90% computadora) y las categorías se quedan quietas el último tramo
-  p = clamp(p / (tall ? .85 : .9));
+  // la secuencia termina justo al final de la portada: las categorías llegan y ya se pueden usar (sin scroll muerto)
+  p = clamp(p * .72);
   line.style.setProperty('--p', range(p, 0, .5));
   nav.classList.toggle('hide', scrollY > 30);
 
@@ -208,11 +209,11 @@ function heroFrame() {
   clip.style.setProperty('--crad', '0px');
 
   // fondo dorado en cuanto el video cubre la pantalla (debajo del video, no se ve el cambio)
-  const g = range(p, .64, .76);
+  const g = range(p, .6, .68);
   const bg = fp >= 1 ? 'var(--gold-bg)' : '';
   if (bg !== bgKey) { bgKey = bg; stage.style.background = bg; hero.style.background = bg; }
   trioHead.style.opacity = g;
-  trio.classList.toggle('on', g > .5);
+  trio.classList.toggle('on', landed);
   // al llegar la mano a Rings, toda la interfaz de categorías aparece junta con su propia animación (no hay que seguir bajando)
   car.style.opacity = bar.style.opacity = landed ? 1 : 0;
   toc.style.opacity = landed ? 1 : 0;

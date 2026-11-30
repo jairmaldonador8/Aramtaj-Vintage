@@ -71,16 +71,18 @@ function camera(z) {
     s1 = cover * 2.1;
   }
   const s = Math.exp(lerp(Math.log(s0), Math.log(s1), z));
-  const cz = z * z * (3 - 2 * z);
-  const cx = lerp(c0.x, RUBY.x, cz), cy = lerp(c0.y, RUBY.y, cz), fy = lerp(fy0, .5, cz);
+  // Una sola toma continua: la cámara se acerca directo al rubí y el rubí se queda en su lugar de la pantalla.
+  // (Antes el encuadre cambiaba de regla a medio camino y la mano subía, bajaba o iba y regresaba.)
+  const w0 = IW * s0, h0 = IH * s0;
+  // encuadre inicial: celular centrado en la mano; computadora apoyada a la derecha (el brazo sale por el borde)
+  const l0 = w0 >= W ? clamp(W / 2 - c0.x * w0, W - w0, 0) : tall ? W / 2 - c0.x * w0 : W - w0;
+  const rx0 = l0 + RUBY.x * w0, ry0 = H * fy0 - c0.y * h0 + RUBY.y * h0;
   const w = IW * s, h = IH * s;
-  let left = W / 2 - cx * w, top = H * fy - cy * h;
-  // si sobra ancho, la mano se apoya a la derecha (el brazo sale por el borde) y deja aire al título
-  if (w < W) left = tall ? lerp(W / 2 - c0.x * w, (W - w) / 2, cz) : lerp(W - w, (W - w) / 2, cz);
-  // límites continuos: cuando la foto es más chica que la pantalla queda dentro; cuando es más grande, cubre.
-  // Justo al cruzar el tamaño de la pantalla los dos límites coinciden, así que no hay brinco.
-  left = Math.min(Math.max(left, Math.min(0, W - w)), Math.max(0, W - w));
-  top = Math.min(Math.max(top, Math.min(0, H - h)), Math.max(0, H - h));
+  let left = rx0 - RUBY.x * w, top = ry0 - RUBY.y * h;
+  if (tall) {   // celular: límites continuos (dentro mientras es chica, cubriendo cuando es grande), sin brincos
+    left = Math.min(Math.max(left, Math.min(0, W - w)), Math.max(0, W - w));
+    top = Math.min(Math.max(top, Math.min(0, H - h)), Math.max(0, H - h));
+  }
   return { s, left, top, w, h };
 }
 

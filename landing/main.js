@@ -556,25 +556,3 @@ new IntersectionObserver(([e]) => {
   const idle = window.requestIdleCallback || (f => setTimeout(f, 1200));
   addEventListener('load', () => idle(go, { timeout: 4000 }), { once: true });
 })();
-
-// Computadora: cada sección llega con presencia. Títulos y textos suben con un fundido escalonado, una sola vez,
-// cuando la sección entra en pantalla (en celular no: ahí el ritmo ya está perfecto)
-(() => {
-  const desk = matchMedia('(min-width:801px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000)');
-  if (!desk.matches || reduce || !('IntersectionObserver' in window)) return;
-  const groups = [
-    '.shop__head > *', '.nac',
-    '.craft__intro > *', '.craft__tex',
-    '.why__head > *',
-    '.foot__art', '.foot__cols > *', '.foot__news'
-  ];
-  const els = [];
-  groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
-    el.classList.add('rise'); el.style.setProperty('--rd', `${Math.min(i, 5) * 70}ms`); els.push(el);
-  }));
-  const ro = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -6% 0px', threshold: .01 });
-  // lo que ya está en pantalla al cargar (por ejemplo al regresar a mitad de página) aparece sin esperar
-  els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); else ro.observe(el); });
-})();

@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="css/nav.css?v=2">
 <link rel="stylesheet" href="css/home.css?v=3">
 <link rel="stylesheet" href="css/shop.css?v=2">
+<link rel="stylesheet" href="css/piece.css?v=2">
 </head>
 <body class="page-shop page-piece">
 
@@ -104,31 +105,34 @@
   </aside>
 </div>
 
-<main class="pc" id="top">
-  <nav class="pc-crumbs tag" aria-label="Breadcrumb"><a class="pc-back" id="pc-back" href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-es="Regresar">Back</span></a><span class="pc-crumbs__sep" aria-hidden="true"></span><a href="shop.html" data-es="Colección">Collection</a><span aria-hidden="true">/</span><a id="pc-cat" href="shop.html"></a></nav>
-  <article class="pc-main" id="pc" aria-live="polite">
-    <div class="pc-gallery" id="pc-gallery"></div>
-    <div class="pc-info">
-      <div class="pc-sticky">
-        <p class="pc-sig" id="pc-sig"></p>
-        <h1 class="pc-name" id="pc-name"></h1>
-        <p class="pc-price" id="pc-price"></p>
-        <div class="pc-actions">
-          <button class="pill pc-add" id="pc-add" type="button"></button>
-          <a class="pill pc-wa" id="pc-wa" target="_blank" rel="noopener"></a>
+<main class="pd pc" id="top">
+  <nav class="pd-crumbs tag" aria-label="Breadcrumb" data-es-attr="aria-label:Ruta"><a class="pc-back" id="pc-back" href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-es="Regresar">Back</span></a><span class="pd-crumbs__sep" aria-hidden="true"></span><a href="shop.html" data-es="Colección">Shop</a><span aria-hidden="true">/</span><a id="pc-cat" href="shop.html"></a></nav>
+  <article class="pd-main" id="pc" aria-live="polite">
+    <ol class="pd-pager" id="pc-pager" hidden></ol>
+    <div class="pd-gallery" id="pc-gallery"></div>
+    <div class="pd-info">
+      <div class="pd-sticky" id="pd-sticky">
+        <p class="pd-sig" id="pc-sig"></p>
+        <h1 class="pd-name" id="pc-name"></h1>
+        <p class="pd-ref" id="pc-ref"></p>
+        <p class="pd-price" id="pc-price"></p>
+        <hr class="pd-rule">
+        <p class="pd-desc" id="pc-desc"></p>
+        <dl class="pd-specs" id="pc-specs"></dl>
+        <div class="pd-buy" id="pc-buy">
+          <a class="pd-btn pd-btn--solid" id="pc-wa" target="_blank" rel="noopener"></a>
+          <button class="pd-btn pd-btn--line" id="pc-add" type="button"></button>
+          <a class="pd-ask" id="pc-ask" target="_blank" rel="noopener"></a>
         </div>
-        <p class="pc-note" id="pc-note"></p>
-        <p class="pc-desc" id="pc-desc"></p>
-        <dl class="pc-specs" id="pc-specs"></dl>
-        <ul class="pc-trust">
-          <li><b data-es="Piezas únicas">One of one</b><span data-es="Cada pieza es única. Cuando se vende, pasa al Archivo.">Each piece is unique. Once it’s gone, it moves to the Archive.</span></li>
-          <li><b data-es="Enviadas con cuidado">Shipped with care</b><span data-es="Aram las empaca y te las envía directamente.">Packed by Aram and sent directly to you.</span></li>
-        </ul>
+        <p class="pd-assure" id="pc-note"></p>
+        <div class="pd-acc" id="pc-acc"></div>
+        <div class="pd-share" id="pc-share"></div>
       </div>
     </div>
   </article>
-  <section class="pc-more" id="pc-more" hidden>
-    <h2 class="pc-more__title" id="pc-more-title"></h2>
+  <section class="pd-more" id="pc-more" hidden>
+    <div class="pd-more__head"><h2 class="pd-more__title" id="pc-more-title"></h2>
+      <div class="pd-more__nav"><button type="button" id="pc-more-prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="pc-more-next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
     <div class="cp-grid pc-grid" id="pc-grid"></div>
   </section>
   <div class="pc-missing" id="pc-missing" hidden>
@@ -182,7 +186,7 @@
 <script src="circle.js?v=13"></script>
 <script src="catalog.js?v=26"></script>
 <script src="focus.js?v=2"></script>
-<script src="piece.js?v=32"></script>
+<script src="piece.js?v=33"></script>
 <script src="launch.js?v=5"></script>
 <script src="news.js?v=1"></script>
 </body>

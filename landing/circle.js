@@ -16,8 +16,9 @@
 
   const es = () => document.documentElement.lang === 'es';
   const T = () => es() ? {
-    title: 'Regístrate y recibe <em>10% de descuento</em>', join: 'Únete al Círculo de Aram Taj',
+    eyebrow: 'Regístrate y recibe', off: 'de descuento', title: 'Regístrate y recibe <em>10% de descuento</em>', join: 'Únete al Círculo de Aram Taj',
     more: 'Además, acceso anticipado a cada nuevo drop y un lugar en nuestra lista de espera de EE. UU.',
+    perks: ['10% en tu primera pieza', 'Acceso anticipado a cada nuevo drop', 'Lugar en la lista de espera de EE. UU.'],
     email: 'Tu correo', cta: 'Regístrate aquí', sending: 'Enviando…', later: 'Quizá después', close: 'Cerrar',
     bad: 'Escribe un correo válido.', fine: 'Un uso por clienta. Aram lo aplica cuando apartes tu pieza por WhatsApp.',
     okTitle: 'Bienvenida <em>al Círculo</em>', okBody: 'Menciona tu código a Aram cuando apartes tu primera pieza. En este dispositivo, también lo agregamos a tu mensaje de WhatsApp.',
@@ -25,8 +26,9 @@
     failTitle: 'No pudimos <em>guardar tu correo</em>', failBody: 'Mándaselo a Aram por WhatsApp y ella te agrega al Círculo.', failCta: 'Enviar por WhatsApp',
     waMsg: e => `Hola Aram, me gustaría unirme al Círculo de Aram Taj. Mi correo: ${e}`,
   } : {
-    title: 'Register &amp; receive <em>10% off</em>', join: 'Join the Aram Taj Circle',
+    eyebrow: 'Register &amp; receive', off: 'off', title: 'Register &amp; receive <em>10% off</em>', join: 'Join the Aram Taj Circle',
     more: 'Plus a first look at every new drop and a place on our US waiting list.',
+    perks: ['10% off your first piece', 'A first look at every new drop', 'A place on the US waiting list'],
     email: 'Your email', cta: 'Register here', sending: 'Joining…', later: 'Maybe later', close: 'Close',
     bad: 'Please enter a valid email.', fine: 'One use per client. Aram applies it when you claim your piece on WhatsApp.',
     okTitle: 'Welcome <em>to the Circle</em>', okBody: 'Mention your code to Aram when you claim your first piece. On this device, we’ll also add it to your WhatsApp message.',
@@ -57,9 +59,10 @@
         <a class="circle__cta" data-wa-free target="_blank" rel="noopener" href="${WA}?text=${encodeURIComponent(t.waMsg(lastEmail))}">${t.failCta}</a>
         <button class="circle__later" type="button" data-close>${t.later}</button>`;
     } else {
-      body = `<h2 class="circle__title" id="circle-title">${t.title}</h2>
-        <p class="circle__join">${t.join}</p>
-        <p class="circle__more">${t.more}</p>
+      body = `<span class="circle__eyebrow">${t.eyebrow}</span>
+        <p class="circle__big" aria-hidden="true">10<small>%</small> OFF</p>
+        <h2 class="circle__title" id="circle-title">${t.join}</h2>
+        <ul class="circle__list">${t.perks.map((p, i) => `<li><b>0${i + 1}</b><span>${p}</span></li>`).join('')}</ul>
         <form class="circle__form" novalidate>
           <label class="sr-only" for="circle-email">${t.email}</label>
           <input id="circle-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="${t.email}" required value="${lastEmail.replace(/"/g, '&quot;')}">
@@ -67,6 +70,7 @@
           <button class="circle__cta" type="submit">${t.cta}</button>
         </form>
         <p class="circle__err" role="alert"></p>
+        <p class="circle__fine">${t.fine}</p>
         <button class="circle__later" type="button" data-close>${t.later}</button>`;
     }
     dlg.innerHTML = `<div class="circle__card">
@@ -130,7 +134,8 @@
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(() => { if (dlg.open) render(); }, 0)));
 
   // Apertura automática
-  if (window.top !== window) return;   // dentro de la vista previa del admin: no se abre sola
+  if (window.top !== window) return;
+  if (window.__aramCircleManual) return;   // cargado desde el botón Join de una página sin tarjeta propia   // dentro de la vista previa del admin: no se abre sola
   const params = new URLSearchParams(location.search);
   if (params.get('circle') === 'qr') {
     params.delete('circle');

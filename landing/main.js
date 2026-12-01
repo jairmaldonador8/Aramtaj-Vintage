@@ -233,7 +233,7 @@ function aboutFrame() {
 function parallaxFrame() {
   // primero se mide todo, después se mueve (medir y mover alternado obliga al iPhone a recalcular la página varias veces por cuadro)
   const ir = [...items].map(it => it.getBoundingClientRect());
-  const tr = tex.parentElement.getBoundingClientRect();
+  const tr = tex ? tex.parentElement.getBoundingClientRect() : null;
   const wr = wsImg ? wsImg.getBoundingClientRect() : null;
   const near = b => b.bottom > -100 && b.top < VH + 100;
   items.forEach((it, i) => {
@@ -241,7 +241,7 @@ function parallaxFrame() {
     const d = (ir[i].top + ir[i].height / 2 - VH / 2) / VH;
     it.style.transform = `translateY(${d * parseFloat(it.dataset.speed) * -220}px)`;
   });
-  if (near(tr)) tex.style.transform = `translateY(${-range(VH - tr.top, 0, VH + tr.height) * 7}%)`;
+  if (tr && near(tr)) tex.style.transform = `translateY(${-range(VH - tr.top, 0, VH + tr.height) * 7}%)`;
   if (wr && near(wr)) {
     const wp = range(VH - wr.top, 0, VH * .9);
     wsImg.style.setProperty('--wi', `${(1 - ease(wp)) * 10}%`);
@@ -498,6 +498,7 @@ applyLang(savedLang);
 
 /* video de "Made unhurried": vertical o horizontal según la forma del hueco; solo suena (en silencio) cuando se ve */
 function craftVideoSrc() {
+  if (!tex) return;   // el bloque About ahora lleva foto, no video
   const box = tex.parentElement;
   const src = box.clientWidth / Math.max(1, box.clientHeight) > 1.1 ? 'video/portada-h' : 'video/portada-v';
   if (tex.dataset.src === src) return;
@@ -507,7 +508,7 @@ function craftVideoSrc() {
   if (tex.dataset.visible === '1') tex.play().catch(() => {});
 }
 craftVideoSrc();
-new IntersectionObserver(([e]) => {
+if (tex) new IntersectionObserver(([e]) => {
   tex.dataset.visible = e.isIntersecting ? '1' : '';
   if (e.isIntersecting && !reduce) tex.play().catch(() => {}); else tex.pause();
 }, { threshold: .15 }).observe(tex.parentElement);

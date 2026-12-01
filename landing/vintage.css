@@ -9,8 +9,8 @@ html,body{background:#e8d9c2 url(img/paper-grain.svg) repeat!important;backgroun
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(135% 115% at 50% 45%,rgba(0,0,0,0) 62%,rgba(96,60,26,.12) 100%)}
 
 /* tipografía: Bodoni en títulos, cursiva en oro; etiquetas pequeñas espaciadas */
-.big,h2.big,.sc__head h2,.about__text,.why h2,.craft h2,.cp-title,#cp-title,.pc-name,.lg h1{font-family:"Bodoni Moda",var(--serif)!important;font-weight:400;letter-spacing:-.025em}
-.big em,h2 em,.about__text em{font-family:"Bodoni Moda",var(--serif);font-style:italic}
+.big,h2.big,.sc__head h2,.about__text,.why h2,.craft h2,.cp-title,#cp-title,.pc-name,.lg h1{font-family:"Tinos",var(--serif)!important;font-weight:400;letter-spacing:-.025em}
+.big em,h2 em,.about__text em{font-family:"Tinos",var(--serif);font-style:italic}
 .tag,.about__eyebrow{letter-spacing:.3em!important}
 
 /* el motivo de New Arrivals (línea fina con un tramo oscuro) como divisor entre secciones */
@@ -27,7 +27,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;bac
 .sc__head::after{content:"06 categories";font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-bottom:10px}
 html[lang="es"] .sc__head::after{content:"06 categorías"}
 /* panel abierto: nombre en Bodoni y "Discover" como píldora crema (la misma de New Arrivals) */
-.scp__body b,.scp__strip b{font-family:"Bodoni Moda",var(--serif)}
+.scp__body b,.scp__strip b{font-family:"Tinos",var(--serif)}
 .scp__body b{font-style:italic;letter-spacing:-.035em}
 .scp__cta{background:#efe6d6!important;color:#2b0f17!important;border-color:transparent!important;font-weight:600;letter-spacing:.18em;box-shadow:0 6px 24px rgba(16,13,11,.18)}
 .scp__cta svg{background:#2b0f17!important;color:#efe6d6!important}

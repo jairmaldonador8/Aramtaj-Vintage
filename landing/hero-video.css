@@ -31,3 +31,8 @@
 .mixhero .nav .bag-btn,.mixhero .nav .bag-btn *,.mixhero .nav .lang button,.mixhero .nav .lang span{color:#f3ece2!important}
 /* celular: el video de About me queda quieto dentro de su marco (sin el 108% de alto que usaba la profundidad) */
 @media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5), (pointer:coarse){.craft__tex video{height:100%;will-change:auto}}
+
+/* título, frase y botones centrados en la página (misma altura de antes) */
+.hero.simple .hero__title,.hero.simple .hero__lede{left:0!important;right:0!important;text-align:center;transform-origin:center bottom}
+.hero.simple .hero__title img{margin-left:auto;margin-right:auto}
+.hero.simple .hero__actions{left:0!important;right:0!important;justify-content:center}

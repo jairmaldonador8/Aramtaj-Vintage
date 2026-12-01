@@ -1695,3 +1695,21 @@ body.home .nav__r,body.home .nav__r button{color:#f6f3ef}
 /* portada: solo el video con ARAM TAJ (sin frase ni botones); las categorías entran en círculo sobre el dorado */
 .hero__lede,.hero__actions,.hero__hint,.hero__meta{display:none !important}
 .trio{background:var(--gold-bg);visibility:hidden;will-change:clip-path}
+
+/* ---------- Colección por tamaño de pieza (1 dic 2026, pedido de Aram) ----------
+   Piezas chicas (aretes, anillos, broches, pulseras, Todo): 4 por fila. Piezas grandes (collares, objetos): 3 por fila.
+   Menos aire entre filas: pie de foto más compacto. */
+@media (min-width:900px) and (min-aspect-ratio:801/1000), (min-width:1101px), (min-aspect-ratio:1301/1000){
+  .cp-grid{grid-template-columns:repeat(4,1fr);gap:2px}
+  .cp-grid[data-cat="necklaces"],.cp-grid[data-cat="home"]{grid-template-columns:repeat(3,1fr)}
+  .cp-item .ph{max-height:none}
+  .cp-item__cap{padding:10px 12px 16px}
+  .cp-item__cap h3{font-size:14px;line-height:1.3}
+  .cp-item__cap span{font-size:13px;margin-top:2px}
+  .cp-grid[data-cat="necklaces"] .cp-item__cap h3,.cp-grid[data-cat="home"] .cp-item__cap h3{font-size:15px}
+}
+/* celular: chicas 3 por fila, grandes 2 por fila (más grandes) */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .cp-grid[data-cat="necklaces"],.cp-grid[data-cat="home"]{grid-template-columns:repeat(2,1fr)}
+  .cp-item__cap{padding:7px 6px 12px}
+}

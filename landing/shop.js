@@ -15,7 +15,7 @@ const titleEl = document.getElementById('cp-title');
 // La bolsa vive en bag.js (compartida por todas las páginas y guardada en el navegador)
 const bag = window.AramBag;
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
-const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=9" onerror="this.onerror=null;this.src='${src}'"`;
+const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=10" onerror="this.onerror=null;this.src='${src}'"`;
 const keyOf = p => p.id || p.img + p.en;
 // Encuadre elegido en el admin ("x y zoom"): con encuadre se usa la foto original (la miniatura ya viene recortada)
 const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
@@ -87,6 +87,7 @@ const withNewFirst = list => list.slice().sort((a, b) => styleRank(a) - styleRan
 
 function renderGrid() {
   const t = T[lang];
+  gridEl.dataset.cat = current;
   const list = (current === 'all' ? withNewFirst(PRODUCTS) : PRODUCTS.filter(p => p.cat === current)).filter(bySig);
   const cat = CATS.find(c => c.id === current);
   titleEl.innerHTML = sig ? `<em>${sig}</em>${current === 'all' ? '' : ' · ' + cat[lang]}` : (current === 'all' ? t.all : `<em>${cat[lang]}</em>`);
@@ -141,7 +142,7 @@ function warm(c) {
   if (!c || warmed.has(c)) return;
   warmed.add(c);
   const list = c === 'all' ? withNewFirst(PRODUCTS) : PRODUCTS.filter(p => p.cat === c);
-  list.slice(0, 8).forEach(p => { const im = new Image(); im.decoding = 'async'; im.src = `img/thumbs/${String(p.img).split('/').pop()}?v=9`; });
+  list.slice(0, 8).forEach(p => { const im = new Image(); im.decoding = 'async'; im.src = `img/thumbs/${String(p.img).split('/').pop()}?v=10`; });
 }
 ['pointerover', 'touchstart', 'focusin'].forEach(ev => filtersEl.addEventListener(ev, e => {
   const b = e.target.closest && e.target.closest('button[data-c]'); if (b) warm(b.dataset.c);

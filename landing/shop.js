@@ -15,11 +15,13 @@ const titleEl = document.getElementById('cp-title');
 // La bolsa vive en bag.js (compartida por todas las páginas y guardada en el navegador)
 const bag = window.AramBag;
 // Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
-const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=8" onerror="this.onerror=null;this.src='${src}'"`;
+const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=10" onerror="this.onerror=null;this.src='${src}'"`;
 const keyOf = p => p.id || p.img + p.en;
 // Encuadre elegido en el admin ("x y zoom"): con encuadre se usa la foto original (la miniatura ya viene recortada)
 const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
-const cardImg = (src, f) => f ? `src="${src}" style="${frameCss(f)}"` : thumbAttrs(src);
+// Miniatura de tarjeta 3:4 con la joya centrada (img/thumbs/card-*, ver CARD_THUMBS en catalog.js); si no hay, la miniatura normal
+const cardThumb = src => { const b = String(src).split('/').pop(); return CARD_THUMBS.has(b) ? `src="img/thumbs/card-${b}?v=2" onerror="this.onerror=null;this.src='${src}'"` : thumbAttrs(src); };
+const cardImg = (src, f) => f ? `src="${src}" style="${frameCss(f)}"` : cardThumb(src);
 let lang = 'en';
 // Regresar desde una pieza: la colección vuelve a la misma categoría y al mismo lugar, sin repetir la animación
 const navType = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
@@ -61,11 +63,25 @@ sigEl.addEventListener('change', () => {
 
 function renderFilters() {
   renderSig();
+  const keep = filtersEl.querySelector('.cp-ind');   // la línea se conserva para que se deslice en vez de reaparecer
   filtersEl.innerHTML = CATS.filter(c => count(c.id) || c.id === current || c.id === 'all').map(c => `
     <button role="tab" aria-selected="${c.id === current}" data-c="${c.id}">
       ${c[lang]}<sup>${count(c.id)}</sup>
     </button>`).join('');
+  if (keep) filtersEl.appendChild(keep); else filtersEl.insertAdjacentHTML('beforeend', '<i class="cp-ind" aria-hidden="true"></i>');
+  moveInd();
 }
+// Línea fina bajo la categoría activa: se desliza de una a otra (la primera vez aparece sin animar)
+function moveInd() {
+  const ind = filtersEl.querySelector('.cp-ind'), on = filtersEl.querySelector('[aria-selected="true"]');
+  if (!ind || !on) return;
+  ind.style.width = on.offsetWidth + 'px';
+  ind.style.transform = `translateX(${on.offsetLeft}px)`;
+  ind.classList.add('on');
+  if (!ind.classList.contains('go')) requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.add('go')));
+}
+addEventListener('resize', () => requestAnimationFrame(moveInd));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
 
 // Título sin la firma (la firma va en su propia línea): "Kenneth Jay Lane Green Enamel…" → firma "Kenneth Jay Lane", título "Green Enamel…"
 function splitTitle(p, es) {
@@ -83,10 +99,12 @@ function splitTitle(p, es) {
 
 // En "All": orden por estilo de foto (order.js), las parecidas juntas. Piezas que no estén en la lista (nuevas) van primero.
 const styleRank = p => { const o = window.AramOrder || []; const i = o.indexOf(p.id); return i < 0 ? -1 : i; };
-const withNewFirst = list => list.slice().sort((a, b) => styleRank(a) - styleRank(b));
+// los objetos para la casa (home) van al final: "All" abre con joyería
+const withNewFirst = list => list.slice().sort((a, b) => (a.cat === 'home') - (b.cat === 'home') || styleRank(a) - styleRank(b));
 
 function renderGrid() {
   const t = T[lang];
+  gridEl.dataset.cat = current;
   const list = (current === 'all' ? withNewFirst(PRODUCTS) : PRODUCTS.filter(p => p.cat === current)).filter(bySig);
   const cat = CATS.find(c => c.id === current);
   titleEl.innerHTML = sig ? `<em>${sig}</em>${current === 'all' ? '' : ' · ' + cat[lang]}` : (current === 'all' ? t.all : `<em>${cat[lang]}</em>`);
@@ -99,14 +117,16 @@ function renderGrid() {
     return;
   }
   // Piezas con "cardsIn": en esa categoría se muestran con una tarjeta por foto (misma pieza, mismo precio y bolsa)
+  // (solo fotos propias de la pieza: una foto de otra pieza/categoría no se muestra como tarjeta)
   const cards = list.flatMap(p => (current !== 'all' && (p.cardsIn || []).includes(current))
-    ? (p.images || [p.img]).map((im, n) => ({ ...p, img: im, _n: n })) : [p]);
+    ? (p.images || [p.img]).filter(im => String(p.id).startsWith('vb') || !/\/vb-/.test(im)).map((im, n) => ({ ...p, img: im, _n: n }))
+    : [CARD_PICK[p.id] ? { ...p, img: CARD_PICK[p.id], _pick: 1 } : p]);
   gridEl.innerHTML = cards.map((p, i) => {
     const key = keyOf(p), done = bag.has(key);
     return `
     <article class="cp-item" style="--d:${Math.min(i, 8) * 35}ms">
       <a class="cp-link" href="piece.html?id=${encodeURIComponent(key)}${p._n ? '&f=' + p._n : ''}">
-        <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${(alt => alt ? `<img class="ph-alt" ${cardImg(alt, p.frames && p.frames[alt])} alt="" aria-hidden="true" loading="lazy" decoding="async">` : '')(p._n === undefined && (p.images || []).find(x => x !== p.img))}${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
+        <div class="ph"><img ${cardImg(p.img, p.frames && p.frames[p.img])} alt="${p[lang]}" loading="lazy" decoding="async">${(alt => alt ? `<img class="ph-alt" ${cardImg(alt, p.frames && p.frames[alt])} alt="" aria-hidden="true" loading="lazy" decoding="async">` : '')(p._n === undefined && !p._pick && (p.images || []).find(x => x !== p.img))}${p.saleStatus === 'sold' ? `<span class="sold-pill">${lang === 'es' ? 'Vendido' : 'Sold'}</span>` : ''}</div>
         <div class="cp-item__cap">
           ${(st => `<h3>${st.title}</h3>${st.brand ? `<span class="cp-item__sig">${st.brand}</span>` : ''}`)(splitTitle(p, lang === 'es'))}<span>${p.price ? AramFX.price(p.price, lang === 'es') : (lang === 'es' ? 'Precio a consultar' : 'Price on request')}</span>
         </div>
@@ -141,7 +161,7 @@ function warm(c) {
   if (!c || warmed.has(c)) return;
   warmed.add(c);
   const list = c === 'all' ? withNewFirst(PRODUCTS) : PRODUCTS.filter(p => p.cat === c);
-  list.slice(0, 8).forEach(p => { const im = new Image(); im.decoding = 'async'; im.src = `img/thumbs/${String(p.img).split('/').pop()}?v=8`; });
+  list.slice(0, 8).forEach(p => { const im = new Image(); im.decoding = 'async'; im.src = (b => CARD_THUMBS.has(b) ? `img/thumbs/card-${b}?v=2` : `img/thumbs/${b}?v=10`)(String(CARD_PICK[p.id] || p.img).split('/').pop()); });
 }
 ['pointerover', 'touchstart', 'focusin'].forEach(ev => filtersEl.addEventListener(ev, e => {
   const b = e.target.closest && e.target.closest('button[data-c]'); if (b) warm(b.dataset.c);
@@ -217,6 +237,6 @@ addEventListener('resize', () => requestAnimationFrame(placeAdds));
 // Filtros de categoría (celular): quita el desvanecido cuando ya se llegó al final
 (() => {
   const f = document.querySelector('.cp-filters'); if (!f) return;
-  const upd = () => f.classList.toggle('at-end', f.scrollLeft + f.clientWidth >= f.scrollWidth - 4);
+  const upd = () => { f.classList.toggle('at-end', f.scrollLeft + f.clientWidth >= f.scrollWidth - 4); f.classList.toggle('at-start', f.scrollLeft <= 4); };
   f.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); setTimeout(upd, 300);
 })();

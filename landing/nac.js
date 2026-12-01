@@ -145,14 +145,50 @@
     if (e.key === 'ArrowRight') next(); else prev();
   });
 
-  // Autoplay: solo a la vista, sin mouse encima ni foco dentro
-  let visible = false, hover = false, focus = false, timer = null;
+  // Autoplay + "acércate y se mueve solo".
+  // Táctil / sin mouse encima: avanza cada 5.2 s (solo a la vista, sin foco dentro).
+  // Con mouse encima (puntero fino): se desliza solo; al acercarse a las franjas de un lado
+  // avanza hacia ese lado más seguido, en el centro va lento, y se detiene sobre el botón de la pieza.
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  let visible = false, hover = false, focus = false, timer = null, zone = 0, overLabel = false, fresh = true;
   const schedule = () => {
-    clearInterval(timer);
-    if (!reduce && visible && !hover && !focus) timer = setInterval(next, 5200);
+    clearTimeout(timer);
+    if (reduce || !visible || focus || drag) return;
+    let delay = 5200, dir = 1;
+    if (hover && fine) {
+      if (overLabel) return;
+      if (zone) { dir = zone; delay = fresh ? 650 : 1300; } else delay = fresh ? 1400 : 2900;
+    } else if (hover) return;
+    timer = setTimeout(() => { fresh = false; go(pos + dir); schedule(); }, delay);
   };
-  root.addEventListener('mouseenter', () => { hover = true; schedule(); });
-  root.addEventListener('mouseleave', () => { hover = false; schedule(); });
+
+  // Parallax suave de la foto abierta (solo transform/translate, un solo bucle rAF con inercia)
+  let tx = 0, cx = 0, raf = 0, lastImg = null;
+  const loop = () => {
+    cx += (tx - cx) * .075;
+    if (Math.abs(tx - cx) < .002) cx = tx;
+    const img = slides[pos].querySelector('img');
+    if (lastImg && lastImg !== img) lastImg.style.translate = '';
+    img.style.translate = `${(cx * -16).toFixed(2)}px 0`;
+    lastImg = img;
+    raf = cx === tx ? 0 : requestAnimationFrame(loop);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+
+  root.addEventListener('mouseenter', () => { hover = true; fresh = true; schedule(); });
+  root.addEventListener('mouseleave', () => { hover = false; zone = 0; tx = 0; overLabel = false; kick(); schedule(); });
+  if (fine && !reduce) {
+    root.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || drag) return;
+      const r = root.getBoundingClientRect();
+      const f = (e.clientX - r.left) / r.width;
+      tx = (f - .5) * 2;
+      kick();
+      const z = f < .27 ? -1 : f > .73 ? 1 : 0;
+      const ol = !!(e.target.closest && e.target.closest('.nac-label, .nac-bar'));
+      if (z !== zone || ol !== overLabel) { zone = z; overLabel = ol; schedule(); }
+    });
+  }
   root.addEventListener('focusin', () => { focus = true; schedule(); });
   root.addEventListener('focusout', () => { focus = false; schedule(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: .35 }).observe(root);

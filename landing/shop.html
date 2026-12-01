@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f3ef">
+<meta name="theme-color" content="#dac293">
 <title>Collection · Aram Taj</title>
 <meta name="description" content="Shop signed vintage necklaces, earrings, bracelets, rings and brooches. One of one, handpicked across Europe.">
 <meta property="og:site_name" content="Aram Taj">
@@ -20,19 +20,51 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/aramtaj-isotipo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=245">
+<link rel="stylesheet" href="style.css?v=251">
+<link rel="stylesheet" href="css/nav.css?v=2">
+<link rel="stylesheet" href="css/home.css?v=3">
+<link rel="stylesheet" href="css/shop.css?v=2">
 </head>
 <body class="page-shop">
 
 <!-- NAV -->
-<nav class="nav nav--solid">
-  <div class="nav__l">
-    <a class="logo" href="index.html" aria-label="Aram Taj, home" data-es-attr="aria-label:Aram Taj, inicio"><img src="img/aramtaj-isotipo.svg" alt="Aram Taj"></a>
-    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="site-menu" data-es-attr="aria-label:Menú"><i></i><i></i><i></i></button>
+<nav class="nav nav--solid" aria-label="Main" data-es-attr="aria-label:Principal">
+  <div class="nav__a">
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu" data-es-attr="aria-label:Menú"><span class="burger__ico" aria-hidden="true"><i></i><i></i></span><span class="burger__lbl" data-es="Menú">Menu</span></button>
+    <ul class="nav__links">
+      <li class="nav__has"><a href="shop.html" data-es="Colección">Shop</a>
+        <div class="nav__mega"><div class="nav__mega-in">
+          <div class="nav__mega-col"><p class="nav__mega-k" data-es="Categorías">Categories</p>
+            <ul class="nav__mega-cats">
+              <li><a href="shop.html?c=rings" data-img="img/alianza.jpg" data-es="Anillos">Rings</a></li>
+              <li><a href="shop.html?c=necklaces" data-img="img/cat-necklaces.jpg" data-es="Collares">Necklaces</a></li>
+              <li><a href="shop.html?c=earrings" data-img="img/cat-earrings.jpg" data-es="Aretes">Earrings</a></li>
+              <li><a href="shop.html?c=bracelets" data-img="img/cat-bracelets.jpg" data-es="Pulseras">Bracelets</a></li>
+              <li><a href="shop.html?c=brooches" data-img="img/cat-brooches.jpg" data-es="Broches">Brooches</a></li>
+              <li><a href="shop.html?c=home" data-img="img/cat-home.jpg" data-es="Objetos">Objects</a></li>
+            </ul></div>
+          <div class="nav__mega-col"><p class="nav__mega-k" data-es="Descubre">Discover</p>
+            <ul class="nav__mega-sub">
+              <li><a href="shop.html" data-es="Toda la colección">Shop all pieces</a></li>
+              <li><a href="index.html#coleccion" data-es="Novedades">New in</a></li>
+              <li><a href="curate.html" data-es="Cómo selecciono">How I curate</a></li>
+              <li><a href="index.html#about-me" data-es="Sobre Aram">About Aram</a></li>
+            </ul>
+            <p class="nav__mega-note" data-es="Cada pieza es única. Piezas firmadas, años 60 a 90, seleccionadas a mano en Europa.">Every piece is one of one. Signed, 1960s to 1990s, handpicked across Europe.</p></div>
+          <figure class="nav__mega-fig" aria-hidden="true"><img alt="" decoding="async"></figure>
+        </div></div>
+      </li>
+      <li><a href="index.html#coleccion" data-es="Novedades">New in</a></li>
+      <li><a href="index.html#about-me" data-es="Sobre Aram">About</a></li>
+      <li><a href="index.html#contacto" data-es="Contacto">Contact</a></li>
+    </ul>
   </div>
-  <div class="nav__r">
-    <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><span>/</span><button data-l="es" aria-pressed="false">ES</button></div>
-    <button class="tag bag-btn" type="button" aria-haspopup="dialog" aria-controls="bag-drawer" aria-expanded="false"><span data-es="[ Bolsa">[ Bag</span><span class="bag-n"></span> ]</button>
+  <a class="nav__brand" href="index.html" aria-label="Aram Taj, home" data-es-attr="aria-label:Aram Taj, inicio"><span class="nav__wm" role="img" aria-label="Aram Taj"></span></a>
+  <div class="nav__b">
+    <div class="lang" role="group" aria-label="Language" data-es-attr="aria-label:Idioma"><button data-l="en" aria-pressed="true">EN</button><span>/</span><button data-l="es" aria-pressed="false">ES</button></div>
+    <button class="nav__join" type="button" data-circle-open aria-haspopup="dialog" data-es="Unirme">Join</button>
+    <a class="nav__ico nav__acct" href="account.html" aria-label="Account" data-es-attr="aria-label:Cuenta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.5"/><path d="M5 20c.9-3.5 3.6-5.4 7-5.4s6.1 1.9 7 5.4"/></svg><span class="nav__lbl" data-es="Cuenta">Account</span></a>
+    <button class="nav__ico bag-btn" type="button" aria-haspopup="dialog" aria-controls="bag-drawer" aria-expanded="false" aria-label="Bag" data-es-attr="aria-label:Bolsa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.5h13.6l-.9 11.2H6.1z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="nav__lbl" data-es="Bolsa">Bag</span><span class="bag-n"></span></button>
   </div>
 </nav>
 
@@ -58,13 +90,16 @@
       <p class="menu__label tag" data-es="Secciones">Sections</p>
       <ul class="menu__links">
         <li><a href="index.html#coleccion" data-es="Nuevas &lt;em&gt;llegadas&lt;/em&gt;">New <em>Arrivals</em></a></li>
-        <li><a href="index.html#about-me" data-es="Sobre &lt;em&gt;mí&lt;/em&gt;">About <em>me</em></a></li>
+        <li><a href="index.html#about-me" data-es="&lt;em&gt;Sobre Aram&lt;/em&gt;"><em>About Aram</em></a></li>
         <li><a href="index.html#why" data-es="Por qué &lt;em&gt;Aram Taj&lt;/em&gt;">Why <em>Aram Taj</em></a></li>
         <li><a href="curate.html" data-es="Cómo &lt;em&gt;selecciono&lt;/em&gt;">How I <em>curate</em></a></li>
         <li><a href="index.html#contacto" data-es="&lt;em&gt;Contacto&lt;/em&gt;"><em>Contact</em></a></li>
       </ul>
     </nav>
     <div class="menu__foot">
+      <a class="menu__acct" href="account.html" data-es="Mi cuenta">My account</a>
+      <button class="menu__acct" type="button" data-circle-open data-es="Únete al Círculo · 10%">Join the Circle · 10%</button>
+      <div class="lang menu__lang" role="group" aria-label="Language" data-es-attr="aria-label:Idioma"><button data-l="en" aria-pressed="true">EN</button><span>/</span><button data-l="es" aria-pressed="false">ES</button></div>
       <a class="tag" href="https://wa.me/447734884545" target="_blank" rel="noopener">WhatsApp</a>
       <a class="tag" href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener">Instagram</a>
     </div>
@@ -90,30 +125,50 @@
 
 <!-- FOOTER -->
 <footer class="foot" id="contacto">
-  <figure class="foot__art"><picture><source media="(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)" srcset="img/foot-bracelets-m.jpg?v=4"><img src="img/foot-bracelets.jpg?v=4" alt="Signed vintage gold bangles and a jewelled bracelet" data-es-attr="alt:Brazaletes dorados vintage firmados y una pulsera con cristales" width="1800" height="1200" loading="lazy" decoding="async"></picture></figure>
-  <div class="foot__cols">
-    <div><h5>Aram Taj</h5><p data-es="Joyería vintage firmada, años 60 – 90.&lt;br&gt;Seleccionada a mano en Europa.">Signed vintage jewelry, 1960s – 1990s.<br>Handpicked across Europe.</p></div>
-    <div><h5 data-es="Atención">Customer care</h5><p><a href="https://wa.me/447734884545" target="_blank" rel="noopener" data-es="Escríbenos por WhatsApp">Write to us on WhatsApp</a><br><a href="curate.html" data-es="Cómo selecciono">How I curate</a></p></div>
-    <div><h5 data-es="Síguenos">Follow us</h5><p><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener">Instagram</a></p></div>
-    <div class="foot__news">
-      <h5>Newsletter</h5><p data-es="Nuevas piezas por correo. 10% en tu primera pieza.">New arrivals by email. 10% off your first piece.</p>
-      <form class="news" novalidate>
-        <input type="email" placeholder="Your email" required aria-label="Your email" data-es-attr="placeholder:Tu correo|aria-label:Tu correo">
-        <button><i>+</i> <span data-es="Suscribirme">Subscribe</span></button>
-      </form>
+  <div class="fx">
+    <div class="fx-top">
+      <div class="fx-circle foot__news">
+        <span class="tag" data-es="Únete al Círculo">Join the Circle</span>
+        <h3 class="fx-title" data-es="Las nuevas piezas, &lt;em&gt;primero&lt;/em&gt;">New pieces, <em>first</em></h3>
+        <p data-es="Nuevas piezas por correo. 10% en tu primera pieza.">New arrivals by email. 10% off your first piece.</p>
+        <form class="news" novalidate>
+          <input type="email" placeholder="Your email" required aria-label="Your email" data-es-attr="placeholder:Tu correo|aria-label:Tu correo">
+          <button><i>+</i> <span data-es="Suscribirme">Subscribe</span></button>
+        </form>
+      </div>
+      <div class="fx-brand">
+        <h5>Aram Taj</h5>
+        <p data-es="Joyería vintage firmada, años 60 – 90. Seleccionada a mano en Europa. Una pieza de cada una.">Signed vintage jewelry, 1960s – 1990s. Handpicked across Europe. One of each.</p>
+        <p class="fx-ship" data-es="Envíos desde México · Próximamente lanzamiento en EE. UU.">Ships from Mexico · USA launch soon</p>
+      </div>
+    </div>
+    <div class="fx-cols">
+      <nav aria-label="Shop" data-es-attr="aria-label:Tienda"><h5 data-es="Tienda">Shop</h5><ul><li><a href="shop.html" data-es="Todas las piezas">All pieces</a></li><li><a href="shop.html?c=necklaces" data-es="Collares">Necklaces</a></li><li><a href="shop.html?c=earrings" data-es="Aretes">Earrings</a></li><li><a href="shop.html?c=bracelets" data-es="Pulseras">Bracelets</a></li><li><a href="shop.html?c=rings" data-es="Anillos">Rings</a></li><li><a href="shop.html?c=brooches" data-es="Broches">Brooches</a></li><li><a href="shop.html?c=home" data-es="Hogar">Home</a></li></ul></nav>
+      <nav aria-label="About" data-es-attr="aria-label:Nosotros"><h5 data-es="Nosotros">About</h5><ul><li><a href="index.html#about-me" data-es="Sobre Aram">About Aram</a></li><li><a href="curate.html" data-es="Cómo selecciono">How I curate</a></li><li><a href="index.html#why" data-es="Coleccionadas, no hechas en serie">Collected, not mass-made</a></li><li><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener" data-es="Instagram">Instagram</a></li><li><a href="https://www.instagram.com/stories/vintagebijouxbyaramtaj/" target="_blank" rel="noopener" data-es="Ver sus Stories">Watch her Stories</a></li></ul></nav>
+      <nav aria-label="Customer care" data-es-attr="aria-label:Atención"><h5 data-es="Atención">Customer care</h5><ul><li><a href="https://wa.me/447734884545" target="_blank" rel="noopener" data-es="WhatsApp">WhatsApp</a></li><li><a href="mailto:vintagebijouxbyaramtaj@gmail.com">vintagebijouxbyaramtaj@gmail.com</a></li><li><a href="shipping.html" data-es="Envíos y entregas">Shipping &amp; Delivery</a></li><li><a href="returns.html" data-es="Devoluciones y reembolsos">Returns &amp; Refunds</a></li><li><a href="curate.html" data-es="Cómo selecciono">How I curate</a></li></ul></nav>
+      <nav class="fx-pol" aria-label="Policies" data-es-attr="aria-label:Políticas"><h5 data-es="Políticas">Policies</h5><ul><li><a href="terms.html" data-es="Términos y condiciones">Terms &amp; Conditions</a></li><li><a href="shipping.html" data-es="Envíos y entregas">Shipping &amp; Delivery</a></li><li><a href="returns.html" data-es="Devoluciones y reembolsos">Returns &amp; Refunds</a></li><li><a href="privacy.html" data-es="Aviso de privacidad">Privacy Policy</a></li></ul></nav>
+    </div>
+    <div class="fx-flow">
+      <h5 data-es="Cómo comprar">How to buy</h5>
+      <ol><li><b>01</b><span data-es="Elige una pieza">Choose a piece</span></li><li><b>02</b><span data-es="Escríbenos por WhatsApp">Message us on WhatsApp</span></li><li><b>03</b><span data-es="Confirmamos disponibilidad y envío">We confirm availability &amp; shipping</span></li><li><b>04</b><span data-es="Un solo pago">One combined payment</span></li><li><b>05</b><span data-es="Envío">Dispatch</span></li></ol>
+    </div>
+    <div class="fx-legal">
+      <p data-es="© 2026 Aram Taj. Todos los derechos reservados.">© 2026 Aram Taj. All rights reserved.</p>
+      <a class="tag" href="#top" data-es="Volver arriba">Back to top</a>
+      <a class="fx-ig" href="https://www.instagram.com/vintagebijouxbyaramtaj/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></a>
     </div>
   </div>
-  <div class="foot__legal"><p data-es="© 2026 Aram Taj. Todos los derechos reservados.">© 2026 Aram Taj. All rights reserved.</p><nav class="foot__policies" aria-label="Policies" data-es-attr="aria-label:Políticas"><a href="terms.html" data-es="Términos y condiciones">Terms &amp; Conditions</a><a href="shipping.html" data-es="Envíos y entregas">Shipping &amp; Delivery</a><a href="returns.html" data-es="Devoluciones y reembolsos">Returns &amp; Refunds</a><a href="privacy.html" data-es="Aviso de privacidad">Privacy Policy</a></nav><a class="tag" href="#top" data-es="Volver arriba">Back to top</a><a class="foot__ig" href="https://www.instagram.com/vintagebijouxbyaramtaj/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></a></div>
   <div class="wordmark"><svg class="sig" viewBox="0.0 0.0 2976.4 2772.0" role="img" aria-label="Aram Taj" shape-rendering="geometricPrecision"><defs><linearGradient id="sig-sheen-foot" x1="0" y1="0" x2="1" y2="0.22"><stop offset="0.36" stop-color="#fff7e6" stop-opacity="0"/><stop offset="0.5" stop-color="#fff7e6" stop-opacity="0.85"/><stop offset="0.64" stop-color="#fff7e6" stop-opacity="0"/></linearGradient><clipPath id="sig-clip-foot"><path d="M1053.9 0.7C1068.1 0.0 1093.5 0.4 1120.6 11.9C1173.6 34.4 1200.1 84.9 1214.8 116.7C1254.9 203.2 1371.7 504.3 1517.8 915.8C1469.3 914.5 1416.0 915.3 1358.7 919.9C1317.7 923.1 1279.2 927.9 1243.4 933.6C1162.8 721.9 1082.2 510.2 1001.6 298.5C904.4 591.7 807.2 884.9 710.0 1178.1C758.8 1138.4 805.4 1109.9 844.9 1089.3C944.9 1037.2 1032.7 1018.9 1098.4 1005.6C1160.5 993.1 1214.9 987.2 1258.2 984.4C2022.4 995.3 2581.3 990.4 2694.7 980.2C2792.7 971.4 2875.5 937.4 2875.5 937.4C2914.9 921.0 2939.6 900.3 2976.4 884.0L2800.7 1288.5C2807.4 1050.5 2599.3 1075.5 2428.2 1064.8C2410.1 1063.7 2392.9 1055.2 2374.8 1054.4C2249.3 1048.8 2122.4 1058.3 1996.9 1054.2L1986.2 1948.6C1970.2 1946.1 1966.4 1928.5 1959.4 1916.9C1925.3 1859.6 1709.5 1351.9 1709.5 1315.1L1709.5 1064.9C1568.0 1055.5 1450.1 1062.7 1364.0 1072.3C1166.7 1094.2 769.4 1138.4 651.7 1367.9C621.6 1426.6 591.1 1533.8 587.3 1547.4C559.0 1647.7 544.9 1697.9 550.2 1760.9C551.9 1780.7 566.4 1918.6 670.9 2006.6C743.1 2067.5 824.4 2080.4 862.4 2083.9L0.0 2083.9C34.2 2075.8 68.4 2067.6 102.7 2059.5C118.6 2052.6 140.5 2042.0 165.1 2026.7C245.0 1976.8 289.2 1916.0 319.6 1873.3C383.8 1783.0 417.6 1692.1 436.0 1622.5C439.5 1587.6 446.0 1549.1 457.1 1508.2C492.2 1379.1 557.3 1284.8 607.4 1225.7C699.3 951.0 790.4 676.0 880.6 400.8C907.5 319.0 934.3 237.1 961.0 155.2C962.7 149.1 974.3 106.8 948.1 68.0C926.9 36.6 888.9 19.6 849.7 23.6C849.0 16.5 848.3 9.5 847.6 2.4C916.4 1.9 985.1 1.3 1053.9 0.7Z"/><path d="M1603.0 1128.8L1672.0 1341.9C1676.8 1353.4 1776.8 1590.6 1811.6 1673.3C1900.2 1883.6 1933.7 1963.3 2021.1 2022.5C2087.1 2067.2 2156.0 2081.3 2203.1 2086.3C2077.1 2085.1 1950.5 2084.3 1823.2 2083.9C1685.6 2083.4 1548.8 2083.4 1412.7 2083.9C1472.1 2076.0 1513.6 2054.7 1536.5 2040.5C1563.3 2023.8 1590.9 2006.2 1602.3 1972.1C1608.6 1953.2 1607.8 1935.9 1606.2 1924.8C1561.2 1796.3 1514.9 1666.6 1467.2 1535.8C1417.0 1398.2 1366.4 1262.5 1315.6 1128.8L1603.0 1128.8Z"/><path d="M1986.3 2129.6L1986.3 2571.4C1991.7 2606.9 2007.2 2665.6 2055.6 2704.4C2079.7 2723.7 2105.9 2733.3 2140.2 2745.8C2181.2 2760.7 2217.1 2768.1 2242.6 2772.0L1441.8 2772.0C1468.1 2767.6 1505.7 2758.8 1547.8 2739.9C1574.4 2727.9 1600.0 2716.4 1625.9 2692.6C1641.9 2677.9 1671.0 2646.6 1688.2 2592.7L1688.2 2129.6L1986.3 2129.6Z"/></clipPath></defs><path class="sig-stroke" d="M1053.9 0.7C1068.1 0.0 1093.5 0.4 1120.6 11.9C1173.6 34.4 1200.1 84.9 1214.8 116.7C1254.9 203.2 1371.7 504.3 1517.8 915.8C1469.3 914.5 1416.0 915.3 1358.7 919.9C1317.7 923.1 1279.2 927.9 1243.4 933.6C1162.8 721.9 1082.2 510.2 1001.6 298.5C904.4 591.7 807.2 884.9 710.0 1178.1C758.8 1138.4 805.4 1109.9 844.9 1089.3C944.9 1037.2 1032.7 1018.9 1098.4 1005.6C1160.5 993.1 1214.9 987.2 1258.2 984.4C2022.4 995.3 2581.3 990.4 2694.7 980.2C2792.7 971.4 2875.5 937.4 2875.5 937.4C2914.9 921.0 2939.6 900.3 2976.4 884.0L2800.7 1288.5C2807.4 1050.5 2599.3 1075.5 2428.2 1064.8C2410.1 1063.7 2392.9 1055.2 2374.8 1054.4C2249.3 1048.8 2122.4 1058.3 1996.9 1054.2L1986.2 1948.6C1970.2 1946.1 1966.4 1928.5 1959.4 1916.9C1925.3 1859.6 1709.5 1351.9 1709.5 1315.1L1709.5 1064.9C1568.0 1055.5 1450.1 1062.7 1364.0 1072.3C1166.7 1094.2 769.4 1138.4 651.7 1367.9C621.6 1426.6 591.1 1533.8 587.3 1547.4C559.0 1647.7 544.9 1697.9 550.2 1760.9C551.9 1780.7 566.4 1918.6 670.9 2006.6C743.1 2067.5 824.4 2080.4 862.4 2083.9L0.0 2083.9C34.2 2075.8 68.4 2067.6 102.7 2059.5C118.6 2052.6 140.5 2042.0 165.1 2026.7C245.0 1976.8 289.2 1916.0 319.6 1873.3C383.8 1783.0 417.6 1692.1 436.0 1622.5C439.5 1587.6 446.0 1549.1 457.1 1508.2C492.2 1379.1 557.3 1284.8 607.4 1225.7C699.3 951.0 790.4 676.0 880.6 400.8C907.5 319.0 934.3 237.1 961.0 155.2C962.7 149.1 974.3 106.8 948.1 68.0C926.9 36.6 888.9 19.6 849.7 23.6C849.0 16.5 848.3 9.5 847.6 2.4C916.4 1.9 985.1 1.3 1053.9 0.7Z" pathLength="1" vector-effect="non-scaling-stroke"/><path class="sig-stroke" d="M1603.0 1128.8L1672.0 1341.9C1676.8 1353.4 1776.8 1590.6 1811.6 1673.3C1900.2 1883.6 1933.7 1963.3 2021.1 2022.5C2087.1 2067.2 2156.0 2081.3 2203.1 2086.3C2077.1 2085.1 1950.5 2084.3 1823.2 2083.9C1685.6 2083.4 1548.8 2083.4 1412.7 2083.9C1472.1 2076.0 1513.6 2054.7 1536.5 2040.5C1563.3 2023.8 1590.9 2006.2 1602.3 1972.1C1608.6 1953.2 1607.8 1935.9 1606.2 1924.8C1561.2 1796.3 1514.9 1666.6 1467.2 1535.8C1417.0 1398.2 1366.4 1262.5 1315.6 1128.8L1603.0 1128.8Z" pathLength="1" vector-effect="non-scaling-stroke"/><path class="sig-stroke" d="M1986.3 2129.6L1986.3 2571.4C1991.7 2606.9 2007.2 2665.6 2055.6 2704.4C2079.7 2723.7 2105.9 2733.3 2140.2 2745.8C2181.2 2760.7 2217.1 2768.1 2242.6 2772.0L1441.8 2772.0C1468.1 2767.6 1505.7 2758.8 1547.8 2739.9C1574.4 2727.9 1600.0 2716.4 1625.9 2692.6C1641.9 2677.9 1671.0 2646.6 1688.2 2592.7L1688.2 2129.6L1986.3 2129.6Z" pathLength="1" vector-effect="non-scaling-stroke"/><path class="sig-fill" d="M1053.9 0.7C1068.1 0.0 1093.5 0.4 1120.6 11.9C1173.6 34.4 1200.1 84.9 1214.8 116.7C1254.9 203.2 1371.7 504.3 1517.8 915.8C1469.3 914.5 1416.0 915.3 1358.7 919.9C1317.7 923.1 1279.2 927.9 1243.4 933.6C1162.8 721.9 1082.2 510.2 1001.6 298.5C904.4 591.7 807.2 884.9 710.0 1178.1C758.8 1138.4 805.4 1109.9 844.9 1089.3C944.9 1037.2 1032.7 1018.9 1098.4 1005.6C1160.5 993.1 1214.9 987.2 1258.2 984.4C2022.4 995.3 2581.3 990.4 2694.7 980.2C2792.7 971.4 2875.5 937.4 2875.5 937.4C2914.9 921.0 2939.6 900.3 2976.4 884.0L2800.7 1288.5C2807.4 1050.5 2599.3 1075.5 2428.2 1064.8C2410.1 1063.7 2392.9 1055.2 2374.8 1054.4C2249.3 1048.8 2122.4 1058.3 1996.9 1054.2L1986.2 1948.6C1970.2 1946.1 1966.4 1928.5 1959.4 1916.9C1925.3 1859.6 1709.5 1351.9 1709.5 1315.1L1709.5 1064.9C1568.0 1055.5 1450.1 1062.7 1364.0 1072.3C1166.7 1094.2 769.4 1138.4 651.7 1367.9C621.6 1426.6 591.1 1533.8 587.3 1547.4C559.0 1647.7 544.9 1697.9 550.2 1760.9C551.9 1780.7 566.4 1918.6 670.9 2006.6C743.1 2067.5 824.4 2080.4 862.4 2083.9L0.0 2083.9C34.2 2075.8 68.4 2067.6 102.7 2059.5C118.6 2052.6 140.5 2042.0 165.1 2026.7C245.0 1976.8 289.2 1916.0 319.6 1873.3C383.8 1783.0 417.6 1692.1 436.0 1622.5C439.5 1587.6 446.0 1549.1 457.1 1508.2C492.2 1379.1 557.3 1284.8 607.4 1225.7C699.3 951.0 790.4 676.0 880.6 400.8C907.5 319.0 934.3 237.1 961.0 155.2C962.7 149.1 974.3 106.8 948.1 68.0C926.9 36.6 888.9 19.6 849.7 23.6C849.0 16.5 848.3 9.5 847.6 2.4C916.4 1.9 985.1 1.3 1053.9 0.7Z"/><path class="sig-fill" d="M1603.0 1128.8L1672.0 1341.9C1676.8 1353.4 1776.8 1590.6 1811.6 1673.3C1900.2 1883.6 1933.7 1963.3 2021.1 2022.5C2087.1 2067.2 2156.0 2081.3 2203.1 2086.3C2077.1 2085.1 1950.5 2084.3 1823.2 2083.9C1685.6 2083.4 1548.8 2083.4 1412.7 2083.9C1472.1 2076.0 1513.6 2054.7 1536.5 2040.5C1563.3 2023.8 1590.9 2006.2 1602.3 1972.1C1608.6 1953.2 1607.8 1935.9 1606.2 1924.8C1561.2 1796.3 1514.9 1666.6 1467.2 1535.8C1417.0 1398.2 1366.4 1262.5 1315.6 1128.8L1603.0 1128.8Z"/><path class="sig-fill" d="M1986.3 2129.6L1986.3 2571.4C1991.7 2606.9 2007.2 2665.6 2055.6 2704.4C2079.7 2723.7 2105.9 2733.3 2140.2 2745.8C2181.2 2760.7 2217.1 2768.1 2242.6 2772.0L1441.8 2772.0C1468.1 2767.6 1505.7 2758.8 1547.8 2739.9C1574.4 2727.9 1600.0 2716.4 1625.9 2692.6C1641.9 2677.9 1671.0 2646.6 1688.2 2592.7L1688.2 2129.6L1986.3 2129.6Z"/><g clip-path="url(#sig-clip-foot)"><rect class="sig-sheen" x="0.0" y="0.0" width="2976.4" height="2772.0" fill="url(#sig-sheen-foot)"/></g></svg></div>
 </footer>
 
-<script src="menu.js?v=4"></script>
+<script src="menu.js?v=5"></script>
+<script src="nav.js?v=2"></script>
 <script src="fx.js?v=1"></script>
-<script src="bag.js?v=21"></script>
-<script src="circle.js?v=12"></script>
-<script src="catalog.js?v=22"></script>
+<script src="bag.js?v=23"></script>
+<script src="circle.js?v=13"></script>
+<script src="catalog.js?v=26"></script>
 <script src="order.js?v=1"></script>
-<script src="shop.js?v=91"></script>
+<script src="shop.js?v=97"></script>
 <script src="launch.js?v=5"></script>
 <script src="news.js?v=1"></script>
 </body>

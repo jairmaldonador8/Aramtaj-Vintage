@@ -112,3 +112,42 @@ select option{background:#efe5d6;color:#2b0f17}
 .news button{background:#2b0f17!important;color:#efe5d6!important}
 .launch-toast{background:#2b0f17;color:#efe5d6}
 ::selection{background:#2b0f17;color:#efe5d6}
+/* nombres de las piezas en serif, como en el inicio (misma estructura) */
+.cp-item h3,.cp-item__cap h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.5vw,24px);line-height:1.15;letter-spacing:-.005em}
+.cp-item__cap span:last-child{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cp-item__sig{font-size:10px!important;letter-spacing:.24em;text-transform:uppercase}
+@media (max-width:800px){.cp-item h3,.cp-item__cap h3{font-size:17px}.cp-item__cap span:last-child{font-size:10px}}
+
+/* ═══ Beige de la franja de casas en todo el sitio; banners en vino ═══ */
+:root{--bg:#e9dcc8}
+html,body{background:#e9dcc8!important}
+.nav--solid,.nav.nav--solid,.cp-bar,.pc-bar{background:rgba(233,220,200,.95)!important}
+.bag__panel,.menu__panel{background:#e9dcc8!important}
+.cp-item .ph,.item .ph,.pc-gallery,.pc-main .ph{background:#dfd0b8}
+select option{background:#e9dcc8}
+/* inicio: portada y categorías sobre el mismo beige (main.js pinta el fondo en línea, por eso !important) */
+.hero,.hero__stage{background:#e9dcc8!important}
+.cat__cap>div{background:#e9dcc8}
+/* banners en vino: la frase de la colección y "Why Aram Taj" */
+.about,.why{--arena:#2b0f17;--mute:rgba(243,231,211,.72);--line:rgba(201,166,107,.3);--gold-text:#e2c999;background:radial-gradient(90% 80% at 50% 0%,#3d1622 0%,#2b0f17 65%)!important;color:#f3e7d3}
+.about__eyebrow,.why .tag{color:#c9a66b!important}
+.about__text,.why h2,.why h3{color:#f3e7d3}
+.why h2 em,.about em{color:#e2c999!important}
+.facts li{color:rgba(243,231,211,.8)}
+.why__list p{color:rgba(243,231,211,.72)!important}
+.why__list small{color:#c9a66b}
+.about ::selection,.why ::selection{background:#c9a66b;color:#2b0f17}
+/* la portada con video conserva sus textos en crema */
+.has-video .hero__eyebrow,.has-video .hero__eyebrow.tag{color:#f3ece2!important}
+
+/* ── Pie con más aire ── */
+.foot{padding-top:clamp(90px,15vh,170px)!important}
+.foot__cols{gap:clamp(36px,5vw,90px)!important}
+.foot h5{margin-bottom:20px;letter-spacing:.02em}
+.foot p,.foot li{line-height:2.1}
+.foot__legal{margin-top:clamp(70px,11vh,130px)!important;padding-top:26px!important;padding-bottom:10px}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .foot{padding-top:80px!important}
+  .foot__cols{gap:44px 24px!important}
+  .foot__legal{margin-top:60px!important}
+}

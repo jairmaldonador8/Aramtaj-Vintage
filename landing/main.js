@@ -40,6 +40,8 @@ const deck = document.querySelector('.deck');
 const toc = document.querySelector('.toc');
 const ringsCard = document.querySelector('.cat--rings');
 const ringImg = document.querySelector('.ring-img');
+const heroVid = document.querySelector('.hero__vid');
+const simpleHero = hero.classList.contains('simple');   // Aram Taj 2: video en la portada (en vez de la mano); al llegar a Rings se funde con la foto
 // que el navegador tenga listas (decodificadas) las fotos que aparecen de golpe: sin tirón al llegar a las cartas
 const predecode = () => document.querySelectorAll('.deck img').forEach(im => { if (im.decode) im.decode().catch(() => {}); });
 if ('requestIdleCallback' in window) requestIdleCallback(predecode, { timeout: 2500 }); else setTimeout(predecode, 1500);
@@ -115,6 +117,8 @@ function heroFrame() {
   const r = hero.getBoundingClientRect();
   const sr = stage.getBoundingClientRect(), rr = ringsPh.getBoundingClientRect();
   heroBottom = r.bottom;
+  // portada simple (solo video, Aram Taj 2): sin animación ligada al scroll; las categorías están en su propia sección
+  if (simpleHero) { nav.classList.toggle('hide', -r.top > 30); return; }
   let p = clamp(-r.top / (r.height - VH));
   if (!reduce) {
     const now = performance.now(), dt = hpIdle ? 16 : Math.min(48, now - hpT);
@@ -127,8 +131,10 @@ function heroFrame() {
   }
   // la animación termina antes del final (85% celular, 90% computadora) y las categorías se quedan quietas el último tramo
   p = clamp(p / (tall ? .85 : .9));
+  // con video en la portada no hay acercamiento a la mano: el título se va y enseguida el video se vuelve la carta Rings
+  if (heroVid) p = p < .1 ? p * 1.2 : .68 + (p - .1) / .9 * .32;
   line.style.setProperty('--p', range(p, 0, .5));
-  nav.classList.toggle('hide', scrollY > 30);
+  nav.classList.toggle('hide', -r.top > 30);   // relativo a la sección: en el inicio mezcla hay un video antes
 
   // 1. zoom de la cámara hacia el anillo (0 → 0.5), con un leve desenfoque de movimiento
   const z = ease(range(p, 0, .5)) * .35 + range(p, 0, .5) * .65;
@@ -158,6 +164,7 @@ function heroFrame() {
     clip.style.pointerEvents = landed ? 'none' : '';
     ringImg.style.opacity = landed ? '1' : '0';
   }
+  if (heroVid) { const vo = (1 - k).toFixed(3); if (heroVid.style.opacity !== vo) heroVid.style.opacity = vo; if (heroVid.nextElementSibling) heroVid.nextElementSibling.style.opacity = vo; }
   if (!landed) deckReset();
   // la foto se mueve y se acerca como una capa (transform), sin recalcular su tamaño en cada cuadro
   heroImg.style.transform = `translate3d(${cam.left}px, ${cam.top}px, 0) scale(${cam.s})`;
@@ -515,6 +522,7 @@ function applyLang(l) {
   if (reduce) words.forEach(w => w.classList.add('on')); else aboutFrame();
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
   try { localStorage.setItem('lang', l); } catch (e) {}
+  dispatchEvent(new Event('aram:lang'));
 }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.l)));
 let savedLang = 'en';
@@ -524,7 +532,7 @@ applyLang(savedLang);
 /* video de "Made unhurried": vertical o horizontal según la forma del hueco; solo suena (en silencio) cuando se ve */
 function craftVideoSrc() {
   const box = tex.parentElement;
-  const src = box.clientWidth / Math.max(1, box.clientHeight) > 1.1 ? 'video/portada-h' : 'video/portada-v';
+  const src = tex.dataset.base || (box.clientWidth / Math.max(1, box.clientHeight) > 1.1 ? 'video/portada-h' : 'video/portada-v');
   if (tex.dataset.src === src) return;
   tex.dataset.src = src;
   tex.poster = src + '.jpg';

@@ -1,0 +1,31 @@
+/* Aram Taj 2 · portada con el video del collar (en vez de la mano). Título, textos y botones iguales, en crema. */
+.hero.has-video{height:300vh}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.hero.has-video{height:260vh}}
+.has-video .hero__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:opacity}
+.has-video .hero__veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,10,8,.22) 0%,rgba(20,10,8,0) 14%,rgba(20,10,8,0) 58%,rgba(20,10,8,.45) 100%)}
+/* la ficha "The stone" y el destello eran del anillo de la mano */
+.has-video .hero__caption,.has-video .sparkle{display:none!important}
+/* textos en crema sobre el video */
+.has-video .hero__title img{filter:invert(1) sepia(.12) brightness(.97)}
+.has-video .hero__lede,.has-video .hero__eyebrow,.has-video .hero__meta span,.has-video .hero__hint .tag{color:#f3ece2!important}
+.has-video .hero__line{background:rgba(243,236,226,.35)}
+.has-video .hero__line b{background:#f3ece2}
+.has-video .hero__cta{color:#f3ece2;border-color:rgba(243,236,226,.7)!important}
+.has-video .hero__cta i{background:#f3ece2;color:#1b1916}
+.has-video .hero__cta:hover{background:#f3ece2;color:#1b1916}
+.has-video .hero__cta:hover i{background:#1b1916;color:#f3ece2}
+.has-video .hero__wa.pill i svg{fill:#1b1916}
+.has-video .hero__wa.pill:hover i svg{fill:#f3ece2}
+/* menú sobre el video */
+.mixhero .nav .logo img{filter:invert(1) sepia(.12) brightness(.97)}
+.mixhero .nav .burger i{background:#f3ece2}
+.mixhero .nav .lang button,.mixhero .nav .lang span,.mixhero .nav .bag-btn{color:#f3ece2}
+/* el video completo y nítido: sin escalar de más ni filtros encima */
+.has-video .hero__vid{object-position:50% 50%;filter:none;image-rendering:auto}
+/* portada simple: una pantalla de video; las categorías viven en su propia sección debajo */
+.hero.has-video.simple{height:100vh;height:100svh}
+.simple .trio,.simple .hero__hint,.simple .hero__img{display:none!important}
+.simple .hero__clip{clip-path:none;animation:none}
+/* menú sobre el video: crema (el tema dorado usa !important) */
+.mixhero .nav .logo img{filter:invert(1) sepia(.12) brightness(.97)!important}
+.mixhero .nav .bag-btn,.mixhero .nav .bag-btn *,.mixhero .nav .lang button,.mixhero .nav .lang span{color:#f3ece2!important}

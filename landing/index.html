@@ -25,7 +25,8 @@
 <link rel="stylesheet" href="theme-wine.css?v=11">
 <link rel="stylesheet" href="hero-video.css?v=7">
 <link rel="stylesheet" href="sc.css?v=10">
-<link rel="stylesheet" href="vintage.css?v=6">
+<link rel="stylesheet" href="vintage.css?v=7">
+<link rel="stylesheet" href="ig.css?v=1">
 </head>
 <body class="mixhero">
 
@@ -63,8 +64,8 @@
       <p class="menu__label tag" data-es="Secciones">Sections</p>
       <ul class="menu__links">
         <li><a href="index.html#coleccion" data-es="Nuevas &lt;em&gt;llegadas&lt;/em&gt;">New <em>Arrivals</em></a></li>
-        <li><a href="index.html#about-me" data-es="Sobre &lt;em&gt;mí&lt;/em&gt;">About <em>me</em></a></li>
-        <li><a href="index.html#why" data-es="Por qué &lt;em&gt;Aram Taj&lt;/em&gt;">Why <em>Aram Taj</em></a></li>
+        <li><a href="about.html" data-es="Sobre &lt;em&gt;mí&lt;/em&gt;">About <em>me</em></a></li>
+        <li><a href="about.html#why" data-es="Por qué &lt;em&gt;Aram Taj&lt;/em&gt;">Why <em>Aram Taj</em></a></li>
         <li><a href="curate.html" data-es="Cómo &lt;em&gt;selecciono&lt;/em&gt;">How I <em>curate</em></a></li>
         <li><a href="index.html#contacto" data-es="&lt;em&gt;Contacto&lt;/em&gt;"><em>Contact</em></a></li>
       </ul>
@@ -246,39 +247,31 @@
   </div>
 </section>
 
-<!-- HECHO A MANO -->
-<section class="craft" id="about-me">
-  <div class="craft__intro">
-    <span class="tag craft__tag" data-edit="about.tag">Aram Taj</span>
-    <h2 class="big big--md" data-edit="about.title" data-es="Sobre &lt;em&gt;mí&lt;/em&gt;">About <em>me</em></h2>
-    <p data-edit="about.p1" data-es="Soy diseñadora de interiores persa-británica y vivo en México, con una profunda pasión por la joyería vintage. Con los años, no pude resistirme a sumar piezas hermosas a mi colección. Una a una, fue creciendo.">I’m a Persian-British interior designer living in Mexico, with a deep passion for vintage jewelry. Over the years, I found myself unable to resist adding beautiful pieces to my collection. One by one, they kept growing.</p>
-    <p data-edit="about.p2" data-es="Desde niña abría el joyero de mi abuela y me probaba todo frente al espejo. Desde entonces me obsesionan las perlas y el oro vintage: siempre me han parecido magia.">Since I was a child, I’d open my grandma’s jewelry box and try everything on in front of the mirror. I’ve been obsessed with vintage pearls and gold ever since — they’ve always felt like magic to me.</p>
-    <a class="pill pill--dark" data-move="about.button" href="curate.html"><span data-es="Cómo selecciono">How I curate</span> <i>+</i></a>
-  </div>
-  <div class="craft__tex" data-move="about.photo"><video muted playsinline loop preload="metadata" poster="video/about.jpg" data-base="video/about" aria-label="Aram Taj jewelry worn by a model" data-es-attr="aria-label:Joyas Aram Taj puestas en una modelo"></video></div>
-</section>
-
-<!-- POR QUÉ ARAM TAJ -->
-<section class="why" id="why">
-  <header class="why__head">
-    <span class="tag" data-edit="why.tag" data-es="Por qué Aram Taj">Why Aram Taj</span>
-    <h2 class="big big--md" data-edit="why.title" data-es="Coleccionadas, &lt;em&gt;no hechas en serie&lt;/em&gt;">Collected, <em>not <span class="nowrap">mass-made</span></em></h2>
+<!-- INSTAGRAM: galería que lleva a la cuenta oficial -->
+<section class="ig" id="instagram" aria-labelledby="igT">
+  <header class="ig__head">
+    <span class="tag" data-es="Síguenos">Follow along</span>
+    <h2 class="big big--md" id="igT" data-es="En &lt;em&gt;Instagram&lt;/em&gt;">On <em>Instagram</em></h2>
+    <a class="ig__handle" href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener">@vintagebijouxbyaramtaj</a>
   </header>
-  <ol class="why__list">
-    <li class="reveal"><small>01</small><div><h3 data-edit="why.1.title" data-es="Firmadas y verificadas">Signed &amp; authenticated</h3><p data-edit="why.1.text" data-es="Casi todas las piezas llevan la firma de su creador, revisada a mano.">Nearly every piece carries its maker’s signature, checked by hand.</p></div></li>
-    <li class="reveal"><small>02</small><div><h3 data-edit="why.2.title" data-es="Piezas únicas">One of one</h3><p data-edit="why.2.text" data-es="Cada pieza es única. Cuando se vende, pasa al Archivo.">Each piece is unique. Once it’s gone, it moves to the Archive.</p></div></li>
-    <li class="reveal"><small>03</small><div><h3 data-edit="why.3.title" data-es="Estado documentado">Condition, documented</h3><p data-edit="why.3.text" data-es="Medidas, materiales y estado a la vista antes de que preguntes.">Measurements, materials and condition listed before you ask.</p></div></li>
-    <li class="reveal"><small>04</small><div><h3 data-edit="why.4.title" data-es="Enviadas con cuidado">Shipped with care</h3><p data-edit="why.4.text" data-es="Aram las empaca y te las envía directamente.">Packed by Aram and sent directly to you.</p></div></li>
-  </ol>
+  <ul class="ig__grid">
+    <li><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener"><img src="img/ig/ig-1.jpg" alt="Gold link necklace with crystals and a cocktail ring, worn" data-es-attr="alt:Collar de eslabones dorados con cristales y anillo de cóctel, puestos" width="720" height="720" loading="lazy" decoding="async"><span class="ig__ov"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></span></a></li>
+    <li><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener"><img src="img/ig/ig-2.jpg" alt="Pearl earring worn with dark sunglasses" data-es-attr="alt:Arete de perla con lentes oscuros" width="720" height="720" loading="lazy" decoding="async"><span class="ig__ov"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></span></a></li>
+    <li><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener"><img src="img/ig/ig-3.jpg" alt="Gold snake-link collar held up over a Venice street" data-es-attr="alt:Collar dorado de eslabones sostenido sobre una calle de Venecia" width="720" height="720" loading="lazy" decoding="async"><span class="ig__ov"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></span></a></li>
+    <li><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener"><img src="img/ig/ig-4.jpg" alt="Multi-strand pearl choker, worn" data-es-attr="alt:Gargantilla de varios hilos de perlas, puesta" width="720" height="720" loading="lazy" decoding="async"><span class="ig__ov"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></span></a></li>
+    <li><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener"><img src="img/ig/ig-5.jpg" alt="Sculptural gold cuff with crystals on the wrist" data-es-attr="alt:Brazalete escultórico dorado con cristales en la muñeca" width="720" height="720" loading="lazy" decoding="async"><span class="ig__ov"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></span></a></li>
+    <li><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener"><img src="img/ig/ig-6.jpg" alt="Gold earrings worn with a satin top and sunglasses" data-es-attr="alt:Aretes dorados con blusa de satén y lentes oscuros" width="720" height="720" loading="lazy" decoding="async"><span class="ig__ov"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></span></a></li>
+  </ul>
+  <div class="ig__cta"><a class="pill pill--dark" href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener"><span data-es="Seguir en Instagram">Follow on Instagram</span> <i>+</i></a></div>
 </section>
 
 <!-- FOOTER -->
 <footer class="foot" id="contacto">
   <figure class="foot__art" data-move="foot.photo"><picture><source media="(max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5)" srcset="img/foot-bracelets-m.jpg?v=4"><img src="img/foot-bracelets.jpg?v=4" alt="Signed vintage gold bangles and a jewelled bracelet" data-es-attr="alt:Brazaletes dorados vintage firmados y una pulsera con cristales" width="1800" height="1200" loading="lazy" decoding="async"></picture></figure>
   <div class="foot__cols">
-    <div><h5>Aram Taj</h5><p data-es="Joyería vintage firmada, años 60 – 90.&lt;br&gt;Seleccionada a mano en Europa.">Signed vintage jewelry, 1960s – 1990s.<br>Handpicked across Europe.</p></div>
-    <div><h5 data-es="Atención">Customer care</h5><p><a href="https://wa.me/447734884545" target="_blank" rel="noopener" data-es="Escríbenos por WhatsApp">Write to us on WhatsApp</a><br><a href="curate.html" data-es="Cómo selecciono">How I curate</a></p></div>
-    <div><h5 data-es="Síguenos">Follow us</h5><p><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener">Instagram</a></p></div>
+    <div><h5>Aram Taj</h5><p data-es="Joyería vintage firmada, años 60 – 90.&lt;br&gt;Seleccionada a mano en Europa.">Signed vintage jewelry, 1960s – 1990s.<br>Handpicked across Europe.</p><p class="foot__links"><a href="about.html" data-es="Sobre mí">About me</a><br><a href="curate.html" data-es="Cómo selecciono">How I curate</a></p></div>
+    <div><h5 data-es="Contacto">Contact</h5><p><a href="https://wa.me/447734884545" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:vintagebijouxbyaramtaj@gmail.com" data-es="Correo">Email</a></p></div>
+    <div><h5 data-es="Síguenos">Follow us</h5><p><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener" class="foot__handle">@vintagebijouxbyaramtaj</a></p></div>
     <div class="foot__news">
       <h5>Newsletter</h5><p data-es="Nuevas piezas por correo. 10% en tu primera pieza.">New arrivals by email. 10% off your first piece.</p>
       <form class="news" novalidate>
@@ -297,7 +290,7 @@
 <script src="circle.js?v=12"></script>
 <script src="hero-video.js?v=2"></script>
 <script src="catalog.js?v=22"></script>
-<script src="main.js?v=135"></script>
+<script src="main.js?v=136"></script>
 <script src="sc.js?v=4"></script>
 <script src="nac.js?v=3"></script>
 <script src="launch.js?v=5"></script>

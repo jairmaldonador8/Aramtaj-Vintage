@@ -151,3 +151,13 @@ select option{background:#e9dcc8}
   .foot__cols{gap:44px 24px!important}
   .foot__legal{margin-top:60px!important}
 }
+
+/* ── Tarjeta de descuento (The Aram Taj Circle): vino en vez de negro ── */
+.circle__card{background:radial-gradient(120% 90% at 100% 0%,#3d1622 0%,#2b0f17 60%)!important;border-color:rgba(201,166,107,.25)!important}
+.circle__ph::after{background:linear-gradient(90deg,rgba(43,15,23,0) 55%,#2b0f17 100%)!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.circle__ph::after{background:linear-gradient(180deg,rgba(43,15,23,0) 72%,#2b0f17 100%)!important}}
+.circle__cta{color:#2b0f17!important}
+.circle__x{color:#f3e7d3}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.circle__x{background:rgba(43,15,23,.55)!important}}
+.circle::backdrop{background:rgba(30,8,14,.55)}
+.circle__title em,.circle h2 em{color:#e2c999!important}

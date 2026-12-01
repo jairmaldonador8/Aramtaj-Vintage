@@ -1,0 +1,62 @@
+/* Aram Taj 2 · lenguaje "New Arrivals" en toda la página (vintage/retro por inspiración, nada literal):
+   papel beige con grano · títulos en Bodoni (recto + cursiva dorada) · texto en sans limpio ·
+   fotos cálidas con esquinas de 14px · etiquetas en píldora crema · líneas finas con un tramo oscuro.
+   Cada sección usa estas piezas a su manera, sin repetir la misma composición. */
+
+/* papel con grano y una viñeta muy suave en los bordes (foto de revista de los 70) */
+html,body{background:#e8d9c2 url(img/paper-grain.svg) repeat!important;background-size:220px!important}
+.sc,.craft,.shop,.foot,.lg{background-color:transparent!important}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(135% 115% at 50% 45%,rgba(0,0,0,0) 62%,rgba(96,60,26,.12) 100%)}
+
+/* tipografía: Bodoni en títulos, cursiva en oro; etiquetas pequeñas espaciadas */
+.big,h2.big,.sc__head h2,.about__text,.why h2,.craft h2,.cp-title,#cp-title,.pc-name,.lg h1{font-family:"Bodoni Moda",var(--serif)!important;font-weight:400;letter-spacing:-.025em}
+.big em,h2 em,.about__text em{font-family:"Bodoni Moda",var(--serif);font-style:italic}
+.tag,.about__eyebrow{letter-spacing:.3em!important}
+
+/* el motivo de New Arrivals (línea fina con un tramo oscuro) como divisor entre secciones */
+.sc::after,.craft::after{content:"";display:block;width:min(430px,70%);height:2px;margin:clamp(56px,9vh,100px) auto 0;
+  background:linear-gradient(var(--ink),var(--ink)) 11% 50%/48px 2px no-repeat,linear-gradient(rgba(43,15,23,.18),rgba(43,15,23,.18)) center/100% 1px no-repeat}
+.sc{padding-bottom:clamp(40px,6vh,70px)!important}
+
+/* categorías: encabezado a la izquierda como New Arrivals, pero con el número de categorías a la derecha */
+.sc__head{display:grid!important;grid-template-columns:1fr auto;align-items:end;text-align:left!important}
+.sc__head>.tag{grid-column:1;margin:0 0 16px!important}
+.sc__head h2{grid-column:1}
+.sc__head::after{grid-column:2;grid-row:2}
+.sc__orn{display:none!important}
+.sc__head::after{content:"06 categories";font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-bottom:10px}
+html[lang="es"] .sc__head::after{content:"06 categorías"}
+/* panel abierto: nombre en Bodoni y "Discover" como píldora crema (la misma de New Arrivals) */
+.scp__body b,.scp__strip b{font-family:"Bodoni Moda",var(--serif)}
+.scp__body b{font-style:italic;letter-spacing:-.035em}
+.scp__cta{background:#efe6d6!important;color:#2b0f17!important;border-color:transparent!important;font-weight:600;letter-spacing:.18em;box-shadow:0 6px 24px rgba(16,13,11,.18)}
+.scp__cta svg{background:#2b0f17!important;color:#efe6d6!important}
+.scp.on:hover .scp__cta{background:#2b0f17!important;color:#efe6d6!important}
+.scp.on:hover .scp__cta svg{background:#efe6d6!important;color:#2b0f17!important}
+
+/* banners vino: un solo filete fino de oro por dentro (retro, sobrio) */
+.about,.why{position:relative}
+.about::before,.why::before{content:"";position:absolute;inset:clamp(12px,1.6vw,22px);border:1px solid rgba(201,166,107,.32);border-radius:10px;pointer-events:none}
+
+/* About me: la foto con la misma sombra cálida de las fotos de New Arrivals */
+.craft__tex{border-radius:14px;box-shadow:0 30px 60px -40px rgba(43,15,23,.55)}
+
+/* video de portada: grano de película suave */
+.has-video .hero__clip::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(img/paper-grain.svg) repeat;background-size:180px;opacity:.4;mix-blend-mode:overlay}
+
+/* pie: el newsletter como tarjeta crema redondeada (sin sobre), y la línea final con el motivo de New Arrivals */
+.foot__news{padding:26px 26px 24px;background:rgba(239,230,214,.7);border-radius:14px;box-shadow:0 18px 40px -30px rgba(43,15,23,.45)}
+.foot__legal{border-top-color:transparent!important;position:relative}
+.foot__legal::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(var(--ink),var(--ink)) 0 50%/48px 2px no-repeat,linear-gradient(rgba(43,15,23,.18),rgba(43,15,23,.18)) center/100% 1px no-repeat}
+
+/* tarjeta de descuento: vino, sin adornos */
+.circle__title em{font-family:var(--serif)!important;letter-spacing:-.01em}
+
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .about::before,.why::before{inset:10px}
+  body::after{display:none}
+  .sc__head{grid-template-columns:1fr}
+  .sc__head::after{grid-column:1;grid-row:3;padding-bottom:0;margin-top:12px}
+  .foot__news{grid-column:1/-1;padding:22px 18px 20px}
+}

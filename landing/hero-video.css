@@ -29,3 +29,5 @@
 /* menú sobre el video: crema (el tema dorado usa !important) */
 .mixhero .nav .logo img{filter:invert(1) sepia(.12) brightness(.97)!important}
 .mixhero .nav .bag-btn,.mixhero .nav .bag-btn *,.mixhero .nav .lang button,.mixhero .nav .lang span{color:#f3ece2!important}
+/* celular: el video de About me queda quieto dentro de su marco (sin el 108% de alto que usaba la profundidad) */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5), (pointer:coarse){.craft__tex video{height:100%;will-change:auto}}

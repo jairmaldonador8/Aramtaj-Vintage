@@ -273,7 +273,9 @@ function parallaxFrame() {
     const d = (ir[i].top + ir[i].height / 2 - VH / 2) / VH;
     it.style.transform = `translateY(${d * parseFloat(it.dataset.speed) * -220}px)`;
   });
-  if (near(tr)) tex.style.transform = `translateY(${-range(VH - tr.top, 0, VH + tr.height) * 7}%)`;
+  // celular/táctil: sin profundidad ligada al scroll (en iPhone va un instante detrás del dedo); la página baja nativa y fluida
+  if (tall || coarse) { if (tex.style.transform) tex.style.transform = ''; }
+  else if (near(tr)) tex.style.transform = `translateY(${-range(VH - tr.top, 0, VH + tr.height) * 7}%)`;
   if (wr && near(wr)) {
     const wp = range(VH - wr.top, 0, VH * .9);
     wsImg.style.setProperty('--wi', `${(1 - ease(wp)) * 10}%`);

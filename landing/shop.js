@@ -20,7 +20,7 @@ const keyOf = p => p.id || p.img + p.en;
 // Encuadre elegido en el admin ("x y zoom"): con encuadre se usa la foto original (la miniatura ya viene recortada)
 const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
 // Miniatura de tarjeta 3:4 con la joya centrada (img/thumbs/card-*, ver CARD_THUMBS en catalog.js); si no hay, la miniatura normal
-const cardThumb = src => { const b = String(src).split('/').pop(); return CARD_THUMBS.has(b) ? `src="img/thumbs/card-${b}?v=1" onerror="this.onerror=null;this.src='${src}'"` : thumbAttrs(src); };
+const cardThumb = src => { const b = String(src).split('/').pop(); return CARD_THUMBS.has(b) ? `src="img/thumbs/card-${b}?v=2" onerror="this.onerror=null;this.src='${src}'"` : thumbAttrs(src); };
 const cardImg = (src, f) => f ? `src="${src}" style="${frameCss(f)}"` : cardThumb(src);
 let lang = 'en';
 // Regresar desde una pieza: la colección vuelve a la misma categoría y al mismo lugar, sin repetir la animación
@@ -161,7 +161,7 @@ function warm(c) {
   if (!c || warmed.has(c)) return;
   warmed.add(c);
   const list = c === 'all' ? withNewFirst(PRODUCTS) : PRODUCTS.filter(p => p.cat === c);
-  list.slice(0, 8).forEach(p => { const im = new Image(); im.decoding = 'async'; im.src = (b => CARD_THUMBS.has(b) ? `img/thumbs/card-${b}?v=1` : `img/thumbs/${b}?v=10`)(String(CARD_PICK[p.id] || p.img).split('/').pop()); });
+  list.slice(0, 8).forEach(p => { const im = new Image(); im.decoding = 'async'; im.src = (b => CARD_THUMBS.has(b) ? `img/thumbs/card-${b}?v=2` : `img/thumbs/${b}?v=10`)(String(CARD_PICK[p.id] || p.img).split('/').pop()); });
 }
 ['pointerover', 'touchstart', 'focusin'].forEach(ev => filtersEl.addEventListener(ev, e => {
   const b = e.target.closest && e.target.closest('button[data-c]'); if (b) warm(b.dataset.c);

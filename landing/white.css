@@ -44,7 +44,7 @@ html:not(#_) body :is(input,textarea)::placeholder{color:#b3b3b3!important}
 html:not(#_) .sc__head::after{color:#8a8a8a!important}
 
 /* categorías: nombres, números y conteo en dorado sobre las fotos */
-html:not(#_) .scp__strip,html:not(#_) .scp__strip *,html:not(#_) .scp__body b,html:not(#_) .scp__body i,html:not(#_) .scp__n{color:#dcb872!important}
+html:not(#_) .scp__strip,html:not(#_) .scp__strip *,html:not(#_) .scp__body b,html:not(#_) .scp__body i,html:not(#_) .scp__n{color:#a3823f!important}
 
 /* categorías y New Arrivals: fotos con esquinas rectas */
 html:not(#_) .scp,html:not(#_) .scp img,html:not(#_) .nac-slide,html:not(#_) .nac-slide img{border-radius:0!important}
@@ -99,3 +99,67 @@ html:not(#_) .nav .nav__l .logo{position:absolute;left:50%;transform:translateX(
 html:not(#_) .scp__body b{font-size:clamp(32px,2.9vw,46px)!important;line-height:1!important;letter-spacing:-.01em!important}
 @media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_) .scp__body b{font-size:34px!important}}
 html:not(#_) .scp__body .scp__n{margin-top:4px!important}
+
+/* categorías: sin sombra en las letras (el dorado se ve limpio) */
+html:not(#_) :is(.scp__strip,.scp__strip *,.scp__body b,.scp__body i,.scp__n){text-shadow:none!important}
+
+/* categorías: sin la sombra negra de abajo */
+html:not(#_):not(#__) .scp::before{display:none!important}
+
+/* categorías: sombra ligera solo donde va el texto (la foto se ve limpia arriba) */
+html:not(#_):not(#__):not(#___) .scp::before{display:block!important;opacity:1!important;background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.32) 80%,rgba(0,0,0,.5) 100%)!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__):not(#___) .scp:not(.on)::before{background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.22) 50%,rgba(0,0,0,0) 85%)!important}
+}
+/* sobre las fotos el dorado va un tono más claro (misma familia) para que el ojo lo vea igual que en los banners */
+html:not(#_):not(#__):not(#___) :is(.scp__strip,.scp__strip *,.scp__body b,.scp__n){color:#d9bc80!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__):not(#___) .scp.on::before{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.35) 68%,rgba(0,0,0,.55) 100%)!important}
+  html:not(#_):not(#__):not(#___) .scp:not(.on)::before{background:linear-gradient(90deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.28) 50%,rgba(0,0,0,0) 85%)!important}
+}
+
+/* ── pulido general ── */
+/* hero: todo centrado; "Collection 01 · Vintage" centrado arriba y sin la nota suelta de la esquina */
+html:not(#_) .hero.simple .hero__eyebrow{left:0!important;right:0!important;text-align:center}
+html:not(#_) .hero.simple .hero__meta{display:none!important}
+/* About me: el video con esquinas rectas ya no lleva sombra flotante */
+html:not(#_) .craft__tex{box-shadow:none!important}
+/* menú y bolsa: paneles rectos como el resto */
+html:not(#_) .menu__panel,html:not(#_) .bag__panel{border-radius:0!important}
+/* ficha de pieza (celular): el WhatsApp de la barra inferior con el mismo estilo transparente */
+html:not(#_):not(#__) .pc-bar__wa{background:transparent!important;border:1px solid rgba(138,138,138,.75)!important;color:#8a8a8a!important}
+html:not(#_):not(#__) .pc-bar__wa *{color:#8a8a8a!important;fill:#8a8a8a!important}
+html:not(#_):not(#__) .pc-bar__wa:hover{background:#e9dcc8!important;border-color:#e9dcc8!important}
+html:not(#_):not(#__) .pc-bar__wa:hover,html:not(#_):not(#__) .pc-bar__wa:hover *{color:#a3823f!important;fill:#a3823f!important}
+
+/* migas de pan de la ficha: se acomodan en dos renglones si no caben (español en celular chico) */
+html:not(#_) .pc-crumbs{flex-wrap:wrap;row-gap:6px}
+
+/* teclado: un aro dorado visible en lo que tiene el foco (no aparece al usar el mouse) */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #a3823f;outline-offset:3px}
+html:not(#_):not(#__) .news:focus-within{border-color:#a3823f!important}
+
+/* Header: AT + ARAM TAJ juntos y fondo de cristal esmerilado, visible en toda la página.
+   En el inicio (.nav--fly) navfly.js lleva --nf de 0 a 1 mientras el título grande sube hasta el menú. */
+html:not(#_) .nav{--nh:13px;--nshift:calc((12px + var(--nh) * 7.2) / 2);padding-bottom:16px;transition:background-color .35s,border-color .35s,backdrop-filter .35s}
+html:not(#_) .nav .nav__l .logo{transform:translateX(calc(-50% - var(--nf,1) * var(--nshift)))}
+.nav__name{position:absolute;left:calc(100% + 12px);top:50%;height:var(--nh);translate:0 -50%;pointer-events:none;transition:opacity .25s}
+html:not(#_) .nav .nav__name img{display:block;height:100%;width:auto}
+.nav--fly:not(.landed) .nav__name{opacity:0}
+html:not(#_):not(#__) :is(.nav.nav--solid,.nav.nav--fly.landed){background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid rgba(0,0,0,.06)!important}
+.nav.nav--fly{border-bottom:1px solid transparent}
+/* el título grande se apaga justo cuando llega; el del menú (dorado) toma su lugar */
+.hero.simple .hero__title img{transition:opacity .25s;will-change:transform}
+body:has(.nav--fly.landed) .hero.simple .hero__title img{opacity:0}
+/* sobre el cristal blanco, el menú del inicio pasa de crema a dorado y gris */
+html:not(#_):not(#__) .mixhero .nav.landed .logo img{filter:invert(52%) sepia(32%) saturate(560%) hue-rotate(358deg) brightness(88%)!important}
+html:not(#_):not(#__) .mixhero .nav.landed :is(.bag-btn,.bag-btn *,.lang button,.lang span){color:#8a8a8a!important}
+html:not(#_):not(#__) .mixhero .nav.landed .burger i{background:#8a8a8a!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_) .nav{--nh:10px;padding-bottom:12px}}
+html:not(#_) .nav .nav__name{width:calc(var(--nh) * 7.2)}
+html:not(#_) .nav .nav__name img{width:100%;max-width:none}
+html:not(#_) .nav{--nh:15px}
+/* celular: no cabe centrado junto a EN / ES y la bolsa; el AT se desliza a la izquierda, al lado del menú */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_) .nav{--nh:10px;--nshift:calc(50vw - 72px - 18px)}}
+/* nombre de la pieza en el carrusel Collection: hover dorado (antes vino) */
+html:not(#_):not(#__) .nac-label:is(:hover,:focus-visible){background:#a3823f!important;color:#fff!important}

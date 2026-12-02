@@ -66,6 +66,23 @@ html:not(#_):not(#__) .ft .news input::placeholder{color:#a8a8a8!important}
 html:not(#_):not(#__) .ft .news button{border:1px solid #c4c4c4!important;background:#fff!important}
 html:not(#_):not(#__) .ft .news button,html:not(#_):not(#__) .ft .news button *{color:#8a8a8a!important}
 html:not(#_):not(#__) .ft .news button i{background:#8a8a8a!important;color:#fff!important}
-html:not(#_):not(#__) .ft .news button:hover{background:#8a8a8a!important;border-color:#8a8a8a!important}
-html:not(#_):not(#__) .ft .news button:hover,html:not(#_):not(#__) .ft .news button:hover *{color:#fff!important}
-html:not(#_):not(#__) .ft .news button:hover i{background:#fff!important;color:#8a8a8a!important}
+html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible){background:#e9dcc8!important;border-color:#e9dcc8!important}
+html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible),html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible) *{color:#a3823f!important}
+html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible) i{background:#a3823f!important;color:#e9dcc8!important}
+
+/* celular: menos hueco antes de la línea final */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.ft__legal{margin-top:40px}}
+/* textos largos (español) y el campo del correo nunca se salen de la pantalla */
+.ft__grid > *{min-width:0}
+.ft__col a{white-space:normal;width:auto}
+html:not(#_):not(#__) .ft .news{display:flex;width:100%;max-width:100%;box-sizing:border-box}
+html:not(#_):not(#__) .ft .news input{flex:1 1 auto;min-width:0;width:auto}
+html:not(#_):not(#__) .ft .news button{flex:none;white-space:nowrap}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.ft__col a{line-height:1.35}}
+/* nombre bajo el isotipo */
+.ft__logo{text-decoration:none}
+html:not(#_):not(#__) .ft__name{display:block;margin-top:16px;font-family:var(--serif);font-size:clamp(15px,1.15vw,18px);font-weight:400;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap;line-height:1;color:#a3823f!important}
+/* isotipo más chico, centrado sobre el nombre */
+html:not(#_):not(#__) .ft__logo{display:inline-flex;flex-direction:column;align-items:center;width:max-content}
+html:not(#_):not(#__) .ft__logo .wordmark{width:clamp(62px,5.2vw,88px)!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_):not(#__) .ft__logo .wordmark{width:66px!important}}

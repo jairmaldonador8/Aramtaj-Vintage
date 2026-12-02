@@ -118,7 +118,7 @@ function heroFrame() {
   const sr = stage.getBoundingClientRect(), rr = ringsPh.getBoundingClientRect();
   heroBottom = r.bottom;
   // portada simple (solo video, Aram Taj 2): sin animación ligada al scroll; las categorías están en su propia sección
-  if (simpleHero) { nav.classList.toggle('hide', -r.top > 30); return; }
+  if (simpleHero) return;   // el menú se queda visible (cristal) — navfly.js
   let p = clamp(-r.top / (r.height - VH));
   if (!reduce) {
     const now = performance.now(), dt = hpIdle ? 16 : Math.min(48, now - hpT);

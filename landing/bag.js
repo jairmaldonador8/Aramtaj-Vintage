@@ -145,7 +145,7 @@
 
   // Contador en el header de todas las páginas: "[ Bag · 2 ]"
   function badge() {
-    document.querySelectorAll('.bag-n').forEach(el => { el.textContent = items.length ? ` · ${items.length}` : ''; });
+    document.querySelectorAll('.bag-n').forEach(el => { el.textContent = items.length ? String(items.length) : ''; });
   }
   Bag.subscribe(() => { badge(); if (!root.hidden) render(); });
   badge();

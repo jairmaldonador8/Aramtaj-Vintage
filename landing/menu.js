@@ -84,3 +84,16 @@
   });
   root.addEventListener('animationend', e => { if (e.animationName === 'jump-fade') root.classList.remove('jump-fade'); });
 })();
+
+/* Menú lateral: "Shop" abre y cierra la lista de categorías */
+(() => {
+  document.querySelectorAll('.menu__shop-btn').forEach(btn => {
+    const list = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!list) return;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      list.hidden = !open;
+    });
+  });
+})();

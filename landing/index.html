@@ -22,24 +22,25 @@
 <link rel="icon" href="img/aramtaj-isotipo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=247">
 <link rel="stylesheet" href="theme-wine.css?v=11">
-<link rel="stylesheet" href="hero-video.css?v=8">
+<link rel="stylesheet" href="hero-video.css?v=9">
 <link rel="stylesheet" href="sc.css?v=10">
-<link rel="stylesheet" href="vintage.css?v=8">
+<link rel="stylesheet" href="vintage.css?v=9">
 <link rel="stylesheet" href="ig.css?v=4">
-<link rel="stylesheet" href="white.css?v=41">
-<link rel="stylesheet" href="foot.css?v=8">
+<link rel="stylesheet" href="white.css?v=59">
+<link rel="stylesheet" href="foot.css?v=9">
 </head>
 <body class="mixhero">
 
 <!-- NAV -->
 <nav class="nav nav--fly">
   <div class="nav__l">
-    <a class="logo" href="#top" aria-label="Aram Taj, home" data-es-attr="aria-label:Aram Taj, inicio"><img src="img/aramtaj-isotipo.svg" alt="Aram Taj"><span class="nav__name" aria-hidden="true"><img src="img/aramtaj-wordmark.svg" alt=""></span></a>
+    <a class="logo" href="#top" aria-label="Aram Taj, home" data-es-attr="aria-label:Aram Taj, inicio"><img src="img/aramtaj-isotipo.svg" alt="Aram Taj"><span class="nav__name" aria-hidden="true"><img src="img/aramtaj-wordmark-wide.svg" alt=""></span></a>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="site-menu" data-es-attr="aria-label:Menú"><i></i><i></i><i></i></button>
+    <ul class="nav__links"><li><a class="tag" href="shop.html" data-es="Tienda">Shop</a></li><li><a class="tag" href="index.html#coleccion" data-es="Novedades">New arrivals</a></li><li><a class="tag" href="about.html" data-es="Sobre mí">About</a></li><li><a class="tag" href="index.html#contacto" data-es="Contacto">Contact</a></li></ul>
   </div>
   <div class="nav__r">
     <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><span>/</span><button data-l="es" aria-pressed="false">ES</button></div>
-    <button class="tag bag-btn" type="button" aria-haspopup="dialog" aria-controls="bag-drawer" aria-expanded="false"><span data-es="[ Bolsa">[ Bag</span><span class="bag-n"></span> ]</button>
+    <button class="tag bag-btn" type="button" aria-haspopup="dialog" aria-controls="bag-drawer" aria-expanded="false" aria-label="Bag" data-es-attr="aria-label:Bolsa"><svg class="bag-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.5h13.6l-1.1 11.7H6.3z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="bag-n"></span></button>
   </div>
 </nav>
 
@@ -52,22 +53,21 @@
       <button class="menu__close" data-menu-close aria-label="Close menu" data-es-attr="aria-label:Cerrar menú"><i></i><i></i></button>
     </div>
     <nav class="menu__body">
-      <p class="menu__label tag" data-es="Categorías">Categories</p>
-      <ol class="menu__cats">
-        <li><a href="shop.html?c=rings"><small>01</small><span data-es="Anillos">Rings</span></a></li>
-        <li><a href="shop.html?c=necklaces"><small>02</small><span data-es="Collares">Necklaces</span></a></li>
-        <li><a href="shop.html?c=earrings"><small>03</small><span data-es="Aretes">Earrings</span></a></li>
-        <li><a href="shop.html?c=bracelets"><small>04</small><span data-es="Pulseras">Bracelets</span></a></li>
-        <li><a href="shop.html?c=brooches"><small>05</small><span data-es="Broches">Brooches</span></a></li>
-        <li><a href="shop.html?c=home"><small>06</small><span data-es="Objetos">Objects</span></a></li>
-        <li><a class="menu__all" href="shop.html"><span data-es="Ver toda la colección">Shop all pieces</span> <i aria-hidden="true">→</i></a></li>
-      </ol>
       <p class="menu__label tag" data-es="Secciones">Sections</p>
       <ul class="menu__links">
-        <li><a href="index.html#coleccion" data-es="Colección">Collection</a></li>
-        <li><a href="about.html" data-es="Sobre &lt;em&gt;mí&lt;/em&gt;">About <em>me</em></a></li>
-        <li><a href="about.html#why" data-es="Por qué &lt;em&gt;Aram Taj&lt;/em&gt;">Why <em>Aram Taj</em></a></li>
-        <li><a href="curate.html" data-es="Cómo &lt;em&gt;selecciono&lt;/em&gt;">How I <em>curate</em></a></li>
+        <li class="menu__shop"><button class="menu__shop-btn" type="button" aria-expanded="false" aria-controls="menu-shop-cats"><span data-es="Tienda">Shop</span><i aria-hidden="true"></i></button>
+          <ol class="menu__cats" id="menu-shop-cats" hidden>
+          <li><a href="shop.html?c=rings"><small>01</small><span data-es="Anillos">Rings</span></a></li>
+          <li><a href="shop.html?c=necklaces"><small>02</small><span data-es="Collares">Necklaces</span></a></li>
+          <li><a href="shop.html?c=earrings"><small>03</small><span data-es="Aretes">Earrings</span></a></li>
+          <li><a href="shop.html?c=bracelets"><small>04</small><span data-es="Pulseras">Bracelets</span></a></li>
+          <li><a href="shop.html?c=brooches"><small>05</small><span data-es="Broches">Brooches</span></a></li>
+          <li><a href="shop.html?c=sets"><small>06</small><span data-es="Sets">Sets</span></a></li>
+          <li><a href="shop.html?c=home"><small>07</small><span data-es="Objetos">Objects</span></a></li>
+          <li><a class="menu__all" href="shop.html"><span data-es="Ver toda la colección">Shop all pieces</span> <i aria-hidden="true">→</i></a></li>
+          </ol></li>
+        <li><a href="index.html#coleccion" data-es="&lt;em&gt;Novedades&lt;/em&gt;">New <em>arrivals</em></a></li>
+        <li><a href="about.html" data-es="Sobre mí">About</a></li>
         <li><a href="index.html#contacto" data-es="&lt;em&gt;Contacto&lt;/em&gt;"><em>Contact</em></a></li>
       </ul>
     </nav>
@@ -117,7 +117,7 @@
     </div>
 
     <p class="hero__eyebrow tag" data-edit="hero.eyebrow" data-es="Colección 01 · Vintage">Collection 01 · Vintage</p>
-    <h1 class="hero__title" data-move="hero.wordmark"><span><img src="img/aramtaj-wordmark.svg" alt="Aram Taj"></span></h1>
+    <h1 class="hero__title" data-move="hero.wordmark"><span><img src="img/aramtaj-wordmark-wide.svg" alt="Aram Taj"></span></h1>
 
     <p class="hero__lede" data-edit="hero.lede" data-es="Para las mujeres que coleccionan recuerdos,&lt;br&gt;no solo joyas.">For the women who collect memories,<br>not just jewelry.</p>
 
@@ -146,34 +146,39 @@
   </header>
   <div class="scp-row" id="scRow">
     <a class="scp on" href="shop.html?c=rings" data-c="rings">
-      <img src="img/manos-hd.webp" alt="" style="object-position:46% 50%" loading="lazy" decoding="async">
+      <img src="img/cat-rings-c.jpg?v=4" alt="" style="object-position:50% 40%" loading="lazy" decoding="async">
       <span class="scp__strip"><i>Nº 01</i><b data-es="Anillos">Rings</b></span>
       <span class="scp__body"><i>Nº 01</i><b data-es="Anillos">Rings</b><small class="scp__n" data-c="rings"></small><em class="scp__cta"><span data-es="Descubrir anillos">Discover rings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span>
     </a>
     <a class="scp" href="shop.html?c=necklaces" data-c="necklaces">
-      <img src="img/cat-necklaces.jpg" alt="" style="object-position:50% 55%" loading="lazy" decoding="async">
+      <img src="img/cat-necklaces-c.jpg?v=14" alt="" style="object-position:50% 36%" loading="lazy" decoding="async">
       <span class="scp__strip"><i>Nº 02</i><b data-es="Collares">Necklaces</b></span>
       <span class="scp__body"><i>Nº 02</i><b data-es="Collares">Necklaces</b><small class="scp__n" data-c="necklaces"></small><em class="scp__cta"><span data-es="Descubrir collares">Discover necklaces</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span>
     </a>
     <a class="scp" href="shop.html?c=earrings" data-c="earrings">
-      <img src="img/cat-earrings.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async">
+      <img src="img/cat-earrings-c.jpg?v=4" alt="" style="object-position:50% 40%" loading="lazy" decoding="async">
       <span class="scp__strip"><i>Nº 03</i><b data-es="Aretes">Earrings</b></span>
       <span class="scp__body"><i>Nº 03</i><b data-es="Aretes">Earrings</b><small class="scp__n" data-c="earrings"></small><em class="scp__cta"><span data-es="Descubrir aretes">Discover earrings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span>
     </a>
     <a class="scp" href="shop.html?c=bracelets" data-c="bracelets">
-      <img src="img/uploads/img-6362-papel-20261128-050912.jpg" alt="" style="object-position:55% 50%" loading="lazy" decoding="async">
+      <img src="img/cat-bracelets-c.jpg?v=4" alt="" style="object-position:50% 40%" loading="lazy" decoding="async">
       <span class="scp__strip"><i>Nº 04</i><b data-es="Pulseras">Bracelets</b></span>
       <span class="scp__body"><i>Nº 04</i><b data-es="Pulseras">Bracelets</b><small class="scp__n" data-c="bracelets"></small><em class="scp__cta"><span data-es="Descubrir pulseras">Discover bracelets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span>
     </a>
     <a class="scp" href="shop.html?c=brooches" data-c="brooches">
-      <img src="img/uploads/vb-br002-papel-20261128-051115.jpg" alt="" style="object-position:35.93% 50%" loading="lazy" decoding="async">
+      <img src="img/cat-brooches-c.jpg?v=6" alt="" style="object-position:50% 40%" loading="lazy" decoding="async">
       <span class="scp__strip"><i>Nº 05</i><b data-es="Broches">Brooches</b></span>
       <span class="scp__body"><i>Nº 05</i><b data-es="Broches">Brooches</b><small class="scp__n" data-c="brooches"></small><em class="scp__cta"><span data-es="Descubrir broches">Discover brooches</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span>
     </a>
+    <a class="scp" href="shop.html?c=sets" data-c="sets">
+      <img src="img/cat-sets.jpg?v=3" alt="" style="object-position:50% 50%" loading="lazy" decoding="async">
+      <span class="scp__strip"><i>Nº 06</i><b data-es="Sets">Sets</b></span>
+      <span class="scp__body"><i>Nº 06</i><b data-es="Sets">Sets</b><small class="scp__n" data-c="sets"></small><em class="scp__cta"><span data-es="Descubrir sets">Discover sets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span>
+    </a>
     <a class="scp" href="shop.html?c=home" data-c="home">
-      <img src="img/cat-home.jpg" alt="" style="object-position:55% 55%" loading="lazy" decoding="async">
-      <span class="scp__strip"><i>Nº 06</i><b data-es="Objetos">Objects</b></span>
-      <span class="scp__body"><i>Nº 06</i><b data-es="Objetos">Objects</b><small class="scp__n" data-c="home"></small><em class="scp__cta"><span data-es="Descubrir objetos">Discover objects</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span>
+      <img src="img/cat-home-c.jpg?v=4" alt="" style="object-position:50% 40%" loading="lazy" decoding="async">
+      <span class="scp__strip"><i>Nº 07</i><b data-es="Objetos">Objects</b></span>
+      <span class="scp__body"><i>Nº 07</i><b data-es="Objetos">Objects</b><small class="scp__n" data-c="home"></small><em class="scp__cta"><span data-es="Descubrir objetos">Discover objects</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span>
     </a>
   </div>
 </section>
@@ -195,7 +200,7 @@
   <header class="shop__head">
     <div><span class="tag" data-edit="na.tag" data-es="Recién llegado">Just in</span><h2 class="big shop__title" data-edit="na.title" data-es="Colección">Collection</h2></div>
     <p data-edit="na.intro" data-es="Las últimas piezas firmadas en sumarse a la colección. Una de cada una: cuando se van, se van.">The latest signed pieces to join the collection. One of each — once they're gone, they're gone.</p>
-    <span class="tag tag--plain" data-edit="na.count" data-edit-type="auto" data-es="09 piezas">09 pieces</span>
+    <span class="tag tag--plain" data-edit="na.count" data-edit-type="auto" data-es="08 piezas">08 pieces</span>
   </header>
   <div class="na">
     <div class="na-marquee" aria-hidden="true"><div class="na-track" data-edit="na.marquee" data-edit-type="marquee"><span data-es="Recién llegado · Pieza única · Vintage firmado · Años 60 – 90 · Curado en Europa · ">Just in · One of one · Signed vintage · 1960s – 1990s · Curated in Europe · </span><span data-es="Recién llegado · Pieza única · Vintage firmado · Años 60 – 90 · Curado en Europa · ">Just in · One of one · Signed vintage · 1960s – 1990s · Curated in Europe · </span><span data-es="Recién llegado · Pieza única · Vintage firmado · Años 60 – 90 · Curado en Europa · ">Just in · One of one · Signed vintage · 1960s – 1990s · Curated in Europe · </span><span data-es="Recién llegado · Pieza única · Vintage firmado · Años 60 – 90 · Curado en Europa · ">Just in · One of one · Signed vintage · 1960s – 1990s · Curated in Europe · </span></div></div>
@@ -218,29 +223,25 @@
         <a class="nac-label" href="shop.html?c=brooches" tabindex="-1"><span data-es="Broche de pantera">Leaping Panther Brooch</span></a>
       </li>
       <li class="nac-slide" data-i="4">
-        <img src="img/na-05.jpg" alt="Gold-tone drop earrings with turquoise cabochons, worn" data-es-attr="alt:Aretes colgantes dorados con cabujones turquesa, puestos" loading="lazy" decoding="async" draggable="false">
-        <a class="nac-label" href="shop.html?c=earrings" tabindex="-1"><span data-es="Aretes colgantes turquesa">Turquoise Drop Earrings</span></a>
-      </li>
-      <li class="nac-slide" data-i="5">
         <img src="img/na-06.jpg" alt="Gold-tone link bracelet set with faux pearls, worn" data-es-attr="alt:Pulsera de eslabones dorados con perlas, puesta" loading="lazy" decoding="async" draggable="false">
         <a class="nac-label" href="shop.html?c=bracelets" tabindex="-1"><span data-es="Pulsera de eslabones con perlas">Pearl Link Bracelet</span></a>
       </li>
-      <li class="nac-slide" data-i="6">
+      <li class="nac-slide" data-i="5">
         <img src="img/na-07.jpg" alt="Gold-tone link collar necklace with crystal bands, worn" data-es-attr="alt:Collar de eslabones dorados con bandas de cristal, puesto" loading="lazy" decoding="async" draggable="false">
         <a class="nac-label" href="shop.html?c=necklaces" tabindex="-1"><span data-es="Collar de eslabones con cristales">Crystal Link Collar</span></a>
       </li>
-      <li class="nac-slide" data-i="7">
+      <li class="nac-slide" data-i="6">
         <img src="img/na-08.jpg" alt="Stack of gold-tone bangles with pavé, pearl tips and coloured stones" data-es-attr="alt:Set de brazaletes dorados con pavé, puntas de perla y piedras de color" loading="lazy" decoding="async" draggable="false">
         <a class="nac-label" href="shop.html?c=bracelets" tabindex="-1"><span data-es="Set de brazaletes dorados">Gold Bangle Stack</span></a>
       </li>
-      <li class="nac-slide" data-i="8">
+      <li class="nac-slide" data-i="7">
         <img src="img/na-09.jpg" alt="Kenneth Jay Lane ivory enamel clip earring with a green stone and crystals, worn" data-es-attr="alt:Arete de clip Kenneth Jay Lane de esmalte marfil con piedra verde y cristales, puesto" loading="lazy" decoding="async" draggable="false">
         <a class="nac-label" href="shop.html?c=earrings" tabindex="-1"><span data-es="Aretes Kenneth Jay Lane de esmalte">Kenneth Jay Lane Enamel Earrings</span></a>
       </li>
       </ul>
       <div class="nac-bar">
         <button class="nac-btn nac-prev" aria-label="Previous piece" data-es-attr="aria-label:Pieza anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="nac-dots" role="tablist" aria-label="Choose a piece" data-es-attr="aria-label:Elige una pieza"><button role="tab" aria-label="1 / 9" data-i="0"><i></i></button><button role="tab" aria-label="2 / 9" data-i="1"><i></i></button><button role="tab" aria-label="3 / 9" data-i="2"><i></i></button><button role="tab" aria-label="4 / 9" data-i="3"><i></i></button><button role="tab" aria-label="5 / 9" data-i="4"><i></i></button><button role="tab" aria-label="6 / 9" data-i="5"><i></i></button><button role="tab" aria-label="7 / 9" data-i="6"><i></i></button><button role="tab" aria-label="8 / 9" data-i="7"><i></i></button><button role="tab" aria-label="9 / 9" data-i="8"><i></i></button></div>
+        <div class="nac-dots" role="tablist" aria-label="Choose a piece" data-es-attr="aria-label:Elige una pieza"><button role="tab" aria-label="1 / 8" data-i="0"><i></i></button><button role="tab" aria-label="2 / 8" data-i="1"><i></i></button><button role="tab" aria-label="3 / 8" data-i="2"><i></i></button><button role="tab" aria-label="4 / 8" data-i="3"><i></i></button><button role="tab" aria-label="5 / 8" data-i="4"><i></i></button><button role="tab" aria-label="6 / 8" data-i="5"><i></i></button><button role="tab" aria-label="7 / 8" data-i="6"><i></i></button><button role="tab" aria-label="8 / 8" data-i="7"><i></i></button></div>
         <button class="nac-btn nac-next" aria-label="Next piece" data-es-attr="aria-label:Pieza siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <p class="nac-live sr-only" aria-live="polite"></p>
@@ -252,7 +253,7 @@
 <section class="ig" id="instagram" aria-labelledby="igT" data-feed="https://feeds.behold.so/d20g5KX0nxZhBCHBa5ry">
   <header class="ig__head">
     <span class="tag" data-es="Síguenos">Follow along</span>
-    <h2 class="big big--md" id="igT" data-es="En &lt;em&gt;Instagram&lt;/em&gt;">On <em>Instagram</em></h2>
+    <h2 class="big big--md" id="igT" data-es="&lt;em&gt;Instagram&lt;/em&gt;"><em>Instagram</em></h2>
     <a class="ig__handle" href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener">@vintagebijouxbyaramtaj</a>
   </header>
   <ul class="ig__grid">
@@ -297,14 +298,15 @@
   <div class="ft__legal"><p data-es="© 2026 Aram Taj. Todos los derechos reservados.">© 2026 Aram Taj. All rights reserved.</p><a href="#top" data-es="Volver arriba">Back to top</a></div>
 </footer>
 
-<script src="menu.js?v=4"></script>
+<script src="menu.js?v=5"></script>
 <script src="fx.js?v=1"></script>
-<script src="bag.js?v=21e"></script>
+<script src="bag.js?v=22"></script>
 <script src="circle.js?v=12"></script>
 <script src="hero-video.js?v=4"></script>
 <script src="catalog.js?v=22"></script>
 <script src="main.js?v=137"></script>
 <script src="navfly.js?v=1"></script>
+<script src="hero-fit.js?v=1"></script>
 <script src="ig.js?v=1"></script>
 <script src="sc.js?v=4"></script>
 <script src="nac.js?v=3"></script>

@@ -8,6 +8,7 @@ const CATS = [
   { id: 'earrings', en: 'Earrings', es: 'Aretes' },
   { id: 'bracelets', en: 'Bracelets', es: 'Pulseras' },
   { id: 'brooches', en: 'Brooches', es: 'Broches' },
+  { id: 'sets', en: 'Sets', es: 'Sets' },
   { id: 'home', en: 'Objects', es: 'Objetos' },
 ];
 

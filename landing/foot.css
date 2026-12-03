@@ -64,8 +64,8 @@ html:not(#_):not(#__) .ft .news{background:#fff!important;border:1px solid #d6d6
 html:not(#_):not(#__) .ft .news input{color:#6f6f6f!important}
 html:not(#_):not(#__) .ft .news input::placeholder{color:#a8a8a8!important}
 html:not(#_):not(#__) .ft .news button{border:1px solid #c4c4c4!important;background:#fff!important}
-html:not(#_):not(#__) .ft .news button,html:not(#_):not(#__) .ft .news button *{color:#8a8a8a!important}
-html:not(#_):not(#__) .ft .news button i{background:#8a8a8a!important;color:#fff!important}
+html:not(#_):not(#__) .ft .news button,html:not(#_):not(#__) .ft .news button *{color:#a3823f!important}
+html:not(#_):not(#__) .ft .news button i{background:#a3823f!important;color:#fff!important}
 html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible){background:#e9dcc8!important;border-color:#e9dcc8!important}
 html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible),html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible) *{color:#a3823f!important}
 html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible) i{background:#a3823f!important;color:#e9dcc8!important}

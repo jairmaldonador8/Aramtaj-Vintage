@@ -11,16 +11,16 @@ select option{background:#fff}
 .foot__news{background:#f3ebdf!important}
 
 /* banners: beige dorado con grano de papel, textos vino y detalles oro */
-.about,.why{--mute:rgba(43,15,23,.62);--line:rgba(43,15,23,.16);--gold-text:#8a6a36;
+.about,.why{--mute:rgba(43,15,23,.62);--line:rgba(43,15,23,.16);--gold-text:#a3823f;
   background:#e9dcc8 url(img/paper-grain.svg) repeat!important;background-size:220px!important;color:#2b0f17}
 .about::before,.why::before{border-color:rgba(156,122,68,.45)!important}
-.about__eyebrow,.why .tag{color:#8a6a36!important}
+.about__eyebrow,.why .tag{color:#a3823f!important}
 .about__text,.why h2,.why h3{color:#2b0f17!important}
-.why h2 em,.about em{color:#8a6a36!important}
+.why h2 em,.about em{color:#a3823f!important}
 .facts li{color:rgba(43,15,23,.72)!important;border-color:rgba(43,15,23,.16)!important}
 .facts{border-color:rgba(43,15,23,.16)!important}
 .why__list p{color:rgba(43,15,23,.66)!important}
-.why__list small{color:#8a6a36!important}
+.why__list small{color:#a3823f!important}
 .why__list li,.why__list,.why__head{border-color:rgba(43,15,23,.16)!important}
 .about ::selection,.why ::selection{background:#2b0f17;color:#e9dcc8}
 
@@ -39,9 +39,9 @@ select option{background:#fff}
 
 /* todo el texto sobre blanco en un gris suave (lo que va sobre video, banners beige, fotos y fondos oscuros conserva su color).
    html:not(#_) da peso de id para ganar a las reglas de color con !important del tema */
-html:not(#_) body :is(h1,h2,h3,h4,h5,h6,p,li,a,span,small,em,i,b,strong,label,cite,blockquote,dt,dd,td,th,figcaption,legend,input,textarea,select,option,time,ol,ul,div,button,sup,sub):not(.hero,.hero *,.about,.about *,.why,.why *,.scp,.scp *,.pill--dark,.pill--dark *,.pill:hover,.pill:hover *,.pill i,.pill i *,.news button,.news button *,.circle,.circle *,.nac-slide,.nac-slide *,.nac-label,.nac-label *,.jb-card__ph,.jb-card__ph *,.add.done,.add.done *,.add i,.add i *,.add:hover,.add:hover *,.bag__cta,.bag__cta *,.pc-wa,.pc-wa *,.pc-add.done,.pc-add.done *,.pc-bar__add.done,.pc-bar__add.done *,.launch-toast,.launch-toast *,.foot__ig,.foot__ig *,.wordmark,.wordmark *,.mixhero .nav,.mixhero .nav *,.hero__wa,.hero__wa *){color:#8a8a8a!important}
+html:not(#_) body :is(h1,h2,h3,h4,h5,h6,p,li,a,span,small,em,i,b,strong,label,cite,blockquote,dt,dd,td,th,figcaption,legend,input,textarea,select,option,time,ol,ul,div,button,sup,sub):not(.hero,.hero *,.about,.about *,.why,.why *,.scp,.scp *,.pill--dark,.pill--dark *,.pill:hover,.pill:hover *,.pill i,.pill i *,.news button,.news button *,.circle,.circle *,.nac-slide,.nac-slide *,.nac-label,.nac-label *,.jb-card__ph,.jb-card__ph *,.add.done,.add.done *,.add i,.add i *,.add:hover,.add:hover *,.bag__cta,.bag__cta *,.pc-wa,.pc-wa *,.pc-add.done,.pc-add.done *,.pc-bar__add.done,.pc-bar__add.done *,.launch-toast,.launch-toast *,.foot__ig,.foot__ig *,.wordmark,.wordmark *,.mixhero .nav,.mixhero .nav *,.hero__wa,.hero__wa *){color:#a3823f!important}
 html:not(#_) body :is(input,textarea)::placeholder{color:#b3b3b3!important}
-html:not(#_) .sc__head::after{color:#8a8a8a!important}
+html:not(#_) .sc__head::after{color:#a3823f!important}
 
 /* categorías: nombres, números y conteo en dorado sobre las fotos */
 html:not(#_) .scp__strip,html:not(#_) .scp__strip *,html:not(#_) .scp__body b,html:not(#_) .scp__body i,html:not(#_) .scp__n{color:#a3823f!important}
@@ -50,9 +50,9 @@ html:not(#_) .scp__strip,html:not(#_) .scp__strip *,html:not(#_) .scp__body b,ht
 html:not(#_) .scp,html:not(#_) .scp img,html:not(#_) .nac-slide,html:not(#_) .nac-slide img{border-radius:0!important}
 
 /* botones sobre blanco: transparentes como los del hero (contorno, texto y círculo en gris); al pasar el mouse, beige con dorado (el hero conserva los suyos) */
-html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa){background:transparent!important;border:1px solid rgba(138,138,138,.75)!important;color:#8a8a8a!important}
-html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa) :is(span,b,small){color:#8a8a8a!important}
-html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa) i{background:#8a8a8a!important;color:#fff!important}
+html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa){background:transparent!important;border:1px solid rgba(163,130,63,.75)!important;color:#a3823f!important}
+html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa) :is(span,b,small){color:#a3823f!important}
+html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa) i{background:#a3823f!important;color:#fff!important}
 html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa):is(:hover,:focus-visible){background:#e9dcc8!important;border-color:#e9dcc8!important;color:#a3823f!important}
 html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa):is(:hover,:focus-visible) :is(span,b,small){color:#a3823f!important}
 html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa):is(:hover,:focus-visible) i{background:#a3823f!important;color:#e9dcc8!important}
@@ -127,8 +127,8 @@ html:not(#_) .craft__tex{box-shadow:none!important}
 /* menú y bolsa: paneles rectos como el resto */
 html:not(#_) .menu__panel,html:not(#_) .bag__panel{border-radius:0!important}
 /* ficha de pieza (celular): el WhatsApp de la barra inferior con el mismo estilo transparente */
-html:not(#_):not(#__) .pc-bar__wa{background:transparent!important;border:1px solid rgba(138,138,138,.75)!important;color:#8a8a8a!important}
-html:not(#_):not(#__) .pc-bar__wa *{color:#8a8a8a!important;fill:#8a8a8a!important}
+html:not(#_):not(#__) .pc-bar__wa{background:transparent!important;border:1px solid rgba(163,130,63,.75)!important;color:#a3823f!important}
+html:not(#_):not(#__) .pc-bar__wa *{color:#a3823f!important;fill:#a3823f!important}
 html:not(#_):not(#__) .pc-bar__wa:hover{background:#e9dcc8!important;border-color:#e9dcc8!important}
 html:not(#_):not(#__) .pc-bar__wa:hover,html:not(#_):not(#__) .pc-bar__wa:hover *{color:#a3823f!important;fill:#a3823f!important}
 
@@ -153,8 +153,8 @@ html:not(#_):not(#__) :is(.nav.nav--solid,.nav.nav--fly.landed){background:rgba(
 body:has(.nav--fly.landed) .hero.simple .hero__title img{opacity:0}
 /* sobre el cristal blanco, el menú del inicio pasa de crema a dorado y gris */
 html:not(#_):not(#__) .mixhero .nav.landed .logo img{filter:invert(52%) sepia(32%) saturate(560%) hue-rotate(358deg) brightness(88%)!important}
-html:not(#_):not(#__) .mixhero .nav.landed :is(.bag-btn,.bag-btn *,.lang button,.lang span){color:#8a8a8a!important}
-html:not(#_):not(#__) .mixhero .nav.landed .burger i{background:#8a8a8a!important}
+html:not(#_):not(#__) .mixhero .nav.landed :is(.bag-btn,.bag-btn *,.lang button,.lang span){color:#a3823f!important}
+html:not(#_):not(#__) .mixhero .nav.landed .burger i{background:#a3823f!important}
 @media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_) .nav{--nh:10px;padding-bottom:12px}}
 html:not(#_) .nav .nav__name{width:calc(var(--nh) * 7.2)}
 html:not(#_) .nav .nav__name img{width:100%;max-width:none}
@@ -162,4 +162,97 @@ html:not(#_) .nav{--nh:15px}
 /* celular: no cabe centrado junto a EN / ES y la bolsa; el AT se desliza a la izquierda, al lado del menú */
 @media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_) .nav{--nh:10px;--nshift:calc(50vw - 72px - 18px)}}
 /* nombre de la pieza en el carrusel Collection: hover dorado (antes vino) */
-html:not(#_):not(#__) .nac-label:is(:hover,:focus-visible){background:#a3823f!important;color:#fff!important}
+html:not(#_):not(#__) .nac-label:is(:hover,:focus-visible){background:#e9dcc8!important;color:#a3823f!important}
+
+/* Header: ARAM TAJ queda debajo del isotipo AT (no al lado); el AT ya no se recorre */
+html:not(#_):not(#__) .nav{--nshift:0px;padding-bottom:calc(var(--nh) + 7px + 14px)}
+html:not(#_):not(#__) .nav .nav__name{left:50%;top:calc(100% + 7px);translate:-50% 0}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .nav{--nshift:0px;padding-bottom:calc(var(--nh) + 5px + 11px)}
+  html:not(#_):not(#__) .nav .nav__name{top:calc(100% + 5px)}
+}
+
+/* Header en computadora: secciones a la vista (Shop, New arrivals, About, Contact) en lugar del menú lateral.
+   En celular se quedan dentro del menú de al lado. AT más pequeño. */
+.nav__links{display:flex;align-items:center;gap:calc(26*var(--u));list-style:none;margin:0;padding:0}
+html:not(#_):not(#__) .nav__links .tag{font-size:calc(8.5*var(--u));margin:0;color:#a3823f!important;text-decoration:none;transition:color .25s}
+html:not(#_):not(#__) .nav__links .tag:hover{color:#a3823f!important}
+html:not(#_):not(#__) .nav .burger{display:none}
+html:not(#_):not(#__) .mixhero .nav:not(.landed) .nav__links .tag:not(:hover){color:#f3ece2!important}
+html:not(#_):not(#__) .nav .logo>img{height:calc(27*var(--u))}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .nav__links{display:none}
+  html:not(#_):not(#__) .nav .burger{display:flex}
+  html:not(#_):not(#__) .nav .logo>img{height:27px}
+}
+/* sin grises: la lista de categorías de la portada también en el dorado de la página */
+html:not(#_) .toc button{color:#a3823f}
+
+/* Bolsa: ícono de bolsita en lugar de "[ Bag ]"; el número de piezas sale en un circulito */
+html:not(#_):not(#__) .nav .bag-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:calc(26*var(--u));height:calc(26*var(--u));min-width:24px;min-height:24px;margin-left:calc(8*var(--u))}
+.bag-ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;display:block}
+html:not(#_):not(#__):not(#___):not(#____) .nav .bag-n{position:absolute;right:-7px;top:-5px;min-width:15px;height:15px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#a3823f;color:#fff!important;font:600 9px/15px Inter,sans-serif;letter-spacing:0;text-align:center}
+html:not(#_):not(#__) .nav .bag-n:empty{display:none}
+html:not(#_):not(#__):not(#___):not(#____) .mixhero .nav:not(.landed) .bag-n{background:#f3ece2;color:#1b1916!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .nav .bag-btn{width:25px;height:25px;margin-left:6px}
+}
+
+/* títulos de sección un poco más pequeños (~15%) */
+html:not(#_):not(#__):not(#___) h2.big{font-size:clamp(38px,4.6vw,68px)!important}
+html:not(#_):not(#__):not(#___) h2.about__text{font-size:clamp(27px,3.6vw,54px)!important}
+
+/* categorías: paneles más bajos en computadora para que las fotos horizontales (collar) se vean completas */
+html:not(#_):not(#__) .scp-row{height:clamp(380px,54vh,540px)}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_):not(#__) .scp-row{height:auto}}
+
+/* categorías: títulos de los paneles más pequeños para que no tapen la pieza; en celular la franja un poco más alta y el panel abierto menos alto */
+html:not(#_):not(#__) .scp__body b{font-size:clamp(40px,4.2vw,68px)}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .scp{height:88px}
+  html:not(#_):not(#__) .scp.on{height:min(56vh,460px)}
+  html:not(#_):not(#__) .scp__body b{font-size:40px}
+  html:not(#_):not(#__) .scp__body{bottom:20px}
+}
+
+/* categorías en celular: menos aire arriba del título y entre el título y las fotos */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .sc{padding-top:56px}
+  html:not(#_):not(#__) .sc__head{margin-bottom:26px}
+}
+/* categorías: sin el conteo de piezas ("6 pieces") */
+html:not(#_):not(#__) .scp__n{display:none}
+/* categorías: botón "Discover …" más chico */
+html:not(#_):not(#__) .scp__cta{padding:8px 10px 8px 16px;gap:9px;font-size:9px;margin-top:14px}
+html:not(#_):not(#__) .scp__cta svg{width:20px;height:20px;padding:4px}
+/* portada: botones Shop now / WhatsApp más separados entre sí; en celular más arriba (lejos de la orilla) */
+html:not(#_):not(#__) .hero.simple .hero__actions{gap:16px}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .hero.simple .hero__actions{bottom:calc(36px + env(safe-area-inset-bottom));gap:14px}
+}
+/* Instagram en celular: menos aire arriba del título y entre el título y las fotos */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .ig{padding-top:28px}
+  html:not(#_):not(#__) .ig__head{margin-bottom:22px}
+}
+/* header: ARAM TAJ con más aire entre letras (wordmark-wide.svg); ancho según su proporción */
+html:not(#_):not(#__) .nav .nav__name{width:calc(var(--nh) * 8.67)}
+
+/* menú lateral: Shop despliega las categorías */
+html:not(#_):not(#__) .menu__shop-btn{display:inline-flex;align-items:center;gap:14px;background:none;border:0;padding:3px 0;margin:0;cursor:pointer;font-family:var(--serif);font-size:clamp(30px,4.4vh,40px);line-height:1.12;letter-spacing:-.01em;color:#a3823f}
+html:not(#_):not(#__) .menu__shop-btn i{position:relative;width:14px;height:14px;flex:none}
+html:not(#_):not(#__) .menu__shop-btn i::before,html:not(#_):not(#__) .menu__shop-btn i::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1.3px;background:currentColor;transition:transform .3s}
+html:not(#_):not(#__) .menu__shop-btn i::after{transform:rotate(90deg)}
+html:not(#_):not(#__) .menu__shop-btn[aria-expanded="true"] i::after{transform:rotate(0deg)}
+html:not(#_):not(#__) .menu__shop .menu__cats{margin:8px 0 14px}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_):not(#__) .menu__shop-btn{font-size:clamp(22px,4svh,36px);line-height:1.08;padding:1px 0}}
+html:not(#_):not(#__) .menu__links .menu__cats li{margin:0}
+html:not(#_):not(#__) .menu__links .menu__cats a{display:flex;align-items:baseline;gap:14px;padding:11px 0;font-family:var(--sans,Inter,sans-serif);font-size:15px;line-height:1.3;letter-spacing:0;font-style:normal}
+html:not(#_):not(#__) .menu__links .menu__cats a small{font-size:10px;letter-spacing:.14em;min-width:18px}
+html:not(#_):not(#__) .menu__links .menu__cats .menu__all{justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_):not(#__) .menu__links .menu__cats a{padding:8px 0;font-size:14px}}
+/* celular: menú (las tres rayitas) más pequeño */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .nav .burger{width:22px;height:12px}
+  html:not(#_):not(#__) .nav .burger i{height:1.3px}
+}

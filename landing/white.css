@@ -256,3 +256,56 @@ html:not(#_):not(#__) .menu__links .menu__cats .menu__all{justify-content:space-
   html:not(#_):not(#__) .nav .burger{width:22px;height:12px}
   html:not(#_):not(#__) .nav .burger i{height:1.3px}
 }
+/* tienda: sin los números de piezas junto a cada filtro (All 111, Rings 6…) */
+html:not(#_):not(#__) .cp-filters sup{display:none}
+
+/* tienda: "Add to bag" igual que los demás botones del sitio (Shop now / Discover):
+   contorno crema sobre la foto con circulito crema; al pasar el mouse fondo beige, texto y circulito dorados */
+html:not(#_):not(#__):not(#___) .page-shop .cp-item .add{background:rgba(20,12,8,.18)!important;border:1px solid rgba(243,236,226,.75)!important;color:#f3ece2!important;box-shadow:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html:not(#_):not(#__):not(#___) .page-shop .cp-item .add *{color:inherit!important}
+html:not(#_):not(#__):not(#___) .page-shop .cp-item .add i{background:#f3ece2!important;color:#1b1916!important}
+html:not(#_):not(#__):not(#___) .page-shop .cp-item .add:is(:hover,:focus-visible,.done){background:#e9dcc8!important;border-color:#e9dcc8!important;color:#a3823f!important}
+html:not(#_):not(#__):not(#___) .page-shop .cp-item .add:is(:hover,:focus-visible,.done) i{background:#a3823f!important;color:#e9dcc8!important}
+/* pie: las dos columnas de enlaces alineadas renglón por renglón (aunque un enlace ocupe dos líneas) */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .ft__col{display:grid;grid-auto-rows:30px;row-gap:10px;align-content:start;align-items:start}
+}
+/* sin la línea decorativa debajo de las categorías */
+html:not(#_):not(#__) .sc::after{display:none}
+/* menú lateral: más angosto (se ve la página detrás) y secciones un poco más chicas */
+html:not(#_):not(#__) .menu__panel{width:min(340px,76vw)}
+html:not(#_):not(#__) .menu__links a,html:not(#_):not(#__) .menu__shop-btn{font-size:26px;line-height:1.15}
+html:not(#_):not(#__) .menu__shop-btn i{width:11px;height:11px}
+html:not(#_):not(#__) .menu__shop-btn i::before,html:not(#_):not(#__) .menu__shop-btn i::after{width:11px}
+/* Sets en celular: la foto completa (arete + collar), corrida a la derecha para que el dije no quede detrás del botón;
+   la orilla izquierda se funde con el fondo oscuro del panel */
+.scp picture{display:contents}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .scp[data-c="sets"]{background:#0c0806}
+  html:not(#_):not(#__) .scp[data-c="sets"] img{object-position:50% 80%!important;transform:translateX(25%)!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+}
+
+/* About: Our Craftsmanship (texto centrado) y Our Mission (texto + foto de Aram) */
+.abx{padding:clamp(60px,10vh,120px) var(--pad);color:#a3823f}
+.abx .abx__tag{display:block;margin-bottom:14px;color:#a3823f}
+.abx h2{margin:0 0 clamp(22px,4vh,38px)}
+.abx__text p{margin:0 0 1.1em;font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.5vw,23px);line-height:1.5}
+.abx--craft{text-align:center;background:#efe5d6}
+.abx--craft .abx__text{max-width:760px;margin:0 auto}
+.abx--mission{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.abx__copy{max-width:560px;justify-self:end}
+.abx__photo{border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+.abx__photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .abx{padding:56px 22px}
+  .abx--mission{grid-template-columns:1fr;gap:30px}
+  .abx__copy{justify-self:start}
+  .abx__text p{font-size:18px}
+}
+/* sin la línea decorativa (gris con tramo oscuro) en ninguna sección */
+html:not(#_):not(#__) :is(.sc,.craft,.ig,.shop,.why,.abx)::after{display:none!important}
+/* About: Mission en beige, Craftsmanship en blanco */
+.abx--mission{background:#efe5d6}
+.abx--craft{background:#fff}
+/* menú (rayitas) dorado en todas las páginas fuera de la portada */
+html:not(#_):not(#__) body:not(.mixhero) .nav .burger i{background:#a3823f!important}

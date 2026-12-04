@@ -312,3 +312,6 @@ html:not(#_):not(#__) body:not(.mixhero) .nav .burger i{background:#a3823f!impor
   html:not(#_):not(#__) .ft__info{margin-top:-11px}
   html:not(#_):not(#__) .ft__info p{margin:0;line-height:37px}
 }}
+/* fotos de piezas: SIEMPRE la foto original completa (sin recortar ni rellenar). La foto se ajusta dentro del recuadro. */
+html:not(#_):not(#__) .cp-item .ph,html:not(#_):not(#__) .pc-slide,html:not(#_):not(#__) .pc-gallery{background:transparent!important}
+html:not(#_):not(#__) .cp-item .ph img,html:not(#_):not(#__) .cp-item .ph-alt,html:not(#_):not(#__) .pc-slide img{object-fit:contain!important;object-position:50% 50%!important}

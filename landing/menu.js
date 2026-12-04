@@ -97,3 +97,39 @@
     });
   });
 })();
+
+/* Header en computadora: "Shop" abre la misma lista de categorías del menú lateral (Shop all pieces + 01…07) */
+(() => {
+  const src = document.getElementById('menu-shop-cats');
+  const link = [...document.querySelectorAll('.nav__links a')].find(a => /(^|\/)shop\.html$/.test(a.getAttribute('href') || ''));
+  if (!src || !link) return;
+  const li = link.parentElement;
+  li.classList.add('nav-shop');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = link.className + ' nav-shop__btn';
+  btn.innerHTML = link.innerHTML;
+  if (link.dataset.es) btn.dataset.es = link.dataset.es;
+  if (link.dataset.en !== undefined) btn.dataset.en = link.dataset.en;
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'nav-shop-cats');
+  link.replaceWith(btn);
+  const box = document.createElement('div');
+  box.className = 'nav-shop__panel';
+  box.id = 'nav-shop-cats';
+  box.hidden = true;
+  const list = src.cloneNode(true);
+  list.removeAttribute('id');
+  list.hidden = false;
+  box.appendChild(list);
+  li.appendChild(box);
+  const set = open => {
+    btn.setAttribute('aria-expanded', String(open));
+    box.hidden = !open;
+    requestAnimationFrame(() => box.classList.toggle('is-open', open));
+  };
+  btn.addEventListener('click', () => set(box.hidden));
+  document.addEventListener('click', e => { if (!box.hidden && !li.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) { set(false); btn.focus(); } });
+  box.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+})();

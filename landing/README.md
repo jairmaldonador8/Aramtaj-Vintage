@@ -27,3 +27,7 @@ Abre http://localhost:5179. El servidor desactiva el caché del navegador para v
 - Número de WhatsApp.
 - Fotos para las categorías Brooches y Home.
 - Sustituir la sección Workshop y los datos del pie (Taxco) que vienen de la plantilla anterior.
+
+## Video de portada editado (hero film)
+
+`video/hero-film-h.mp4` y `video/hero-film-v.mp4` (+ pósters `.jpg`): video real de la sesión con modelo, editado por Jair, en loop sin salto. Cómo ponerlo en la portada y todos los detalles en `tools/HERO-FILM.md`.

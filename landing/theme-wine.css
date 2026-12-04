@@ -1,0 +1,163 @@
+/* Tema vino + oro antiguo (versión 2). Misma estructura del sitio, solo cambian los colores.
+   Se carga después de style.css en la colección y en la ficha de cada pieza. */
+:root{
+  --bg:#2a0e15;            /* vino profundo */
+  --ink:#f1e6d6;           /* crema */
+  --mute:rgba(241,230,214,.62);
+  --line:rgba(195,160,106,.24);
+  --gold:#c3a06a;          /* oro antiguo */
+  --gold-text:#dcc193;
+}
+html,body{background:var(--bg);color:var(--ink)}
+::selection{background:var(--gold);color:var(--bg)}
+/* logos (vienen en negro): en crema */
+.logo img,.nav .logo img,img[src*="aramtaj-isotipo"],img[src*="aramtaj-wordmark"]{filter:invert(93%) sepia(10%) saturate(380%) hue-rotate(338deg) brightness(101%)}
+.nav__burger i,.burger i,.nav button i{background:var(--ink)}
+/* barra fija */
+.nav--solid,.nav.nav--solid{background:rgba(42,14,21,.95)!important;border-bottom:1px solid var(--line)}
+/* superficies claras que estaban fijas en el CSS */
+.cp-item .ph,.item .ph,.pc-gallery,.pc-main .ph,.cp-bar{background:#3a1520}
+.cp-bar{background:rgba(42,14,21,.96)!important;border-color:var(--line)!important}
+.cp-filters button{color:var(--mute)}
+.cp-filters button[aria-selected="true"]{color:var(--ink);border-color:var(--gold)!important;background:rgba(195,160,106,.08)!important}
+.cp-filters sup{color:var(--gold)}
+select,.cp-sig select,#cp-sig{background-color:transparent!important;color:var(--ink)!important;border-color:var(--line)!important}
+select option{background:#2a0e15;color:var(--ink)}
+.cp-sig::after{border-color:var(--ink)}
+/* botón "Add to bag" sobre la foto */
+.page-shop .cp-item .add{background:rgba(42,14,21,.9)!important;color:var(--ink)!important;box-shadow:0 6px 18px -10px rgba(0,0,0,.6)}
+.page-shop .cp-item .add i{background:var(--gold)!important;color:var(--bg)!important}
+.page-shop .cp-item .add:hover,.page-shop .cp-item .add.done{background:var(--gold)!important;color:var(--bg)!important}
+.page-shop .cp-item .add:hover i,.page-shop .cp-item .add.done i{background:var(--bg)!important;color:var(--gold)!important}
+/* botones de píldora */
+.pill{border-color:var(--ink)}
+.pill i{background:var(--gold);color:var(--bg)}
+.pill:hover{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.pill:hover i{background:var(--bg);color:var(--gold)}
+.pill--dark,.pc-add.done,.bag__cta{background:var(--gold)!important;color:var(--bg)!important;border-color:var(--gold)!important}
+.pill--dark i,.pc-add.done i,.bag__cta i{background:var(--bg)!important;color:var(--gold)!important}
+.pc-wa{background:var(--ink);color:var(--bg)}
+.pc-wa i{background:var(--bg);color:var(--ink)}
+/* ficha de pieza */
+.pc-specs div,.pc-specs{border-color:var(--line)!important}
+.pc-trust li::before{background:var(--gold)}
+.pc-bar{background:rgba(42,14,21,.96)!important;border-color:var(--line)!important}
+.pc-bar__add{border-color:var(--ink)!important;color:var(--ink)!important}
+/* bolsa y menú */
+.bag__panel,.menu__panel{background:#2a0e15!important;color:var(--ink)}
+.bag__scrim,.menu__scrim{background:rgba(10,3,5,.55)!important}
+.bag__rm,.bag__close,.menu__close{border-color:var(--line)!important;color:var(--ink)}
+.bag__pay{color:var(--ink)}
+.bag__soon{border-color:var(--gold);color:var(--gold)}
+/* pie */
+.foot,.foot *{border-color:var(--line)}
+.foot__art img{filter:none}
+.news{border-color:var(--ink)!important}
+.news input{color:var(--ink)!important;background:none!important}
+.news button{background:var(--gold)!important;color:var(--bg)!important}
+.launch-toast{background:var(--gold);color:var(--bg)}
+
+/* ── Lujo: oro en los detalles, textos legibles, hover dorado ── */
+h1 em,h2 em,.cp-title em,#cp-title em,.pc-more__title em{color:var(--gold-text)!important}
+.tag,.cp-eyebrow,.pc-sig,.pc-sig a{color:var(--gold)!important}
+.pc-name{color:var(--ink)}
+.pc-desc{color:rgba(241,230,214,.86)!important}
+.pc-note,.cp-lede{color:var(--mute)!important}
+.pc-specs dt{color:var(--gold)!important}
+.pc-specs dd{color:var(--ink)}
+.logo img,img[src*="aramtaj-isotipo"]{filter:invert(73%) sepia(28%) saturate(560%) hue-rotate(358deg) brightness(98%)!important}
+.nav--solid,.nav.nav--solid{border-bottom:1px solid rgba(195,160,106,.45)!important}
+.cp-item h3,.cp-item__cap h3{color:var(--ink);transition:color .4s}
+.cp-item__sig{color:var(--gold)!important}
+@media (hover:hover){.cp-item:hover h3{color:var(--gold-text)}}
+.cp-item .ph img{transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.pc-crumbs a{color:var(--mute)}.pc-crumbs a:hover,.pc-back{color:var(--gold-text)!important}
+.lang button[aria-pressed="true"],.lang .on{color:var(--ink)}
+.cp-filters button[aria-selected="true"]{border-color:var(--gold)!important;color:var(--gold-text)!important}
+.cp-filters button:hover{color:var(--ink)}
+.cp-count,#cp-count{color:var(--gold)!important}
+/* mismos tonos afinados que el inicio */
+:root{--bg:#2b0f17;--ink:#f3e7d3;--mute:rgba(243,231,211,.64);--line:rgba(201,166,107,.22);--gold:#c9a66b;--gold-text:#e2c999}
+body{background:radial-gradient(80% 50% at 50% 0%,#3a1520 0%,#2b0f17 60%) fixed,#2b0f17}
+.nav--solid,.nav.nav--solid{background:rgba(43,15,23,.94)!important}
+.cp-bar{background:rgba(43,15,23,.96)!important}
+.foot__art{display:none!important}
+.wordmark .sig{color:#c9a66b!important}.wordmark .sig [fill^="url"],.wordmark .sig stop{stop-color:#e2c999}
+
+/* ═══ Fondo beige con textos vino y detalles oro (misma estructura) ═══ */
+:root{--bg:#efe5d6;--ink:#2b0f17;--mute:rgba(43,15,23,.62);--line:rgba(43,15,23,.14);--gold:#9c7a44;--gold-text:#8a6a36}
+html,body{background:#efe5d6!important;color:#2b0f17}
+.nav--solid,.nav.nav--solid{background:rgba(239,229,214,.95)!important;border-bottom:1px solid rgba(156,122,68,.4)!important}
+.nav__burger i,.burger i,.nav button i{background:#2b0f17}
+.cp-bar{background:rgba(239,229,214,.96)!important}
+.cp-item .ph,.item .ph,.pc-gallery,.pc-main .ph{background:#e2d4bf}
+select option{background:#efe5d6;color:#2b0f17}
+.page-shop .cp-item .add{background:rgba(239,229,214,.94)!important;color:#2b0f17!important}
+.page-shop .cp-item .add i{background:#2b0f17!important;color:#efe5d6!important}
+.page-shop .cp-item .add:hover,.page-shop .cp-item .add.done{background:#2b0f17!important;color:#efe5d6!important}
+.page-shop .cp-item .add:hover i,.page-shop .cp-item .add.done i{background:#c9a66b!important;color:#2b0f17!important}
+.pill i{background:#2b0f17;color:#efe5d6}
+.pill:hover{background:#2b0f17;color:#efe5d6;border-color:#2b0f17}
+.pill:hover i{background:#c9a66b;color:#2b0f17}
+.pill--dark,.pc-add.done,.bag__cta{background:#2b0f17!important;color:#efe5d6!important;border-color:#2b0f17!important}
+.pill--dark i,.pc-add.done i,.bag__cta i{background:#c9a66b!important;color:#2b0f17!important}
+.pc-wa{background:#2b0f17;color:#efe5d6}
+.pc-wa i{background:#efe5d6;color:#2b0f17}
+.pc-desc{color:rgba(43,15,23,.84)!important}
+.pc-bar{background:rgba(239,229,214,.96)!important}
+.pc-bar__add{border-color:#2b0f17!important;color:#2b0f17!important}
+.bag__panel,.menu__panel{background:#efe5d6!important;color:#2b0f17}
+.logo img,img[src*="aramtaj-isotipo"]{filter:invert(52%) sepia(32%) saturate(560%) hue-rotate(358deg) brightness(88%)!important}
+.wordmark .sig{color:#9c7a44!important}
+.news button{background:#2b0f17!important;color:#efe5d6!important}
+.launch-toast{background:#2b0f17;color:#efe5d6}
+::selection{background:#2b0f17;color:#efe5d6}
+/* nombres de las piezas en serif, como en el inicio (misma estructura) */
+.cp-item h3,.cp-item__cap h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.5vw,24px);line-height:1.15;letter-spacing:-.005em}
+.cp-item__cap span:last-child{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cp-item__sig{font-size:10px!important;letter-spacing:.24em;text-transform:uppercase}
+@media (max-width:800px){.cp-item h3,.cp-item__cap h3{font-size:17px}.cp-item__cap span:last-child{font-size:10px}}
+
+/* ═══ Beige de la franja de casas en todo el sitio; banners en vino ═══ */
+:root{--bg:#e9dcc8}
+html,body{background:#e9dcc8!important}
+.nav--solid,.nav.nav--solid,.cp-bar,.pc-bar{background:rgba(233,220,200,.95)!important}
+.bag__panel,.menu__panel{background:#e9dcc8!important}
+.cp-item .ph,.item .ph,.pc-gallery,.pc-main .ph{background:#dfd0b8}
+select option{background:#e9dcc8}
+/* inicio: portada y categorías sobre el mismo beige (main.js pinta el fondo en línea, por eso !important) */
+.hero,.hero__stage{background:#e9dcc8!important}
+.cat__cap>div{background:#e9dcc8}
+/* banners en vino: la frase de la colección y "Why Aram Taj" */
+.about,.why{--arena:#2b0f17;--mute:rgba(243,231,211,.72);--line:rgba(201,166,107,.3);--gold-text:#e2c999;background:radial-gradient(90% 80% at 50% 0%,#3d1622 0%,#2b0f17 65%)!important;color:#f3e7d3}
+.about__eyebrow,.why .tag{color:#c9a66b!important}
+.about__text,.why h2,.why h3{color:#f3e7d3}
+.why h2 em,.about em{color:#e2c999!important}
+.facts li{color:rgba(243,231,211,.8)}
+.why__list p{color:rgba(243,231,211,.72)!important}
+.why__list small{color:#c9a66b}
+.about ::selection,.why ::selection{background:#c9a66b;color:#2b0f17}
+/* la portada con video conserva sus textos en crema */
+.has-video .hero__eyebrow,.has-video .hero__eyebrow.tag{color:#f3ece2!important}
+
+/* ── Pie con más aire ── */
+.foot{padding-top:clamp(90px,15vh,170px)!important}
+.foot__cols{gap:clamp(36px,5vw,90px)!important}
+.foot h5{margin-bottom:20px;letter-spacing:.02em}
+.foot p,.foot li{line-height:2.1}
+.foot__legal{margin-top:clamp(70px,11vh,130px)!important;padding-top:26px!important;padding-bottom:10px}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .foot{padding-top:80px!important}
+  .foot__cols{gap:44px 24px!important}
+  .foot__legal{margin-top:60px!important}
+}
+
+/* ── Tarjeta de descuento (The Aram Taj Circle): vino en vez de negro ── */
+.circle__card{background:radial-gradient(120% 90% at 100% 0%,#3d1622 0%,#2b0f17 60%)!important;border-color:rgba(201,166,107,.25)!important}
+.circle__ph::after{background:linear-gradient(90deg,rgba(43,15,23,0) 55%,#2b0f17 100%)!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.circle__ph::after{background:linear-gradient(180deg,rgba(43,15,23,0) 72%,#2b0f17 100%)!important}}
+.circle__cta{color:#2b0f17!important}
+.circle__x{color:#f3e7d3}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.circle__x{background:rgba(43,15,23,.55)!important}}
+.circle::backdrop{background:rgba(30,8,14,.55)}
+.circle__title em,.circle h2 em{color:#e2c999!important}

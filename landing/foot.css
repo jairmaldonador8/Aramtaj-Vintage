@@ -1,0 +1,103 @@
+/* Aram Taj 2 · pie de página: beige de la casa con todo en dorado.
+   Isotipo a la izquierda, dos columnas de enlaces en mayúsculas espaciadas, datos y newsletter a la derecha. */
+html:not(#_):not(#__) .ft{background:#e9dcc8 url(img/paper-grain.svg) repeat!important;background-size:220px!important;padding:clamp(64px,9vh,110px) var(--pad) 28px!important;margin-top:0!important;border:0!important;color:#a3823f}
+html:not(#_):not(#__) .ft *{color:#a3823f!important}
+.ft__grid{display:grid;grid-template-columns:minmax(90px,.7fr) 1fr 1.25fr 1.5fr 1.6fr;gap:clamp(28px,4vw,64px);align-items:start}
+
+/* isotipo */
+.ft__logo{display:block;width:clamp(80px,7vw,118px)}
+html:not(#_):not(#__) .ft__logo .wordmark{margin:0!important;padding:0!important;width:100%!important;max-width:none!important}
+html:not(#_):not(#__) .ft__logo .wordmark .sig{width:100%!important;height:auto!important;display:block;color:#a3823f!important}
+
+/* enlaces: mayúsculas espaciadas */
+.ft__col{display:flex;flex-direction:column;gap:22px}
+.ft__col a{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;line-height:1.2;width:max-content;max-width:100%;border-bottom:1px solid transparent;transition:border-color .3s,opacity .3s}
+.ft__col a:hover{border-bottom-color:rgba(163,130,63,.6)}
+
+/* datos y contacto */
+.ft__info p,.ft__news p{font-family:var(--sans);font-size:14px;line-height:1.75;margin:0}
+.ft__info p + p{margin-top:26px}
+.ft__contact span{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.ft__info a{text-decoration:none;border-bottom:1px solid rgba(163,130,63,.3);word-break:break-word}
+.ft__info a:hover{border-bottom-color:#a3823f}
+
+/* newsletter: campo con línea dorada y botón transparente dorado */
+.ft__news p{margin-bottom:18px}
+html:not(#_):not(#__) .ft .news{border:1px solid rgba(163,130,63,.55)!important;background:transparent!important;border-radius:99px}
+html:not(#_):not(#__) .ft .news input{color:#a3823f!important;background:transparent!important}
+html:not(#_):not(#__) .ft .news input::placeholder{color:rgba(163,130,63,.65)!important}
+html:not(#_):not(#__) .ft .news button{background:transparent!important;border:1px solid rgba(163,130,63,.7)!important}
+html:not(#_):not(#__) .ft .news button i{background:#a3823f!important;color:#e9dcc8!important}
+html:not(#_):not(#__) .ft .news button:hover{background:#a3823f!important;border-color:#a3823f!important}
+html:not(#_):not(#__) .ft .news button:hover,html:not(#_):not(#__) .ft .news button:hover *{color:#e9dcc8!important}
+html:not(#_):not(#__) .ft .news button:hover i{background:#e9dcc8!important;color:#a3823f!important}
+
+/* línea final */
+.ft__legal{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:clamp(50px,7vh,84px);padding-top:22px;border-top:1px solid rgba(163,130,63,.3);font-family:var(--sans);font-size:12px;letter-spacing:.06em}
+.ft__legal p{margin:0}
+.ft__legal a{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+html:not(#_):not(#__) .ft .ft__legal::before{display:none!important}
+
+/* tableta */
+@media (max-width:1100px){
+  .ft__grid{grid-template-columns:auto 1fr 1fr;row-gap:44px}
+  .ft__info{grid-column:2 / 3}
+  .ft__news{grid-column:3 / 4}
+}
+/* celular */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .ft{padding:56px 20px calc(24px + env(safe-area-inset-bottom))!important}
+  .ft__grid{grid-template-columns:1fr 1fr;gap:36px 20px}
+  .ft__logo{grid-column:1 / -1;width:84px}
+  .ft__info,.ft__news{grid-column:1 / -1}
+  .ft__col{gap:18px}
+  .ft__col a{font-size:11px;letter-spacing:.16em}
+  .ft__legal{flex-direction:column-reverse;align-items:flex-start;gap:14px}
+}
+
+html:not(#_):not(#__) .ft__legal p{font-size:12px!important;letter-spacing:.06em}
+/* antes del pie beige ya no hace falta el divisor de líneas */
+html:not(#_) .ig::after{display:none!important}
+
+/* newsletter del pie: blanco con gris */
+html:not(#_):not(#__) .ft .news{background:#fff!important;border:1px solid #d6d6d6!important}
+html:not(#_):not(#__) .ft .news input{color:#6f6f6f!important}
+html:not(#_):not(#__) .ft .news input::placeholder{color:#a8a8a8!important}
+html:not(#_):not(#__) .ft .news button{border:1px solid #c4c4c4!important;background:#fff!important}
+html:not(#_):not(#__) .ft .news button,html:not(#_):not(#__) .ft .news button *{color:#a3823f!important}
+html:not(#_):not(#__) .ft .news button i{background:#a3823f!important;color:#fff!important}
+html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible){background:#e9dcc8!important;border-color:#e9dcc8!important}
+html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible),html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible) *{color:#a3823f!important}
+html:not(#_):not(#__) .ft .news button:is(:hover,:focus-visible) i{background:#a3823f!important;color:#e9dcc8!important}
+
+/* celular: menos hueco antes de la línea final */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.ft__legal{margin-top:40px}}
+/* textos largos (español) y el campo del correo nunca se salen de la pantalla */
+.ft__grid > *{min-width:0}
+.ft__col a{white-space:normal;width:auto}
+html:not(#_):not(#__) .ft .news{display:flex;width:100%;max-width:100%;box-sizing:border-box}
+html:not(#_):not(#__) .ft .news input{flex:1 1 auto;min-width:0;width:auto}
+html:not(#_):not(#__) .ft .news button{flex:none;white-space:nowrap}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){.ft__col a{line-height:1.35}}
+/* nombre bajo el isotipo */
+.ft__logo{text-decoration:none}
+html:not(#_):not(#__) .ft__name{display:block;margin-top:16px;font-family:var(--serif);font-size:clamp(15px,1.15vw,18px);font-weight:400;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap;line-height:1;color:#a3823f!important}
+/* isotipo más chico, centrado sobre el nombre */
+html:not(#_):not(#__) .ft__logo{display:inline-flex;flex-direction:column;align-items:center;width:max-content}
+html:not(#_):not(#__) .ft__logo .wordmark{width:clamp(62px,5.2vw,88px)!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_):not(#__) .ft__logo .wordmark{width:66px!important}}
+/* computadora: newsletter abajo (alineado con el final de la columna de contacto) y su texto en una sola línea */
+@media (min-width:1101px){ @media not all and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .ft__news{align-self:start;justify-self:end;width:max-content;max-width:none}
+  html:not(#_):not(#__) .ft__news p{white-space:nowrap}
+}}
+/* computadora: WhatsApp, correo e Instagram del mismo tamaño que el texto de arriba */
+@media (min-width:1101px){ @media not all and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__):not(#___) .ft__info a{font-size:14px}
+}}
+/* computadora: barra del newsletter más larga; texto y barra con la misma orilla izquierda */
+@media (min-width:1400px){ @media not all and (max-aspect-ratio:4/5){
+  .ft__grid{grid-template-columns:auto auto auto minmax(250px,1fr) clamp(344px,27vw,410px);column-gap:clamp(24px,3.4vw,64px);justify-content:space-between}
+  html:not(#_):not(#__) .ft__news{justify-self:stretch;width:auto}
+  html:not(#_):not(#__) .ft__news p{text-align:left}
+}}

@@ -1,0 +1,199 @@
+/* Bolsa: panel lateral con las piezas elegidas, compartido por todas las páginas.
+   Se guarda en el navegador (localStorage) para que no se pierda al cambiar de página.
+   No hay checkout todavía: el botón final arma un mensaje de WhatsApp con la lista. */
+(() => {
+  const KEY = 'at_bag';
+  const WA = 'https://wa.me/447734884545'; // WhatsApp de Aram (+44 7734 884545)
+  const listeners = new Set();
+// Miniatura ligera (img/thumbs/, 800px) para tarjetas; si no existe (foto recién subida), usa la original
+  const thumbAttrs = src => `src="img/thumbs/${String(src).split("/").pop()}?v=19" onerror="this.onerror=null;this.src='${src}'"`;
+
+  // Encuadre elegido en el admin ("x y zoom"): con encuadre se usa la foto original (la miniatura ya viene recortada)
+  const frameCss = f => { if (!f) return ''; const [x, y, z] = String(f).split(' '); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%${z && z !== '1' ? `;scale:${z}` : ''}`; };
+  const cardImg = (src, f) => f ? `src="${src}" style="${frameCss(f)}"` : thumbAttrs(src);
+
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  let items = read();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} listeners.forEach(fn => fn(items)); };
+
+  const Bag = {
+    items: () => items.slice(),
+    has: id => items.some(i => i.id === id),
+    add(item) { if (!Bag.has(item.id)) { items.push(item); save(); } },
+    remove(id) { items = items.filter(i => i.id !== id); save(); },
+    toggle(item) { Bag.has(item.id) ? Bag.remove(item.id) : Bag.add(item); return Bag.has(item.id); },
+    clear() { items = []; save(); },
+    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    open: () => open(),
+  };
+  window.AramBag = Bag;
+  // Otra pestaña cambió la bolsa
+  addEventListener('storage', e => { if (e.key === KEY) { items = read(); listeners.forEach(fn => fn(items)); } });
+
+  const es = () => document.documentElement.lang === 'es';
+  const T = () => es()
+    ? { title: 'Tu <em>bolsa</em>', empty: 'Tu bolsa está vacía', emptySub: 'Cada pieza es única: agrégala antes de que se vaya.', shop: 'Ver la colección', remove: 'Quitar',
+        onReq: 'Precio a consultar', sold: 'Vendida · ya no está disponible', subtotal: 'Subtotal', plusReq: n => ` + ${n} a consultar`, note: 'Precios en pesos al tipo de cambio del día. Por ahora no hay pago en línea: confirmamos disponibilidad y envío por WhatsApp.',
+        cta: 'Pedir por WhatsApp', pay: 'Pagar ahora', soon: 'Pronto', payMsg: 'El pago en línea abre muy pronto. Por ahora, pide tus piezas por WhatsApp: Aram confirma disponibilidad y envío.', clear: 'Vaciar bolsa', close: 'Cerrar bolsa', pieces: n => `${n} ${n === 1 ? 'pieza' : 'piezas'}`,
+        msg: list => `Hola Aram, me interesan estas piezas:\n\n${list}\n\n¿Siguen disponibles? ¿Cuánto sería el envío?` }
+    : { title: 'Your <em>bag</em>', empty: 'Your bag is empty', emptySub: 'Every piece is one of one — add it before it’s gone.', shop: 'Shop the collection', remove: 'Remove',
+        onReq: 'Price on request', sold: 'Sold · no longer available', subtotal: 'Subtotal', plusReq: n => ` + ${n} on request`, note: 'No online checkout yet: we confirm availability and shipping on WhatsApp.',
+        cta: 'Request on WhatsApp', pay: 'Pay now', soon: 'Soon', payMsg: 'Online payment opens very soon. For now, request your pieces on WhatsApp: Aram confirms availability and shipping.', clear: 'Clear bag', close: 'Close bag', pieces: n => `${n} ${n === 1 ? 'piece' : 'pieces'}`,
+        msg: list => `Hi Aram, I'd love these pieces:\n\n${list}\n\nAre they still available? How much would shipping be?` };
+  const name = i => (es() ? i.es : i.en) || i.en;
+  // Firma en su propia línea (como en la tienda): el nombre no la repite
+  const split = i => {
+    const nm = name(i), d = i.designer;
+    if (!d) return { title: nm, brand: '' };
+    const brand = (i.es || '').includes(' — ') && i.es.startsWith(d) ? i.es.split(' — ')[0] : d;
+    let t = nm;
+    if (es() && nm.startsWith(brand + ' — ')) t = nm.slice(brand.length + 3);
+    else if (nm.startsWith(brand + ' ')) t = nm.slice(brand.length + 1);
+    t = t.replace(/^[,:—–-]\s*/, '');
+    return t.length < 4 ? { title: nm, brand } : { title: t.charAt(0).toUpperCase() + t.slice(1), brand };
+  };
+  const money = n => window.AramFX ? AramFX.price(n, es()) : 'US$ ' + Number(n).toLocaleString('en-US');
+
+  // ---------- Al día con el catálogo ----------
+  // La bolsa guarda una copia de la pieza al agregarla. Cada vez que se abre, se actualiza con el catálogo:
+  // precio nuevo (cuando Aram lo confirma), nombre, foto y si ya se vendió.
+  const catalog = () => { try { return typeof PRODUCTS !== 'undefined' ? PRODUCTS : null; } catch (e) { return null; } };
+  const keyOf = p => p.id || p.img + p.en;
+  function sync() {
+    const list = catalog();
+    if (!list) return;
+    const byKey = new Map(list.map(p => [keyOf(p), p]));
+    let changed = false;
+    items.forEach(i => {
+      const p = byKey.get(i.id);
+      if (!p) return;
+      const next = { price: p.price ?? null, en: p.en, es: p.es, designer: p.designer || null, img: p.img, fr: (p.frames && p.frames[p.img]) || null, sold: p.saleStatus === 'sold' };
+      for (const k in next) if ((i[k] ?? null) !== (next[k] ?? null)) { i[k] = next[k]; changed = true; }
+    });
+    if (changed) save();
+  }
+  let loading = false;
+  function ensureCatalog(then) {
+    if (catalog()) { sync(); return then && then(); }
+    if (loading) return;
+    loading = true;   // páginas sin catálogo (inicio, políticas): se carga al abrir la bolsa
+    const cur = document.querySelector('script[src*="catalog.js"]');
+    const s = document.createElement('script');
+    s.src = cur ? cur.getAttribute('src') : '/catalog.js?v=12';
+    s.onload = () => { sync(); then && then(); };
+    document.head.appendChild(s);
+  }
+
+  // ---------- Panel ----------
+  const root = document.createElement('div');
+  root.className = 'bag';
+  root.id = 'bag-drawer';
+  root.hidden = true;
+  root.innerHTML = `<div class="bag__scrim" data-bag-close></div>
+    <aside class="bag__panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+      <header class="bag__top"><h2 id="bag-title" class="bag__title"></h2><span class="bag__count tag"></span>
+        <button class="menu__close bag__x" type="button" aria-label="${document.documentElement.lang === 'es' ? 'Cerrar' : 'Close'}" data-bag-close><i></i><i></i></button></header>
+      <div class="bag__body"></div>
+      <footer class="bag__foot"></footer>
+    </aside>`;
+  document.body.appendChild(root);
+  const panel = root.querySelector('.bag__panel'), body = root.querySelector('.bag__body'), foot = root.querySelector('.bag__foot');
+
+
+  // Bolsa vacía: el mismo isotipo con firma del footer (se traza, se rellena y le cruza un brillo)
+  function sigMark() {
+    const svg = document.querySelector('.wordmark .sig');
+    if (!svg) return '<img src="img/aramtaj-isotipo.svg" alt="">';
+    const html = svg.outerHTML.replace(/-foot\b/g, '-bag').replace(/role="img"[^>]*?aria-label="[^"]*"/, 'aria-hidden="true"');
+    return `<div class="wordmark bag__sig">${html}</div>`;
+  }
+  function signBag() {
+    const m = body.querySelector('.bag__sig'); if (!m) return;
+    m.classList.remove('is-signed'); void m.offsetWidth;
+    setTimeout(() => m.classList.add('is-signed'), 320);   // empieza cuando el panel ya entró
+  }
+  function render() {
+    const t = T();
+    root.querySelector('.bag__title').innerHTML = t.title;
+    root.querySelector('.bag__count').textContent = items.length ? t.pieces(items.length) : '';
+    root.querySelector('.bag__x').setAttribute('aria-label', t.close);
+    if (!items.length) {
+      body.innerHTML = `<div class="bag__empty">${sigMark()}<p class="bag__emptyt">${t.empty}</p><p>${t.emptySub}</p>
+        <a class="pill pill--dark" href="shop.html">${t.shop} <i>+</i></a></div>`;
+      foot.innerHTML = '';
+      if (!root.hidden) signBag();
+      return;
+    }
+    body.innerHTML = `<ul class="bag__list">${items.map(i => `
+      <li class="bag__item">
+        <span class="bag__ph"><img ${cardImg(i.img, i.fr)} alt="" loading="lazy"></span>
+        <div><p class="bag__name">${split(i).title}</p>${split(i).brand ? `<p class="bag__sig">${split(i).brand}</p>` : ''}<p class="bag__price">${i.sold ? `<span class="bag__sold">${t.sold}</span>` : (i.price ? money(i.price) : t.onReq)}</p></div>
+        <button class="bag__rm" data-rm="${encodeURIComponent(i.id)}" aria-label="${t.remove}: ${name(i)}"><i></i><i></i></button>
+      </li>`).join('')}</ul>`;
+    const live = items.filter(i => !i.sold);
+    const priced = live.filter(i => i.price), req = live.length - priced.length;
+    const sum = priced.reduce((a, i) => a + Number(i.price), 0);
+    const circle = window.AramCircle && window.AramCircle.code();
+    const list = live.map(i => `• ${i.en}${i.price ? ` — ${money(i.price)}${es() && window.AramFX && AramFX.rate ? ` (${AramFX.usd(i.price)})` : ''}` : ''}${/^[\w-]+$/.test(i.id || '') ? `\n  ${location.origin}/p/${i.id}${es() ? '?l=es' : ''}` : ''}`).join('\n') + (circle ? `\n\n${es() ? 'Código del Círculo' : 'Circle code'}: ${circle}` : '');
+    foot.innerHTML = `<p class="bag__sub"><span>${t.subtotal}</span><b>${priced.length ? (window.AramFX ? AramFX.total(priced.map(i => i.price), es()) : money(sum)) : '—'}${req && priced.length ? `<small>${t.plusReq(req)}</small>` : (req ? `<small>${t.onReq}</small>` : '')}</b></p>
+      <p class="bag__note">${t.note}</p>
+      <button type="button" class="pill bag__pay" aria-describedby="bag-pay-msg" aria-expanded="false">${t.pay} <span class="bag__soon">${t.soon}</span></button>
+      <p class="bag__paymsg" id="bag-pay-msg" hidden>${t.payMsg}</p>
+      <a class="pill pill--dark bag__cta" href="${WA}?text=${encodeURIComponent(t.msg(list))}" target="_blank" rel="noopener">${t.cta} <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Z"/></svg></i></a>
+      <button class="bag__clear">${t.clear}</button>`;
+  }
+
+  // Contador en el header de todas las páginas: "[ Bag · 2 ]"
+  function badge() {
+    document.querySelectorAll('.bag-n').forEach(el => { el.textContent = items.length ? String(items.length) : ''; });
+  }
+  Bag.subscribe(() => { badge(); if (!root.hidden) render(); });
+  badge();
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => catalog() && sync()); else if (catalog()) sync();
+
+  // ---------- Abrir / cerrar ----------
+  let last = null;
+  function open() {
+    last = document.activeElement;
+    if (catalog()) sync();
+    render();
+    root.hidden = false;
+    signBag();
+    ensureCatalog(() => { if (!root.hidden) render(); });
+    requestAnimationFrame(() => root.classList.add('is-open'));
+    document.documentElement.classList.add('menu-open');
+    document.querySelectorAll('.bag-btn').forEach(b => b.setAttribute('aria-expanded', 'true'));
+    root.querySelector('.bag__x').focus({ preventScroll: true });
+  }
+  function close() {
+    if (root.hidden) return;
+    root.classList.remove('is-open');
+    document.documentElement.classList.remove('menu-open');
+    document.querySelectorAll('.bag-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    const done = () => { root.hidden = true; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) done();
+    else panel.addEventListener('transitionend', done, { once: true });
+    if (last) last.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('.bag-btn').forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(); }));
+  root.addEventListener('click', e => {
+    if (e.target.closest('[data-bag-close]')) return close();
+    const rm = e.target.closest('[data-rm]');
+    if (rm) return Bag.remove(decodeURIComponent(rm.dataset.rm));
+    if (e.target.closest('.bag__clear')) return Bag.clear();
+    const pay = e.target.closest('.bag__pay');
+    if (pay) { const m = panel.querySelector('.bag__paymsg'); m.hidden = false; pay.setAttribute('aria-expanded', 'true'); m.classList.remove('is-in'); void m.offsetWidth; m.classList.add('is-in'); }
+  });
+  document.addEventListener('keydown', e => {
+    if (root.hidden) return;
+    if (e.key === 'Escape') return close();
+    if (e.key !== 'Tab') return;
+    const f = [...panel.querySelectorAll('a[href], button')].filter(el => el.offsetParent);
+    const first = f[0], lastEl = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+    else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+  });
+  // El idioma cambió: volver a dibujar
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(() => { if (!root.hidden) render(); }, 0)));
+  addEventListener('aram:fx', () => { if (!root.hidden) render(); });
+})();

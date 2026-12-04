@@ -1,0 +1,25 @@
+/* Inicio mezcla: video editorial arriba, después la mano → cartas de categorías (clásico),
+   todo en beige con bandas vino y detalles de oro antiguo. */
+.mix .jb{background:transparent}
+/* menú sobre el video: crema */
+.nav.on-video .logo img{filter:brightness(0) invert(93%) sepia(12%) saturate(300%) hue-rotate(338deg)!important}
+.nav.on-video .burger i{background:#f3e7d3!important}
+.nav.on-video,.nav.on-video .lang button,.nav.on-video .lang span,.nav.on-video .bag-btn{color:#f3e7d3!important}
+.nav.on-video .lang button[aria-pressed="true"]{color:#e2c999!important}
+/* la frase ya está en el video: en la mano solo queda el logotipo */
+.mix .hero__lede{display:none}
+/* oro claro en los títulos sobre vino/video (el tema pone oro oscuro a todos los <em>) */
+.mix .jb-hero h1 em,.mix .jb-band h2 em,.mix .jb-private h2 em{color:#e2c999!important}
+/* logotipo de la mano en vino (el tema lo dejaba en crema, casi invisible) */
+.mix .hero__title img{filter:brightness(0) saturate(100%) invert(9%) sepia(37%) saturate(2700%) hue-rotate(318deg) brightness(92%)!important}
+
+/* la frase de la colección: banda vino (primera impresión cálida y oscura), oro en los detalles */
+.mix .about{--arena:#2b0f17;--mute:rgba(243,231,211,.7);--line:rgba(201,166,107,.3);background:radial-gradient(90% 80% at 50% 0%,#3d1622 0%,#2b0f17 65%);color:#f3e7d3}
+.mix .about__eyebrow{color:#c9a66b}
+.mix .about__text{color:#f3e7d3}
+.mix .facts li{color:rgba(243,231,211,.78)}
+.mix .about ::selection{background:#c9a66b;color:#2b0f17}
+/* "Why Aram Taj": beige, como el resto */
+.mix .why{--arena:transparent;--mute:rgba(43,15,23,.62);--line:rgba(43,15,23,.14);--gold-text:#8a6a36;background:none;border-top:1px solid var(--line)}
+.mix .why__list p{color:rgba(43,15,23,.72)}
+.mix .why ::selection{background:#2b0f17;color:#efe5d6}

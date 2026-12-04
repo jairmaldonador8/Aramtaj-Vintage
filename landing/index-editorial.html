@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aram Taj · Signed vintage jewelry</title>
+<meta name="description" content="Signed vintage jewelry, handpicked across Europe. One of each.">
+<link rel="icon" href="img/aramtaj-isotipo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=246">
+<link rel="stylesheet" href="home2.css?v=101">
+</head>
+<body class="jb">
+<div class="jb-curtain" id="curtain" aria-hidden="true"><img src="img/aramtaj-isotipo.svg" alt=""><span></span></div>
+<div class="jb-progress" id="progress" aria-hidden="true"></div>
+<div class="jb-cursor" id="cursor" aria-hidden="true"><span></span><b>View</b></div>
+
+<!-- Barra: idioma y menú a la izquierda, logo al centro, colección y bolsa a la derecha -->
+<header class="jb-nav" id="nav">
+  <div class="jb-nav__side">
+    <button class="jb-nav__link" id="menuBtn" aria-expanded="false" aria-controls="jbmenu"><span class="jb-burger" aria-hidden="true"><i></i><i></i></span><span data-es="Menú">Menu</span></button>
+    <span class="jb-lang"><button data-l="en" aria-pressed="true">EN</button><i>/</i><button data-l="es" aria-pressed="false">ES</button></span>
+  </div>
+  <a class="jb-nav__logo" href="index-editorial.html" aria-label="Aram Taj"><img src="img/aramtaj-wordmark.svg" alt="Aram Taj"></a>
+  <div class="jb-nav__side jb-nav__side--r">
+    <a class="jb-nav__link jb-hide-s" href="#private" data-es="Cita privada">Private viewing</a>
+    <a class="jb-nav__link jb-hide-s" href="shop.html" data-es="La colección">The collection</a>
+    <a class="jb-nav__link bag-btn" href="#" aria-expanded="false"><span data-es="Bolsa">Bag</span><span class="bag-n"></span></a>
+  </div>
+</header>
+
+<div class="jb-menu" id="jbmenu" hidden>
+  <div class="jb-menu__in">
+    <nav aria-label="Menu">
+      <a href="shop.html"><small>00</small><span data-es="Toda la colección">All pieces</span></a>
+      <a href="shop.html?c=necklaces"><small>01</small><span data-es="Collares">Necklaces</span></a>
+      <a href="shop.html?c=earrings"><small>02</small><span data-es="Aretes">Earrings</span></a>
+      <a href="shop.html?c=rings"><small>03</small><span data-es="Anillos">Rings</span></a>
+      <a href="shop.html?c=bracelets"><small>04</small><span data-es="Pulseras">Bracelets</span></a>
+      <a href="shop.html?c=brooches"><small>05</small><span data-es="Broches">Brooches</span></a>
+      <a href="shop.html?c=home"><small>06</small><span data-es="Objetos">Objects</span></a>
+    </nav>
+    <div class="jb-menu__aside">
+      <a href="curate.html" data-es="Cómo selecciono">How I curate</a>
+      <a href="https://wa.me/447734884545" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- 1 · Portada -->
+  <section class="jb-hero" aria-label="Aram Taj">
+    <video id="heroVid" class="jb-hero__vid" autoplay muted loop playsinline preload="auto" poster="video/portada-h.jpg" aria-hidden="true"></video>
+    <div class="jb-hero__veil" aria-hidden="true"></div>
+    <div class="jb-grain" aria-hidden="true"></div>
+    <div class="jb-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="jb-hero__copy">
+      <p class="jb-kicker" data-es="Colección privada · Nº 01">A private collection · Nº 01</p>
+      <h1 class="jb-hero__title" data-es="&lt;span class=&quot;jb-line&quot;&gt;&lt;span&gt;Para las mujeres que&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;jb-line&quot;&gt;&lt;span&gt;coleccionan &lt;em&gt;recuerdos&lt;/em&gt;&lt;/span&gt;&lt;/span&gt;"><span class="jb-line"><span>For the women who</span></span><span class="jb-line"><span>collect <em>memories</em></span></span></h1>
+      <div class="jb-hero__ctas"><a class="jb-btn jb-btn--light" href="shop.html"><span data-es="Comprar la colección">Shop the collection</span></a><a class="jb-hero__sub" href="#new" data-es="Ver lo nuevo">See what’s new</a></div>
+    </div>
+    <p class="jb-hero__foot"><span data-es="Seleccionadas a mano en Europa">Handpicked across Europe</span><span class="jb-issue" data-es="Edición Nº 01 — Invierno 2026">Issue Nº 01 — Winter 2026</span><span>1960s — 1990s</span></p>
+  </section>
+
+  <!-- 4 · Just in -->
+  <section class="jb-new" id="new" aria-labelledby="newT">
+    <header class="jb-head jb-head--row">
+      <div>
+        <p class="jb-kicker jb-kicker--ink" data-es="Recién llegadas">Just in</p>
+        <h2 id="newT" data-es="Las &lt;em&gt;nuevas&lt;/em&gt;">The <em>newest</em></h2>
+      </div>
+      <div class="jb-new__ctrl">
+        <button class="jb-arrow" id="newPrev" aria-label="Previous" data-es-attr="aria-label:Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="jb-arrow" id="newNext" aria-label="Next" data-es-attr="aria-label:Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <a class="jb-link" href="shop.html" data-es="Ver todo">View all</a>
+      </div>
+    </header>
+    <div class="jb-new__track" id="newTrack"></div>
+  </section>
+
+  <!-- franja de confianza -->
+  <section class="jb-trust" aria-label="Why buy from Aram Taj">
+    <p><b data-es="Firmadas y verificadas">Signed &amp; authenticated</b></p>
+    <p><b data-es="Piezas únicas">One of one</b></p>
+    <p><b data-es="Enviadas con cuidado">Shipped with care</b></p>
+    <p><a href="https://wa.me/447734884545" target="_blank" rel="noopener"><b data-es="¿Dudas? Escríbenos por WhatsApp">Questions? Ask on WhatsApp</b></a></p>
+  </section>
+
+  <!-- casas firmantes (del catálogo) -->
+  <section class="jb-houses" aria-label="Signed houses in the collection">
+    <p class="jb-kicker jb-kicker--gold" data-es="Las casas de la colección">The houses in the collection</p>
+    <div class="jb-houses__track" id="houses"></div>
+  </section>
+
+  <!-- 2 · Declaración -->
+  <section class="jb-intro">
+    <img class="jb-intro__mark" src="img/aramtaj-isotipo.svg" alt="" aria-hidden="true">
+    <p class="jb-kicker jb-kicker--ink" data-es="Joyería vintage firmada · 1960 — 1990">Signed vintage jewelry · 1960 — 1990</p>
+    <p class="jb-intro__text" data-es="Una colección privada, seleccionada pieza por pieza. Cada una existe una sola vez: &lt;em&gt;cuando se va, se va para siempre&lt;/em&gt;.">A private collection, chosen piece by piece. Each one exists only once: <em>when it’s gone, it’s gone for good</em>.</p>
+  </section>
+
+  <div class="jb-orn" aria-hidden="true"><i></i><b></b><i></i></div>
+
+  <!-- 3 · The edit: mosaico editorial -->
+  <section class="jb-edit" aria-labelledby="editT">
+    <header class="jb-head">
+      <p class="jb-kicker jb-kicker--ink" data-es="La selección">The edit</p>
+      <h2 id="editT" data-es="Piezas con &lt;em&gt;historia&lt;/em&gt;">Pieces with a <em>past</em></h2>
+    </header>
+    <div class="jb-mosaic">
+      <a class="jb-m jb-m--a" href="shop.html?c=necklaces"><img src="img/cat-necklaces.jpg" alt="" loading="lazy"><span><small>Fig. 01</small><b data-es="Collares">Necklaces</b></span></a>
+      <a class="jb-m jb-m--b" href="shop.html?c=earrings"><img src="img/cat-earrings.jpg" alt="" loading="lazy"><span><small>Fig. 02</small><b data-es="Aretes">Earrings</b></span></a>
+      <a class="jb-m jb-m--c" href="shop.html?c=rings"><img src="img/manos-hd.webp" alt="" loading="lazy" style="object-position:66% 50%"><span><small>Fig. 03</small><b data-es="Anillos">Rings</b></span></a>
+      <a class="jb-m jb-m--d" href="shop.html?c=bracelets"><img src="img/uploads/img-6362-papel-20261128-050912.jpg" alt="" loading="lazy"><span><small>Fig. 04</small><b data-es="Pulseras">Bracelets</b></span></a>
+      <a class="jb-m jb-m--e" href="shop.html?c=brooches"><img src="img/uploads/vb-br002-papel-20261128-051115.jpg" alt="" loading="lazy"><span><small>Fig. 05</small><b data-es="Broches">Brooches</b></span></a>
+      <a class="jb-m jb-m--f" href="shop.html?c=home"><img src="img/cat-home.jpg" alt="" loading="lazy"><span><small>Fig. 06</small><b data-es="Objetos">Objects</b></span></a>
+    </div>
+  </section>
+
+  <!-- doble página editorial -->
+  <section class="jb-story" aria-labelledby="storyT">
+    <figure class="jb-story__fig">
+      <img src="img/na-08.jpg" alt="" loading="lazy">
+      <figcaption><i>Fig. 07</i> <span data-es="De la colección — brazaletes y anillos vintage">From the collection — vintage bangles and rings</span></figcaption>
+    </figure>
+    <div class="jb-story__text">
+      <p class="jb-kicker jb-kicker--gold" data-es="La historia · Edición Nº 01">The Story · Issue Nº 01</p>
+      <h2 id="storyT" data-es="El joyero de &lt;em&gt;la abuela&lt;/em&gt;">Grandmother’s <em>jewelry box</em></h2>
+      <p class="jb-story__lede" data-es="Desde niña abría el joyero de mi abuela y me probaba todo frente al espejo. Desde entonces me obsesionan las perlas y el oro vintage: siempre me han parecido magia.">Since I was a child, I’d open my grandmother’s jewelry box and try everything on in front of the mirror. I’ve been obsessed with vintage pearls and gold ever since — they’ve always felt like magic to me.</p>
+      <p data-es="Soy diseñadora de interiores persa-británica y vivo en México. Con los años no pude resistirme a sumar piezas hermosas a mi colección. Una a una, fue creciendo.">I’m a Persian-British interior designer living in Mexico. Over the years, I found myself unable to resist adding beautiful pieces to my collection. One by one, they kept growing.</p>
+      <p class="jb-story__sig">Aram Taj</p>
+    </div>
+  </section>
+
+  <!-- 5 · Made to last (oscuro) -->
+  <section class="jb-dark">
+    <div class="jb-dark__media"><video muted loop playsinline preload="none" poster="video/made-to-last.jpg" data-src="video/made-to-last.mp4" aria-hidden="true"></video></div>
+    <div class="jb-dark__copy">
+      <p class="jb-kicker jb-kicker--gold" data-es="Hechas para durar">Made to last</p>
+      <blockquote data-es="“Cuando las tengas en la mano, lo vas a sentir. El peso. La artesanía. Más de cincuenta años, &lt;em&gt;y siguen brillando&lt;/em&gt;.”">“Hold one and you’ll feel it. The weight. The craft. More than fifty years old, <em>and still shining</em>.”</blockquote>
+      <p class="jb-dark__sig">— Aram Taj</p>
+      <a class="jb-btn jb-btn--gold" href="curate.html"><span data-es="Cómo selecciono">How I curate</span></a>
+    </div>
+  </section>
+
+  <!-- banda cinematográfica -->
+  <section class="jb-band" aria-label="One of one">
+    <img src="img/na-03.jpg" alt="" loading="lazy">
+    <div class="jb-band__copy">
+      <p class="jb-kicker" data-es="Cada pieza existe una vez">Each piece exists once</p>
+      <h2 data-es="Pieza &lt;em&gt;única.&lt;/em&gt;">One of <em>one.</em></h2>
+      <a class="jb-btn jb-btn--light" href="shop.html"><span data-es="Encontrar la tuya">Find yours</span></a>
+    </div>
+  </section>
+
+  <!-- 6 · Índice de categorías (tipográfico) -->
+  <div class="jb-orn" aria-hidden="true"><i></i><b></b><i></i></div>
+  <section class="jb-index" aria-labelledby="idxT">
+    <p class="jb-kicker jb-kicker--ink" id="idxT" data-es="Comprar por categoría">Shop by category</p>
+    <ul class="jb-index__list" id="idxList">
+      <li><a href="shop.html?c=necklaces" data-img="img/cat-necklaces.jpg"><small>01</small><span data-es="Collares">Necklaces</span><svg class="jb-idx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="jb-count" data-c="necklaces"></i></a></li>
+      <li><a href="shop.html?c=earrings" data-img="img/cat-earrings.jpg"><small>02</small><span data-es="Aretes">Earrings</span><svg class="jb-idx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="jb-count" data-c="earrings"></i></a></li>
+      <li><a href="shop.html?c=rings" data-img="img/manos-hd.webp"><small>03</small><span data-es="Anillos">Rings</span><svg class="jb-idx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="jb-count" data-c="rings"></i></a></li>
+      <li><a href="shop.html?c=bracelets" data-img="img/uploads/img-6362-papel-20261128-050912.jpg"><small>04</small><span data-es="Pulseras">Bracelets</span><svg class="jb-idx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="jb-count" data-c="bracelets"></i></a></li>
+      <li><a href="shop.html?c=brooches" data-img="img/uploads/vb-br002-papel-20261128-051115.jpg"><small>05</small><span data-es="Broches">Brooches</span><svg class="jb-idx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="jb-count" data-c="brooches"></i></a></li>
+      <li><a href="shop.html?c=home" data-img="img/cat-home.jpg"><small>06</small><span data-es="Objetos">Objects</span><svg class="jb-idx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="jb-count" data-c="home"></i></a></li>
+    </ul>
+    <div class="jb-index__peek" id="idxPeek" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <!-- 6b · Cita privada -->
+  <section class="jb-private" id="private">
+    <img class="jb-private__mark" src="img/aramtaj-isotipo.svg" alt="" aria-hidden="true">
+    <p class="jb-kicker jb-kicker--gold" data-es="Cita privada">Private viewing</p>
+    <h2 data-es="Cada pieza, &lt;em&gt;de cerca&lt;/em&gt;">Every piece, <em>up close</em></h2>
+    <p class="jb-private__text" data-es="Pide más fotos, un video o cualquier detalle de una pieza por WhatsApp. Cada pedido se confirma en persona antes de enviarse.">Ask for more photos, a video or any detail of a piece on WhatsApp. Every order is confirmed personally before it ships.</p>
+    <a class="jb-btn jb-btn--gold" href="https://wa.me/447734884545?text=Hi%20Aram%2C%20I%27d%20like%20a%20private%20viewing" target="_blank" rel="noopener"><span data-es="Solicitar una cita privada">Request a private viewing</span></a>
+  </section>
+
+  <!-- 7 · La promesa -->
+  <section class="jb-promise">
+    <div><em>I</em><h3 data-es="Firmadas y verificadas">Signed &amp; authenticated</h3><p data-es="Casi todas llevan la firma de su casa, revisada a mano.">Nearly every piece carries its maker’s signature, checked by hand.</p></div>
+    <div><em>II</em><h3 data-es="Piezas únicas">One of one</h3><p data-es="Cada pieza existe una sola vez en la colección.">Each piece exists only once in the collection.</p></div>
+    <div><em>III</em><h3 data-es="Estado documentado">Condition, documented</h3><p data-es="Medidas, materiales y estado, antes de que preguntes.">Measurements, materials and condition, before you ask.</p></div>
+    <div><em>IV</em><h3 data-es="Enviadas con cuidado">Shipped with care</h3><p data-es="Aram las empaca y te las envía directamente.">Packed by Aram and sent directly to you.</p></div>
+  </section>
+</main>
+
+<footer class="jb-foot">
+  <div class="jb-foot__top">
+    <div class="jb-foot__news">
+      <p class="jb-kicker jb-kicker--gold" data-es="El Círculo">The Circle</p>
+      <h3 data-es="Ve cada pieza nueva &lt;em&gt;antes que nadie&lt;/em&gt;">See every new piece <em>before anyone else</em></h3>
+      <p class="jb-foot__note" data-es="Miembros del Círculo: avances privados y 10% de descuento en su primera pieza.">Circle members: private previews and 10% off their first piece.</p>
+      <form class="news" novalidate>
+        <input type="email" placeholder="Your email" required aria-label="Your email" data-es-attr="placeholder:Tu correo|aria-label:Tu correo">
+        <button><span data-es="Unirme">Join</span></button>
+      </form>
+    </div>
+    <nav class="jb-foot__cols" aria-label="Footer">
+      <div><h4 data-es="Comprar">Shop</h4><a href="shop.html" data-es="Toda la colección">All pieces</a><a href="shop.html?c=necklaces" data-es="Collares">Necklaces</a><a href="shop.html?c=earrings" data-es="Aretes">Earrings</a><a href="shop.html?c=rings" data-es="Anillos">Rings</a><a href="shop.html?c=home" data-es="Objetos">Objects</a></div>
+      <div><h4 data-es="Atención">Client care</h4><a href="https://wa.me/447734884545" target="_blank" rel="noopener">WhatsApp</a><a href="shipping.html" data-es="Envíos">Shipping</a><a href="returns.html" data-es="Devoluciones">Returns</a></div>
+      <div><h4 data-es="La casa">The house</h4><a href="curate.html" data-es="Cómo selecciono">How I curate</a><a href="https://www.instagram.com/vintagebijouxbyaramtaj/" target="_blank" rel="noopener">Instagram</a><a href="terms.html" data-es="Términos">Terms</a><a href="privacy.html" data-es="Privacidad">Privacy</a></div>
+    </nav>
+  </div>
+  <img class="jb-foot__mark" src="img/aramtaj-wordmark.svg" alt="Aram Taj">
+  <p class="jb-foot__fine"><span>© 2026 Aram Taj</span><span data-es="Joyería vintage firmada · México">Signed vintage jewelry · Mexico</span></p>
+</footer>
+
+<script src="fx.js?v=1"></script>
+<script src="bag.js?v=28"></script>
+<script src="catalog.js?v=30"></script>
+<script src="order.js?v=1"></script>
+<script src="launch.js?v=5"></script>
+<script src="news.js?v=1"></script>
+<script src="home2.js?v=90"></script>
+</body>
+</html>

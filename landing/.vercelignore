@@ -1,0 +1,5 @@
+# Herramientas locales y respaldos: no se publican
+tools/
+**/.backup/
+**/__pycache__/
+README.md

@@ -1,0 +1,79 @@
+/* Aram Taj 2 · "Shop by category" editorial: título centrado con ornamento de oro, fotos altas en fila
+   con ritmo escalonado (como páginas de revista), Nº en oro, nombre en serif; abajo la lista de categorías y una barra de avance. */
+.sc{padding:clamp(80px,14vh,170px) 0 clamp(70px,11vh,130px)}
+.sc__head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 var(--pad);margin-bottom:clamp(40px,7vh,84px)}
+.sc__head .tag{letter-spacing:.32em;margin-bottom:22px}
+.sc__head h2{margin:0;font-size:clamp(44px,5.2vw,86px);line-height:.95;letter-spacing:-.01em}
+.sc__orn{display:flex;align-items:center;gap:14px;margin-top:26px;color:var(--gold);font-size:11px}
+.sc__orn i{width:clamp(40px,6vw,90px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.sc__orn i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.sc__rail{--g:clamp(18px,1.8vw,32px);display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--pad) - 3*var(--g))/4);gap:var(--g);align-items:start;padding:0 var(--pad) 8vh;scroll-padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.sc__rail::-webkit-scrollbar{display:none}
+.sc-tile{display:block;scroll-snap-align:start;color:inherit}
+.sc-tile:nth-child(even){margin-top:8vh}   /* ritmo escalonado */
+.sc-tile__ph{position:relative;display:block;aspect-ratio:4/5.4;overflow:hidden;background:#dfd0b8}
+.sc-tile__ph::after{content:"";position:absolute;inset:10px;border:1px solid rgba(243,231,211,0);transition:border-color .8s}
+.sc-tile__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+.sc-tile__cap{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:14px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);position:relative}
+.sc-tile__cap::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.sc-tile__cap i{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold)}
+.sc-tile__name{font-family:var(--serif);font-size:clamp(24px,1.9vw,32px);line-height:1.05;color:var(--ink)}
+.sc-tile__n{grid-column:2;margin-top:8px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(43,15,23,.55)}
+@media (hover:hover){
+  .sc-tile:hover .sc-tile__ph img{transform:scale(1.05)}
+  .sc-tile:hover .sc-tile__ph::after{border-color:rgba(243,231,211,.7)}
+  .sc-tile:hover .sc-tile__cap::before{transform:scaleX(1)}
+  .sc-tile:hover .sc-tile__name{font-style:italic}
+}
+.sc__foot{display:flex;align-items:center;justify-content:space-between;gap:32px;margin:0 var(--pad);padding-top:28px;border-top:1px solid var(--line)}
+.sc__list{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 0;margin:0;padding:0}
+.sc__list li{display:flex;align-items:baseline}
+.sc__list li+li::before{content:"✦";font-size:8px;color:var(--gold);margin:0 clamp(14px,1.6vw,24px);transform:translateY(-3px)}
+.sc__list a{display:flex;align-items:baseline;gap:7px;font-family:var(--serif);font-size:clamp(18px,1.4vw,22px);color:rgba(43,15,23,.6);transition:color .3s}
+.sc__list a:hover{color:var(--ink);font-style:italic}
+.sc__list small{font-family:var(--sans);font-size:9px;letter-spacing:.16em;font-weight:600;color:var(--gold)}
+.sc__ctrl{display:flex;align-items:center;gap:16px;flex:none}
+.sc__arrow{width:38px;height:38px;display:grid;place-items:center;color:var(--ink);transition:color .3s,opacity .3s,transform .3s}
+.sc__arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.sc__arrow:hover{color:var(--gold)}
+#scPrev:hover{transform:translateX(-3px)}#scNext:hover{transform:translateX(3px)}
+.sc__arrow:disabled{opacity:.25;pointer-events:none}
+.sc__bar{position:relative;width:clamp(80px,9vw,140px);height:1px;background:var(--line)}
+.sc__bar b{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(.66);transition:transform .4s}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .sc__head h2{font-size:46px}
+  .sc__rail{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));--g:12px;gap:34px 12px;overflow:visible;padding-bottom:6vh}
+  .sc-tile:nth-child(even){margin-top:6vh}
+  .sc-tile__cap{column-gap:8px;margin-top:12px;padding-top:10px}
+  .sc-tile__cap i{font-size:12px}
+  .sc-tile__name{font-size:20px}
+  .sc-tile__n{font-size:9px;letter-spacing:.16em}
+  .sc__ctrl{display:none}
+  .sc__list{justify-content:center}
+  .sc__list a{font-size:17px}
+  .sc__list{gap:12px 24px}
+  .sc__list li+li::before{display:none}
+}
+
+/* ── Versión "arco": marcos en arco como vitrinas antiguas, filete de oro por dentro, pie centrado ── */
+.sc-tile:nth-child(even){margin-top:0}
+.sc-tile__ph{aspect-ratio:3/4.3;border-radius:999px 999px 0 0;background:#dfd0b8;box-shadow:0 30px 60px -40px rgba(43,15,23,.45)}
+.sc-tile__ph img{border-radius:inherit}
+.sc-tile__ph::after{inset:9px;border-radius:999px 999px 0 0;border:1px solid rgba(233,220,200,.55)}
+.sc-tile__cap{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:22px;padding-top:0;border-top:0}
+.sc-tile__cap::before{left:50%;top:auto;bottom:-12px;width:36px;margin-left:-18px;transform:scaleX(.35);transform-origin:center}
+.sc-tile__cap i{font-size:13px;letter-spacing:.04em}
+.sc-tile__name{margin-top:6px;font-size:clamp(26px,2.1vw,36px)}
+.sc-tile__n{margin-top:10px}
+@media (hover:hover){
+  .sc-tile:hover .sc-tile__ph::after{border-color:rgba(226,201,153,.95)}
+  .sc-tile:hover .sc-tile__cap::before{transform:scaleX(1.6)}
+  .sc-tile:hover .sc-tile__ph{box-shadow:0 40px 70px -40px rgba(43,15,23,.6)}
+}
+.sc-tile__ph{transition:box-shadow .8s}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .sc-tile:nth-child(even){margin-top:0}
+  .sc-tile__ph::after{inset:6px}
+  .sc-tile__cap{margin-top:14px}
+  .sc-tile__name{font-size:21px}
+}

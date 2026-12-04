@@ -1,0 +1,381 @@
+/* Aram Taj 2 · página en blanco; los banners (antes vino) en el beige dorado de la casa con textos vino */
+:root{--serif:"Tinos","Times New Roman",Times,serif}
+:root{--bg:#fff}
+html,body{background:#fff!important}
+body::after{display:none!important}
+.hero,.hero__stage,.cat__cap>div{background:#fff!important}
+.bag__panel,.menu__panel{background:#fff!important}
+.nav--solid,.nav.nav--solid{background:rgba(255,255,255,.96)!important}
+.cp-bar{background:rgba(255,255,255,.96)!important}
+select option{background:#fff}
+.foot__news{background:#f3ebdf!important}
+
+/* banners: beige dorado con grano de papel, textos vino y detalles oro */
+.about,.why{--mute:rgba(43,15,23,.62);--line:rgba(43,15,23,.16);--gold-text:#a3823f;
+  background:#e9dcc8 url(img/paper-grain.svg) repeat!important;background-size:220px!important;color:#2b0f17}
+.about::before,.why::before{border-color:rgba(156,122,68,.45)!important}
+.about__eyebrow,.why .tag{color:#a3823f!important}
+.about__text,.why h2,.why h3{color:#2b0f17!important}
+.why h2 em,.about em{color:#a3823f!important}
+.facts li{color:rgba(43,15,23,.72)!important;border-color:rgba(43,15,23,.16)!important}
+.facts{border-color:rgba(43,15,23,.16)!important}
+.why__list p{color:rgba(43,15,23,.66)!important}
+.why__list small{color:#a3823f!important}
+.why__list li,.why__list,.why__head{border-color:rgba(43,15,23,.16)!important}
+.about ::selection,.why ::selection{background:#2b0f17;color:#e9dcc8}
+
+/* títulos en Tinos (tipo Times): el banner vuelve a dos líneas, espaciado natural */
+.about__text{max-width:15em!important;margin-left:auto!important;margin-right:auto!important;letter-spacing:-.015em!important}
+
+/* en los banners beige todas las letras en el dorado suave de la referencia (#a3823f); los textos chicos un tono más hondo del mismo dorado para que se lean */
+.about,.why{color:#a3823f!important;--gold-text:#a3823f}
+.about__eyebrow,.why .tag,.about__text,.why h2,.why h3,.why h2 em,.about em,.why__list small,.facts li{color:#a3823f!important}
+.why__list p{color:#7f6430!important}
+.about ::selection,.why ::selection{background:#a3823f;color:#f3ede1}
+
+/* categorías: sin la sombra vino abajo de las fotos; los nombres conservan una sombra muy suave para leerse */
+.scp::before{display:none!important}
+.scp__strip,.scp__body b,.scp__body i,.scp__n{text-shadow:0 1px 2px rgba(0,0,0,.45),0 0 18px rgba(0,0,0,.18)}
+
+/* todo el texto sobre blanco en un gris suave (lo que va sobre video, banners beige, fotos y fondos oscuros conserva su color).
+   html:not(#_) da peso de id para ganar a las reglas de color con !important del tema */
+html:not(#_) body :is(h1,h2,h3,h4,h5,h6,p,li,a,span,small,em,i,b,strong,label,cite,blockquote,dt,dd,td,th,figcaption,legend,input,textarea,select,option,time,ol,ul,div,button,sup,sub):not(.hero,.hero *,.about,.about *,.why,.why *,.scp,.scp *,.pill--dark,.pill--dark *,.pill:hover,.pill:hover *,.pill i,.pill i *,.news button,.news button *,.circle,.circle *,.nac-slide,.nac-slide *,.nac-label,.nac-label *,.jb-card__ph,.jb-card__ph *,.add.done,.add.done *,.add i,.add i *,.add:hover,.add:hover *,.bag__cta,.bag__cta *,.pc-wa,.pc-wa *,.pc-add.done,.pc-add.done *,.pc-bar__add.done,.pc-bar__add.done *,.launch-toast,.launch-toast *,.foot__ig,.foot__ig *,.wordmark,.wordmark *,.mixhero .nav,.mixhero .nav *,.hero__wa,.hero__wa *){color:#a3823f!important}
+html:not(#_) body :is(input,textarea)::placeholder{color:#b3b3b3!important}
+html:not(#_) .sc__head::after{color:#a3823f!important}
+
+/* categorías: nombres, números y conteo en dorado sobre las fotos */
+html:not(#_) .scp__strip,html:not(#_) .scp__strip *,html:not(#_) .scp__body b,html:not(#_) .scp__body i,html:not(#_) .scp__n{color:#a3823f!important}
+
+/* categorías y New Arrivals: fotos con esquinas rectas */
+html:not(#_) .scp,html:not(#_) .scp img,html:not(#_) .nac-slide,html:not(#_) .nac-slide img{border-radius:0!important}
+
+/* botones sobre blanco: transparentes como los del hero (contorno, texto y círculo en gris); al pasar el mouse, beige con dorado (el hero conserva los suyos) */
+html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa){background:transparent!important;border:1px solid rgba(163,130,63,.75)!important;color:#a3823f!important}
+html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa) :is(span,b,small){color:#a3823f!important}
+html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa) i{background:#a3823f!important;color:#fff!important}
+html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa):is(:hover,:focus-visible){background:#e9dcc8!important;border-color:#e9dcc8!important;color:#a3823f!important}
+html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa):is(:hover,:focus-visible) :is(span,b,small){color:#a3823f!important}
+html:not(#_) :is(.pill:not(.hero__cta),.news button,.bag__cta,.pc-add,.pc-wa):is(:hover,:focus-visible) i{background:#a3823f!important;color:#e9dcc8!important}
+html:not(#_) .pc-wa i svg{fill:#fff!important}
+html:not(#_) .pc-wa:hover i svg{fill:#e9dcc8!important}
+
+/* Subscribe con la misma forma que los demás: texto y círculo dorado a la derecha */
+html:not(#_) .news button{flex-direction:row-reverse;gap:14px;padding:7px 7px 7px 20px}
+html:not(#_) .news button i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1;transition:transform .4s}
+html:not(#_) .news button:hover i{transform:rotate(90deg)}
+
+/* todos los botones con el mismo estilo del hero: transparentes, contorno fino y círculo relleno; hover beige con dorado.
+   Sobre video y fotos van en crema; sobre blanco en gris. */
+html:not(#_) .scp__cta{background:transparent!important;border:1px solid rgba(243,236,226,.8)!important;color:#f3ece2!important;box-shadow:none!important;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+html:not(#_) .scp__cta span{color:#f3ece2!important}
+html:not(#_) .scp__cta svg{background:#f3ece2!important;color:#1b1916!important}
+html:not(#_) :is(.scp.on:hover .scp__cta,.scp__cta:focus-visible,.hero .pill.hero__cta:hover,.hero .pill.hero__cta:focus-visible){background:#e9dcc8!important;border-color:#e9dcc8!important;color:#a3823f!important;text-shadow:none}
+html:not(#_) :is(.scp.on:hover .scp__cta,.hero .pill.hero__cta:hover) :is(span,b){color:#a3823f!important}
+html:not(#_) .scp.on:hover .scp__cta svg,html:not(#_) .hero .pill.hero__cta:hover i{background:#a3823f!important;color:#e9dcc8!important}
+html:not(#_) .hero .pill.hero__cta:hover i svg{fill:#e9dcc8!important}
+
+/* categorías: sombra negra elegante desde abajo (en lugar de la vino) para que los textos luzcan */
+html:not(#_) .scp::before{display:block!important;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.18) 60%,rgba(0,0,0,.62) 100%)!important;opacity:1!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_) .scp:not(.on)::before{background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.28) 55%,rgba(0,0,0,.08) 100%)!important}
+}
+
+/* categorías sin los números Nº 01…06 */
+html:not(#_) .scp__strip i,html:not(#_) .scp__body > i{display:none!important}
+html:not(#_) .scp__strip{justify-content:flex-end}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_) .scp__strip{justify-content:flex-start}}
+
+/* filtros de la colección: el seleccionado con letras doradas, igual que su borde */
+html:not(#_):not(#__) .cp-filters button[aria-selected="true"],html:not(#_):not(#__) .cp-filters button[aria-selected="true"] *{color:#a3823f!important}
+html:not(#_):not(#__) .cp-filters button[aria-selected="true"]{border-color:#a3823f!important}
+
+/* fotos con esquinas rectas en todo el sitio (Instagram, About me, How I curate) */
+html:not(#_) :is(.ig__grid a,.ig__grid img,.craft__tex,.craft__tex video,.cu-img,.cu-img video,.cu-img img){border-radius:0!important}
+
+/* header: isotipo AT al centro (menú a la izquierda, idioma y bolsa a la derecha) */
+html:not(#_) .nav .nav__l .logo{position:absolute;left:50%;transform:translateX(-50%);margin:0}
+
+/* categorías: el nombre de la abierta más chico */
+html:not(#_) .scp__body b{font-size:clamp(32px,2.9vw,46px)!important;line-height:1!important;letter-spacing:-.01em!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_) .scp__body b{font-size:34px!important}}
+html:not(#_) .scp__body .scp__n{margin-top:4px!important}
+
+/* categorías: sin sombra en las letras (el dorado se ve limpio) */
+html:not(#_) :is(.scp__strip,.scp__strip *,.scp__body b,.scp__body i,.scp__n){text-shadow:none!important}
+
+/* categorías: sin la sombra negra de abajo */
+html:not(#_):not(#__) .scp::before{display:none!important}
+
+/* categorías: sombra ligera solo donde va el texto (la foto se ve limpia arriba) */
+html:not(#_):not(#__):not(#___) .scp::before{display:block!important;opacity:1!important;background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.32) 80%,rgba(0,0,0,.5) 100%)!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__):not(#___) .scp:not(.on)::before{background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.22) 50%,rgba(0,0,0,0) 85%)!important}
+}
+/* sobre las fotos el dorado va un tono más claro (misma familia) para que el ojo lo vea igual que en los banners */
+html:not(#_):not(#__):not(#___) :is(.scp__strip,.scp__strip *,.scp__body b,.scp__n){color:#d9bc80!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__):not(#___) .scp.on::before{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.35) 68%,rgba(0,0,0,.55) 100%)!important}
+  html:not(#_):not(#__):not(#___) .scp:not(.on)::before{background:linear-gradient(90deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.28) 50%,rgba(0,0,0,0) 85%)!important}
+}
+
+/* ── pulido general ── */
+/* hero: todo centrado; "Collection 01 · Vintage" centrado arriba y sin la nota suelta de la esquina */
+html:not(#_) .hero.simple .hero__eyebrow{left:0!important;right:0!important;text-align:center}
+html:not(#_) .hero.simple .hero__meta{display:none!important}
+/* About me: el video con esquinas rectas ya no lleva sombra flotante */
+html:not(#_) .craft__tex{box-shadow:none!important}
+/* menú y bolsa: paneles rectos como el resto */
+html:not(#_) .menu__panel,html:not(#_) .bag__panel{border-radius:0!important}
+/* ficha de pieza (celular): el WhatsApp de la barra inferior con el mismo estilo transparente */
+html:not(#_):not(#__) .pc-bar__wa{background:transparent!important;border:1px solid rgba(163,130,63,.75)!important;color:#a3823f!important}
+html:not(#_):not(#__) .pc-bar__wa *{color:#a3823f!important;fill:#a3823f!important}
+html:not(#_):not(#__) .pc-bar__wa:hover{background:#e9dcc8!important;border-color:#e9dcc8!important}
+html:not(#_):not(#__) .pc-bar__wa:hover,html:not(#_):not(#__) .pc-bar__wa:hover *{color:#a3823f!important;fill:#a3823f!important}
+
+/* migas de pan de la ficha: se acomodan en dos renglones si no caben (español en celular chico) */
+html:not(#_) .pc-crumbs{flex-wrap:wrap;row-gap:6px}
+
+/* teclado: un aro dorado visible en lo que tiene el foco (no aparece al usar el mouse) */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #a3823f;outline-offset:3px}
+html:not(#_):not(#__) .news:focus-within{border-color:#a3823f!important}
+
+/* Header: AT + ARAM TAJ juntos y fondo de cristal esmerilado, visible en toda la página.
+   En el inicio (.nav--fly) navfly.js lleva --nf de 0 a 1 mientras el título grande sube hasta el menú. */
+html:not(#_) .nav{--nh:13px;--nshift:calc((12px + var(--nh) * 7.2) / 2);padding-bottom:16px;transition:background-color .35s,border-color .35s,backdrop-filter .35s}
+html:not(#_) .nav .nav__l .logo{transform:translateX(calc(-50% - var(--nf,1) * var(--nshift)))}
+.nav__name{position:absolute;left:calc(100% + 12px);top:50%;height:var(--nh);translate:0 -50%;pointer-events:none;transition:opacity .25s}
+html:not(#_) .nav .nav__name img{display:block;height:100%;width:auto}
+.nav--fly:not(.landed) .nav__name{opacity:0}
+html:not(#_):not(#__) :is(.nav.nav--solid,.nav.nav--fly.landed){background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid rgba(0,0,0,.06)!important}
+.nav.nav--fly{border-bottom:1px solid transparent}
+/* el título grande se apaga justo cuando llega; el del menú (dorado) toma su lugar */
+.hero.simple .hero__title img{transition:opacity .25s;will-change:transform}
+body:has(.nav--fly.landed) .hero.simple .hero__title img{opacity:0}
+/* sobre el cristal blanco, el menú del inicio pasa de crema a dorado y gris */
+html:not(#_):not(#__) .mixhero .nav.landed .logo img{filter:invert(52%) sepia(32%) saturate(560%) hue-rotate(358deg) brightness(88%)!important}
+html:not(#_):not(#__) .mixhero .nav.landed :is(.bag-btn,.bag-btn *,.lang button,.lang span){color:#a3823f!important}
+html:not(#_):not(#__) .mixhero .nav.landed .burger i{background:#a3823f!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_) .nav{--nh:10px;padding-bottom:12px}}
+html:not(#_) .nav .nav__name{width:calc(var(--nh) * 7.2)}
+html:not(#_) .nav .nav__name img{width:100%;max-width:none}
+html:not(#_) .nav{--nh:15px}
+/* celular: no cabe centrado junto a EN / ES y la bolsa; el AT se desliza a la izquierda, al lado del menú */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_) .nav{--nh:10px;--nshift:calc(50vw - 72px - 18px)}}
+/* nombre de la pieza en el carrusel Collection: hover dorado (antes vino) */
+html:not(#_):not(#__) .nac-label:is(:hover,:focus-visible){background:#e9dcc8!important;color:#a3823f!important}
+
+/* Header: ARAM TAJ queda debajo del isotipo AT (no al lado); el AT ya no se recorre */
+html:not(#_):not(#__) .nav{--nshift:0px;padding-bottom:calc(var(--nh) + 7px + 14px)}
+html:not(#_):not(#__) .nav .nav__name{left:50%;top:calc(100% + 7px);translate:-50% 0}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .nav{--nshift:0px;padding-bottom:calc(var(--nh) + 5px + 11px)}
+  html:not(#_):not(#__) .nav .nav__name{top:calc(100% + 5px)}
+}
+
+/* Header en computadora: secciones a la vista (Shop, New arrivals, About, Contact) en lugar del menú lateral.
+   En celular se quedan dentro del menú de al lado. AT más pequeño. */
+.nav__links{display:flex;align-items:center;gap:calc(26*var(--u));list-style:none;margin:0;padding:0}
+html:not(#_):not(#__) .nav__links .tag{font-size:calc(8.5*var(--u));margin:0;color:#a3823f!important;text-decoration:none;transition:color .25s}
+html:not(#_):not(#__) .nav__links .tag:hover{color:#a3823f!important}
+html:not(#_):not(#__) .nav .burger{display:none}
+html:not(#_):not(#__) .mixhero .nav:not(.landed) .nav__links .tag:not(:hover){color:#f3ece2!important}
+html:not(#_):not(#__) .nav .logo>img{height:calc(27*var(--u))}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .nav__links{display:none}
+  html:not(#_):not(#__) .nav .burger{display:flex}
+  html:not(#_):not(#__) .nav .logo>img{height:27px}
+}
+/* sin grises: la lista de categorías de la portada también en el dorado de la página */
+html:not(#_) .toc button{color:#a3823f}
+
+/* Bolsa: ícono de bolsita en lugar de "[ Bag ]"; el número de piezas sale en un circulito */
+html:not(#_):not(#__) .nav .bag-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:calc(26*var(--u));height:calc(26*var(--u));min-width:24px;min-height:24px;margin-left:calc(8*var(--u))}
+.bag-ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;display:block}
+html:not(#_):not(#__):not(#___):not(#____) .nav .bag-n{position:absolute;right:-7px;top:-5px;min-width:15px;height:15px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#a3823f;color:#fff!important;font:600 9px/15px Inter,sans-serif;letter-spacing:0;text-align:center}
+html:not(#_):not(#__) .nav .bag-n:empty{display:none}
+html:not(#_):not(#__):not(#___):not(#____) .mixhero .nav:not(.landed) .bag-n{background:#f3ece2;color:#1b1916!important}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .nav .bag-btn{width:25px;height:25px;margin-left:6px}
+}
+
+/* títulos de sección un poco más pequeños (~15%) */
+html:not(#_):not(#__):not(#___) h2.big{font-size:clamp(38px,4.6vw,68px)!important}
+html:not(#_):not(#__):not(#___) h2.about__text{font-size:clamp(27px,3.6vw,54px)!important}
+
+/* categorías: paneles más bajos en computadora para que las fotos horizontales (collar) se vean completas */
+html:not(#_):not(#__) .scp-row{height:clamp(380px,54vh,540px)}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_):not(#__) .scp-row{height:auto}}
+
+/* categorías: títulos de los paneles más pequeños para que no tapen la pieza; en celular la franja un poco más alta y el panel abierto menos alto */
+html:not(#_):not(#__) .scp__body b{font-size:clamp(40px,4.2vw,68px)}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .scp{height:88px}
+  html:not(#_):not(#__) .scp.on{height:min(56vh,460px)}
+  html:not(#_):not(#__) .scp__body b{font-size:40px}
+  html:not(#_):not(#__) .scp__body{bottom:20px}
+}
+
+/* categorías en celular: menos aire arriba del título y entre el título y las fotos */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .sc{padding-top:56px}
+  html:not(#_):not(#__) .sc__head{margin-bottom:26px}
+}
+/* categorías: sin el conteo de piezas ("6 pieces") */
+html:not(#_):not(#__) .scp__n{display:none}
+/* categorías: botón "Discover …" más chico */
+html:not(#_):not(#__) .scp__cta{padding:8px 10px 8px 16px;gap:9px;font-size:9px;margin-top:14px}
+html:not(#_):not(#__) .scp__cta svg{width:20px;height:20px;padding:4px}
+/* portada: botones Shop now / WhatsApp más separados entre sí; en celular más arriba (lejos de la orilla) */
+html:not(#_):not(#__) .hero.simple .hero__actions{gap:16px}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .hero.simple .hero__actions{bottom:calc(36px + env(safe-area-inset-bottom));gap:14px}
+}
+/* Instagram en celular: menos aire arriba del título y entre el título y las fotos */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .ig{padding-top:28px}
+  html:not(#_):not(#__) .ig__head{margin-bottom:22px}
+}
+/* header: ARAM TAJ con más aire entre letras (wordmark-wide.svg); ancho según su proporción */
+html:not(#_):not(#__) .nav .nav__name{width:calc(var(--nh) * 8.67)}
+
+/* menú lateral: Shop despliega las categorías */
+html:not(#_):not(#__) .menu__shop-btn{display:inline-flex;align-items:center;gap:14px;background:none;border:0;padding:3px 0;margin:0;cursor:pointer;font-family:var(--serif);font-size:clamp(30px,4.4vh,40px);line-height:1.12;letter-spacing:-.01em;color:#a3823f}
+html:not(#_):not(#__) .menu__shop-btn i{position:relative;width:14px;height:14px;flex:none}
+html:not(#_):not(#__) .menu__shop-btn i::before,html:not(#_):not(#__) .menu__shop-btn i::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1.3px;background:currentColor;transition:transform .3s}
+html:not(#_):not(#__) .menu__shop-btn i::after{transform:rotate(90deg)}
+html:not(#_):not(#__) .menu__shop-btn[aria-expanded="true"] i::after{transform:rotate(0deg)}
+html:not(#_):not(#__) .menu__shop .menu__cats{margin:8px 0 14px}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_):not(#__) .menu__shop-btn{font-size:clamp(22px,4svh,36px);line-height:1.08;padding:1px 0}}
+html:not(#_):not(#__) .menu__links .menu__cats li{margin:0}
+html:not(#_):not(#__) .menu__links .menu__cats a{display:flex;align-items:baseline;gap:14px;padding:11px 0;font-family:var(--sans,Inter,sans-serif);font-size:15px;line-height:1.3;letter-spacing:0;font-style:normal}
+html:not(#_):not(#__) .menu__links .menu__cats a small{font-size:10px;letter-spacing:.14em;min-width:18px}
+html:not(#_):not(#__) .menu__links .menu__cats .menu__all{justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){html:not(#_):not(#__) .menu__links .menu__cats a{padding:8px 0;font-size:14px}}
+/* celular: menú (las tres rayitas) más pequeño */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .nav .burger{width:22px;height:12px}
+  html:not(#_):not(#__) .nav .burger i{height:1.3px}
+}
+/* tienda: sin los números de piezas junto a cada filtro (All 111, Rings 6…) */
+html:not(#_):not(#__) .cp-filters sup{display:none}
+
+/* tienda: "Add to bag" igual que los demás botones del sitio (Shop now / Discover):
+   contorno crema sobre la foto con circulito crema; al pasar el mouse fondo beige, texto y circulito dorados */
+html:not(#_):not(#__):not(#___) .page-shop .cp-item .add{background:rgba(20,12,8,.18)!important;border:1px solid rgba(243,236,226,.75)!important;color:#f3ece2!important;box-shadow:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html:not(#_):not(#__):not(#___) .page-shop .cp-item .add *{color:inherit!important}
+html:not(#_):not(#__):not(#___) .page-shop .cp-item .add i{background:#f3ece2!important;color:#1b1916!important}
+html:not(#_):not(#__):not(#___) .page-shop .cp-item .add:is(:hover,:focus-visible,.done){background:#e9dcc8!important;border-color:#e9dcc8!important;color:#a3823f!important}
+html:not(#_):not(#__):not(#___) .page-shop .cp-item .add:is(:hover,:focus-visible,.done) i{background:#a3823f!important;color:#e9dcc8!important}
+/* pie: las dos columnas de enlaces alineadas renglón por renglón (aunque un enlace ocupe dos líneas) */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .ft__col{display:grid;grid-auto-rows:30px;row-gap:10px;align-content:start;align-items:start}
+}
+/* sin la línea decorativa debajo de las categorías */
+html:not(#_):not(#__) .sc::after{display:none}
+/* menú lateral: más angosto (se ve la página detrás) y secciones un poco más chicas */
+html:not(#_):not(#__) .menu__panel{width:min(340px,76vw)}
+html:not(#_):not(#__) .menu__links a,html:not(#_):not(#__) .menu__shop-btn{font-size:26px;line-height:1.15}
+html:not(#_):not(#__) .menu__shop-btn i{width:11px;height:11px}
+html:not(#_):not(#__) .menu__shop-btn i::before,html:not(#_):not(#__) .menu__shop-btn i::after{width:11px}
+/* Sets en celular: la foto completa (arete + collar), corrida a la derecha para que el dije no quede detrás del botón;
+   la orilla izquierda se funde con el fondo oscuro del panel */
+.scp picture{display:contents}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+}
+
+/* About: Our Craftsmanship (texto centrado) y Our Mission (texto + foto de Aram) */
+.abx{padding:clamp(60px,10vh,120px) var(--pad);color:#a3823f}
+.abx .abx__tag{display:block;margin-bottom:14px;color:#a3823f}
+.abx h2{margin:0 0 clamp(22px,4vh,38px)}
+.abx__text p{margin:0 0 1.1em;font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.5vw,23px);line-height:1.5}
+.abx--craft{text-align:center;background:#efe5d6}
+.abx--craft .abx__text{max-width:760px;margin:0 auto}
+.abx--mission{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.abx__copy{max-width:560px;justify-self:end}
+.abx__photo{border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+.abx__photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .abx{padding:56px 22px}
+  .abx--mission{grid-template-columns:1fr;gap:30px}
+  .abx__copy{justify-self:start}
+  .abx__text p{font-size:18px}
+}
+/* sin la línea decorativa (gris con tramo oscuro) en ninguna sección */
+html:not(#_):not(#__) :is(.sc,.craft,.ig,.shop,.why,.abx)::after{display:none!important}
+/* About: Mission en beige, Craftsmanship en blanco */
+.abx--mission{background:#efe5d6}
+.abx--craft{background:#fff}
+/* menú (rayitas) dorado en todas las páginas fuera de la portada */
+html:not(#_):not(#__) body:not(.mixhero) .nav .burger i{background:#a3823f!important}
+/* pie en computadora: la columna de Aram Taj / contacto sigue el mismo renglón que los enlaces (uno por renglón, alineados) */
+@media not all and (max-width:800px) and (max-aspect-ratio:13/10){ @media not all and (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .ft__info{margin-top:-11px}
+  html:not(#_):not(#__) .ft__info p{margin:0;line-height:37px}
+}}
+
+/* portada en celular: título, frase y botones apilados desde abajo con aire fijo entre ellos
+   (antes la frase se medía por el alto de pantalla y en Safari con barras se encimaba con los botones) */
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__):not(#___) .hero.simple{--hb-btn:calc(30px + env(safe-area-inset-bottom));--hb-lede:calc(var(--hb-btn) + 40px + 30px)}
+  html:not(#_):not(#__):not(#___) .hero.simple .hero__actions{bottom:var(--hb-btn)}
+  html:not(#_):not(#__):not(#___) .hero.simple .hero__lede{bottom:var(--hb-lede);line-height:1.25}
+  html:not(#_):not(#__):not(#___) .hero.simple .hero__title{bottom:calc(var(--hb-lede) + 48px + 22px)}
+}
+
+/* Header en computadora: Shop despliega las categorías (mismo diseño que el menú lateral) */
+html:not(#_):not(#__) .nav-shop{position:relative}
+html:not(#_):not(#__) .nav-shop__btn{background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+html:not(#_):not(#__) .nav-shop__btn::after{content:"+";font-size:1.2em;line-height:1;transition:transform .3s}
+html:not(#_):not(#__) .nav-shop__btn[aria-expanded="true"]::after{transform:rotate(45deg)}
+html:not(#_):not(#__) .nav-shop__panel{position:absolute;left:-28px;top:calc(100% + 22px);width:360px;background:#fff;border:1px solid var(--line,#e4ddd2);padding:22px 28px 14px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .3s;z-index:60}
+html:not(#_):not(#__) .nav-shop__panel.is-open{opacity:1;transform:none}
+html:not(#_):not(#__) .nav-shop__panel .menu__cats{margin:0}
+html:not(#_):not(#__) .nav-shop__panel .menu__cats a{display:flex;align-items:baseline;gap:22px;padding:12px 0;font-family:var(--sans,Inter,sans-serif);font-size:15px;line-height:1.3;letter-spacing:0;text-transform:none;color:#a3823f!important;text-decoration:none}
+html:not(#_):not(#__) .nav-shop__panel .menu__cats a small{font-size:10px;letter-spacing:.14em;min-width:18px;color:#a3823f}
+html:not(#_):not(#__) .nav-shop__panel .menu__cats .menu__all{justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+html:not(#_):not(#__) .nav-shop__btn:focus:not(:focus-visible){outline:none}
+
+/* categorías en computadora: la foto abierta con el mismo encuadre que en celular (vertical, ~0.83) */
+@media not all and (max-width:800px) and (max-aspect-ratio:13/10){ @media not all and (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__):not(#___) .scp-row{--sch:clamp(460px,72vh,680px);height:var(--sch)}
+  html:not(#_):not(#__):not(#___) .scp{transition:flex .9s cubic-bezier(.7,0,.2,1)}
+  html:not(#_):not(#__):not(#___) .scp.on{flex:0 0 calc(var(--sch) * .83)}
+}}
+
+/* About: foto en lugar del video */
+html:not(#_) .craft__tex img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+html:not(#_) .abx__photo img[src^="img/about-aram-2"]{object-position:50% 30%}
+/* About: la foto de "Our Mission" con el mismo formato que la de arriba (sin esquinas redondas; en compu 90vh de alto, en celular de orilla a orilla) */
+html:not(#_):not(#__) .abx__photo{border-radius:0;aspect-ratio:auto;height:90vh;max-width:720px;width:100%}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .abx__photo{height:auto;aspect-ratio:9/14;max-width:none;width:calc(100% + 44px);margin:0 -22px}
+}
+/* About en computadora: en "Our Mission" la foto a la izquierda y el texto a la derecha */
+@media not all and (max-width:800px) and (max-aspect-ratio:13/10){ @media not all and (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .abx--mission .abx__photo{order:-1;justify-self:start}
+  html:not(#_):not(#__) .abx--mission .abx__copy{justify-self:start}
+}}
+
+/* Página Contact: formulario (abre WhatsApp) + datos de contacto en lista numerada */
+.ct .lg-head{padding-bottom:clamp(24px,5vh,48px)}
+.ct-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,120px);align-items:start;padding:clamp(28px,6vh,60px) 0 14vh;border-top:1px solid #e4dccf}
+.ct-intro{font-family:var(--serif);font-style:italic;font-size:clamp(19px,1.5vw,23px);line-height:1.45;color:#a3823f;margin:0 0 28px}
+.ct-f{display:block;margin:0 0 22px}
+.ct-f span{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#a3823f;margin-bottom:8px}
+.ct-f input,.ct-f textarea{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #d6cbb9;background:transparent;padding:10px 0;font:16px/1.5 Inter,sans-serif;color:#3d3934;border-radius:0;outline:none;resize:vertical;transition:border-color .3s}
+.ct-f input:focus,.ct-f textarea:focus{border-bottom-color:#a3823f}
+.ct-send{margin-top:8px;cursor:pointer;font-family:inherit}
+.ct-msg{min-height:1.4em;margin:14px 0 0;font-size:13px;color:#a3823f}
+.ct-msg.err{color:#9b3a2e}
+.ct-list{list-style:none;margin:0;padding:0}
+.ct-list li{border-top:1px solid #e4dccf}
+.ct-list li:last-child{border-bottom:1px solid #e4dccf}
+.ct-list a{display:grid;grid-template-columns:34px 1fr auto;grid-template-areas:"n k i" "n v i";column-gap:16px;row-gap:6px;align-items:center;padding:22px 0;text-decoration:none;color:#a3823f}
+.ct-list small{grid-area:n;font-size:11px;letter-spacing:.14em;align-self:start;padding-top:3px}
+.ct-k{grid-area:k;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.ct-v{grid-area:v;font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);line-height:1.2;word-break:break-word}
+.ct-list i{grid-area:i;font-style:normal;transition:transform .3s}
+.ct-list a:hover i{transform:translateX(4px)}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .ct-grid{grid-template-columns:1fr;gap:48px}
+}

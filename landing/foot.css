@@ -95,3 +95,9 @@ html:not(#_):not(#__) .ft__logo .wordmark{width:clamp(62px,5.2vw,88px)!important
 @media (min-width:1101px){ @media not all and (max-aspect-ratio:4/5){
   html:not(#_):not(#__):not(#___) .ft__info a{font-size:14px}
 }}
+/* computadora: barra del newsletter más larga; texto y barra con la misma orilla izquierda */
+@media (min-width:1400px){ @media not all and (max-aspect-ratio:4/5){
+  .ft__grid{grid-template-columns:auto auto auto minmax(250px,1fr) clamp(344px,27vw,410px);column-gap:clamp(24px,3.4vw,64px);justify-content:space-between}
+  html:not(#_):not(#__) .ft__news{justify-self:stretch;width:auto}
+  html:not(#_):not(#__) .ft__news p{text-align:left}
+}}

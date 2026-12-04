@@ -133,3 +133,22 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) { set(false); btn.focus(); } });
   box.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
 })();
+
+/* Pie en computadora: el campo del newsletter termina en el último renglón de Contact (@ de Instagram) */
+(() => {
+  const news = document.querySelector('.ft__news'), col = document.querySelector('.ft__contact');
+  if (!news || !col) return;
+  const mq = matchMedia('(min-width:1101px) and (min-aspect-ratio:4/5)');
+  const fit = () => {
+    news.style.marginTop = '';
+    if (!mq.matches) return;
+    const links = col.querySelectorAll('a'); const last = links[links.length - 1] || col;
+    const box = news.querySelector('form') || news;
+    const d = last.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
+    news.style.marginTop = Math.round(d) + 'px';
+  };
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  fit();
+})();

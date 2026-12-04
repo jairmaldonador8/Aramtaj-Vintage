@@ -355,3 +355,30 @@ html:not(#_):not(#__) .abx__photo{border-radius:0;aspect-ratio:auto;height:90vh;
   html:not(#_):not(#__) .abx--mission .abx__photo{order:-1;justify-self:start}
   html:not(#_):not(#__) .abx--mission .abx__copy{justify-self:start}
 }}
+
+/* Página Contact: formulario (abre WhatsApp) + datos de contacto en lista numerada */
+.ct .lg-head{padding-bottom:clamp(24px,5vh,48px)}
+.ct-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,120px);align-items:start;padding:clamp(28px,6vh,60px) 0 14vh;border-top:1px solid #e4dccf}
+.ct-intro{font-family:var(--serif);font-style:italic;font-size:clamp(19px,1.5vw,23px);line-height:1.45;color:#a3823f;margin:0 0 28px}
+.ct-f{display:block;margin:0 0 22px}
+.ct-f span{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#a3823f;margin-bottom:8px}
+.ct-f input,.ct-f textarea{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #d6cbb9;background:transparent;padding:10px 0;font:16px/1.5 Inter,sans-serif;color:#3d3934;border-radius:0;outline:none;resize:vertical;transition:border-color .3s}
+.ct-f input:focus,.ct-f textarea:focus{border-bottom-color:#a3823f}
+.ct-send{display:inline-flex;align-items:center;gap:14px;margin-top:8px;padding:14px 16px 14px 24px;border:1px solid #a3823f;border-radius:99px;background:#a3823f;color:#fff;font:600 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+.ct-send i{font-style:normal;font-size:14px}
+.ct-send:hover,.ct-send:focus-visible{background:#fff;color:#a3823f}
+.ct-msg{min-height:1.4em;margin:14px 0 0;font-size:13px;color:#a3823f}
+.ct-msg.err{color:#9b3a2e}
+.ct-list{list-style:none;margin:0;padding:0}
+.ct-list li{border-top:1px solid #e4dccf}
+.ct-list li:last-child{border-bottom:1px solid #e4dccf}
+.ct-list a{display:grid;grid-template-columns:34px 1fr auto;grid-template-areas:"n k i" "n v i";column-gap:16px;row-gap:6px;align-items:center;padding:22px 0;text-decoration:none;color:#a3823f}
+.ct-list small{grid-area:n;font-size:11px;letter-spacing:.14em;align-self:start;padding-top:3px}
+.ct-k{grid-area:k;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.ct-v{grid-area:v;font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);line-height:1.2;word-break:break-word}
+.ct-list i{grid-area:i;font-style:normal;transition:transform .3s}
+.ct-list a:hover i{transform:translateX(4px)}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  .ct-grid{grid-template-columns:1fr;gap:48px}
+  .ct-send{width:100%;justify-content:space-between}
+}

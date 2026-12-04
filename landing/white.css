@@ -341,3 +341,17 @@ html:not(#_):not(#__) .nav-shop__btn:focus:not(:focus-visible){outline:none}
   html:not(#_):not(#__):not(#___) .scp{transition:flex .9s cubic-bezier(.7,0,.2,1)}
   html:not(#_):not(#__):not(#___) .scp.on{flex:0 0 calc(var(--sch) * .83)}
 }}
+
+/* About: foto en lugar del video */
+html:not(#_) .craft__tex img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+html:not(#_) .abx__photo img[src^="img/about-aram-2"]{object-position:50% 30%}
+/* About: la foto de "Our Mission" con el mismo formato que la de arriba (sin esquinas redondas; en compu 90vh de alto, en celular de orilla a orilla) */
+html:not(#_):not(#__) .abx__photo{border-radius:0;aspect-ratio:auto;height:90vh;max-width:720px;width:100%}
+@media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .abx__photo{height:auto;aspect-ratio:9/14;max-width:none;width:calc(100% + 44px);margin:0 -22px}
+}
+/* About en computadora: en "Our Mission" la foto a la izquierda y el texto a la derecha */
+@media not all and (max-width:800px) and (max-aspect-ratio:13/10){ @media not all and (max-width:1100px) and (max-aspect-ratio:4/5){
+  html:not(#_):not(#__) .abx--mission .abx__photo{order:-1;justify-self:start}
+  html:not(#_):not(#__) .abx--mission .abx__copy{justify-self:start}
+}}

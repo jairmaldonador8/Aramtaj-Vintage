@@ -87,7 +87,7 @@ const withNewFirst = list => list.slice().sort((a, b) => styleRank(a) - styleRan
 
 function renderGrid() {
   const t = T[lang];
-  const list = (current === 'all' ? withNewFirst(PRODUCTS) : PRODUCTS.filter(p => p.cat === current)).filter(bySig);
+  const list = (current === 'all' ? PRODUCTS.slice() : PRODUCTS.filter(p => p.cat === current)).filter(bySig);  // mismo orden que el inventario de Aram
   const cat = CATS.find(c => c.id === current);
   titleEl.innerHTML = sig ? `<em>${sig}</em>${current === 'all' ? '' : ' · ' + cat[lang]}` : (current === 'all' ? t.all : `<em>${cat[lang]}</em>`);
   countEl.textContent = t.pieces(list.length);

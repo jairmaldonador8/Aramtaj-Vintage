@@ -281,8 +281,6 @@ html:not(#_):not(#__) .menu__shop-btn i::before,html:not(#_):not(#__) .menu__sho
    la orilla izquierda se funde con el fondo oscuro del panel */
 .scp picture{display:contents}
 @media (max-width:800px) and (max-aspect-ratio:13/10), (max-width:1100px) and (max-aspect-ratio:4/5){
-  html:not(#_):not(#__) .scp[data-c="sets"]{background:#0c0806}
-  html:not(#_):not(#__) .scp[data-c="sets"] img{object-position:50% 80%!important;transform:translateX(25%)!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
 }
 
 /* About: Our Craftsmanship (texto centrado) y Our Mission (texto + foto de Aram) */
